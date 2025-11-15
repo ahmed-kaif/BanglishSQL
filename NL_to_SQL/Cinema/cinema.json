@@ -1,0 +1,2703 @@
+[
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_001",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Movies", "Theatres", "Showtimes"],
+      "column_info": [
+        {
+          "table_name": "Movies",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Movies", "column_name": "title", "data_type": "TEXT" },
+        {
+          "table_name": "Theatres",
+          "column_name": "theatre_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Theatres",
+          "column_name": "t_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "theatre_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_time",
+          "data_type": "DATETIME"
+        }
+      ],
+      "foreign_keys": [
+        ["Showtimes.movie_id", "Movies.movie_id"],
+        ["Showtimes.theatre_id", "Theatres.theatre_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Oppenheimer' movie-ta (movie) 'Star Cineplex, Bashundhara City'-te kokhon (when) choltese (is running)?",
+    "nl_query_english_normalized": "When is the movie 'Oppenheimer' running in 'Star Cineplex, Bashundhara City'?",
+    "sql_query_gold": "SELECT T3.show_time FROM Movies AS T1 JOIN Showtimes AS T3 ON T1.movie_id = T3.movie_id JOIN Theatres AS T2 ON T3.theatre_id = T2.theatre_id WHERE T1.title = 'Oppenheimer' AND T2.t_name = 'Star Cineplex, Bashundhara City';",
+    "linguistic_annotations": {
+      "code_switched_words": ["movie-ta", "te", "kokhon", "choltese"],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "show_time": ["Showtimes.show_time"],
+      "title": ["Movies.title"],
+      "t_name": ["Theatres.t_name"],
+      "table_mentions": ["Movies", "Showtimes", "Theatres"]
+    },
+    "sql_paraphrases": [
+      "Get showtimes for Oppenheimer at Star Cineplex, Bashundhara City.",
+      "Star Cineplex Bashundhara te Oppenheimer er show time ki?"
+    ],
+    "value_spans": [
+      { "text": "Oppenheimer", "column": "Movies.title", "type": "STRING" },
+      {
+        "text": "Star Cineplex, Bashundhara City",
+        "column": "Theatres.t_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_002",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Movies"],
+      "column_info": [
+        {
+          "table_name": "Movies",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Movies", "column_name": "title", "data_type": "TEXT" },
+        { "table_name": "Movies", "column_name": "genre", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) 'Action' genre-er movie-gular (movies) naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the names of all movies in the 'Action' genre.",
+    "sql_query_gold": "SELECT title FROM Movies WHERE genre = 'Action';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "genre-er",
+        "movie-gular",
+        "naam",
+        "dekhao"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "title": ["Movies.title"],
+      "genre": ["Movies.genre"],
+      "table_mentions": ["Movies"]
+    },
+    "sql_paraphrases": ["Find all Action movies.", "Action movie ki ki ache?"],
+    "value_spans": [
+      { "text": "Action", "column": "Movies.genre", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_003",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Theatres"],
+      "column_info": [
+        {
+          "table_name": "Theatres",
+          "column_name": "theatre_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Theatres",
+          "column_name": "t_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Theatres",
+          "column_name": "location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Jamuna Future Park'-e kon (which) cinema hall ache (is there)?",
+    "nl_query_english_normalized": "Which cinema hall is in 'Jamuna Future Park'?",
+    "sql_query_gold": "SELECT t_name FROM Theatres WHERE location = 'Jamuna Future Park';",
+    "linguistic_annotations": {
+      "code_switched_words": ["e", "kon", "cinema", "hall", "ache"],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "t_name": ["Theatres.t_name"],
+      "location": ["Theatres.location"],
+      "table_mentions": ["Theatres"]
+    },
+    "sql_paraphrases": [
+      "Find theatre in Jamuna Future Park.",
+      "Jamuna Future Park e kon hall ache?"
+    ],
+    "value_spans": [
+      {
+        "text": "Jamuna Future Park",
+        "column": "Theatres.location",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_004",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Movies", "Showtimes", "Bookings"],
+      "column_info": [
+        {
+          "table_name": "Movies",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Movies", "column_name": "title", "data_type": "TEXT" },
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "seats_booked",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": [
+        ["Showtimes.movie_id", "Movies.movie_id"],
+        ["Bookings.show_id", "Showtimes.show_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Priyotoma' movie-tar (movie) total koto gula (how many) seat book hoise (booked)?",
+    "nl_query_english_normalized": "How many total seats were booked for the movie 'Priyotoma'?",
+    "sql_query_gold": "SELECT sum(T1.seats_booked) FROM Bookings AS T1 JOIN Showtimes AS T2 ON T1.show_id = T2.show_id JOIN Movies AS T3 ON T2.movie_id = T3.movie_id WHERE T3.title = 'Priyotoma';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "movie-tar",
+        "total",
+        "koto",
+        "gula",
+        "seat",
+        "book",
+        "hoise"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "seats_booked": ["Bookings.seats_booked"],
+      "title": ["Movies.title"],
+      "table_mentions": ["Bookings", "Showtimes", "Movies"]
+    },
+    "sql_paraphrases": [
+      "Total seats booked for Priyotoma.",
+      "Priyotoma movier total booking koto?"
+    ],
+    "value_spans": [
+      { "text": "Priyotoma", "column": "Movies.title", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_005",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Movies", "Showtimes", "Bookings"],
+      "column_info": [
+        {
+          "table_name": "Movies",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Movies", "column_name": "title", "data_type": "TEXT" },
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [
+        ["Showtimes.movie_id", "Movies.movie_id"],
+        ["Bookings.show_id", "Showtimes.show_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Kon (which) movie-ta (movie) shobcheye beshi (most) bar (times) book kora hoise?",
+    "nl_query_english_normalized": "Which movie was booked the most times?",
+    "sql_query_gold": "SELECT T1.title FROM Movies AS T1 JOIN Showtimes AS T2 ON T1.movie_id = T2.movie_id JOIN Bookings AS T3 ON T2.show_id = T3.show_id GROUP BY T1.title ORDER BY count(T3.book_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "movie-ta",
+        "shobcheye",
+        "beshi",
+        "bar",
+        "book",
+        "kora",
+        "hoise"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "title": ["Movies.title"],
+      "book_id": ["Bookings.book_id"],
+      "table_mentions": ["Movies", "Showtimes", "Bookings"]
+    },
+    "sql_paraphrases": [
+      "Find the most booked movie.",
+      "Shobcheye beshi booking kon movier?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_006_nested",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Movies", "Showtimes"],
+      "column_info": [
+        {
+          "table_name": "Movies",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Movies", "column_name": "title", "data_type": "TEXT" },
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Showtimes.movie_id", "Movies.movie_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) movie-gular (movies) ekhono (yet) kono (any) show time add kora hoyni (hasn't been added)?",
+    "nl_query_english_normalized": "Which movies do not have any show times added yet?",
+    "sql_query_gold": "SELECT title FROM Movies WHERE movie_id NOT IN (SELECT DISTINCT movie_id FROM Showtimes);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "movie-gular",
+        "ekhono",
+        "kono",
+        "show",
+        "time",
+        "add",
+        "kora",
+        "hoyni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "title": ["Movies.title"],
+      "movie_id": ["Movies.movie_id", "Showtimes.movie_id"],
+      "table_mentions": ["Movies", "Showtimes"]
+    },
+    "sql_paraphrases": [
+      "Find movies with no showtimes.",
+      "Kon movier kono show ekhono add hoyni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_007_nested",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Theatres", "Showtimes"],
+      "column_info": [
+        {
+          "table_name": "Theatres",
+          "column_name": "theatre_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Theatres",
+          "column_name": "t_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "theatre_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Showtimes.theatre_id", "Theatres.theatre_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) hall-gulate (halls) ekhono (yet) kono (any) show assign kora hoyni (hasn't been assigned)?",
+    "nl_query_english_normalized": "Which halls have not been assigned any shows yet?",
+    "sql_query_gold": "SELECT t_name FROM Theatres WHERE theatre_id NOT IN (SELECT DISTINCT theatre_id FROM Showtimes);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "hall-gulate",
+        "ekhono",
+        "kono",
+        "show",
+        "assign",
+        "kora",
+        "hoyni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "t_name": ["Theatres.t_name"],
+      "theatre_id": ["Theatres.theatre_id", "Showtimes.theatre_id"],
+      "table_mentions": ["Theatres", "Showtimes"]
+    },
+    "sql_paraphrases": [
+      "Find theatres with no shows.",
+      "Kon hall ekhono khali?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_008_DML",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Movies"],
+      "column_info": [
+        { "table_name": "Movies", "column_name": "title", "data_type": "TEXT" },
+        { "table_name": "Movies", "column_name": "genre", "data_type": "TEXT" },
+        {
+          "table_name": "Movies",
+          "column_name": "release_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) movie 'Jawan' (Genre 'Action') add koro.",
+    "nl_query_english_normalized": "Add a new movie 'Jawan' (Genre 'Action').",
+    "sql_query_gold": "INSERT INTO Movies (title, genre, release_date) VALUES ('Jawan', 'Action', '2023-09-07');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "movie",
+        "Genre",
+        "Action",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "title": ["Movies.title"],
+      "genre": ["Movies.genre"],
+      "release_date": ["Movies.release_date"],
+      "table_mentions": ["Movies"]
+    },
+    "sql_paraphrases": [
+      "Insert new movie Jawan.",
+      "Notun movie Jawan add koro."
+    ],
+    "value_spans": [
+      { "text": "Jawan", "column": "Movies.title", "type": "STRING" },
+      { "text": "Action", "column": "Movies.genre", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_009_DML",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Theatres"],
+      "column_info": [
+        {
+          "table_name": "Theatres",
+          "column_name": "t_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Theatres",
+          "column_name": "location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) theatre 'Modhumita' (location 'Motijheel') add koro.",
+    "nl_query_english_normalized": "Add a new theatre 'Modhumita' (location 'Motijheel').",
+    "sql_query_gold": "INSERT INTO Theatres (t_name, location) VALUES ('Modhumita', 'Motijheel');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "theatre",
+        "location",
+        "Motijheel",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "t_name": ["Theatres.t_name"],
+      "location": ["Theatres.location"],
+      "table_mentions": ["Theatres"]
+    },
+    "sql_paraphrases": [
+      "Insert new theatre Modhumita.",
+      "Notun theatre Modhumita add koro."
+    ],
+    "value_spans": [
+      { "text": "Modhumita", "column": "Theatres.t_name", "type": "STRING" },
+      { "text": "Motijheel", "column": "Theatres.location", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_010_DML",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Showtimes"],
+      "column_info": [
+        {
+          "table_name": "Showtimes",
+          "column_name": "movie_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "theatre_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_time",
+          "data_type": "DATETIME"
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "ticket_price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Movie ID 1 ar Theatre ID 1-er jonno (for) ekti notun (new) show '2025-10-25 18:00' add koro, price 500 taka.",
+    "nl_query_english_normalized": "Add a new show for Movie ID 1 and Theatre ID 1 on '2025-10-25 18:00', price 500.",
+    "sql_query_gold": "INSERT INTO Showtimes (movie_id, theatre_id, show_time, ticket_price) VALUES (1, 1, '2025-10-25 18:00:00', 500);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Movie",
+        "ID",
+        "ar",
+        "Theatre",
+        "ID",
+        "er",
+        "jonno",
+        "ekti",
+        "notun",
+        "show",
+        "add",
+        "koro",
+        "price",
+        "taka"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "movie_id": ["Showtimes.movie_id"],
+      "theatre_id": ["Showtimes.theatre_id"],
+      "show_time": ["Showtimes.show_time"],
+      "ticket_price": ["Showtimes.ticket_price"],
+      "table_mentions": ["Showtimes"]
+    },
+    "sql_paraphrases": [
+      "Insert new show for movie 1, theatre 1.",
+      "Movie 1, Theatre 1 e notun show add koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Showtimes.movie_id", "type": "NUMBER" },
+      { "text": "1", "column": "Showtimes.theatre_id", "type": "NUMBER" },
+      {
+        "text": "2025-10-25 18:00",
+        "column": "Showtimes.show_time",
+        "type": "DATETIME"
+      },
+      { "text": "500", "column": "Showtimes.ticket_price", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_011_DML",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Bookings"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "show_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "cust_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "cust_phone",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "seats_booked",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Show ID 101-er jonno (for) 'Rahim' (phone '017...123') 3-ta seat book koro.",
+    "nl_query_english_normalized": "Book 3 seats for Show ID 101 for 'Rahim' (phone '017...123').",
+    "sql_query_gold": "INSERT INTO Bookings (show_id, cust_name, cust_phone, seats_booked) VALUES (101, 'Rahim', '01711111123', 3);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Show",
+        "ID",
+        "er",
+        "jonno",
+        "phone",
+        "ta",
+        "seat",
+        "book",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "show_id": ["Bookings.show_id"],
+      "cust_name": ["Bookings.cust_name"],
+      "cust_phone": ["Bookings.cust_phone"],
+      "seats_booked": ["Bookings.seats_booked"],
+      "table_mentions": ["Bookings"]
+    },
+    "sql_paraphrases": [
+      "Insert booking for Rahim, 3 seats, show 101.",
+      "Show 101 e Rahim er jonno 3ta seat book koro."
+    ],
+    "value_spans": [
+      { "text": "101", "column": "Bookings.show_id", "type": "NUMBER" },
+      { "text": "Rahim", "column": "Bookings.cust_name", "type": "STRING" },
+      {
+        "text": "017...123",
+        "column": "Bookings.cust_phone",
+        "type": "STRING"
+      },
+      { "text": "3", "column": "Bookings.seats_booked", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_012_DML",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Showtimes"],
+      "column_info": [
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "ticket_price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Show ID 101-er ticket price update kore 550 taka koro.",
+    "nl_query_english_normalized": "Update the ticket price of Show ID 101 to 550.",
+    "sql_query_gold": "UPDATE Showtimes SET ticket_price = 550 WHERE show_id = 101;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Show",
+        "ID",
+        "er",
+        "ticket",
+        "price",
+        "update",
+        "kore",
+        "taka",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "ticket_price": ["Showtimes.ticket_price"],
+      "show_id": ["Showtimes.show_id"],
+      "table_mentions": ["Showtimes"]
+    },
+    "sql_paraphrases": [
+      "Set show 101 price to 550.",
+      "Show 101 er price 550 koro."
+    ],
+    "value_spans": [
+      { "text": "101", "column": "Showtimes.show_id", "type": "NUMBER" },
+      { "text": "550", "column": "Showtimes.ticket_price", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_013_DML",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Movies"],
+      "column_info": [
+        {
+          "table_name": "Movies",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Movies", "column_name": "genre", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Movie ID 2-er genre change kore 'Sci-Fi' koro.",
+    "nl_query_english_normalized": "Change the genre of Movie ID 2 to 'Sci-Fi'.",
+    "sql_query_gold": "UPDATE Movies SET genre = 'Sci-Fi' WHERE movie_id = 2;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Movie",
+        "ID",
+        "er",
+        "genre",
+        "change",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "genre": ["Movies.genre"],
+      "movie_id": ["Movies.movie_id"],
+      "table_mentions": ["Movies"]
+    },
+    "sql_paraphrases": [
+      "Update movie 2's genre to Sci-Fi.",
+      "Movie 2 er genre Sci-Fi koro."
+    ],
+    "value_spans": [
+      { "text": "2", "column": "Movies.movie_id", "type": "NUMBER" },
+      { "text": "Sci-Fi", "column": "Movies.genre", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_014_DML",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Bookings"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Booking ID 501-ta (the) cancel koro (cancel).",
+    "nl_query_english_normalized": "Cancel booking ID 501.",
+    "sql_query_gold": "DELETE FROM Bookings WHERE book_id = 501;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Booking", "ID", "ta", "cancel", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "book_id": ["Bookings.book_id"],
+      "table_mentions": ["Bookings"]
+    },
+    "sql_paraphrases": ["Delete booking 501.", "Booking 501 delete koro."],
+    "value_spans": [
+      { "text": "501", "column": "Bookings.book_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_015_DML",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Showtimes"],
+      "column_info": [
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Show ID 105 (Test Show) delete koro.",
+    "nl_query_english_normalized": "Delete show ID 105 (Test Show).",
+    "sql_query_gold": "DELETE FROM Showtimes WHERE show_id = 105;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Show", "ID", "Test", "Show", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "show_id": ["Showtimes.show_id"],
+      "table_mentions": ["Showtimes"]
+    },
+    "sql_paraphrases": ["Remove show 105.", "Show 105 delete koro."],
+    "value_spans": [
+      { "text": "105", "column": "Showtimes.show_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_016_DML",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Movies"],
+      "column_info": [
+        {
+          "table_name": "Movies",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Movie ID 6 (Test Movie) delete koro.",
+    "nl_query_english_normalized": "Delete movie ID 6 (Test Movie).",
+    "sql_query_gold": "DELETE FROM Movies WHERE movie_id = 6;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Movie", "ID", "Test", "Movie", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "movie_id": ["Movies.movie_id"],
+      "table_mentions": ["Movies"]
+    },
+    "sql_paraphrases": ["Remove movie 6.", "Movie 6 delete koro."],
+    "value_spans": [
+      { "text": "6", "column": "Movies.movie_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_017_DML_nested",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Movies", "Showtimes"],
+      "column_info": [
+        {
+          "table_name": "Movies",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Movies", "column_name": "title", "data_type": "TEXT" },
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Showtimes.movie_id", "Movies.movie_id"]]
+    },
+    "nl_query_code_mixed": "'Jawan' movie-tar (movie) shob (all) show delete koro.",
+    "nl_query_english_normalized": "Delete all shows for the movie 'Jawan'.",
+    "sql_query_gold": "DELETE FROM Showtimes WHERE movie_id = (SELECT movie_id FROM Movies WHERE title = 'Jawan');",
+    "linguistic_annotations": {
+      "code_switched_words": ["movie-tar", "shob", "show", "delete", "koro"],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "movie_id": ["Showtimes.movie_id", "Movies.movie_id"],
+      "title": ["Movies.title"],
+      "table_mentions": ["Showtimes", "Movies"]
+    },
+    "sql_paraphrases": [
+      "Remove all shows for Jawan.",
+      "Jawan movier shob show delete koro."
+    ],
+    "value_spans": [
+      { "text": "Jawan", "column": "Movies.title", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_018_DML_nested",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Theatres", "Showtimes"],
+      "column_info": [
+        {
+          "table_name": "Theatres",
+          "column_name": "theatre_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Theatres",
+          "column_name": "t_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "theatre_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Showtimes.theatre_id", "Theatres.theatre_id"]]
+    },
+    "nl_query_code_mixed": "'Modhumita' hall-er shob (all) show delete koro.",
+    "nl_query_english_normalized": "Delete all shows from 'Modhumita' hall.",
+    "sql_query_gold": "DELETE FROM Showtimes WHERE theatre_id = (SELECT theatre_id FROM Theatres WHERE t_name = 'Modhumita');",
+    "linguistic_annotations": {
+      "code_switched_words": ["hall-er", "shob", "show", "delete", "koro"],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "theatre_id": ["Showtimes.theatre_id", "Theatres.theatre_id"],
+      "t_name": ["Theatres.t_name"],
+      "table_mentions": ["Showtimes", "Theatres"]
+    },
+    "sql_paraphrases": [
+      "Remove all shows from Modhumita.",
+      "Modhumita hall er shob show delete koro."
+    ],
+    "value_spans": [
+      { "text": "Modhumita", "column": "Theatres.t_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_019",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Showtimes"],
+      "column_info": [
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "ticket_price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye kom (lowest) ticket price koto?",
+    "nl_query_english_normalized": "What is the lowest ticket price?",
+    "sql_query_gold": "SELECT min(ticket_price) FROM Showtimes;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Shobcheye", "kom", "ticket", "price", "koto"],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "ticket_price": ["Showtimes.ticket_price"],
+      "table_mentions": ["Showtimes"]
+    },
+    "sql_paraphrases": [
+      "Find the minimum ticket price.",
+      "Shobcheye kom daami ticket koto?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_020",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Theatres", "Showtimes"],
+      "column_info": [
+        {
+          "table_name": "Theatres",
+          "column_name": "theatre_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Theatres",
+          "column_name": "t_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "theatre_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Showtimes.theatre_id", "Theatres.theatre_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) theatre-e koto gula (how many) kore (each) show choltese (running)?",
+    "nl_query_english_normalized": "How many shows are running in each theatre?",
+    "sql_query_gold": "SELECT T1.t_name, count(T2.show_id) FROM Theatres AS T1 JOIN Showtimes AS T2 ON T1.theatre_id = T2.theatre_id GROUP BY T1.t_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "theatre-e",
+        "koto",
+        "gula",
+        "kore",
+        "show",
+        "choltese"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "t_name": ["Theatres.t_name"],
+      "show_id": ["Showtimes.show_id"],
+      "table_mentions": ["Theatres", "Showtimes"]
+    },
+    "sql_paraphrases": [
+      "Count shows per theatre.",
+      "Kon hall e koyta show choltese?"
+    ],
+    "value_spans": []
+  },
+
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_021",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Movies", "Theatres", "Showtimes", "Bookings"],
+      "column_info": [
+        {
+          "table_name": "Movies",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Movies", "column_name": "title", "data_type": "TEXT" },
+        { "table_name": "Movies", "column_name": "genre", "data_type": "TEXT" },
+        {
+          "table_name": "Theatres",
+          "column_name": "theatre_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Theatres",
+          "column_name": "t_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": [
+        ["Showtimes.movie_id", "Movies.movie_id"],
+        ["Showtimes.theatre_id", "Theatres.theatre_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Shob (all) movie title ar tader (their) genre dekhao.",
+    "nl_query_english_normalized": "Show all movie titles and their genres.",
+    "sql_query_gold": "SELECT title, genre FROM Movies;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "movie",
+        "title",
+        "ar",
+        "tader",
+        "genre",
+        "dekhao"
+      ],
+      "intent": "SELECT",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "title": ["Movies.title"],
+      "genre": ["Movies.genre"],
+      "table_mentions": ["Movies"]
+    },
+    "sql_paraphrases": [
+      "List all movie titles and genres.",
+      "Shob movie ar tader genre list koro."
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_022",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Movies"],
+      "column_info": [
+        {
+          "table_name": "Movies",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Movies", "column_name": "title", "data_type": "TEXT" },
+        { "table_name": "Movies", "column_name": "genre", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Action' genre-r koto (how many) movie ache?",
+    "nl_query_english_normalized": "How many 'Action' genre movies are there?",
+    "sql_query_gold": "SELECT count(movie_id) FROM Movies WHERE genre = 'Action';",
+    "linguistic_annotations": {
+      "code_switched_words": ["genre-r", "koto", "movie", "ache"],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "movie_id": ["Movies.movie_id"],
+      "genre": ["Movies.genre"],
+      "table_mentions": ["Movies"]
+    },
+    "sql_paraphrases": ["Count all action movies.", "Koyta Action movie ache?"],
+    "value_spans": [
+      { "text": "Action", "column": "Movies.genre", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_023",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Theatres"],
+      "column_info": [
+        {
+          "table_name": "Theatres",
+          "column_name": "theatre_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Theatres",
+          "column_name": "t_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Theatres",
+          "column_name": "location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Rajshahi'-te obosthito (located) cinema hall-gulor (theatres) naam (name) ki?",
+    "nl_query_english_normalized": "What are the names of cinema halls located in 'Rajshahi'?",
+    "sql_query_gold": "SELECT t_name FROM Theatres WHERE location = 'Rajshahi';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "te",
+        "obosthito",
+        "cinema",
+        "hall-gulor",
+        "naam",
+        "ki"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "t_name": ["Theatres.t_name"],
+      "location": ["Theatres.location"],
+      "table_mentions": ["Theatres"]
+    },
+    "sql_paraphrases": [
+      "Find theatres in Rajshahi.",
+      "Rajshahi te kon kon cinema hall ache?"
+    ],
+    "value_spans": [
+      { "text": "Rajshahi", "column": "Theatres.location", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_024",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Movies", "Showtimes"],
+      "column_info": [
+        {
+          "table_name": "Movies",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Movies", "column_name": "title", "data_type": "TEXT" },
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_time",
+          "data_type": "DATETIME"
+        }
+      ],
+      "foreign_keys": [["Showtimes.movie_id", "Movies.movie_id"]]
+    },
+    "nl_query_code_mixed": "'Inception' movie-tar (movie) show time-gulo (showtimes) kokhon (when)?",
+    "nl_query_english_normalized": "When are the show times for the movie 'Inception'?",
+    "sql_query_gold": "SELECT T1.show_time FROM Showtimes AS T1 JOIN Movies AS T2 ON T1.movie_id = T2.movie_id WHERE T2.title = 'Inception';",
+    "linguistic_annotations": {
+      "code_switched_words": ["movie-tar", "show", "time-gulo", "kokhon"],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "show_time": ["Showtimes.show_time"],
+      "title": ["Movies.title"],
+      "table_mentions": ["Showtimes", "Movies"]
+    },
+    "sql_paraphrases": [
+      "Find showtimes for Inception.",
+      "Inception er show time kokhon?"
+    ],
+    "value_spans": [
+      { "text": "Inception", "column": "Movies.title", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_025_DML",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Movies"],
+      "column_info": [
+        { "table_name": "Movies", "column_name": "title", "data_type": "TEXT" },
+        { "table_name": "Movies", "column_name": "genre", "data_type": "TEXT" },
+        {
+          "table_name": "Movies",
+          "column_name": "release_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) movie add koro: Title 'Shurongo', Genre 'Thriller', Release Date '2025-11-15'.",
+    "nl_query_english_normalized": "Add a new movie: Title 'Shurongo', Genre 'Thriller', Release Date '2025-11-15'.",
+    "sql_query_gold": "INSERT INTO Movies (title, genre, release_date) VALUES ('Shurongo', 'Thriller', '2025-11-15');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "movie",
+        "add",
+        "koro",
+        "Title",
+        "Genre",
+        "Thriller",
+        "Release",
+        "Date"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "title": ["Movies.title"],
+      "genre": ["Movies.genre"],
+      "release_date": ["Movies.release_date"],
+      "table_mentions": ["Movies"]
+    },
+    "sql_paraphrases": [
+      "Insert new movie Shurongo.",
+      "Notun movie Shurongo add koro."
+    ],
+    "value_spans": [
+      { "text": "Shurongo", "column": "Movies.title", "type": "STRING" },
+      { "text": "Thriller", "column": "Movies.genre", "type": "STRING" },
+      {
+        "text": "2025-11-15",
+        "column": "Movies.release_date",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_026_DML",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Theatres"],
+      "column_info": [
+        {
+          "table_name": "Theatres",
+          "column_name": "t_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Theatres",
+          "column_name": "location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) theatre add koro: Name 'Gift Cinema', Location 'Rajshahi'.",
+    "nl_query_english_normalized": "Add a new theatre: Name 'Gift Cinema', Location 'Rajshahi'.",
+    "sql_query_gold": "INSERT INTO Theatres (t_name, location) VALUES ('Gift Cinema', 'Rajshahi');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "theatre",
+        "add",
+        "koro",
+        "Name",
+        "Gift",
+        "Cinema",
+        "Location"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "t_name": ["Theatres.t_name"],
+      "location": ["Theatres.location"],
+      "table_mentions": ["Theatres"]
+    },
+    "sql_paraphrases": [
+      "Insert new theatre Gift Cinema.",
+      "Notun theatre Gift Cinema add koro."
+    ],
+    "value_spans": [
+      { "text": "Gift Cinema", "column": "Theatres.t_name", "type": "STRING" },
+      { "text": "Rajshahi", "column": "Theatres.location", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_027_DML",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Showtimes"],
+      "column_info": [
+        {
+          "table_name": "Showtimes",
+          "column_name": "movie_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "theatre_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_time",
+          "data_type": "DATETIME"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) showtime add koro: Movie ID 1, Theatre ID 2, Time '2025-10-26 18:00:00'.",
+    "nl_query_english_normalized": "Add a new showtime: Movie ID 1, Theatre ID 2, Time '2025-10-26 18:00:00'.",
+    "sql_query_gold": "INSERT INTO Showtimes (movie_id, theatre_id, show_time) VALUES (1, 2, '2025-10-26 18:00:00');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "showtime",
+        "add",
+        "koro",
+        "Movie",
+        "ID",
+        "Theatre",
+        "ID",
+        "Time"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "movie_id": ["Showtimes.movie_id"],
+      "theatre_id": ["Showtimes.theatre_id"],
+      "show_time": ["Showtimes.show_time"],
+      "table_mentions": ["Showtimes"]
+    },
+    "sql_paraphrases": [
+      "Insert new showtime for movie 1.",
+      "Notun showtime add koro movie 1 er jonno."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Showtimes.movie_id", "type": "NUMBER" },
+      { "text": "2", "column": "Showtimes.theatre_id", "type": "NUMBER" },
+      {
+        "text": "2025-10-26 18:00:00",
+        "column": "Showtimes.show_time",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_028_DML",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Bookings"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "show_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "cust_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "seats_booked",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) booking koro: Show ID 1, Customer 'Rahim', Seats 2.",
+    "nl_query_english_normalized": "Make a new booking: Show ID 1, Customer 'Rahim', Seats 2.",
+    "sql_query_gold": "INSERT INTO Bookings (show_id, cust_name, seats_booked) VALUES (1, 'Rahim', 2);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "booking",
+        "koro",
+        "Show",
+        "ID",
+        "Customer",
+        "Seats"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "show_id": ["Bookings.show_id"],
+      "cust_name": ["Bookings.cust_name"],
+      "seats_booked": ["Bookings.seats_booked"],
+      "table_mentions": ["Bookings"]
+    },
+    "sql_paraphrases": [
+      "Insert new booking for Rahim.",
+      "Rahim er jonno notun booking koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Bookings.show_id", "type": "NUMBER" },
+      { "text": "Rahim", "column": "Bookings.cust_name", "type": "STRING" },
+      { "text": "2", "column": "Bookings.seats_booked", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_029_DML",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Movies"],
+      "column_info": [
+        {
+          "table_name": "Movies",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Movies", "column_name": "genre", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Movie ID 1-er genre update kore 'Sci-Fi' koro.",
+    "nl_query_english_normalized": "Update the genre of Movie ID 1 to 'Sci-Fi'.",
+    "sql_query_gold": "UPDATE Movies SET genre = 'Sci-Fi' WHERE movie_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Movie",
+        "ID",
+        "er",
+        "genre",
+        "update",
+        "kore",
+        "Sci-Fi",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "genre": ["Movies.genre"],
+      "movie_id": ["Movies.movie_id"],
+      "table_mentions": ["Movies"]
+    },
+    "sql_paraphrases": [
+      "Set movie 1's genre to Sci-Fi.",
+      "Movie 1 er genre Sci-Fi koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Movies.movie_id", "type": "NUMBER" },
+      { "text": "Sci-Fi", "column": "Movies.genre", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_030_DML",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Theatres"],
+      "column_info": [
+        {
+          "table_name": "Theatres",
+          "column_name": "theatre_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Theatres",
+          "column_name": "location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Theatre ID 1-er location update kore 'Dhanmondi' koro.",
+    "nl_query_english_normalized": "Update the location of Theatre ID 1 to 'Dhanmondi'.",
+    "sql_query_gold": "UPDATE Theatres SET location = 'Dhanmondi' WHERE theatre_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Theatre",
+        "ID",
+        "er",
+        "location",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "location": ["Theatres.location"],
+      "theatre_id": ["Theatres.theatre_id"],
+      "table_mentions": ["Theatres"]
+    },
+    "sql_paraphrases": [
+      "Set theatre 1's location to Dhanmondi.",
+      "Theatre 1 er location Dhanmondi koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Theatres.theatre_id", "type": "NUMBER" },
+      { "text": "Dhanmondi", "column": "Theatres.location", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_031_DML",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Showtimes"],
+      "column_info": [
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_time",
+          "data_type": "DATETIME"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Show ID 1-er time update kore '2025-10-26 21:00:00' koro.",
+    "nl_query_english_normalized": "Update the time of Show ID 1 to '2025-10-26 21:00:00'.",
+    "sql_query_gold": "UPDATE Showtimes SET show_time = '2025-10-26 21:00:00' WHERE show_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Show",
+        "ID",
+        "er",
+        "time",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "show_time": ["Showtimes.show_time"],
+      "show_id": ["Showtimes.show_id"],
+      "table_mentions": ["Showtimes"]
+    },
+    "sql_paraphrases": [
+      "Set show 1's time to 9 PM.",
+      "Show 1 er time 9 PM koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Showtimes.show_id", "type": "NUMBER" },
+      {
+        "text": "2025-10-26 21:00:00",
+        "column": "Showtimes.show_time",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_032_DML",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Bookings"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "seats_booked",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Booking ID 1-er seats update kore 3 koro.",
+    "nl_query_english_normalized": "Update the seats for Booking ID 1 to 3.",
+    "sql_query_gold": "UPDATE Bookings SET seats_booked = 3 WHERE book_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Booking",
+        "ID",
+        "er",
+        "seats",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "seats_booked": ["Bookings.seats_booked"],
+      "book_id": ["Bookings.book_id"],
+      "table_mentions": ["Bookings"]
+    },
+    "sql_paraphrases": [
+      "Set booking 1's seats to 3.",
+      "Booking 1 er seats 3 koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Bookings.book_id", "type": "NUMBER" },
+      { "text": "3", "column": "Bookings.seats_booked", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_033_DML",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Movies"],
+      "column_info": [
+        {
+          "table_name": "Movies",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Movie ID 10 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete movie ID 10 (Test).",
+    "sql_query_gold": "DELETE FROM Movies WHERE movie_id = 10;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Movie", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "movie_id": ["Movies.movie_id"],
+      "table_mentions": ["Movies"]
+    },
+    "sql_paraphrases": ["Remove movie 10.", "Movie 10 delete koro."],
+    "value_spans": [
+      { "text": "10", "column": "Movies.movie_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_034_DML",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Theatres"],
+      "column_info": [
+        {
+          "table_name": "Theatres",
+          "column_name": "theatre_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Theatre ID 5 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete theatre ID 5 (Test).",
+    "sql_query_gold": "DELETE FROM Theatres WHERE theatre_id = 5;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Theatre", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "theatre_id": ["Theatres.theatre_id"],
+      "table_mentions": ["Theatres"]
+    },
+    "sql_paraphrases": ["Remove theatre 5.", "Theatre 5 delete koro."],
+    "value_spans": [
+      { "text": "5", "column": "Theatres.theatre_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_035_DML",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Showtimes"],
+      "column_info": [
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Show ID 50 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete show ID 50 (Test).",
+    "sql_query_gold": "DELETE FROM Showtimes WHERE show_id = 50;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Show", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "show_id": ["Showtimes.show_id"],
+      "table_mentions": ["Showtimes"]
+    },
+    "sql_paraphrases": ["Remove show 50.", "Show 50 delete koro."],
+    "value_spans": [
+      { "text": "50", "column": "Showtimes.show_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_036_DML",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Bookings"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Booking ID 100 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete booking ID 100 (Test).",
+    "sql_query_gold": "DELETE FROM Bookings WHERE book_id = 100;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Booking", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "book_id": ["Bookings.book_id"],
+      "table_mentions": ["Bookings"]
+    },
+    "sql_paraphrases": ["Remove booking 100.", "Booking 100 delete koro."],
+    "value_spans": [
+      { "text": "100", "column": "Bookings.book_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_037",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Movies", "Showtimes", "Bookings"],
+      "column_info": [
+        {
+          "table_name": "Movies",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Movies", "column_name": "title", "data_type": "TEXT" },
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "seats_booked",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": [
+        ["Showtimes.movie_id", "Movies.movie_id"],
+        ["Bookings.show_id", "Showtimes.show_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Prottek (each) movie-r jonno (for) total koto (how many) seat book kora hoise?",
+    "nl_query_english_normalized": "How many seats were booked in total for each movie?",
+    "sql_query_gold": "SELECT T1.title, sum(T3.seats_booked) FROM Movies AS T1 JOIN Showtimes AS T2 ON T1.movie_id = T2.movie_id JOIN Bookings AS T3 ON T2.show_id = T3.show_id GROUP BY T1.title;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "movie-r",
+        "jonno",
+        "total",
+        "koto",
+        "seat",
+        "book",
+        "kora",
+        "hoise"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "title": ["Movies.title"],
+      "seats_booked": ["Bookings.seats_booked"],
+      "table_mentions": ["Movies", "Showtimes", "Bookings"]
+    },
+    "sql_paraphrases": [
+      "Total seats booked per movie.",
+      "Kon movie er jonno total koyta seat book hoise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_038",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Theatres", "Showtimes", "Bookings"],
+      "column_info": [
+        {
+          "table_name": "Theatres",
+          "column_name": "theatre_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Theatres",
+          "column_name": "t_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "theatre_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "seats_booked",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": [
+        ["Showtimes.theatre_id", "Theatres.theatre_id"],
+        ["Bookings.show_id", "Showtimes.show_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Prottek (each) theatre-e total koto (how many) seat book hoise?",
+    "nl_query_english_normalized": "How many seats were booked in total at each theatre?",
+    "sql_query_gold": "SELECT T1.t_name, sum(T3.seats_booked) FROM Theatres AS T1 JOIN Showtimes AS T2 ON T1.theatre_id = T2.theatre_id JOIN Bookings AS T3 ON T2.show_id = T3.show_id GROUP BY T1.t_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "theatre-e",
+        "total",
+        "koto",
+        "seat",
+        "book",
+        "hoise"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "t_name": ["Theatres.t_name"],
+      "seats_booked": ["Bookings.seats_booked"],
+      "table_mentions": ["Theatres", "Showtimes", "Bookings"]
+    },
+    "sql_paraphrases": [
+      "Total seats booked per theatre.",
+      "Kon theatre e total koyta seat book hoise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_039",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Movies", "Showtimes", "Bookings"],
+      "column_info": [
+        {
+          "table_name": "Movies",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Movies", "column_name": "title", "data_type": "TEXT" },
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "seats_booked",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": [
+        ["Showtimes.movie_id", "Movies.movie_id"],
+        ["Bookings.show_id", "Showtimes.show_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Kon (which) movie-te shobcheye beshi (most) seat book hoise?",
+    "nl_query_english_normalized": "Which movie had the most seats booked?",
+    "sql_query_gold": "SELECT T1.title FROM Movies AS T1 JOIN Showtimes AS T2 ON T1.movie_id = T2.movie_id JOIN Bookings AS T3 ON T2.show_id = T3.show_id GROUP BY T1.title ORDER BY sum(T3.seats_booked) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "movie-te",
+        "shobcheye",
+        "beshi",
+        "seat",
+        "book",
+        "hoise"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "title": ["Movies.title"],
+      "seats_booked": ["Bookings.seats_booked"],
+      "table_mentions": ["Movies", "Showtimes", "Bookings"]
+    },
+    "sql_paraphrases": [
+      "Find the movie with the highest number of booked seats.",
+      "Kon movie te shobcheye beshi seat book hoise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_040",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Theatres", "Showtimes", "Bookings"],
+      "column_info": [
+        {
+          "table_name": "Theatres",
+          "column_name": "theatre_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Theatres",
+          "column_name": "t_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "theatre_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "seats_booked",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": [
+        ["Showtimes.theatre_id", "Theatres.theatre_id"],
+        ["Bookings.show_id", "Showtimes.show_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Kon (which) theatre-e shobcheye kom (least) seat book hoise?",
+    "nl_query_english_normalized": "Which theatre had the least seats booked?",
+    "sql_query_gold": "SELECT T1.t_name FROM Theatres AS T1 JOIN Showtimes AS T2 ON T1.theatre_id = T2.theatre_id JOIN Bookings AS T3 ON T2.show_id = T3.show_id GROUP BY T1.t_name ORDER BY sum(T3.seats_booked) ASC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "theatre-e",
+        "shobcheye",
+        "kom",
+        "seat",
+        "book",
+        "hoise"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "t_name": ["Theatres.t_name"],
+      "seats_booked": ["Bookings.seats_booked"],
+      "table_mentions": ["Theatres", "Showtimes", "Bookings"]
+    },
+    "sql_paraphrases": [
+      "Find the theatre with the fewest booked seats.",
+      "Kon theatre e shobcheye kom seat book hoise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_041",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Bookings"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "cust_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Customer 'Rahim' koto (how many) bar book korche?",
+    "nl_query_english_normalized": "How many times did customer 'Rahim' book?",
+    "sql_query_gold": "SELECT count(book_id) FROM Bookings WHERE cust_name = 'Rahim';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Customer", "koto", "bar", "book", "korche"],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "book_id": ["Bookings.book_id"],
+      "cust_name": ["Bookings.cust_name"],
+      "table_mentions": ["Bookings"]
+    },
+    "sql_paraphrases": [
+      "Count bookings made by Rahim.",
+      "Rahim koybar book korse?"
+    ],
+    "value_spans": [
+      { "text": "Rahim", "column": "Bookings.cust_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_042",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Bookings"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "cust_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "seats_booked",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Customer 'Lina' total koto (how many) seat book korche?",
+    "nl_query_english_normalized": "How many seats did customer 'Lina' book in total?",
+    "sql_query_gold": "SELECT sum(seats_booked) FROM Bookings WHERE cust_name = 'Lina';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Customer",
+        "total",
+        "koto",
+        "seat",
+        "book",
+        "korche"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "seats_booked": ["Bookings.seats_booked"],
+      "cust_name": ["Bookings.cust_name"],
+      "table_mentions": ["Bookings"]
+    },
+    "sql_paraphrases": [
+      "Total seats booked by Lina.",
+      "Lina total koyta seat book korse?"
+    ],
+    "value_spans": [
+      { "text": "Lina", "column": "Bookings.cust_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_043_nested",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Movies", "Showtimes"],
+      "column_info": [
+        {
+          "table_name": "Movies",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Movies", "column_name": "title", "data_type": "TEXT" },
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Showtimes.movie_id", "Movies.movie_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) movie-r title dekhao jader (which) kono (any) showtime schedule kora hoyni (scheduled).",
+    "nl_query_english_normalized": "Show titles of movies that have no showtime scheduled.",
+    "sql_query_gold": "SELECT title FROM Movies WHERE movie_id NOT IN (SELECT DISTINCT movie_id FROM Showtimes);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "movie-r",
+        "title",
+        "dekhao",
+        "jader",
+        "kono",
+        "showtime",
+        "schedule",
+        "kora",
+        "hoyni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "title": ["Movies.title"],
+      "movie_id": ["Movies.movie_id", "Showtimes.movie_id"],
+      "table_mentions": ["Movies", "Showtimes"]
+    },
+    "sql_paraphrases": [
+      "Find movies with no showtimes.",
+      "Kon movie er kono showtime nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_044_nested",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Theatres", "Showtimes"],
+      "column_info": [
+        {
+          "table_name": "Theatres",
+          "column_name": "theatre_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Theatres",
+          "column_name": "t_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "theatre_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Showtimes.theatre_id", "Theatres.theatre_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) theatre-er naam (name) dekhao jekhane (where) kono (any) show cholche na (running).",
+    "nl_query_english_normalized": "Show names of theatres where no shows are running.",
+    "sql_query_gold": "SELECT t_name FROM Theatres WHERE theatre_id NOT IN (SELECT DISTINCT theatre_id FROM Showtimes);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "theatre-er",
+        "naam",
+        "dekhao",
+        "jekhane",
+        "kono",
+        "show",
+        "cholche",
+        "na"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "t_name": ["Theatres.t_name"],
+      "theatre_id": ["Theatres.theatre_id", "Showtimes.theatre_id"],
+      "table_mentions": ["Theatres", "Showtimes"]
+    },
+    "sql_paraphrases": [
+      "Find theatres with no scheduled shows.",
+      "Kon theatre e kono show cholche na?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_045_nested",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Showtimes", "Bookings"],
+      "column_info": [
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_time",
+          "data_type": "DATETIME"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Bookings.show_id", "Showtimes.show_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) showtime dekhao jader (which) kono (any) booking hoyni (made).",
+    "nl_query_english_normalized": "Show showtimes for which no booking has been made.",
+    "sql_query_gold": "SELECT show_time FROM Showtimes WHERE show_id NOT IN (SELECT DISTINCT show_id FROM Bookings);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "showtime",
+        "dekhao",
+        "jader",
+        "kono",
+        "booking",
+        "hoyni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "show_time": ["Showtimes.show_time"],
+      "show_id": ["Showtimes.show_id", "Bookings.show_id"],
+      "table_mentions": ["Showtimes", "Bookings"]
+    },
+    "sql_paraphrases": [
+      "Find showtimes with no bookings.",
+      "Kon showtime er kono booking nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_046",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Theatres"],
+      "column_info": [
+        {
+          "table_name": "Theatres",
+          "column_name": "theatre_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Theatres",
+          "column_name": "location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) location-e koto (how many) theatre ache?",
+    "nl_query_english_normalized": "How many theatres are in each location?",
+    "sql_query_gold": "SELECT location, count(theatre_id) FROM Theatres GROUP BY location;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "location-e",
+        "koto",
+        "theatre",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "location": ["Theatres.location"],
+      "theatre_id": ["Theatres.theatre_id"],
+      "table_mentions": ["Theatres"]
+    },
+    "sql_paraphrases": [
+      "Count theatres per location.",
+      "Kon location e koyta theatre?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_047",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Movies"],
+      "column_info": [
+        {
+          "table_name": "Movies",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Movies", "column_name": "genre", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) genre-e koto (how many) movie ache?",
+    "nl_query_english_normalized": "How many movies are in each genre?",
+    "sql_query_gold": "SELECT genre, count(movie_id) FROM Movies GROUP BY genre;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Prottek", "genre-e", "koto", "movie", "ache"],
+      "intent": "SELECT_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "genre": ["Movies.genre"],
+      "movie_id": ["Movies.movie_id"],
+      "table_mentions": ["Movies"]
+    },
+    "sql_paraphrases": ["Count movies per genre.", "Kon genre te koyta movie?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_048",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Movies"],
+      "column_info": [
+        {
+          "table_name": "Movies",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Movies", "column_name": "title", "data_type": "TEXT" },
+        {
+          "table_name": "Movies",
+          "column_name": "release_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye notun (newest) release howa (released) 3-ta (3) movie-r naam (name) ki?",
+    "nl_query_english_normalized": "What are the names of the 3 newest released movies?",
+    "sql_query_gold": "SELECT title FROM Movies ORDER BY release_date DESC LIMIT 3;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "notun",
+        "release",
+        "howa",
+        "ta",
+        "movie-r",
+        "naam",
+        "ki"
+      ],
+      "intent": "SELECT_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "title": ["Movies.title"],
+      "release_date": ["Movies.release_date"],
+      "table_mentions": ["Movies"]
+    },
+    "sql_paraphrases": [
+      "Top 3 most recently released movies.",
+      "Shobcheye notun 3ta movie konta?"
+    ],
+    "value_spans": [{ "text": "3", "column": "LIMIT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_049",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Showtimes"],
+      "column_info": [
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_time",
+          "data_type": "DATETIME"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto (how many) show '2025-10-26' tarikhe (on date) ache?",
+    "nl_query_english_normalized": "How many shows are there on the date '2025-10-26'?",
+    "sql_query_gold": "SELECT count(show_id) FROM Showtimes WHERE date(show_time) = '2025-10-26';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Koto", "show", "tarikhe", "ache"],
+      "intent": "SELECT_AGGREGATE_FILTER_DATE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "show_id": ["Showtimes.show_id"],
+      "show_time": ["Showtimes.show_time"],
+      "table_mentions": ["Showtimes"]
+    },
+    "sql_paraphrases": [
+      "Count shows on 2025-10-26.",
+      "2025-10-26 tarikhe koyta show ache?"
+    ],
+    "value_spans": [
+      {
+        "text": "2025-10-26",
+        "column": "Showtimes.show_time",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_050_DML_nested",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Bookings", "Showtimes", "Movies"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "show_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Showtimes",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Movies",
+          "column_name": "movie_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Movies", "column_name": "title", "data_type": "TEXT" }
+      ],
+      "foreign_keys": [
+        ["Bookings.show_id", "Showtimes.show_id"],
+        ["Showtimes.movie_id", "Movies.movie_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Inception' movie-r shob (all) booking delete koro.",
+    "nl_query_english_normalized": "Delete all bookings for the movie 'Inception'.",
+    "sql_query_gold": "DELETE FROM Bookings WHERE show_id IN (SELECT show_id FROM Showtimes WHERE movie_id = (SELECT movie_id FROM Movies WHERE title = 'Inception'));",
+    "linguistic_annotations": {
+      "code_switched_words": ["movie-r", "shob", "booking", "delete", "koro"],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Hard (DML)"
+    },
+    "schema_linking_gold": {
+      "show_id": ["Bookings.show_id", "Showtimes.show_id"],
+      "movie_id": ["Showtimes.movie_id", "Movies.movie_id"],
+      "title": ["Movies.title"],
+      "table_mentions": ["Bookings", "Showtimes", "Movies"]
+    },
+    "sql_paraphrases": [
+      "Remove all bookings for Inception.",
+      "Inception movie er shob booking delete koro."
+    ],
+    "value_spans": [
+      { "text": "Inception", "column": "Movies.title", "type": "STRING" }
+    ]
+  }
+]

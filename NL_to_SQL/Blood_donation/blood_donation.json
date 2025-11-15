@@ -1,0 +1,1650 @@
+[
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_001",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": [
+        "Donors",
+        "Recipients",
+        "BloodBanks",
+        "Donations",
+        "Requests"
+      ],
+      "column_info": [
+        {
+          "table_name": "Donors",
+          "column_name": "donor_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Donors",
+          "column_name": "donor_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Donors",
+          "column_name": "blood_group",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Donors", "column_name": "city", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'A+' (A positive) group-er shob (all) rokto data-der (donors) naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the names of all 'A+' (A positive) group blood donors.",
+    "sql_query_gold": "SELECT donor_name FROM Donors WHERE blood_group = 'A+';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "group-er",
+        "shob",
+        "rokto",
+        "data-der",
+        "naam",
+        "dekhao"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "donor_name": ["Donors.donor_name"],
+      "blood_group": ["Donors.blood_group"],
+      "table_mentions": ["Donors"]
+    },
+    "sql_paraphrases": [
+      "Find all A+ blood donors.",
+      "A+ group er shob donor er naam ki?"
+    ],
+    "value_spans": [
+      { "text": "A+", "column": "Donors.blood_group", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_002",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Donors"],
+      "column_info": [
+        {
+          "table_name": "Donors",
+          "column_name": "donor_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Donors", "column_name": "city", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Dhaka' shohor-e (city) kotojon (how many) donor ache?",
+    "nl_query_english_normalized": "How many donors are in 'Dhaka' city?",
+    "sql_query_gold": "SELECT count(donor_id) FROM Donors WHERE city = 'Dhaka';",
+    "linguistic_annotations": {
+      "code_switched_words": ["shohor-e", "kotojon", "donor", "ache"],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "donor_id": ["Donors.donor_id"],
+      "city": ["Donors.city"],
+      "table_mentions": ["Donors"]
+    },
+    "sql_paraphrases": [
+      "Count donors in Dhaka.",
+      "Dhaka-te kotojon donor ache?"
+    ],
+    "value_spans": [
+      { "text": "Dhaka", "column": "Donors.city", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_003",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Donors", "Donations"],
+      "column_info": [
+        {
+          "table_name": "Donors",
+          "column_name": "donor_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Donors",
+          "column_name": "donor_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Donations",
+          "column_name": "donation_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Donations",
+          "column_name": "donor_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Donations",
+          "column_name": "donation_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": [["Donations.donor_id", "Donors.donor_id"]]
+    },
+    "nl_query_code_mixed": "Donor 'Anisul Haque' shesh (last) kobe (when) rokto (blood) diyeche (donated)?",
+    "nl_query_english_normalized": "When did donor 'Anisul Haque' last donate blood?",
+    "sql_query_gold": "SELECT max(T1.donation_date) FROM Donations AS T1 JOIN Donors AS T2 ON T1.donor_id = T2.donor_id WHERE T2.donor_name = 'Anisul Haque';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Donor", "shesh", "kobe", "rokto", "diyeche"],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "donation_date": ["Donations.donation_date"],
+      "donor_name": ["Donors.donor_name"],
+      "table_mentions": ["Donors", "Donations"]
+    },
+    "sql_paraphrases": [
+      "Find last donation date for Anisul Haque.",
+      "Anisul Haque shesh kobe blood dise?"
+    ],
+    "value_spans": [
+      {
+        "text": "Anisul Haque",
+        "column": "Donors.donor_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_004",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Donors"],
+      "column_info": [
+        {
+          "table_name": "Donors",
+          "column_name": "donor_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Donors",
+          "column_name": "blood_group",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) blood group-e kotojon (how many) donor ache?",
+    "nl_query_english_normalized": "How many donors are in each blood group?",
+    "sql_query_gold": "SELECT blood_group, count(donor_id) FROM Donors GROUP BY blood_group;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "blood",
+        "group-e",
+        "kotojon",
+        "donor",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "blood_group": ["Donors.blood_group"],
+      "donor_id": ["Donors.donor_id"],
+      "table_mentions": ["Donors"]
+    },
+    "sql_paraphrases": [
+      "Count donors per blood group.",
+      "Kon blood group e koyjon donor?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_005",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Recipients", "Requests"],
+      "column_info": [
+        {
+          "table_name": "Recipients",
+          "column_name": "recipient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Recipients",
+          "column_name": "recipient_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Recipients",
+          "column_name": "hospital",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Requests",
+          "column_name": "request_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Requests",
+          "column_name": "recipient_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Requests",
+          "column_name": "status",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Requests.recipient_id", "Recipients.recipient_id"]]
+    },
+    "nl_query_code_mixed": "'DMCH' hospital-e kotojon (how many) patient-er 'Pending' blood request ache?",
+    "nl_query_english_normalized": "How many patients at 'DMCH' hospital have 'Pending' blood requests?",
+    "sql_query_gold": "SELECT count(T1.recipient_id) FROM Recipients AS T1 JOIN Requests AS T2 ON T1.recipient_id = T2.recipient_id WHERE T1.hospital = 'DMCH' AND T2.status = 'Pending';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "hospital-e",
+        "kotojon",
+        "patient-er",
+        "Pending",
+        "blood",
+        "request",
+        "ache"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "recipient_id": ["Recipients.recipient_id"],
+      "hospital": ["Recipients.hospital"],
+      "status": ["Requests.status"],
+      "table_mentions": ["Recipients", "Requests"]
+    },
+    "sql_paraphrases": [
+      "Count pending blood requests at DMCH.",
+      "DMCH e koyta blood request pending ache?"
+    ],
+    "value_spans": [
+      { "text": "DMCH", "column": "Recipients.hospital", "type": "STRING" },
+      { "text": "Pending", "column": "Requests.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_006_DML",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Donors"],
+      "column_info": [
+        {
+          "table_name": "Donors",
+          "column_name": "donor_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Donors",
+          "column_name": "blood_group",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Donors", "column_name": "phone", "data_type": "TEXT" },
+        { "table_name": "Donors", "column_name": "city", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) donor 'Kashem Mollah' (Group 'O+', Phone '015...', City 'Rajshahi') add koro.",
+    "nl_query_english_normalized": "Add a new donor 'Kashem Mollah' (Group 'O+', Phone '015...', City 'Rajshahi').",
+    "sql_query_gold": "INSERT INTO Donors (donor_name, blood_group, phone, city) VALUES ('Kashem Mollah', 'O+', '01511111111', 'Rajshahi');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "donor",
+        "Kashem",
+        "Mollah",
+        "Group",
+        "O+",
+        "Phone",
+        "City",
+        "Rajshahi",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "donor_name": ["Donors.donor_name"],
+      "blood_group": ["Donors.blood_group"],
+      "phone": ["Donors.phone"],
+      "city": ["Donors.city"],
+      "table_mentions": ["Donors"]
+    },
+    "sql_paraphrases": [
+      "Insert new donor Kashem Mollah.",
+      "Notun donor Kashem Mollah add koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Kashem Mollah",
+        "column": "Donors.donor_name",
+        "type": "STRING"
+      },
+      { "text": "O+", "column": "Donors.blood_group", "type": "STRING" },
+      { "text": "015...", "column": "Donors.phone", "type": "STRING" },
+      { "text": "Rajshahi", "column": "Donors.city", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_007_DML",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Recipients"],
+      "column_info": [
+        {
+          "table_name": "Recipients",
+          "column_name": "recipient_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Recipients",
+          "column_name": "blood_group",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Recipients",
+          "column_name": "hospital",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Recipients",
+          "column_name": "city",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) grohita (recipient) 'Laila Banu' (Group 'AB+', Hospital 'RMCH', City 'Rajshahi') add koro.",
+    "nl_query_english_normalized": "Add a new recipient 'Laila Banu' (Group 'AB+', Hospital 'RMCH', City 'Rajshahi').",
+    "sql_query_gold": "INSERT INTO Recipients (recipient_name, blood_group, hospital, city) VALUES ('Laila Banu', 'AB+', 'RMCH', 'Rajshahi');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "grohita",
+        "Laila",
+        "Banu",
+        "Group",
+        "AB+",
+        "Hospital",
+        "RMCH",
+        "City",
+        "Rajshahi",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "recipient_name": ["Recipients.recipient_name"],
+      "blood_group": ["Recipients.blood_group"],
+      "hospital": ["Recipients.hospital"],
+      "city": ["Recipients.city"],
+      "table_mentions": ["Recipients"]
+    },
+    "sql_paraphrases": [
+      "Insert new recipient Laila Banu.",
+      "Notun grohita Laila Banu add koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Laila Banu",
+        "column": "Recipients.recipient_name",
+        "type": "STRING"
+      },
+      { "text": "AB+", "column": "Recipients.blood_group", "type": "STRING" },
+      { "text": "RMCH", "column": "Recipients.hospital", "type": "STRING" },
+      { "text": "Rajshahi", "column": "Recipients.city", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_008_DML",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["BloodBanks"],
+      "column_info": [
+        {
+          "table_name": "BloodBanks",
+          "column_name": "bank_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "BloodBanks",
+          "column_name": "location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) blood bank 'Badhon' (Location 'Dhaka University') add koro.",
+    "nl_query_english_normalized": "Add a new blood bank 'Badhon' (Location 'Dhaka University').",
+    "sql_query_gold": "INSERT INTO BloodBanks (bank_name, location) VALUES ('Badhon', 'Dhaka University');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "blood",
+        "bank",
+        "Badhon",
+        "Location",
+        "Dhaka",
+        "University",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "bank_name": ["BloodBanks.bank_name"],
+      "location": ["BloodBanks.location"],
+      "table_mentions": ["BloodBanks"]
+    },
+    "sql_paraphrases": [
+      "Insert new blood bank Badhon.",
+      "Notun blood bank Badhon add koro."
+    ],
+    "value_spans": [
+      { "text": "Badhon", "column": "BloodBanks.bank_name", "type": "STRING" },
+      {
+        "text": "Dhaka University",
+        "column": "BloodBanks.location",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_009_DML",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Donations"],
+      "column_info": [
+        {
+          "table_name": "Donations",
+          "column_name": "donor_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Donations",
+          "column_name": "bank_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Donations",
+          "column_name": "donation_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) donation record koro: Donor ID 1, Bank ID 1, Date '2025-10-25'.",
+    "nl_query_english_normalized": "Record a new donation: Donor ID 1, Bank ID 1, Date '2025-10-25'.",
+    "sql_query_gold": "INSERT INTO Donations (donor_id, bank_id, donation_date) VALUES (1, 1, '2025-10-25');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "donation",
+        "record",
+        "koro",
+        "Donor",
+        "ID",
+        "Bank",
+        "ID",
+        "Date"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "donor_id": ["Donations.donor_id"],
+      "bank_id": ["Donations.bank_id"],
+      "donation_date": ["Donations.donation_date"],
+      "table_mentions": ["Donations"]
+    },
+    "sql_paraphrases": [
+      "Insert new donation for donor 1.",
+      "Notun donation record koro donor 1 er jonno."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Donations.donor_id", "type": "NUMBER" },
+      { "text": "1", "column": "Donations.bank_id", "type": "NUMBER" },
+      {
+        "text": "2025-10-25",
+        "column": "Donations.donation_date",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_010_DML",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Requests"],
+      "column_info": [
+        {
+          "table_name": "Requests",
+          "column_name": "recipient_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Requests",
+          "column_name": "required_group",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Requests",
+          "column_name": "status",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) request add koro: Recipient ID 1, Group 'AB+', Status 'Pending'.",
+    "nl_query_english_normalized": "Add a new request: Recipient ID 1, Group 'AB+', Status 'Pending'.",
+    "sql_query_gold": "INSERT INTO Requests (recipient_id, required_group, status) VALUES (1, 'AB+', 'Pending');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "request",
+        "add",
+        "koro",
+        "Recipient",
+        "ID",
+        "Group",
+        "AB+",
+        "Status",
+        "Pending"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "recipient_id": ["Requests.recipient_id"],
+      "required_group": ["Requests.required_group"],
+      "status": ["Requests.status"],
+      "table_mentions": ["Requests"]
+    },
+    "sql_paraphrases": [
+      "Insert new request for recipient 1.",
+      "Notun request add koro recipient 1 er jonno."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Requests.recipient_id", "type": "NUMBER" },
+      { "text": "AB+", "column": "Requests.required_group", "type": "STRING" },
+      { "text": "Pending", "column": "Requests.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_011_DML",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Donors"],
+      "column_info": [
+        {
+          "table_name": "Donors",
+          "column_name": "donor_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Donors", "column_name": "phone", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Donor ID 1-er phone number update kore '017...890' koro.",
+    "nl_query_english_normalized": "Update the phone number of Donor ID 1 to '017...890'.",
+    "sql_query_gold": "UPDATE Donors SET phone = '01711111890' WHERE donor_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Donor",
+        "ID",
+        "er",
+        "phone",
+        "number",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "phone": ["Donors.phone"],
+      "donor_id": ["Donors.donor_id"],
+      "table_mentions": ["Donors"]
+    },
+    "sql_paraphrases": [
+      "Set donor 1's phone to 017...890.",
+      "Donor 1 er phone 017...890 koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Donors.donor_id", "type": "NUMBER" },
+      { "text": "017...890", "column": "Donors.phone", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_012_DML",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Recipients"],
+      "column_info": [
+        {
+          "table_name": "Recipients",
+          "column_name": "recipient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Recipients",
+          "column_name": "hospital",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Recipient ID 1-er hospital change kore 'Square Hospital' koro.",
+    "nl_query_english_normalized": "Change the hospital of Recipient ID 1 to 'Square Hospital'.",
+    "sql_query_gold": "UPDATE Recipients SET hospital = 'Square Hospital' WHERE recipient_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Recipient",
+        "ID",
+        "er",
+        "hospital",
+        "change",
+        "kore",
+        "Square",
+        "Hospital",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "hospital": ["Recipients.hospital"],
+      "recipient_id": ["Recipients.recipient_id"],
+      "table_mentions": ["Recipients"]
+    },
+    "sql_paraphrases": [
+      "Set recipient 1's hospital to Square Hospital.",
+      "Recipient 1 er hospital Square Hospital koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Recipients.recipient_id", "type": "NUMBER" },
+      {
+        "text": "Square Hospital",
+        "column": "Recipients.hospital",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_013_DML",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Requests"],
+      "column_info": [
+        {
+          "table_name": "Requests",
+          "column_name": "request_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Requests",
+          "column_name": "status",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Request ID 1-er status update kore 'Fulfilled' koro.",
+    "nl_query_english_normalized": "Update the status of Request ID 1 to 'Fulfilled'.",
+    "sql_query_gold": "UPDATE Requests SET status = 'Fulfilled' WHERE request_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Request",
+        "ID",
+        "er",
+        "status",
+        "update",
+        "kore",
+        "Fulfilled",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "status": ["Requests.status"],
+      "request_id": ["Requests.request_id"],
+      "table_mentions": ["Requests"]
+    },
+    "sql_paraphrases": [
+      "Set request 1's status to Fulfilled.",
+      "Request 1 er status Fulfilled koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Requests.request_id", "type": "NUMBER" },
+      { "text": "Fulfilled", "column": "Requests.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_014_DML",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Donors"],
+      "column_info": [
+        {
+          "table_name": "Donors",
+          "column_name": "donor_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Donor ID 10 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete donor ID 10 (Test).",
+    "sql_query_gold": "DELETE FROM Donors WHERE donor_id = 10;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Donor", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "donor_id": ["Donors.donor_id"],
+      "table_mentions": ["Donors"]
+    },
+    "sql_paraphrases": ["Remove donor 10.", "Donor 10 delete koro."],
+    "value_spans": [
+      { "text": "10", "column": "Donors.donor_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_015_DML",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Recipients"],
+      "column_info": [
+        {
+          "table_name": "Recipients",
+          "column_name": "recipient_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Recipient ID 5 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete recipient ID 5 (Test).",
+    "sql_query_gold": "DELETE FROM Recipients WHERE recipient_id = 5;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Recipient", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "recipient_id": ["Recipients.recipient_id"],
+      "table_mentions": ["Recipients"]
+    },
+    "sql_paraphrases": ["Remove recipient 5.", "Recipient 5 delete koro."],
+    "value_spans": [
+      { "text": "5", "column": "Recipients.recipient_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_016_DML",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Requests"],
+      "column_info": [
+        {
+          "table_name": "Requests",
+          "column_name": "request_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Request ID 100 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete request ID 100 (Test).",
+    "sql_query_gold": "DELETE FROM Requests WHERE request_id = 100;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Request", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "request_id": ["Requests.request_id"],
+      "table_mentions": ["Requests"]
+    },
+    "sql_paraphrases": ["Remove request 100.", "Request 100 delete koro."],
+    "value_spans": [
+      { "text": "100", "column": "Requests.request_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_017",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Donations", "BloodBanks"],
+      "column_info": [
+        {
+          "table_name": "Donations",
+          "column_name": "donation_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Donations",
+          "column_name": "bank_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "BloodBanks",
+          "column_name": "bank_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "BloodBanks",
+          "column_name": "bank_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Donations.bank_id", "BloodBanks.bank_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) blood bank-e koto (how many) donation record kora hoyeche?",
+    "nl_query_english_normalized": "How many donations have been recorded at each blood bank?",
+    "sql_query_gold": "SELECT T1.bank_name, count(T2.donation_id) FROM BloodBanks AS T1 JOIN Donations AS T2 ON T1.bank_id = T2.bank_id GROUP BY T1.bank_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "blood",
+        "bank-e",
+        "koto",
+        "donation",
+        "record",
+        "kora",
+        "hoyeche"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "bank_name": ["BloodBanks.bank_name"],
+      "donation_id": ["Donations.donation_id"],
+      "table_mentions": ["BloodBanks", "Donations"]
+    },
+    "sql_paraphrases": [
+      "Count donations per blood bank.",
+      "Kon blood bank e koyta donation hoise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_018_nested",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Donors", "Donations"],
+      "column_info": [
+        {
+          "table_name": "Donors",
+          "column_name": "donor_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Donors",
+          "column_name": "donor_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Donations",
+          "column_name": "donation_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Donations",
+          "column_name": "donor_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Donations.donor_id", "Donors.donor_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) donor-der naam (name) dekhao jara (who) kokhono (never) rokto daan (blood donate) koreni (did not).",
+    "nl_query_english_normalized": "Show names of donors who have never donated blood.",
+    "sql_query_gold": "SELECT donor_name FROM Donors WHERE donor_id NOT IN (SELECT DISTINCT donor_id FROM Donations);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "donor-der",
+        "naam",
+        "dekhao",
+        "jara",
+        "kokhono",
+        "rokto",
+        "daan",
+        "koreni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "donor_name": ["Donors.donor_name"],
+      "donor_id": ["Donors.donor_id", "Donations.donor_id"],
+      "table_mentions": ["Donors", "Donations"]
+    },
+    "sql_paraphrases": [
+      "Find donors who have never donated.",
+      "Kon donor kokhono blood donate koreni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_019_nested",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Recipients", "Requests"],
+      "column_info": [
+        {
+          "table_name": "Recipients",
+          "column_name": "recipient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Recipients",
+          "column_name": "recipient_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Requests",
+          "column_name": "request_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Requests",
+          "column_name": "recipient_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Requests.recipient_id", "Recipients.recipient_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) grohita-der (recipient) naam (name) dekhao jara (who) kokhono (never) blood request koreni (made).",
+    "nl_query_english_normalized": "Show names of recipients who have never made a blood request.",
+    "sql_query_gold": "SELECT recipient_name FROM Recipients WHERE recipient_id NOT IN (SELECT DISTINCT recipient_id FROM Requests);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "grohita-der",
+        "naam",
+        "dekhao",
+        "jara",
+        "kokhono",
+        "blood",
+        "request",
+        "koreni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "recipient_name": ["Recipients.recipient_name"],
+      "recipient_id": ["Recipients.recipient_id", "Requests.recipient_id"],
+      "table_mentions": ["Recipients", "Requests"]
+    },
+    "sql_paraphrases": [
+      "Find recipients who have never made a request.",
+      "Kon recipient kokhono blood request koreni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_020_nested",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Donors"],
+      "column_info": [
+        {
+          "table_name": "Donors",
+          "column_name": "donor_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Donors",
+          "column_name": "donor_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Donors",
+          "column_name": "last_donation_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob (those) donor-der naam (name) dekhao jara (who) '2024' saal-e (in year) rokto (blood) diyeche (donated).",
+    "nl_query_english_normalized": "Show names of donors who donated blood in the year '2024'.",
+    "sql_query_gold": "SELECT donor_name FROM Donors WHERE strftime('%Y', last_donation_date) = '2024';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "donor-der",
+        "naam",
+        "dekhao",
+        "jara",
+        "saal-e",
+        "rokto",
+        "diyeche"
+      ],
+      "intent": "SELECT_FILTER_DATE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "donor_name": ["Donors.donor_name"],
+      "last_donation_date": ["Donors.last_donation_date"],
+      "table_mentions": ["Donors"]
+    },
+    "sql_paraphrases": [
+      "Find donors who donated in 2024.",
+      "2024 saale kon donor ra blood dise?"
+    ],
+    "value_spans": [
+      {
+        "text": "2024",
+        "column": "Donors.last_donation_date",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_021",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Recipients", "Requests"],
+      "column_info": [
+        {
+          "table_name": "Recipients",
+          "column_name": "recipient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Recipients",
+          "column_name": "recipient_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Requests",
+          "column_name": "request_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Requests",
+          "column_name": "recipient_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Requests",
+          "column_name": "required_group",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Requests.recipient_id", "Recipients.recipient_id"]]
+    },
+    "nl_query_code_mixed": "'O-' (O negative) group-er rokto (blood) kon (which) recipient-er proyojon (need)?",
+    "nl_query_english_normalized": "Which recipient needs 'O-' (O negative) group blood?",
+    "sql_query_gold": "SELECT T1.recipient_name FROM Recipients AS T1 JOIN Requests AS T2 ON T1.recipient_id = T2.recipient_id WHERE T2.required_group = 'O-';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "group-er",
+        "rokto",
+        "kon",
+        "recipient-er",
+        "proyojon"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "recipient_name": ["Recipients.recipient_name"],
+      "required_group": ["Requests.required_group"],
+      "table_mentions": ["Recipients", "Requests"]
+    },
+    "sql_paraphrases": [
+      "Find recipient needing O- blood.",
+      "Kon recipient er O- blood lagbe?"
+    ],
+    "value_spans": [
+      { "text": "O-", "column": "Requests.required_group", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_022",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Donors", "Recipients"],
+      "column_info": [
+        {
+          "table_name": "Donors",
+          "column_name": "donor_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Donors",
+          "column_name": "blood_group",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Recipients",
+          "column_name": "recipient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Recipients",
+          "column_name": "blood_group",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kotojon (how many) donor ar kotojon recipient-er blood group 'B+'?",
+    "nl_query_english_normalized": "How many donors and how many recipients have blood group 'B+'?",
+    "sql_query_gold": "SELECT (SELECT count(donor_id) FROM Donors WHERE blood_group = 'B+'), (SELECT count(recipient_id) FROM Recipients WHERE blood_group = 'B+');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kotojon",
+        "donor",
+        "ar",
+        "kotojon",
+        "recipient-er",
+        "blood",
+        "group"
+      ],
+      "intent": "SELECT_AGGREGATE_SUBQUERY",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "donor_id": ["Donors.donor_id"],
+      "recipient_id": ["Recipients.recipient_id"],
+      "blood_group": ["Donors.blood_group", "Recipients.blood_group"],
+      "table_mentions": ["Donors", "Recipients"]
+    },
+    "sql_paraphrases": [
+      "Count B+ donors and B+ recipients.",
+      "Koyjon B+ donor ar koyjon B+ recipient ache?"
+    ],
+    "value_spans": [
+      { "text": "B+", "column": "Donors.blood_group", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_023",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Donors"],
+      "column_info": [
+        {
+          "table_name": "Donors",
+          "column_name": "donor_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Donors",
+          "column_name": "donor_name",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Donors", "column_name": "city", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) donor-der naam (name) dekhao, city-r basis-e (based on) sort kore (sorted).",
+    "nl_query_english_normalized": "Show all donor names, sorted by city.",
+    "sql_query_gold": "SELECT donor_name FROM Donors ORDER BY city ASC;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "donor-der",
+        "naam",
+        "dekhao",
+        "city-r",
+        "basis-e",
+        "sort",
+        "kore"
+      ],
+      "intent": "SELECT_ORDERBY",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "donor_name": ["Donors.donor_name"],
+      "city": ["Donors.city"],
+      "table_mentions": ["Donors"]
+    },
+    "sql_paraphrases": [
+      "List all donor names sorted by city.",
+      "Shob donor er naam city onujayi sajaye dekhao."
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_024",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Donations"],
+      "column_info": [
+        {
+          "table_name": "Donations",
+          "column_name": "donation_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Donations",
+          "column_name": "donation_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye notun (latest) 5-ta (5) donation-er date dekhao.",
+    "nl_query_english_normalized": "Show the dates of the 5 latest donations.",
+    "sql_query_gold": "SELECT donation_date FROM Donations ORDER BY donation_date DESC LIMIT 5;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "notun",
+        "ta",
+        "donation-er",
+        "date",
+        "dekhao"
+      ],
+      "intent": "SELECT_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "donation_date": ["Donations.donation_date"],
+      "table_mentions": ["Donations"]
+    },
+    "sql_paraphrases": [
+      "Find the 5 most recent donation dates.",
+      "Shesh 5 ta donation kobe hoise?"
+    ],
+    "value_spans": [{ "text": "5", "column": "LIMIT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_025",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Donors"],
+      "column_info": [
+        {
+          "table_name": "Donors",
+          "column_name": "donor_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Donors",
+          "column_name": "donor_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kotojon (how many) donor-er naam (name) 'Ali' diye shesh (ends with) hoy?",
+    "nl_query_english_normalized": "How many donors' names end with 'Ali'?",
+    "sql_query_gold": "SELECT count(donor_id) FROM Donors WHERE donor_name LIKE '%Ali';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kotojon",
+        "donor-er",
+        "naam",
+        "Ali",
+        "diye",
+        "shesh",
+        "hoy"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "donor_id": ["Donors.donor_id"],
+      "donor_name": ["Donors.donor_name"],
+      "table_mentions": ["Donors"]
+    },
+    "sql_paraphrases": [
+      "Count donors with names ending in Ali.",
+      "Koyjon donor er naam 'Ali' diye shesh?"
+    ],
+    "value_spans": [
+      { "text": "Ali", "column": "Donors.donor_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_026",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Requests"],
+      "column_info": [
+        {
+          "table_name": "Requests",
+          "column_name": "request_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Requests",
+          "column_name": "required_group",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto (how many) dhoroner (types of) blood group-er request kora hoyeche?",
+    "nl_query_english_normalized": "How many types of blood groups have been requested?",
+    "sql_query_gold": "SELECT count(DISTINCT required_group) FROM Requests;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Koto",
+        "dhoroner",
+        "blood",
+        "group-er",
+        "request",
+        "kora",
+        "hoyeche"
+      ],
+      "intent": "SELECT_AGGREGATE_DISTINCT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "required_group": ["Requests.required_group"],
+      "table_mentions": ["Requests"]
+    },
+    "sql_paraphrases": [
+      "Count of unique blood groups requested.",
+      "Koy dhoroner blood group request kora hoise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_027_DML_nested",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Donations", "Donors"],
+      "column_info": [
+        {
+          "table_name": "Donations",
+          "column_name": "donation_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Donations",
+          "column_name": "donor_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Donors",
+          "column_name": "donor_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Donors", "column_name": "city", "data_type": "TEXT" }
+      ],
+      "foreign_keys": [["Donations.donor_id", "Donors.donor_id"]]
+    },
+    "nl_query_code_mixed": "'Dhaka'-r shob (all) donor-der donation record delete koro.",
+    "nl_query_english_normalized": "Delete donation records of all donors from 'Dhaka'.",
+    "sql_query_gold": "DELETE FROM Donations WHERE donor_id IN (SELECT donor_id FROM Donors WHERE city = 'Dhaka');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Dhaka",
+        "r",
+        "shob",
+        "donor-der",
+        "donation",
+        "record",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "donor_id": ["Donations.donor_id", "Donors.donor_id"],
+      "city": ["Donors.city"],
+      "table_mentions": ["Donations", "Donors"]
+    },
+    "sql_paraphrases": [
+      "Remove all donations from Dhaka donors.",
+      "Dhakar donor-der shob donation delete koro."
+    ],
+    "value_spans": [
+      { "text": "Dhaka", "column": "Donors.city", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_028_DML_nested",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Requests", "Recipients"],
+      "column_info": [
+        {
+          "table_name": "Requests",
+          "column_name": "request_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Requests",
+          "column_name": "recipient_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Recipients",
+          "column_name": "recipient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Recipients",
+          "column_name": "hospital",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Requests.recipient_id", "Recipients.recipient_id"]]
+    },
+    "nl_query_code_mixed": "'RMCH' hospital-er shob (all) 'Fulfilled' request delete koro.",
+    "nl_query_english_normalized": "Delete all 'Fulfilled' requests from 'RMCH' hospital.",
+    "sql_query_gold": "DELETE FROM Requests WHERE status = 'Fulfilled' AND recipient_id IN (SELECT recipient_id FROM Recipients WHERE hospital = 'RMCH');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "RMCH",
+        "hospital-er",
+        "shob",
+        "Fulfilled",
+        "request",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "status": ["Requests.status"],
+      "recipient_id": ["Requests.recipient_id", "Recipients.recipient_id"],
+      "hospital": ["Recipients.hospital"],
+      "table_mentions": ["Requests", "Recipients"]
+    },
+    "sql_paraphrases": [
+      "Remove fulfilled requests from RMCH.",
+      "RMCH er shob fulfilled request delete koro."
+    ],
+    "value_spans": [
+      { "text": "Fulfilled", "column": "Requests.status", "type": "STRING" },
+      { "text": "RMCH", "column": "Recipients.hospital", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_029",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Donors"],
+      "column_info": [
+        {
+          "table_name": "Donors",
+          "column_name": "donor_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Donors",
+          "column_name": "blood_group",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kon (which) blood group-er donor shobcheye kom (least) ache?",
+    "nl_query_english_normalized": "Which blood group has the least donors?",
+    "sql_query_gold": "SELECT blood_group FROM Donors GROUP BY blood_group ORDER BY count(donor_id) ASC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "blood",
+        "group-er",
+        "donor",
+        "shobcheye",
+        "kom",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "blood_group": ["Donors.blood_group"],
+      "donor_id": ["Donors.donor_id"],
+      "table_mentions": ["Donors"]
+    },
+    "sql_paraphrases": [
+      "Find the blood group with the fewest donors.",
+      "Kon blood group er donor shobcheye kom?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "blood_donation_db",
+    "query_id": "blood_030",
+    "db_schema": {
+      "db_name": "Blood Donation Database",
+      "table_names": ["Requests"],
+      "column_info": [
+        {
+          "table_name": "Requests",
+          "column_name": "request_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Requests",
+          "column_name": "required_group",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kon (which) blood group-er request shobcheye beshi (most) kora hoyeche?",
+    "nl_query_english_normalized": "Which blood group has been requested the most?",
+    "sql_query_gold": "SELECT required_group FROM Requests GROUP BY required_group ORDER BY count(request_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "blood",
+        "group-er",
+        "request",
+        "shobcheye",
+        "beshi",
+        "kora",
+        "hoyeche"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "required_group": ["Requests.required_group"],
+      "request_id": ["Requests.request_id"],
+      "table_mentions": ["Requests"]
+    },
+    "sql_paraphrases": [
+      "Find the most requested blood group.",
+      "Kon blood group er request shobcheye beshi?"
+    ],
+    "value_spans": []
+  }
+]

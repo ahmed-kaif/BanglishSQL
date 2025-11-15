@@ -1,0 +1,1279 @@
+[
+  {
+    "db_id": "university_db",
+    "query_id": "uni_001",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Departments", "Teachers", "Students", "Courses", "Enrollment"],
+      "column_info": [
+        {"table_name": "Departments", "column_name": "dept_id", "data_type": "INT", "is_pk": true, "meaning": "Unique ID for the department."},
+        {"table_name": "Departments", "column_name": "dept_name", "data_type": "TEXT", "meaning": "Name of the department (e.g., CSE, EEE)."},
+        {"table_name": "Teachers", "column_name": "teacher_id", "data_type": "INT", "is_pk": true, "meaning": "Unique ID for the teacher."},
+        {"table_name": "Teachers", "column_name": "t_name", "data_type": "TEXT", "meaning": "Teacher's full name."},
+        {"table_name": "Teachers", "column_name": "t_salary", "data_type": "REAL", "meaning": "Monthly salary amount in Taka."},
+        {"table_name": "Teachers", "column_name": "dept_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key linking to Departments."},
+        {"table_name": "Students", "column_name": "student_id", "data_type": "INT", "is_pk": true, "meaning": "Unique ID of the student."},
+        {"table_name": "Students", "column_name": "st_name", "data_type": "TEXT", "meaning": "Student's full name."},
+        {"table_name": "Students", "column_name": "gpa", "data_type": "REAL", "meaning": "Current Grade Point Average."},
+        {"table_name": "Students", "column_name": "dept_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key linking to Departments."}
+      ],
+      "foreign_keys": [
+        ["Teachers.dept_id", "Departments.dept_id"],
+        ["Students.dept_id", "Departments.dept_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Oi shob shikkhok-der (teachers) naam (name) dekhao jader (whose) salary 50,000 taka-r beshi (more than).",
+    "nl_query_english_normalized": "Show the names of teachers whose salary is more than 50,000.",
+    "sql_query_gold": "SELECT T1.t_name FROM Teachers AS T1 WHERE T1.t_salary > 50000;",
+    "linguistic_annotations": {
+      "code_switched_words": ["shikkhok-der", "naam", "dekhao", "jader", "taka-r", "beshi"],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "t_name": ["Teachers.t_name"],
+      "salary": ["Teachers.t_salary"],
+      "table_mentions": ["Teachers"]
+    },
+    "sql_paraphrases": [
+      "Find teachers earning over 50k.",
+      "50,000 er opor salary paay kon shikkhok?"
+    ],
+    "value_spans": [
+      {"text": "50,000", "column": "Teachers.t_salary", "type": "NUMBER"}
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_002",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Departments", "Teachers", "Students", "Courses", "Enrollment"],
+      "column_info": [
+        {"table_name": "Departments", "column_name": "dept_id", "data_type": "INT", "is_pk": true, "meaning": "Unique ID for the department."},
+        {"table_name": "Departments", "column_name": "dept_name", "data_type": "TEXT", "meaning": "Name of the department (e.g., CSE, EEE)."},
+        {"table_name": "Students", "column_name": "student_id", "data_type": "INT", "is_pk": true, "meaning": "Unique ID of the student."},
+        {"table_name": "Students", "column_name": "st_name", "data_type": "TEXT", "meaning": "Student's full name."},
+        {"table_name": "Students", "column_name": "dept_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key linking to Departments."}
+      ],
+      "foreign_keys": [
+        ["Students.dept_id", "Departments.dept_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'CSE' department-er shob chhatro-der (students) naam (name) list koro.",
+    "nl_query_english_normalized": "List the names of all students in the 'CSE' department.",
+    "sql_query_gold": "SELECT T1.st_name FROM Students AS T1 JOIN Departments AS T2 ON T1.dept_id = T2.dept_id WHERE T2.dept_name = 'CSE';",
+    "linguistic_annotations": {
+      "code_switched_words": ["department-er", "shob", "chhatro-der", "naam", "koro"],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "st_name": ["Students.st_name"],
+      "dept_name": ["Departments.dept_name"],
+      "table_mentions": ["Students", "Departments"]
+    },
+    "sql_paraphrases": [
+      "Find all students in CSE.",
+      "CSE-te kon kon student pore?"
+    ],
+    "value_spans": [
+      {"text": "CSE", "column": "Departments.dept_name", "type": "STRING"}
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_001",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors", "Patients", "Appointments"],
+      "column_info": [
+        {"table_name": "Doctors", "column_name": "doc_id", "data_type": "INT", "is_pk": true, "meaning": "Doctor's unique ID."},
+        {"table_name": "Doctors", "column_name": "doc_name", "data_type": "TEXT", "meaning": "Doctor's full name."},
+        {"table_name": "Doctors", "column_name": "specialization", "data_type": "TEXT", "meaning": "e.g., Cardiology, Medicine."},
+        {"table_name": "Patients", "column_name": "patient_id", "data_type": "INT", "is_pk": true, "meaning": "Patient's unique ID."},
+        {"table_name": "Patients", "column_name": "p_name", "data_type": "TEXT", "meaning": "Patient's full name."},
+        {"table_name": "Appointments", "column_name": "app_id", "data_type": "INT", "is_pk": true, "meaning": "Appointment unique ID."},
+        {"table_name": "Appointments", "column_name": "patient_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Patients."},
+        {"table_name": "Appointments", "column_name": "doc_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Doctors."},
+        {"table_name": "Appointments", "column_name": "app_date", "data_type": "DATE", "meaning": "Date of appointment."}
+      ],
+      "foreign_keys": [
+        ["Appointments.patient_id", "Patients.patient_id"],
+        ["Appointments.doc_id", "Doctors.doc_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Cardiology' department-e kotogulo (how many) doctor achen?",
+    "nl_query_english_normalized": "How many doctors are in the 'Cardiology' department?",
+    "sql_query_gold": "SELECT count(*) FROM Doctors WHERE specialization = 'Cardiology';",
+    "linguistic_annotations": {
+      "code_switched_words": ["department-e", "kotogulo", "achen"],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "specialization": ["Doctors.specialization"],
+      "table_mentions": ["Doctors"]
+    },
+    "sql_paraphrases": [
+      "Count the doctors in Cardiology.",
+      "Cardiology-te total kotojon doctor?"
+    ],
+    "value_spans": [
+      {"text": "Cardiology", "column": "Doctors.specialization", "type": "STRING"}
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_002",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors", "Patients", "Appointments"],
+      "column_info": [
+        {"table_name": "Doctors", "column_name": "doc_id", "data_type": "INT", "is_pk": true, "meaning": "Doctor's unique ID."},
+        {"table_name": "Doctors", "column_name": "doc_name", "data_type": "TEXT", "meaning": "Doctor's full name."},
+        {"table_name": "Patients", "column_name": "patient_id", "data_type": "INT", "is_pk": true, "meaning": "Patient's unique ID."},
+        {"table_name": "Patients", "column_name": "p_name", "data_type": "TEXT", "meaning": "Patient's full name."},
+        {"table_name": "Appointments", "column_name": "app_id", "data_type": "INT", "is_pk": true, "meaning": "Appointment unique ID."},
+        {"table_name": "Appointments", "column_name": "patient_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Patients."},
+        {"table_name": "Appointments", "column_name": "doc_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Doctors."}
+      ],
+      "foreign_keys": [
+        ["Appointments.patient_id", "Patients.patient_id"],
+        ["Appointments.doc_id", "Doctors.doc_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Patient 'Abir Ahmed' kon (which) doctor-ke dekhiyeche (visited)?",
+    "nl_query_english_normalized": "Which doctor did patient 'Abir Ahmed' visit?",
+    "sql_query_gold": "SELECT T1.doc_name FROM Doctors AS T1 JOIN Appointments AS T2 ON T1.doc_id = T2.doc_id JOIN Patients AS T3 ON T2.patient_id = T3.patient_id WHERE T3.p_name = 'Abir Ahmed';",
+    "linguistic_annotations": {
+      "code_switched_words": ["kon", "doctor-ke", "dekhiyeche"],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "doc_name": ["Doctors.doc_name"],
+      "p_name": ["Patients.p_name"],
+      "table_mentions": ["Doctors", "Appointments", "Patients"]
+    },
+    "sql_paraphrases": [
+      "Find the doctor for patient Abir Ahmed.",
+      "Abir Ahmed er doctor er naam ki?"
+    ],
+    "value_spans": [
+      {"text": "Abir Ahmed", "column": "Patients.p_name", "type": "STRING"}
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_001",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Customers", "Products", "Orders", "OrderDetails"],
+      "column_info": [
+        {"table_name": "Customers", "column_name": "cust_id", "data_type": "INT", "is_pk": true, "meaning": "Customer's unique ID."},
+        {"table_name": "Customers", "column_name": "c_name", "data_type": "TEXT", "meaning": "Customer's name."},
+        {"table_name": "Customers", "column_name": "c_city", "data_type": "TEXT", "meaning": "City of customer (e.g., Dhaka, Rajshahi)."},
+        {"table_name": "Products", "column_name": "prod_id", "data_type": "INT", "is_pk": true, "meaning": "Product's unique ID."},
+        {"table_name": "Products", "column_name": "p_name", "data_type": "TEXT", "meaning": "Product name."},
+        {"table_name": "Products", "column_name": "price", "data_type": "REAL", "meaning": "Price in Taka."},
+        {"table_name": "Orders", "column_name": "order_id", "data_type": "INT", "is_pk": true, "meaning": "Order unique ID."},
+        {"table_name": "Orders", "column_name": "cust_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Customers."},
+        {"table_name": "OrderDetails", "column_name": "detail_id", "data_type": "INT", "is_pk": true, "meaning": "Order detail unique ID."},
+        {"table_name": "OrderDetails", "column_name": "order_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Orders."},
+        {"table_name": "OrderDetails", "column_name": "prod_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Products."},
+        {"table_name": "OrderDetails", "column_name": "quantity", "data_type": "INT", "meaning": "Number of items."}
+      ],
+      "foreign_keys": [
+        ["Orders.cust_id", "Customers.cust_id"],
+        ["OrderDetails.order_id", "Orders.order_id"],
+        ["OrderDetails.prod_id", "Products.prod_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Dhaka-r customer-der total koto taka-r order ache, sheta (that) ber (calculate) koro.",
+    "nl_query_english_normalized": "Calculate the total order amount from customers in Dhaka.",
+    "sql_query_gold": "SELECT sum(T3.quantity * T4.price) FROM Customers AS T1 JOIN Orders AS T2 ON T1.cust_id = T2.cust_id JOIN OrderDetails AS T3 ON T2.order_id = T3.order_id JOIN Products AS T4 ON T3.prod_id = T4.prod_id WHERE T1.c_city = 'Dhaka';",
+    "linguistic_annotations": {
+      "code_switched_words": ["customer-der", "total", "taka-r", "sheta", "ber", "koro"],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "quantity": ["OrderDetails.quantity"],
+      "price": ["Products.price"],
+      "c_city": ["Customers.c_city"],
+      "table_mentions": ["Customers", "Orders", "OrderDetails", "Products"]
+    },
+    "sql_paraphrases": [
+      "Total sales from Dhaka.",
+      "Dhaka theke total koto sell hoise?"
+    ],
+    "value_spans": [
+      {"text": "Dhaka", "column": "Customers.c_city", "type": "STRING"}
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_002",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Customers", "Products", "Orders", "OrderDetails"],
+      "column_info": [
+        {"table_name": "Products", "column_name": "prod_id", "data_type": "INT", "is_pk": true, "meaning": "Product's unique ID."},
+        {"table_name": "Products", "column_name": "p_name", "data_type": "TEXT", "meaning": "Product name."},
+        {"table_name": "Products", "column_name": "price", "data_type": "REAL", "meaning": "Price in Taka."}
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye daami (most expensive) 5-ta product-er naam (name) ar daam (price) dekhao.",
+    "nl_query_english_normalized": "Show the name and price of the 5 most expensive products.",
+    "sql_query_gold": "SELECT p_name ,  price FROM Products ORDER BY price DESC LIMIT 5;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Shobcheye", "daami", "5-ta", "product-er", "naam", "ar", "daam", "dekhao"],
+      "intent": "SELECT_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Products.p_name"],
+      "price": ["Products.price"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Top 5 most expensive products.",
+      "Shobcheye beshi daam kon 5ta product er?"
+    ],
+    "value_spans": [
+      {"text": "5", "column": "LIMIT", "type": "NUMBER"}
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_001",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Bus", "Route", "Ticket"],
+      "column_info": [
+        {"table_name": "Bus", "column_name": "bus_id", "data_type": "INT", "is_pk": true, "meaning": "Unique bus ID."},
+        {"table_name": "Bus", "column_name": "bus_plate", "data_type": "TEXT", "meaning": "License plate number."},
+        {"table_name": "Route", "column_name": "route_id", "data_type": "INT", "is_pk": true, "meaning": "Unique route ID."},
+        {"table_name": "Route", "column_name": "origin", "data_type": "TEXT", "meaning": "Starting city (e.g., Dhaka)."},
+        {"table_name": "Route", "column_name": "destination", "data_type": "TEXT", "meaning": "Destination city (e.g., Rajshahi)."},
+        {"table_name": "Ticket", "column_name": "ticket_id", "data_type": "INT", "is_pk": true, "meaning": "Unique ticket ID."},
+        {"table_name": "Ticket", "column_name": "bus_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Bus."},
+        {"table_name": "Ticket", "column_name": "route_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Route."},
+        {"table_name": "Ticket", "column_name": "passenger_name", "data_type": "TEXT", "meaning": "Name of the passenger."}
+      ],
+      "foreign_keys": [
+        ["Ticket.bus_id", "Bus.bus_id"],
+        ["Ticket.route_id", "Route.route_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Shob passenger-der naam (name) dekhao jara (who) 'Dhaka' theke 'Rajshahi' route-e geche (went).",
+    "nl_query_english_normalized": "Show names of all passengers who went on the 'Dhaka' to 'Rajshahi' route.",
+    "sql_query_gold": "SELECT T1.passenger_name FROM Ticket AS T1 JOIN Route AS T2 ON T1.route_id = T2.route_id WHERE T2.origin = 'Dhaka' AND T2.destination = 'Rajshahi';",
+    "linguistic_annotations": {
+      "code_switched_words": ["shob", "passenger-der", "naam", "dekhao", "jara", "theke", "geche"],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "passenger_name": ["Ticket.passenger_name"],
+      "origin": ["Route.origin"],
+      "destination": ["Route.destination"],
+      "table_mentions": ["Ticket", "Route"]
+    },
+    "sql_paraphrases": [
+      "Find passengers for Dhaka-Rajshahi route.",
+      "Dhaka-Rajshahi route er passenger list?"
+    ],
+    "value_spans": [
+      {"text": "Dhaka", "column": "Route.origin", "type": "STRING"},
+      {"text": "Rajshahi", "column": "Route.destination", "type": "STRING"}
+    ]
+  },
+  {
+    "db_id": "restaurant_db",
+    "query_id": "rest_001",
+    "db_schema": {
+      "db_name": "Restaurant Orders",
+      "table_names": ["MenuItems", "Orders", "Customers"],
+      "column_info": [
+        {"table_name": "MenuItems", "column_name": "item_id", "data_type": "INT", "is_pk": true, "meaning": "Menu item unique ID."},
+        {"table_name": "MenuItems", "column_name": "item_name", "data_type": "TEXT", "meaning": "Name of the dish (e.g., Kacchi)."},
+        {"table_name": "MenuItems", "column_name": "price", "data_type": "REAL", "meaning": "Price in Taka."},
+        {"table_name": "MenuItems", "column_name": "category", "data_type": "TEXT", "meaning": "e.g., Main Course, Appetizer."},
+        {"table_name": "Customers", "column_name": "cust_id", "data_type": "INT", "is_pk": true, "meaning": "Customer's unique ID."},
+        {"table_name": "Customers", "column_name": "c_phone", "data_type": "TEXT", "meaning": "Customer's phone number."},
+        {"table_name": "Orders", "column_name": "order_id", "data_type": "INT", "is_pk": true, "meaning": "Order unique ID."},
+        {"table_name": "Orders", "column_name": "cust_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Customers."},
+        {"table_name": "Orders", "column_name": "item_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for MenuItems."},
+        {"table_name": "Orders", "column_name": "quantity", "data_type": "INT", "meaning": "How many of this item."}
+      ],
+      "foreign_keys": [
+        ["Orders.cust_id", "Customers.cust_id"],
+        ["Orders.item_id", "MenuItems.item_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Kacchi Biryani' item-ta (item) total kotobar (how many times) order kora hoise?",
+    "nl_query_english_normalized": "How many times was the 'Kacchi Biryani' item ordered in total?",
+    "sql_query_gold": "SELECT sum(T1.quantity) FROM Orders AS T1 JOIN MenuItems AS T2 ON T1.item_id = T2.item_id WHERE T2.item_name = 'Kacchi Biryani';",
+    "linguistic_annotations": {
+      "code_switched_words": ["item-ta", "total", "kotobar", "kora", "hoise"],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "quantity": ["Orders.quantity"],
+      "item_name": ["MenuItems.item_name"],
+      "table_mentions": ["Orders", "MenuItems"]
+    },
+    "sql_paraphrases": [
+      "Total quantity sold for Kacchi Biryani.",
+      "Kacchi Biryani koto quantity sell hoise?"
+    ],
+    "value_spans": [
+      {"text": "Kacchi Biryani", "column": "MenuItems.item_name", "type": "STRING"}
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_001",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users", "Plans", "CallRecords"],
+      "column_info": [
+        {"table_name": "Users", "column_name": "user_id", "data_type": "INT", "is_pk": true, "meaning": "Unique user ID."},
+        {"table_name": "Users", "column_name": "phone_number", "data_type": "TEXT", "meaning": "User's phone number."},
+        {"table_name": "Users", "column_name": "plan_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Plans."},
+        {"table_name": "Plans", "column_name": "plan_id", "data_type": "INT", "is_pk": true, "meaning": "Unique plan ID."},
+        {"table_name": "Plans", "column_name": "plan_name", "data_type": "TEXT", "meaning": "e.g., Postpaid, Prepaid 1GB."},
+        {"table_name": "CallRecords", "column_name": "call_id", "data_type": "INT", "is_pk": true, "meaning": "Unique call ID."},
+        {"table_name": "CallRecords", "column_name": "user_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Users."},
+        {"table_name": "CallRecords", "column_name": "call_duration_min", "data_type": "INT", "meaning": "Duration of call in minutes."}
+      ],
+      "foreign_keys": [
+        ["Users.plan_id", "Plans.plan_id"],
+        ["CallRecords.user_id", "Users.user_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Postpaid' plan-er user-der average call duration koto?",
+    "nl_query_english_normalized": "What is the average call duration for users on the 'Postpaid' plan?",
+    "sql_query_gold": "SELECT avg(T1.call_duration_min) FROM CallRecords AS T1 JOIN Users AS T2 ON T1.user_id = T2.user_id JOIN Plans AS T3 ON T2.plan_id = T3.plan_id WHERE T3.plan_name = 'Postpaid';",
+    "linguistic_annotations": {
+      "code_switched_words": ["plan-er", "user-der", "koto"],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "call_duration_min": ["CallRecords.call_duration_min"],
+      "plan_name": ["Plans.plan_name"],
+      "table_mentions": ["CallRecords", "Users", "Plans"]
+    },
+    "sql_paraphrases": [
+      "Average call time for Postpaid users.",
+      "Postpaid user-ra gore koto min kotha bole?"
+    ],
+    "value_spans": [
+      {"text": "Postpaid", "column": "Plans.plan_name", "type": "STRING"}
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_001_DML",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Customers", "Accounts", "Transactions"],
+      "column_info": [
+        {"table_name": "Customers", "column_name": "cust_id", "data_type": "INT", "is_pk": true, "meaning": "Unique customer ID."},
+        {"table_name": "Customers", "column_name": "name", "data_type": "TEXT", "meaning": "Customer's full name."},
+        {"table_name": "Customers", "column_name": "address", "data_type": "TEXT", "meaning": "Customer's address."},
+        {"table_name": "Customers", "column_name": "nid_no", "data_type": "TEXT", "meaning": "National ID number."},
+        {"table_name": "Accounts", "column_name": "acc_no", "data_type": "TEXT", "is_pk": true, "meaning": "Unique account number."},
+        {"table_name": "Accounts", "column_name": "cust_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Customers."},
+        {"table_name": "Accounts", "column_name": "balance", "data_type": "REAL", "meaning": "Current account balance."}
+      ],
+      "foreign_keys": [
+        ["Accounts.cust_id", "Customers.cust_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Customer 'Karim' (NID 1990123) tar (his) address change kore 'Mirpur, Dhaka' kore dao.",
+    "nl_query_english_normalized": "Update the address of customer 'Karim' (NID 1990123) to 'Mirpur, Dhaka'.",
+    "sql_query_gold": "UPDATE Customers SET address = 'Mirpur, Dhaka' WHERE name = 'Karim' AND nid_no = '1990123';",
+    "linguistic_annotations": {
+      "code_switched_words": ["tar", "kore", "dao"],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "address": ["Customers.address"],
+      "name": ["Customers.name"],
+      "nid_no": ["Customers.nid_no"],
+      "table_mentions": ["Customers"]
+    },
+    "sql_paraphrases": [
+      "Change Karim's address.",
+      "Karim er address Mirpur, Dhaka te set koro."
+    ],
+    "value_spans": [
+      {"text": "Mirpur, Dhaka", "column": "Customers.address", "type": "STRING"},
+      {"text": "Karim", "column": "Customers.name", "type": "STRING"},
+      {"text": "1990123", "column": "Customers.nid_no", "type": "STRING"}
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_001_DML",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Books", "Members", "Loans"],
+      "column_info": [
+        {"table_name": "Books", "column_name": "book_id", "data_type": "INT", "is_pk": true, "meaning": "Unique book ID."},
+        {"table_name": "Books", "column_name": "title", "data_type": "TEXT", "meaning": "Title of the book."},
+        {"table_name": "Books", "column_name": "status", "data_type": "TEXT", "meaning": "Available or Loaned."},
+        {"table_name": "Members", "column_name": "member_id", "data_type": "INT", "is_pk": true, "meaning": "Unique member ID."},
+        {"table_name": "Members", "column_name": "m_name", "data_type": "TEXT", "meaning": "Member's name."},
+        {"table_name": "Members", "column_name": "m_email", "data_type": "TEXT", "meaning": "Member's email."},
+        {"table_name": "Members", "column_name": "join_date", "data_type": "DATE", "meaning": "Date member joined."}
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) member 'Nafiz' (email: nafiz@ruet.ac.bd) system-e add koro.",
+    "nl_query_english_normalized": "Add a new member 'Nafiz' (email: nafiz@ruet.ac.bd) to the system.",
+    "sql_query_gold": "INSERT INTO Members (m_name, m_email, join_date) VALUES ('Nafiz', 'nafiz@ruet.ac.bd', '2025-10-23');",
+    "linguistic_annotations": {
+      "code_switched_words": ["Ekti", "notun", "system-e", "add", "koro"],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "m_name": ["Members.m_name"],
+      "m_email": ["Members.m_email"],
+      "join_date": ["Members.join_date"],
+      "table_mentions": ["Members"]
+    },
+    "sql_paraphrases": [
+      "Create a new member entry for Nafiz.",
+      "Nafiz ke member hishebe add koro."
+    ],
+    "value_spans": [
+      {"text": "Nafiz", "column": "Members.m_name", "type": "STRING"},
+      {"text": "nafiz@ruet.ac.bd", "column": "Members.m_email", "type": "STRING"}
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_001_DML",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Companies", "Jobs", "Applicants"],
+      "column_info": [
+        {"table_name": "Companies", "column_name": "comp_id", "data_type": "INT", "is_pk": true, "meaning": "Unique company ID."},
+        {"table_name": "Companies", "column_name": "comp_name", "data_type": "TEXT", "meaning": "Company name."},
+        {"table_name": "Jobs", "column_name": "job_id", "data_type": "INT", "is_pk": true, "meaning": "Unique job ID."},
+        {"table_name": "Jobs", "column_name": "comp_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Companies."},
+        {"table_name": "Jobs", "column_name": "job_title", "data_type": "TEXT", "meaning": "Title of the job posting."},
+        {"table_name": "Jobs", "column_name": "status", "data_type": "TEXT", "meaning": "e.g., Open, Closed, Expired."}
+      ],
+      "foreign_keys": [
+        ["Jobs.comp_id", "Companies.comp_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Job ID 501 'Expired' hoye geche (has become), eta (this) delete kore dao.",
+    "nl_query_english_normalized": "Job ID 501 has expired, delete it.",
+    "sql_query_gold": "DELETE FROM Jobs WHERE job_id = 501 AND status = 'Expired';",
+    "linguistic_annotations": {
+      "code_switched_words": ["hoye", "geche", "eta", "delete", "kore", "dao"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "job_id": ["Jobs.job_id"],
+      "status": ["Jobs.status"],
+      "table_mentions": ["Jobs"]
+    },
+    "sql_paraphrases": [
+      "Remove the expired job 501.",
+      "Job 501 expired, muchhe felo."
+    ],
+    "value_spans": [
+      {"text": "501", "column": "Jobs.job_id", "type": "NUMBER"},
+      {"text": "Expired", "column": "Jobs.status", "type": "STRING"}
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_001",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Drivers", "Riders", "Trips"],
+      "column_info": [
+        {"table_name": "Drivers", "column_name": "driver_id", "data_type": "INT", "is_pk": true, "meaning": "Unique driver ID."},
+        {"table_name": "Drivers", "column_name": "d_name", "data_type": "TEXT", "meaning": "Driver's name."},
+        {"table_name": "Drivers", "column_name": "d_rating", "data_type": "REAL", "meaning": "Driver's average rating."},
+        {"table_name": "Riders", "column_name": "rider_id", "data_type": "INT", "is_pk": true, "meaning": "Unique rider ID."},
+        {"table_name": "Riders", "column_name": "r_name", "data_type": "TEXT", "meaning": "Rider's name."},
+        {"table_name": "Trips", "column_name": "trip_id", "data_type": "INT", "is_pk": true, "meaning": "Unique trip ID."},
+        {"table_name": "Trips", "column_name": "driver_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Drivers."},
+        {"table_name": "Trips", "column_name": "rider_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Riders."},
+        {"table_name": "Trips", "column_name": "fare", "data_type": "REAL", "meaning": "Trip fare in Taka."}
+      ],
+      "foreign_keys": [
+        ["Trips.driver_id", "Drivers.driver_id"],
+        ["Trips.rider_id", "Riders.rider_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Oi shob driver-der naam (name) dekhao jara (who) total 10-tar beshi (more than 10) trip complete korse.",
+    "nl_query_english_normalized": "Show the names of drivers who have completed more than 10 trips in total.",
+    "sql_query_gold": "SELECT T1.d_name FROM Drivers AS T1 JOIN Trips AS T2 ON T1.driver_id = T2.driver_id GROUP BY T1.d_name HAVING count(T2.trip_id) > 10;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Oi", "shob", "driver-der", "naam", "dekhao", "jara", "total", "10-tar", "beshi", "korse"],
+      "intent": "SELECT_JOIN_GROUPBY_HAVING",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "d_name": ["Drivers.d_name"],
+      "trip_id": ["Trips.trip_id"],
+      "table_mentions": ["Drivers", "Trips"]
+    },
+    "sql_paraphrases": [
+      "Find drivers with over 10 trips.",
+      "Kon driver 10 tar beshi ride dise?"
+    ],
+    "value_spans": [
+      {"text": "10", "column": "HAVING_COUNT", "type": "NUMBER"}
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_002",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Drivers", "Riders", "Trips"],
+      "column_info": [
+        {"table_name": "Riders", "column_name": "rider_id", "data_type": "INT", "is_pk": true, "meaning": "Unique rider ID."},
+        {"table_name": "Riders", "column_name": "r_name", "data_type": "TEXT", "meaning": "Rider's name."},
+        {"table_name": "Trips", "column_name": "trip_id", "data_type": "INT", "is_pk": true, "meaning": "Unique trip ID."},
+        {"table_name": "Trips", "column_name": "rider_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Riders."},
+        {"table_name": "Trips", "column_name": "fare", "data_type": "REAL", "meaning": "Trip fare in Taka."}
+      ],
+      "foreign_keys": [
+        ["Trips.rider_id", "Riders.rider_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Rider 'Rina' total koto taka (how much money) khoroch (spent) korse?",
+    "nl_query_english_normalized": "How much money did rider 'Rina' spend in total?",
+    "sql_query_gold": "SELECT sum(T1.fare) FROM Trips AS T1 JOIN Riders AS T2 ON T1.rider_id = T2.rider_id WHERE T2.r_name = 'Rina';",
+    "linguistic_annotations": {
+      "code_switched_words": ["total", "koto", "taka", "khoroch", "korse"],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "fare": ["Trips.fare"],
+      "r_name": ["Riders.r_name"],
+      "table_mentions": ["Trips", "Riders"]
+    },
+    "sql_paraphrases": [
+      "Total fare paid by Rina.",
+      "Rina-r total ride khoroch koto?"
+    ],
+    "value_spans": [
+      {"text": "Rina", "column": "Riders.r_name", "type": "STRING"}
+    ]
+  },
+  {
+    "db_id": "cinema_db",
+    "query_id": "cin_001",
+    "db_schema": {
+      "db_name": "Cinema Bookings",
+      "table_names": ["Movies", "Theatres", "Showtimes", "Bookings"],
+      "column_info": [
+        {"table_name": "Movies", "column_name": "movie_id", "data_type": "INT", "is_pk": true, "meaning": "Unique movie ID."},
+        {"table_name": "Movies", "column_name": "title", "data_type": "TEXT", "meaning": "Title of the movie."},
+        {"table_name": "Movies", "column_name": "genre", "data_type": "TEXT", "meaning": "Genre (e.g., Action, Sci-Fi)."},
+        {"table_name": "Theatres", "column_name": "theatre_id", "data_type": "INT", "is_pk": true, "meaning": "Unique theatre ID."},
+        {"table_name": "Theatres", "column_name": "t_name", "data_type": "TEXT", "meaning": "Theatre name (e.g., Bashundhara City)."},
+        {"table_name": "Theatres", "column_name": "location", "data_type": "TEXT", "meaning": "Area (e.g., Panthapath)."},
+        {"table_name": "Showtimes", "column_name": "show_id", "data_type": "INT", "is_pk": true, "meaning": "Unique show ID."},
+        {"table_name": "Showtimes", "column_name": "movie_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Movies."},
+        {"table_name": "Showtimes", "column_name": "theatre_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Theatres."},
+        {"table_name": "Showtimes", "column_name": "show_time", "data_type": "DATETIME", "meaning": "Date and time of the show."}
+      ],
+      "foreign_keys": [
+        ["Showtimes.movie_id", "Movies.movie_id"],
+        ["Showtimes.theatre_id", "Theatres.theatre_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Oppenheimer' movie-ta (movie) 'Bashundhara City'-r cinema hall-e kokhon (when) choltese (is running)?",
+    "nl_query_english_normalized": "When is the movie 'Oppenheimer' running in the 'Bashundhara City' cinema hall?",
+    "sql_query_gold": "SELECT T3.show_time FROM Movies AS T1 JOIN Showtimes AS T3 ON T1.movie_id = T3.movie_id JOIN Theatres AS T2 ON T3.theatre_id = T2.theatre_id WHERE T1.title = 'Oppenheimer' AND T2.t_name = 'Bashundhara City';",
+    "linguistic_annotations": {
+      "code_switched_words": ["movie-ta", "hall-e", "kokhon", "choltese"],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "show_time": ["Showtimes.show_time"],
+      "title": ["Movies.title"],
+      "t_name": ["Theatres.t_name"],
+      "table_mentions": ["Movies", "Showtimes", "Theatres"]
+    },
+    "sql_paraphrases": [
+      "Get showtimes for Oppenheimer at Bashundhara City.",
+      "Bashundhara City te Oppenheimer er show time ki?"
+    ],
+    "value_spans": [
+      {"text": "Oppenheimer", "column": "Movies.title", "type": "STRING"},
+      {"text": "Bashundhara City", "column": "Theatres.t_name", "type": "STRING"}
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_001",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["Users", "Posts", "Comments"],
+      "column_info": [
+        {"table_name": "Users", "column_name": "user_id", "data_type": "INT", "is_pk": true, "meaning": "Unique user ID."},
+        {"table_name": "Users", "column_name": "username", "data_type": "TEXT", "meaning": "User's handle."},
+        {"table_name": "Users", "column_name": "join_date", "data_type": "DATE", "meaning": "Date user joined."},
+        {"table_name": "Posts", "column_name": "post_id", "data_type": "INT", "is_pk": true, "meaning": "Unique post ID."},
+        {"table_name": "Posts", "column_name": "user_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Users (author)."},
+        {"table_name": "Posts", "column_name": "post_text", "data_type": "TEXT", "meaning": "Content of the post."},
+        {"table_name": "Posts", "column_name": "likes", "data_type": "INT", "meaning": "Number of likes."},
+        {"table_name": "Comments", "column_name": "comment_id", "data_type": "INT", "is_pk": true, "meaning": "Unique comment ID."},
+        {"table_name": "Comments", "column_name": "post_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Posts."},
+        {"table_name": "Comments", "column_name": "user_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Users (commenter)."}
+      ],
+      "foreign_keys": [
+        ["Posts.user_id", "Users.user_id"],
+        ["Comments.post_id", "Posts.post_id"],
+        ["Comments.user_id", "Users.user_id"]
+      ]
+    },
+    "nl_query_code_mixed": "User 'nafiz_178' shobcheye beshi (most) like paowa (received) post-ta (post) konta (which one)?",
+    "nl_query_english_normalized": "Which is the most liked post from user 'nafiz_178'?",
+    "sql_query_gold": "SELECT T1.post_text FROM Posts AS T1 JOIN Users AS T2 ON T1.user_id = T2.user_id WHERE T2.username = 'nafiz_178' ORDER BY T1.likes DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": ["shobcheye", "beshi", "paowa", "post-ta", "konta"],
+      "intent": "SELECT_JOIN_FILTER_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "post_text": ["Posts.post_text"],
+      "username": ["Users.username"],
+      "likes": ["Posts.likes"],
+      "table_mentions": ["Posts", "Users"]
+    },
+    "sql_paraphrases": [
+      "Find the top post by nafiz_178.",
+      "nafiz_178 er highest liked post?"
+    ],
+    "value_spans": [
+      {"text": "nafiz_178", "column": "Users.username", "type": "STRING"}
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_002_nested",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["Users", "Posts", "Comments"],
+      "column_info": [
+        {"table_name": "Users", "column_name": "user_id", "data_type": "INT", "is_pk": true, "meaning": "Unique user ID."},
+        {"table_name": "Users", "column_name": "username", "data_type": "TEXT", "meaning": "User's handle."},
+        {"table_name": "Posts", "column_name": "post_id", "data_type": "INT", "is_pk": true, "meaning": "Unique post ID."},
+        {"table_name": "Posts", "column_name": "user_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Users (author)."},
+        {"table_name": "Comments", "column_name": "comment_id", "data_type": "INT", "is_pk": true, "meaning": "Unique comment ID."},
+        {"table_name": "Comments", "column_name": "post_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Posts."},
+        {"table_name": "Comments", "column_name": "user_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Users (commenter)."}
+      ],
+      "foreign_keys": [
+        ["Posts.user_id", "Users.user_id"],
+        ["Comments.post_id", "Posts.post_id"],
+        ["Comments.user_id", "Users.user_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Oi shob user-der naam (name) dekhao jara (who) kono (any) comment koreni (hasn't made).",
+    "nl_query_english_normalized": "Show the names of users who have not made any comments.",
+    "sql_query_gold": "SELECT username FROM Users WHERE user_id NOT IN (SELECT user_id FROM Comments);",
+    "linguistic_annotations": {
+      "code_switched_words": ["Oi", "shob", "user-der", "naam", "dekhao", "jara", "kono", "koreni"],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "username": ["Users.username"],
+      "user_id": ["Users.user_id", "Comments.user_id"],
+      "table_mentions": ["Users", "Comments"]
+    },
+    "sql_paraphrases": [
+      "Find users who never commented.",
+      "Kara kokhono comment koreni tader list."
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_001",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Products", "Warehouses", "Stock"],
+      "column_info": [
+        {"table_name": "Products", "column_name": "prod_id", "data_type": "INT", "is_pk": true, "meaning": "Unique product ID."},
+        {"table_name": "Products", "column_name": "p_name", "data_type": "TEXT", "meaning": "Product name."},
+        {"table_name": "Warehouses", "column_name": "w_id", "data_type": "INT", "is_pk": true, "meaning": "Unique warehouse ID."},
+        {"table_name": "Warehouses", "column_name": "w_location", "data_type": "TEXT", "meaning": "Warehouse location (e.g., Gazipur)."},
+        {"table_name": "Stock", "column_name": "stock_id", "data_type": "INT", "is_pk": true, "meaning": "Unique stock entry ID."},
+        {"table_name": "Stock", "column_name": "prod_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Products."},
+        {"table_name": "Stock", "column_name": "w_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Warehouses."},
+        {"table_name": "Stock", "column_name": "quantity_on_hand", "data_type": "INT", "meaning": "Current stock level."}
+      ],
+      "foreign_keys": [
+        ["Stock.prod_id", "Products.prod_id"],
+        ["Stock.w_id", "Warehouses.w_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Gazipur' warehouse-e 'Laptop' product-er koto (how much) stock ache (is available)?",
+    "nl_query_english_normalized": "How much stock of the 'Laptop' product is available in the 'Gazipur' warehouse?",
+    "sql_query_gold": "SELECT T1.quantity_on_hand FROM Stock AS T1 JOIN Products AS T2 ON T1.prod_id = T2.prod_id JOIN Warehouses AS T3 ON T1.w_id = T3.w_id WHERE T2.p_name = 'Laptop' AND T3.w_location = 'Gazipur';",
+    "linguistic_annotations": {
+      "code_switched_words": ["warehouse-e", "product-er", "koto", "ache"],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "quantity_on_hand": ["Stock.quantity_on_hand"],
+      "p_name": ["Products.p_name"],
+      "w_location": ["Warehouses.w_location"],
+      "table_mentions": ["Stock", "Products", "Warehouses"]
+    },
+    "sql_paraphrases": [
+      "Find stock quantity of Laptops in Gazipur.",
+      "Gazipur-e koyta laptop stock ache?"
+    ],
+    "value_spans": [
+      {"text": "Laptop", "column": "Products.p_name", "type": "STRING"},
+      {"text": "Gazipur", "column": "Warehouses.w_location", "type": "STRING"}
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_002_DML",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Products", "Warehouses", "Stock"],
+      "column_info": [
+        {"table_name": "Products", "column_name": "prod_id", "data_type": "INT", "is_pk": true, "meaning": "Unique product ID."},
+        {"table_name": "Warehouses", "column_name": "w_id", "data_type": "INT", "is_pk": true, "meaning": "Unique warehouse ID."},
+        {"table_name": "Stock", "column_name": "stock_id", "data_type": "INT", "is_pk": true, "meaning": "Unique stock entry ID."},
+        {"table_name": "Stock", "column_name": "prod_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Products."},
+        {"table_name": "Stock", "column_name": "w_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Warehouses."},
+        {"table_name": "Stock", "column_name": "quantity_on_hand", "data_type": "INT", "meaning": "Current stock level."}
+      ],
+      "foreign_keys": [
+        ["Stock.prod_id", "Products.prod_id"],
+        ["Stock.w_id", "Warehouses.w_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Product ID 101-er stock 'Gazipur' warehouse-e 50 unit barie (increase) dao.",
+    "nl_query_english_normalized": "Increase the stock of Product ID 101 in the 'Gazipur' warehouse by 50 units.",
+    "sql_query_gold": "UPDATE Stock SET quantity_on_hand = quantity_on_hand + 50 WHERE prod_id = 101 AND w_id = (SELECT w_id FROM Warehouses WHERE w_location = 'Gazipur');",
+    "linguistic_annotations": {
+      "code_switched_words": ["product-er", "warehouse-e", "unit", "barie", "dao"],
+      "intent": "UPDATE_FILTER_NESTED",
+      "query_complexity": "Hard (DML)"
+    },
+    "schema_linking_gold": {
+      "quantity_on_hand": ["Stock.quantity_on_hand"],
+      "prod_id": ["Stock.prod_id"],
+      "w_id": ["Stock.w_id", "Warehouses.w_id"],
+      "w_location": ["Warehouses.w_location"],
+      "table_mentions": ["Stock", "Warehouses"]
+    },
+    "sql_paraphrases": [
+      "Add 50 units to product 101 in Gazipur.",
+      "Gazipur e PID 101 er stock 50 baraw."
+    ],
+    "value_spans": [
+      {"text": "50", "column": "Stock.quantity_on_hand", "type": "NUMBER"},
+      {"text": "101", "column": "Stock.prod_id", "type": "NUMBER"},
+      {"text": "Gazipur", "column": "Warehouses.w_location", "type": "STRING"}
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_001",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Citizens", "Services", "Applications"],
+      "column_info": [
+        {"table_name": "Citizens", "column_name": "nid_no", "data_type": "TEXT", "is_pk": true, "meaning": "National ID number."},
+        {"table_name": "Citizens", "column_name": "c_name", "data_type": "TEXT", "meaning": "Citizen's name."},
+        {"table_name": "Citizens", "column_name": "c_district", "data_type": "TEXT", "meaning": "Home district (e.g., Bogura)."},
+        {"table_name": "Services", "column_name": "service_id", "data_type": "INT", "is_pk": true, "meaning": "Unique service ID."},
+        {"table_name": "Services", "column_name": "service_name", "data_type": "TEXT", "meaning": "Name of service (e.g., Passport)."},
+        {"table_name": "Applications", "column_name": "app_id", "data_type": "INT", "is_pk": true, "meaning": "Unique application ID."},
+        {"table_name": "Applications", "column_name": "nid_no", "data_type": "TEXT", "is_pk": false, "meaning": "Foreign key for Citizens."},
+        {"table_name": "Applications", "column_name": "service_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Services."},
+        {"table_name": "Applications", "column_name": "status", "data_type": "TEXT", "meaning": "e.g., Pending, Approved."}
+      ],
+      "foreign_keys": [
+        ["Applications.nid_no", "Citizens.nid_no"],
+        ["Applications.service_id", "Services.service_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Passport' service-er jonno (for) kotojon (how many) 'Pending' application ache?",
+    "nl_query_english_normalized": "How many 'Pending' applications are there for the 'Passport' service?",
+    "sql_query_gold": "SELECT count(T1.app_id) FROM Applications AS T1 JOIN Services AS T2 ON T1.service_id = T2.service_id WHERE T1.status = 'Pending' AND T2.service_name = 'Passport';",
+    "linguistic_annotations": {
+      "code_switched_words": ["service-er", "jonno", "kotojon", "application", "ache"],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "app_id": ["Applications.app_id"],
+      "status": ["Applications.status"],
+      "service_name": ["Services.service_name"],
+      "table_mentions": ["Applications", "Services"]
+    },
+    "sql_paraphrases": [
+      "Count pending passport applications.",
+      "Koyta passport application pending e ache?"
+    ],
+    "value_spans": [
+      {"text": "Pending", "column": "Applications.status", "type": "STRING"},
+      {"text": "Passport", "column": "Services.service_name", "type": "STRING"}
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_001",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties", "Agents", "Clients"],
+      "column_info": [
+        {"table_name": "Properties", "column_name": "prop_id", "data_type": "INT", "is_pk": true, "meaning": "Unique property ID."},
+        {"table_name": "Properties", "column_name": "p_address", "data_type": "TEXT", "meaning": "Property address."},
+        {"table_name": "Properties", "column_name": "p_area", "data_type": "TEXT", "meaning": "Location area (e.g., Gulshan, Mirpur)."},
+        {"table_name": "Properties", "column_name": "price", "data_type": "REAL", "meaning": "Price in Taka."},
+        {"table_name": "Properties", "column_name": "agent_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Agents."},
+        {"table_name": "Agents", "column_name": "agent_id", "data_type": "INT", "is_pk": true, "meaning": "Unique agent ID."},
+        {"table_name": "Agents", "column_name": "a_name", "data_type": "TEXT", "meaning": "Agent's name."}
+      ],
+      "foreign_keys": [
+        ["Properties.agent_id", "Agents.agent_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Mirpur' elakay (area) shobcheye kom daami (lowest price) flat-er (flat) daam (price) koto?",
+    "nl_query_english_normalized": "What is the price of the lowest-priced flat in the 'Mirpur' area?",
+    "sql_query_gold": "SELECT min(price) FROM Properties WHERE p_area = 'Mirpur';",
+    "linguistic_annotations": {
+      "code_switched_words": ["elakay", "shobcheye", "kom", "daami", "flat-er", "daam", "koto"],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "price": ["Properties.price"],
+      "p_area": ["Properties.p_area"],
+      "table_mentions": ["Properties"]
+    },
+    "sql_paraphrases": [
+      "Find the minimum flat price in Mirpur.",
+      "Mirpur e shobcheye shosta flat er daam?"
+    ],
+    "value_spans": [
+      {"text": "Mirpur", "column": "Properties.p_area", "type": "STRING"}
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_002",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties", "Agents", "Clients"],
+      "column_info": [
+        {"table_name": "Properties", "column_name": "prop_id", "data_type": "INT", "is_pk": true, "meaning": "Unique property ID."},
+        {"table_name": "Properties", "column_name": "p_address", "data_type": "TEXT", "meaning": "Property address."},
+        {"table_name": "Properties", "column_name": "p_area", "data_type": "TEXT", "meaning": "Location area."},
+        {"table_name": "Properties", "column_name": "agent_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Agents."},
+        {"table_name": "Agents", "column_name": "agent_id", "data_type": "INT", "is_pk": true, "meaning": "Unique agent ID."},
+        {"table_name": "Agents", "column_name": "a_name", "data_type": "TEXT", "meaning": "Agent's name."}
+      ],
+      "foreign_keys": [
+        ["Properties.agent_id", "Agents.agent_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Agent 'Rofiq' er under-e kotogulo (how many) property list kora ache?",
+    "nl_query_english_normalized": "How many properties are listed under agent 'Rofiq'?",
+    "sql_query_gold": "SELECT count(T1.prop_id) FROM Properties AS T1 JOIN Agents AS T2 ON T1.agent_id = T2.agent_id WHERE T2.a_name = 'Rofiq';",
+    "linguistic_annotations": {
+      "code_switched_words": ["er", "under-e", "kotogulo", "kora", "ache"],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "prop_id": ["Properties.prop_id"],
+      "a_name": ["Agents.a_name"],
+      "table_mentions": ["Properties", "Agents"]
+    },
+    "sql_paraphrases": [
+      "Count Rofiq's properties.",
+      "Agent Rofiq koyta property list korse?"
+    ],
+    "value_spans": [
+      {"text": "Rofiq", "column": "Agents.a_name", "type": "STRING"}
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_003_nested",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Departments", "Teachers", "Students", "Courses", "Enrollment"],
+      "column_info": [
+        {"table_name": "Departments", "column_name": "dept_id", "data_type": "INT", "is_pk": true, "meaning": "Unique ID for the department."},
+        {"table_name": "Departments", "column_name": "dept_name", "data_type": "TEXT", "meaning": "Name of the department (e.g., CSE, EEE)."},
+        {"table_name": "Students", "column_name": "student_id", "data_type": "INT", "is_pk": true, "meaning": "Unique ID of the student."},
+        {"table_name": "Students", "column_name": "st_name", "data_type": "TEXT", "meaning": "Student's full name."},
+        {"table_name": "Students", "column_name": "gpa", "data_type": "REAL", "meaning": "Current Grade Point Average."}
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob chhatro-der (students) naam (name) dekhao jader (whose) GPA average GPA-er cheye (than) beshi (more).",
+    "nl_query_english_normalized": "Show the names of students whose GPA is higher than the average GPA.",
+    "sql_query_gold": "SELECT st_name FROM Students WHERE gpa > (SELECT avg(gpa) FROM Students);",
+    "linguistic_annotations": {
+      "code_switched_words": ["shob", "chhatro-der", "naam", "dekhao", "jader", "cheye", "beshi"],
+      "intent": "SELECT_FILTER_NESTED_AGGREGATE",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "st_name": ["Students.st_name"],
+      "gpa": ["Students.gpa"],
+      "table_mentions": ["Students"]
+    },
+    "sql_paraphrases": [
+      "Find students with above-average GPA.",
+      "Average GPA theke beshi paowa student কারা?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_003",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Customers", "Products", "Orders", "OrderDetails"],
+      "column_info": [
+        {"table_name": "Customers", "column_name": "cust_id", "data_type": "INT", "is_pk": true, "meaning": "Customer's unique ID."},
+        {"table_name": "Customers", "column_name": "c_name", "data_type": "TEXT", "meaning": "Customer's name."},
+        {"table_name": "Customers", "column_name": "c_city", "data_type": "TEXT", "meaning": "City of customer (e.g., Dhaka, Rajshahi)."},
+        {"table_name": "Orders", "column_name": "order_id", "data_type": "INT", "is_pk": true, "meaning": "Order unique ID."},
+        {"table_name": "Orders", "column_name": "cust_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Customers."}
+      ],
+      "foreign_keys": [
+        ["Orders.cust_id", "Customers.cust_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Rajshahi' city-r shob customer-der naam (name) dekhao jara (who) kono (any) order koreni (hasn't placed).",
+    "nl_query_english_normalized": "Show names of all customers from 'Rajshahi' city who have not placed any orders.",
+    "sql_query_gold": "SELECT c_name FROM Customers WHERE c_city = 'Rajshahi' AND cust_id NOT IN (SELECT cust_id FROM Orders);",
+    "linguistic_annotations": {
+      "code_switched_words": ["city-r", "shob", "customer-der", "naam", "dekhao", "jara", "kono", "koreni"],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Customers.c_name"],
+      "c_city": ["Customers.c_city"],
+      "cust_id": ["Customers.cust_id", "Orders.cust_id"],
+      "table_mentions": ["Customers", "Orders"]
+    },
+    "sql_paraphrases": [
+      "Find customers in Rajshahi with no orders.",
+      "Rajshahi-r kon customer kokhono order koreni?"
+    ],
+    "value_spans": [
+      {"text": "Rajshahi", "column": "Customers.c_city", "type": "STRING"}
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_003_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors", "Patients", "Appointments"],
+      "column_info": [
+        {"table_name": "Doctors", "column_name": "doc_id", "data_type": "INT", "is_pk": true, "meaning": "Doctor's unique ID."},
+        {"table_name": "Doctors", "column_name": "doc_name", "data_type": "TEXT", "meaning": "Doctor's full name."},
+        {"table_name": "Doctors", "column_name": "specialization", "data_type": "TEXT", "meaning": "e.g., Cardiology, Medicine."},
+        {"table_name": "Patients", "column_name": "patient_id", "data_type": "INT", "is_pk": true, "meaning": "Patient's unique ID."},
+        {"table_name": "Patients", "column_name": "p_name", "data_type": "TEXT", "meaning": "Patient's full name."},
+        {"table_name": "Patients", "column_name": "p_address", "data_type": "TEXT", "meaning": "Patient's address."}
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) rogi (patient) 'Laila' (address: 'Dhanmondi') register koro.",
+    "nl_query_english_normalized": "Register a new patient 'Laila' (address: 'Dhanmondi').",
+    "sql_query_gold": "INSERT INTO Patients (p_name, p_address) VALUES ('Laila', 'Dhanmondi');",
+    "linguistic_annotations": {
+      "code_switched_words": ["Ekti", "notun", "rogi", "register", "koro"],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Patients.p_name"],
+      "p_address": ["Patients.p_address"],
+      "table_mentions": ["Patients"]
+    },
+    "sql_paraphrases": [
+      "Add patient Laila from Dhanmondi.",
+      "Notun patient Laila, address Dhanmondi, add koro."
+    ],
+    "value_spans": [
+      {"text": "Laila", "column": "Patients.p_name", "type": "STRING"},
+      {"text": "Dhanmondi", "column": "Patients.p_address", "type": "STRING"}
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_002",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Books", "Members", "Loans"],
+      "column_info": [
+        {"table_name": "Books", "column_name": "book_id", "data_type": "INT", "is_pk": true, "meaning": "Unique book ID."},
+        {"table_name": "Books", "column_name": "title", "data_type": "TEXT", "meaning": "Title of the book."},
+        {"table_name": "Books", "column_name": "author", "data_type": "TEXT", "meaning": "Author of the book."},
+        {"table_name": "Books", "column_name": "status", "data_type": "TEXT", "meaning": "Available or Loaned."},
+        {"table_name": "Members", "column_name": "member_id", "data_type": "INT", "is_pk": true, "meaning": "Unique member ID."},
+        {"table_name": "Members", "column_name": "m_name", "data_type": "TEXT", "meaning": "Member's name."},
+        {"table_name": "Loans", "column_name": "loan_id", "data_type": "INT", "is_pk": true, "meaning": "Unique loan ID."},
+        {"table_name": "Loans", "column_name": "book_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Books."},
+        {"table_name": "Loans", "column_name": "member_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Members."}
+      ],
+      "foreign_keys": [
+        ["Loans.book_id", "Books.book_id"],
+        ["Loans.member_id", "Members.member_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Humayun Ahmed'-er lekha (written by) shob 'Available' boi-gular (books) title dekhao.",
+    "nl_query_english_normalized": "Show the titles of all 'Available' books written by 'Humayun Ahmed'.",
+    "sql_query_gold": "SELECT title FROM Books WHERE author = 'Humayun Ahmed' AND status = 'Available';",
+    "linguistic_annotations": {
+      "code_switched_words": ["er", "lekha", "shob", "boi-gular", "title", "dekhao"],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "title": ["Books.title"],
+      "author": ["Books.author"],
+      "status": ["Books.status"],
+      "table_mentions": ["Books"]
+    },
+    "sql_paraphrases": [
+      "Find available books by Humayun Ahmed.",
+      "Humayun Ahmed er kon boi available ache?"
+    ],
+    "value_spans": [
+      {"text": "Humayun Ahmed", "column": "Books.author", "type": "STRING"},
+      {"text": "Available", "column": "Books.status", "type": "STRING"}
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_003_DML",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Books", "Members", "Loans"],
+      "column_info": [
+        {"table_name": "Books", "column_name": "book_id", "data_type": "INT", "is_pk": true, "meaning": "Unique book ID."},
+        {"table_name": "Books", "column_name": "title", "data_type": "TEXT", "meaning": "Title of the book."},
+        {"table_name": "Books", "column_name": "status", "data_type": "TEXT", "meaning": "Available or Loaned."},
+        {"table_name": "Loans", "column_name": "loan_id", "data_type": "INT", "is_pk": true, "meaning": "Unique loan ID."},
+        {"table_name": "Loans", "column_name": "book_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Books."},
+        {"table_name": "Loans", "column_name": "return_date", "data_type": "DATE", "meaning": "Actual return date."}
+      ],
+      "foreign_keys": [
+        ["Loans.book_id", "Books.book_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Loan ID 778-er jonno (for) boi-ta (book) 'Available' hishebe (as) update koro.",
+    "nl_query_english_normalized": "Update the book for Loan ID 778 as 'Available'.",
+    "sql_query_gold": "UPDATE Books SET status = 'Available' WHERE book_id = (SELECT book_id FROM Loans WHERE loan_id = 778);",
+    "linguistic_annotations": {
+      "code_switched_words": ["er", "jonno", "boi-ta", "hishebe", "update", "koro"],
+      "intent": "UPDATE_FILTER_NESTED",
+      "query_complexity": "Hard (DML)"
+    },
+    "schema_linking_gold": {
+      "status": ["Books.status"],
+      "book_id": ["Books.book_id", "Loans.book_id"],
+      "loan_id": ["Loans.loan_id"],
+      "table_mentions": ["Books", "Loans"]
+    },
+    "sql_paraphrases": [
+      "Mark the book from loan 778 as available.",
+      "Loan 778 er boi take available status দাও."
+    ],
+    "value_spans": [
+      {"text": "778", "column": "Loans.loan_id", "type": "NUMBER"},
+      {"text": "Available", "column": "Books.status", "type": "STRING"}
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_002",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Companies", "Jobs", "Applicants"],
+      "column_info": [
+        {"table_name": "Companies", "column_name": "comp_id", "data_type": "INT", "is_pk": true, "meaning": "Unique company ID."},
+        {"table_name": "Companies", "column_name": "comp_name", "data_type": "TEXT", "meaning": "Company name."},
+        {"table_name": "Companies", "column_name": "hq_location", "data_type": "TEXT", "meaning": "Headquarters location."},
+        {"table_name": "Jobs", "column_name": "job_id", "data_type": "INT", "is_pk": true, "meaning": "Unique job ID."},
+        {"table_name": "Jobs", "column_name": "comp_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Companies."},
+        {"table_name": "Jobs", "column_name": "job_title", "data_type": "TEXT", "meaning": "Title of the job posting."}
+      ],
+      "foreign_keys": [
+        ["Jobs.comp_id", "Companies.comp_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Dhaka'-te HQ thaka (having) company-gular (companies) shob 'Open' job-er list dao.",
+    "nl_query_english_normalized": "Give a list of all 'Open' jobs from companies that have HQs in 'Dhaka'.",
+    "sql_query_gold": "SELECT T1.job_title FROM Jobs AS T1 JOIN Companies AS T2 ON T1.comp_id = T2.comp_id WHERE T2.hq_location = 'Dhaka' AND T1.status = 'Open';",
+    "linguistic_annotations": {
+      "code_switched_words": ["te", "thaka", "company-gular", "shob", "job-er", "list", "dao"],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "job_title": ["Jobs.job_title"],
+      "hq_location": ["Companies.hq_location"],
+      "status": ["Jobs.status"],
+      "table_mentions": ["Jobs", "Companies"]
+    },
+    "sql_paraphrases": [
+      "Find open jobs from Dhaka-based companies.",
+      "Dhaka-r company-gulor open job circular?"
+    ],
+    "value_spans": [
+      {"text": "Dhaka", "column": "Companies.hq_location", "type": "STRING"},
+      {"text": "Open", "column": "Jobs.status", "type": "STRING"}
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_002",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Customers", "Accounts", "Transactions"],
+      "column_info": [
+        {"table_name": "Customers", "column_name": "cust_id", "data_type": "INT", "is_pk": true, "meaning": "Unique customer ID."},
+        {"table_name": "Customers", "column_name": "name", "data_type": "TEXT", "meaning": "Customer's full name."},
+        {"table_name": "Accounts", "column_name": "acc_no", "data_type": "TEXT", "is_pk": true, "meaning": "Unique account number."},
+        {"table_name": "Accounts", "column_name": "cust_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Customers."},
+        {"table_name": "Accounts", "column_name": "balance", "data_type": "REAL", "meaning": "Current account balance."}
+      ],
+      "foreign_keys": [
+        ["Accounts.cust_id", "Customers.cust_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Shob customer-der naam (name) ar tader (their) account balance dekhao, balance-er basis-e (based on) sort kore (sorted).",
+    "nl_query_english_normalized": "Show all customer names and their account balance, sorted by balance.",
+    "sql_query_gold": "SELECT T1.name ,  T2.balance FROM Customers AS T1 JOIN Accounts AS T2 ON T1.cust_id = T2.cust_id ORDER BY T2.balance DESC;",
+    "linguistic_annotations": {
+      "code_switched_words": ["shob", "customer-der", "naam", "ar", "tader", "basis-e", "sort", "kore"],
+      "intent": "SELECT_JOIN_ORDERBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "name": ["Customers.name"],
+      "balance": ["Accounts.balance"],
+      "table_mentions": ["Customers", "Accounts"]
+    },
+    "sql_paraphrases": [
+      "List customers and balances, sorted by balance.",
+      "Shobar naam ar balance dekhao, beshi balance age."
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "restaurant_db",
+    "query_id": "rest_002",
+    "db_schema": {
+      "db_name": "Restaurant Orders",
+      "table_names": ["MenuItems", "Orders", "Customers"],
+      "column_info": [
+        {"table_name": "MenuItems", "column_name": "item_id", "data_type": "INT", "is_pk": true, "meaning": "Menu item unique ID."},
+        {"table_name": "MenuItems", "column_name": "item_name", "data_type": "TEXT", "meaning": "Name of the dish."},
+        {"table_name": "MenuItems", "column_name": "price", "data_type": "REAL", "meaning": "Price in Taka."},
+        {"table_name": "MenuItems", "column_name": "category", "data_type": "TEXT", "meaning": "e.g., Main Course, Appetizer."},
+        {"table_name": "Orders", "column_name": "order_id", "data_type": "INT", "is_pk": true, "meaning": "Order unique ID."}
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Appetizer' category-r shob item-er average daam (price) koto?",
+    "nl_query_english_normalized": "What is the average price of all items in the 'Appetizer' category?",
+    "sql_query_gold": "SELECT avg(price) FROM MenuItems WHERE category = 'Appetizer';",
+    "linguistic_annotations": {
+      "code_switched_words": ["category-r", "shob", "item-er", "average", "daam", "koto"],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "price": ["MenuItems.price"],
+      "category": ["MenuItems.category"],
+      "table_mentions": ["MenuItems"]
+    },
+    "sql_paraphrases": [
+      "Average appetizer price.",
+      "Appetizer item er gor daam koto?"
+    ],
+    "value_spans": [
+      {"text": "Appetizer", "column": "MenuItems.category", "type": "STRING"}
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_002_DML",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users", "Plans", "CallRecords"],
+      "column_info": [
+        {"table_name": "Users", "column_name": "user_id", "data_type": "INT", "is_pk": true, "meaning": "Unique user ID."},
+        {"table_name": "Users", "column_name": "phone_number", "data_type": "TEXT", "meaning": "User's phone number."},
+        {"table_name": "Users", "column_name": "plan_id", "data_type": "INT", "is_pk": false, "meaning": "Foreign key for Plans."},
+        {"table_name": "Plans", "column_name": "plan_id", "data_type": "INT", "is_pk": true, "meaning": "Unique plan ID."},
+        {"table_name": "Plans", "column_name": "plan_name", "data_type": "TEXT", "meaning": "e.g., Postpaid, Prepaid 1GB."},
+        {"table_name": "Plans", "column_name": "monthly_fee", "data_type": "REAL", "meaning": "Monthly fee in Taka."}
+      ],
+      "foreign_keys": [
+        ["Users.plan_id", "Plans.plan_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Phone number '01711...123'-er user-ke (user) 'Prepaid 1GB' plan-e change kore dao.",
+    "nl_query_english_normalized": "Change the user with phone number '01711...123' to the 'Prepaid 1GB' plan.",
+    "sql_query_gold": "UPDATE Users SET plan_id = (SELECT plan_id FROM Plans WHERE plan_name = 'Prepaid 1GB') WHERE phone_number = '01711000123';",
+    "linguistic_annotations": {
+      "code_switched_words": ["er", "user-ke", "plan-e", "change", "kore", "dao"],
+      "intent": "UPDATE_FILTER_NESTED",
+      "query_complexity": "Hard (DML)"
+    },
+    "schema_linking_gold": {
+      "plan_id": ["Users.plan_id", "Plans.plan_id"],
+      "plan_name": ["Plans.plan_name"],
+      "phone_number": ["Users.phone_number"],
+      "table_mentions": ["Users", "Plans"]
+    },
+    "sql_paraphrases": [
+      "Update 01711...123's plan to Prepaid 1GB.",
+      "01711...123 number tar plan change kore Prepaid 1GB koro."
+    ],
+    "value_spans": [
+      {"text": "01711...123", "column": "Users.phone_number", "type": "STRING"},
+      {"text": "Prepaid 1GB", "column": "Plans.plan_name", "type": "STRING"}
+    ]
+  }
+]

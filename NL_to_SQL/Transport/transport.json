@@ -1,0 +1,2647 @@
+[
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_001",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Bus", "Route", "Ticket"],
+      "column_info": [
+        {
+          "table_name": "Bus",
+          "column_name": "bus_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bus",
+          "column_name": "bus_plate",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Bus",
+          "column_name": "bus_company",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Bus", "column_name": "capacity", "data_type": "INT" },
+        {
+          "table_name": "Route",
+          "column_name": "route_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Route", "column_name": "origin", "data_type": "TEXT" },
+        {
+          "table_name": "Route",
+          "column_name": "destination",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Route",
+          "column_name": "distance_km",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "bus_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "route_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "passenger_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "seat_num",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "issue_date",
+          "data_type": "DATE"
+        },
+        { "table_name": "Ticket", "column_name": "fare", "data_type": "REAL" }
+      ],
+      "foreign_keys": [
+        ["Ticket.bus_id", "Bus.bus_id"],
+        ["Ticket.route_id", "Route.route_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Shob (all) 'Hanif' company-r bus-er plate number dekhao.",
+    "nl_query_english_normalized": "Show the plate numbers of all buses from 'Hanif' company.",
+    "sql_query_gold": "SELECT bus_plate FROM Bus WHERE bus_company = 'Hanif';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "company-r",
+        "bus-er",
+        "plate",
+        "number",
+        "dekhao"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "bus_plate": ["Bus.bus_plate"],
+      "bus_company": ["Bus.bus_company"],
+      "table_mentions": ["Bus"]
+    },
+    "sql_paraphrases": [
+      "Find Hanif bus plate numbers.",
+      "Hanif companyr gari gular number ki?"
+    ],
+    "value_spans": [
+      { "text": "Hanif", "column": "Bus.bus_company", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_002",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Route"],
+      "column_info": [
+        {
+          "table_name": "Route",
+          "column_name": "route_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Route", "column_name": "origin", "data_type": "TEXT" },
+        {
+          "table_name": "Route",
+          "column_name": "destination",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob route dekhao jegula (which) 'Dhaka' theke (from) start hoy.",
+    "nl_query_english_normalized": "Show all routes that start from 'Dhaka'.",
+    "sql_query_gold": "SELECT destination FROM Route WHERE origin = 'Dhaka';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "route",
+        "dekhao",
+        "jegula",
+        "theke",
+        "start",
+        "hoy"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "destination": ["Route.destination"],
+      "origin": ["Route.origin"],
+      "table_mentions": ["Route"]
+    },
+    "sql_paraphrases": [
+      "Find routes originating from Dhaka.",
+      "Dhaka theke kon kon route ache?"
+    ],
+    "value_spans": [
+      { "text": "Dhaka", "column": "Route.origin", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_003",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Ticket"],
+      "column_info": [
+        {
+          "table_name": "Ticket",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "passenger_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "seat_num",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Passenger 'Karim Ahmed' er seat number koto?",
+    "nl_query_english_normalized": "What is the seat number for passenger 'Karim Ahmed'?",
+    "sql_query_gold": "SELECT seat_num FROM Ticket WHERE passenger_name = 'Karim Ahmed';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Passenger", "er", "seat", "number", "koto"],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "seat_num": ["Ticket.seat_num"],
+      "passenger_name": ["Ticket.passenger_name"],
+      "table_mentions": ["Ticket"]
+    },
+    "sql_paraphrases": [
+      "Find Karim Ahmed's seat.",
+      "Karim Ahmed er seat konta?"
+    ],
+    "value_spans": [
+      {
+        "text": "Karim Ahmed",
+        "column": "Ticket.passenger_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_004",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Bus"],
+      "column_info": [
+        {
+          "table_name": "Bus",
+          "column_name": "bus_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Bus", "column_name": "capacity", "data_type": "INT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "40 jon-er (people) beshi (more than) capacity-r shob bus-gula (buses) dekhao.",
+    "nl_query_english_normalized": "Show all buses with a capacity of more than 40 people.",
+    "sql_query_gold": "SELECT bus_id FROM Bus WHERE capacity > 40;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "jon-er",
+        "beshi",
+        "capacity-r",
+        "shob",
+        "bus-gula",
+        "dekhao"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "bus_id": ["Bus.bus_id"],
+      "capacity": ["Bus.capacity"],
+      "table_mentions": ["Bus"]
+    },
+    "sql_paraphrases": [
+      "Find buses with capacity over 40.",
+      "40 er beshi seat ache kon bus e?"
+    ],
+    "value_spans": [
+      { "text": "40", "column": "Bus.capacity", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_005",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Ticket", "Route"],
+      "column_info": [
+        {
+          "table_name": "Ticket",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "passenger_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "route_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Route",
+          "column_name": "route_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Route",
+          "column_name": "destination",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Ticket.route_id", "Route.route_id"]]
+    },
+    "nl_query_code_mixed": "'Rajshahi' route-e kon kon (which) passenger geche (went)?",
+    "nl_query_english_normalized": "Which passengers went on the 'Rajshahi' route?",
+    "sql_query_gold": "SELECT T1.passenger_name FROM Ticket AS T1 JOIN Route AS T2 ON T1.route_id = T2.route_id WHERE T2.destination = 'Rajshahi';",
+    "linguistic_annotations": {
+      "code_switched_words": ["route-e", "kon", "kon", "passenger", "geche"],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "passenger_name": ["Ticket.passenger_name"],
+      "destination": ["Route.destination"],
+      "table_mentions": ["Ticket", "Route"]
+    },
+    "sql_paraphrases": [
+      "Find passengers who went to Rajshahi.",
+      "Rajshahi-r passenger list dao."
+    ],
+    "value_spans": [
+      { "text": "Rajshahi", "column": "Route.destination", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_006",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Ticket", "Bus"],
+      "column_info": [
+        {
+          "table_name": "Ticket",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "passenger_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "bus_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Bus",
+          "column_name": "bus_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bus",
+          "column_name": "bus_company",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Ticket.bus_id", "Bus.bus_id"]]
+    },
+    "nl_query_code_mixed": "'Ena' bus-e kon kon (which) passenger travel korse (traveled)?",
+    "nl_query_english_normalized": "Which passengers traveled on the 'Ena' bus?",
+    "sql_query_gold": "SELECT T1.passenger_name FROM Ticket AS T1 JOIN Bus AS T2 ON T1.bus_id = T2.bus_id WHERE T2.bus_company = 'Ena';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "bus-e",
+        "kon",
+        "kon",
+        "passenger",
+        "travel",
+        "korse"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "passenger_name": ["Ticket.passenger_name"],
+      "bus_company": ["Bus.bus_company"],
+      "table_mentions": ["Ticket", "Bus"]
+    },
+    "sql_paraphrases": [
+      "Find passengers of Ena bus.",
+      "Ena bus er jatrider nam ki?"
+    ],
+    "value_spans": [
+      { "text": "Ena", "column": "Bus.bus_company", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_007",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Ticket"],
+      "column_info": [
+        {
+          "table_name": "Ticket",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "route_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Route ID 101-e kotojon (how many) passenger geche?",
+    "nl_query_english_normalized": "How many passengers went on route ID 101?",
+    "sql_query_gold": "SELECT count(*) FROM Ticket WHERE route_id = 101;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Route",
+        "ID",
+        "e",
+        "kotojon",
+        "passenger",
+        "geche"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "ticket_id": ["Ticket.ticket_id"],
+      "route_id": ["Ticket.route_id"],
+      "table_mentions": ["Ticket"]
+    },
+    "sql_paraphrases": [
+      "Count passengers for route 101.",
+      "101 number route e koyjon geche?"
+    ],
+    "value_spans": [
+      { "text": "101", "column": "Ticket.route_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_008",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Ticket", "Route"],
+      "column_info": [
+        {
+          "table_name": "Ticket",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Ticket", "column_name": "fare", "data_type": "REAL" },
+        {
+          "table_name": "Ticket",
+          "column_name": "route_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Route",
+          "column_name": "route_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Route",
+          "column_name": "destination",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Ticket.route_id", "Route.route_id"]]
+    },
+    "nl_query_code_mixed": "'Sylhet' route-e total koto (how much) taka-r (taka) ticket sell hoise?",
+    "nl_query_english_normalized": "What is the total taka worth of tickets sold for the 'Sylhet' route?",
+    "sql_query_gold": "SELECT sum(T1.fare) FROM Ticket AS T1 JOIN Route AS T2 ON T1.route_id = T2.route_id WHERE T2.destination = 'Sylhet';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "route-e",
+        "total",
+        "koto",
+        "taka-r",
+        "ticket",
+        "sell",
+        "hoise"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "fare": ["Ticket.fare"],
+      "destination": ["Route.destination"],
+      "table_mentions": ["Ticket", "Route"]
+    },
+    "sql_paraphrases": [
+      "Total ticket sales for Sylhet route.",
+      "Sylhet route e koto takar ticket bikri hoise?"
+    ],
+    "value_spans": [
+      { "text": "Sylhet", "column": "Route.destination", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_009",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Ticket", "Bus", "Route"],
+      "column_info": [
+        {
+          "table_name": "Ticket",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "bus_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "route_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Bus",
+          "column_name": "bus_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bus",
+          "column_name": "bus_company",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Route",
+          "column_name": "route_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Route",
+          "column_name": "destination",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [
+        ["Ticket.bus_id", "Bus.bus_id"],
+        ["Ticket.route_id", "Route.route_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Prottek (each) bus company 'Dhaka' theke 'Rajshahi' route-e koto (how many) passenger ney (takes)?",
+    "nl_query_english_normalized": "How many passengers does each bus company take on the 'Dhaka' to 'Rajshahi' route?",
+    "sql_query_gold": "SELECT T2.bus_company, count(T1.ticket_id) FROM Ticket AS T1 JOIN Bus AS T2 ON T1.bus_id = T2.bus_id JOIN Route AS T3 ON T1.route_id = T3.route_id WHERE T3.origin = 'Dhaka' AND T3.destination = 'Rajshahi' GROUP BY T2.bus_company;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "bus",
+        "company",
+        "theke",
+        "route-e",
+        "koto",
+        "passenger",
+        "ney"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "bus_company": ["Bus.bus_company"],
+      "ticket_id": ["Ticket.ticket_id"],
+      "origin": ["Route.origin"],
+      "destination": ["Route.destination"],
+      "table_mentions": ["Ticket", "Bus", "Route"]
+    },
+    "sql_paraphrases": [
+      "Count of passengers per company for Dhaka-Rajshahi route.",
+      "Dhaka-Rajshahi route e kon company koto passenger ney?"
+    ],
+    "value_spans": [
+      { "text": "Dhaka", "column": "Route.origin", "type": "STRING" },
+      { "text": "Rajshahi", "column": "Route.destination", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_010",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Ticket"],
+      "column_info": [
+        {
+          "table_name": "Ticket",
+          "column_name": "passenger_name",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Ticket", "column_name": "fare", "data_type": "REAL" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye beshi (highest) fare deya (paid) passenger-tar naam (name) ki?",
+    "nl_query_english_normalized": "What is the name of the passenger who paid the highest fare?",
+    "sql_query_gold": "SELECT passenger_name FROM Ticket ORDER BY fare DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "beshi",
+        "fare",
+        "deya",
+        "passenger-tar",
+        "naam",
+        "ki"
+      ],
+      "intent": "SELECT_ORDERBY_LIMIT",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "passenger_name": ["Ticket.passenger_name"],
+      "fare": ["Ticket.fare"],
+      "table_mentions": ["Ticket"]
+    },
+    "sql_paraphrases": [
+      "Find passenger with the highest fare.",
+      "Ke shobcheye beshi vara dise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_011_DML",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Bus"],
+      "column_info": [
+        {
+          "table_name": "Bus",
+          "column_name": "bus_plate",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Bus",
+          "column_name": "bus_company",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Bus", "column_name": "capacity", "data_type": "INT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) 'Shyamoli' bus add koro, plate 'Dhaka Metro B 15-7788', capacity 36.",
+    "nl_query_english_normalized": "Add a new 'Shyamoli' bus, plate 'Dhaka Metro B 15-7788', capacity 36.",
+    "sql_query_gold": "INSERT INTO Bus (bus_plate, bus_company, capacity) VALUES ('Dhaka Metro B 15-7788', 'Shyamoli', 36);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "bus",
+        "add",
+        "koro",
+        "plate",
+        "capacity"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "bus_plate": ["Bus.bus_plate"],
+      "bus_company": ["Bus.bus_company"],
+      "capacity": ["Bus.capacity"],
+      "table_mentions": ["Bus"]
+    },
+    "sql_paraphrases": [
+      "Insert new Shyamoli bus.",
+      "Notun Shyamoli bus add koro."
+    ],
+    "value_spans": [
+      { "text": "Shyamoli", "column": "Bus.bus_company", "type": "STRING" },
+      {
+        "text": "Dhaka Metro B 15-7788",
+        "column": "Bus.bus_plate",
+        "type": "STRING"
+      },
+      { "text": "36", "column": "Bus.capacity", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_012_DML",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Route"],
+      "column_info": [
+        { "table_name": "Route", "column_name": "origin", "data_type": "TEXT" },
+        {
+          "table_name": "Route",
+          "column_name": "destination",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Route",
+          "column_name": "distance_km",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) route add koro 'Chattogram' theke 'Coxs Bazar', distance 120km.",
+    "nl_query_english_normalized": "Add a new route from 'Chattogram' to 'Coxs Bazar', distance 120km.",
+    "sql_query_gold": "INSERT INTO Route (origin, destination, distance_km) VALUES ('Chattogram', 'Coxs Bazar', 120);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "route",
+        "add",
+        "koro",
+        "theke",
+        "distance"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "origin": ["Route.origin"],
+      "destination": ["Route.destination"],
+      "distance_km": ["Route.distance_km"],
+      "table_mentions": ["Route"]
+    },
+    "sql_paraphrases": [
+      "Insert Chattogram to Coxs Bazar route.",
+      "Notun route Chattogram-Coxs Bazar add koro."
+    ],
+    "value_spans": [
+      { "text": "Chattogram", "column": "Route.origin", "type": "STRING" },
+      { "text": "Coxs Bazar", "column": "Route.destination", "type": "STRING" },
+      { "text": "120", "column": "Route.distance_km", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_013_DML",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Ticket"],
+      "column_info": [
+        { "table_name": "Ticket", "column_name": "bus_id", "data_type": "INT" },
+        {
+          "table_name": "Ticket",
+          "column_name": "route_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "passenger_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "seat_num",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "issue_date",
+          "data_type": "DATE"
+        },
+        { "table_name": "Ticket", "column_name": "fare", "data_type": "REAL" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Passenger 'Rina' (seat 'C1', bus ID 1, route ID 101, fare 700) er jonno (for) ekti notun (new) ticket issue koro.",
+    "nl_query_english_normalized": "Issue a new ticket for passenger 'Rina' (seat 'C1', bus ID 1, route ID 101, fare 700).",
+    "sql_query_gold": "INSERT INTO Ticket (bus_id, route_id, passenger_name, seat_num, issue_date, fare) VALUES (1, 101, 'Rina', 'C1', '2025-10-24', 700);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Passenger",
+        "seat",
+        "bus",
+        "ID",
+        "route",
+        "ID",
+        "fare",
+        "er",
+        "jonno",
+        "ekti",
+        "notun",
+        "ticket",
+        "issue",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "bus_id": ["Ticket.bus_id"],
+      "route_id": ["Ticket.route_id"],
+      "passenger_name": ["Ticket.passenger_name"],
+      "seat_num": ["Ticket.seat_num"],
+      "issue_date": ["Ticket.issue_date"],
+      "fare": ["Ticket.fare"],
+      "table_mentions": ["Ticket"]
+    },
+    "sql_paraphrases": [
+      "Insert ticket for Rina.",
+      "Rina-r jonno notun ticket entry koro."
+    ],
+    "value_spans": [
+      { "text": "Rina", "column": "Ticket.passenger_name", "type": "STRING" },
+      { "text": "C1", "column": "Ticket.seat_num", "type": "STRING" },
+      { "text": "1", "column": "Ticket.bus_id", "type": "NUMBER" },
+      { "text": "101", "column": "Ticket.route_id", "type": "NUMBER" },
+      { "text": "700", "column": "Ticket.fare", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_014_DML",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Ticket"],
+      "column_info": [
+        {
+          "table_name": "Ticket",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Ticket", "column_name": "fare", "data_type": "REAL" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ticket ID 5001-er fare change kore (to) 750 taka koro.",
+    "nl_query_english_normalized": "Change the fare of ticket ID 5001 to 750 taka.",
+    "sql_query_gold": "UPDATE Ticket SET fare = 750 WHERE ticket_id = 5001;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ticket",
+        "ID",
+        "er",
+        "fare",
+        "change",
+        "kore",
+        "taka",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "fare": ["Ticket.fare"],
+      "ticket_id": ["Ticket.ticket_id"],
+      "table_mentions": ["Ticket"]
+    },
+    "sql_paraphrases": [
+      "Update fare for ticket 5001.",
+      "5001 number ticket er vara 750 koro."
+    ],
+    "value_spans": [
+      { "text": "5001", "column": "Ticket.ticket_id", "type": "NUMBER" },
+      { "text": "750", "column": "Ticket.fare", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_015_DML",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Bus"],
+      "column_info": [
+        {
+          "table_name": "Bus",
+          "column_name": "bus_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Bus", "column_name": "capacity", "data_type": "INT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Bus ID 1-er capacity update kore 40 koro.",
+    "nl_query_english_normalized": "Update the capacity of bus ID 1 to 40.",
+    "sql_query_gold": "UPDATE Bus SET capacity = 40 WHERE bus_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Bus",
+        "ID",
+        "er",
+        "capacity",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "capacity": ["Bus.capacity"],
+      "bus_id": ["Bus.bus_id"],
+      "table_mentions": ["Bus"]
+    },
+    "sql_paraphrases": [
+      "Set bus 1 capacity to 40.",
+      "1 number bus er capacity 40 koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Bus.bus_id", "type": "NUMBER" },
+      { "text": "40", "column": "Bus.capacity", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_016_DML",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Ticket"],
+      "column_info": [
+        {
+          "table_name": "Ticket",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ticket ID 5002-ta (the) cancel koro (cancel), mane (meaning) delete kore dao.",
+    "nl_query_english_normalized": "Cancel ticket ID 5002, meaning delete it.",
+    "sql_query_gold": "DELETE FROM Ticket WHERE ticket_id = 5002;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ticket",
+        "ID",
+        "ta",
+        "cancel",
+        "koro",
+        "mane",
+        "delete",
+        "kore",
+        "dao"
+      ],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "ticket_id": ["Ticket.ticket_id"],
+      "table_mentions": ["Ticket"]
+    },
+    "sql_paraphrases": [
+      "Delete ticket 5002.",
+      "5002 number ticket ta baad dao."
+    ],
+    "value_spans": [
+      { "text": "5002", "column": "Ticket.ticket_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_017_DML",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Bus"],
+      "column_info": [
+        {
+          "table_name": "Bus",
+          "column_name": "bus_company",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) 'Akota' bus delete kore dao.",
+    "nl_query_english_normalized": "Delete all 'Akota' buses.",
+    "sql_query_gold": "DELETE FROM Bus WHERE bus_company = 'Akota';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Shob", "bus", "delete", "kore", "dao"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "bus_company": ["Bus.bus_company"],
+      "table_mentions": ["Bus"]
+    },
+    "sql_paraphrases": [
+      "Remove all buses from Akota company.",
+      "Akota companyr shob bus muchhe felo."
+    ],
+    "value_spans": [
+      { "text": "Akota", "column": "Bus.bus_company", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_018_nested",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Bus", "Ticket"],
+      "column_info": [
+        {
+          "table_name": "Bus",
+          "column_name": "bus_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bus",
+          "column_name": "bus_plate",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "bus_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Ticket.bus_id", "Bus.bus_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob bus-er (bus) plate number dekhao jegula (which) ekhono (yet) kono (any) ticket issue koreni (hasn't issued).",
+    "nl_query_english_normalized": "Show plate numbers of buses that haven't issued any tickets yet.",
+    "sql_query_gold": "SELECT bus_plate FROM Bus WHERE bus_id NOT IN (SELECT DISTINCT bus_id FROM Ticket);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "bus-er",
+        "plate",
+        "number",
+        "dekhao",
+        "jegula",
+        "ekhono",
+        "kono",
+        "ticket",
+        "issue",
+        "koreni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "bus_plate": ["Bus.bus_plate"],
+      "bus_id": ["Bus.bus_id", "Ticket.bus_id"],
+      "table_mentions": ["Bus", "Ticket"]
+    },
+    "sql_paraphrases": [
+      "Find buses with no tickets sold.",
+      "Kon bus ekhono kono passenger neyni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_019",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Route"],
+      "column_info": [
+        { "table_name": "Route", "column_name": "origin", "data_type": "TEXT" },
+        {
+          "table_name": "Route",
+          "column_name": "destination",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Route",
+          "column_name": "distance_km",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye lomba (longest) route-er (route) distance koto?",
+    "nl_query_english_normalized": "What is the distance of the longest route?",
+    "sql_query_gold": "SELECT max(distance_km) FROM Route;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "lomba",
+        "route-er",
+        "distance",
+        "koto"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "distance_km": ["Route.distance_km"],
+      "table_mentions": ["Route"]
+    },
+    "sql_paraphrases": [
+      "Find the maximum route distance.",
+      "Shobcheye boro route koto km?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_020",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Ticket"],
+      "column_info": [
+        {
+          "table_name": "Ticket",
+          "column_name": "passenger_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "issue_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'2025-10-25' tarikh-e (on date) kotojon (how many) passenger ticket kineche (bought)?",
+    "nl_query_english_normalized": "How many passengers bought tickets on '2025-10-25'?",
+    "sql_query_gold": "SELECT count(passenger_name) FROM Ticket WHERE issue_date = '2025-10-25';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "tarikh-e",
+        "kotojon",
+        "passenger",
+        "ticket",
+        "kineche"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "passenger_name": ["Ticket.passenger_name"],
+      "issue_date": ["Ticket.issue_date"],
+      "table_mentions": ["Ticket"]
+    },
+    "sql_paraphrases": [
+      "Count passengers for 2025-10-25.",
+      "2025-10-25 tarikh e koyjon ticket katse?"
+    ],
+    "value_spans": [
+      { "text": "2025-10-25", "column": "Ticket.issue_date", "type": "DATE" }
+    ]
+  },
+
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_021",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Bus"],
+      "column_info": [
+        {
+          "table_name": "Bus",
+          "column_name": "bus_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bus",
+          "column_name": "bus_plate",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Bus", "column_name": "capacity", "data_type": "INT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) bus-er plate number ar capacity dekhao.",
+    "nl_query_english_normalized": "Show the plate number and capacity of all buses.",
+    "sql_query_gold": "SELECT bus_plate, capacity FROM Bus;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "bus-er",
+        "plate",
+        "number",
+        "ar",
+        "capacity",
+        "dekhao"
+      ],
+      "intent": "SELECT",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "bus_plate": ["Bus.bus_plate"],
+      "capacity": ["Bus.capacity"],
+      "table_mentions": ["Bus"]
+    },
+    "sql_paraphrases": [
+      "List all buses with their plate and capacity.",
+      "Shob bus er plate number ar capacity koto?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_022",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Route"],
+      "column_info": [
+        {
+          "table_name": "Route",
+          "column_name": "route_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Route", "column_name": "origin", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kon kon (which) route 'Dhaka' theke (from) shuru (starts) hoy?",
+    "nl_query_english_normalized": "Which routes start from 'Dhaka'?",
+    "sql_query_gold": "SELECT route_id, destination FROM Route WHERE origin = 'Dhaka';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Kon", "kon", "route", "theke", "shuru", "hoy"],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "route_id": ["Route.route_id"],
+      "destination": ["Route.destination"],
+      "origin": ["Route.origin"],
+      "table_mentions": ["Route"]
+    },
+    "sql_paraphrases": [
+      "Find routes originating from Dhaka.",
+      "Dhaka theke kon kon route ache?"
+    ],
+    "value_spans": [
+      { "text": "Dhaka", "column": "Route.origin", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_023",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Ticket"],
+      "column_info": [
+        {
+          "table_name": "Ticket",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "passenger_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "seat_num",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'A1' seat-e (seat) kon (which) passenger bosheche (is seated)?",
+    "nl_query_english_normalized": "Which passenger is seated in seat 'A1'?",
+    "sql_query_gold": "SELECT passenger_name FROM Ticket WHERE seat_num = 'A1';",
+    "linguistic_annotations": {
+      "code_switched_words": ["seat-e", "kon", "passenger", "bosheche"],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "passenger_name": ["Ticket.passenger_name"],
+      "seat_num": ["Ticket.seat_num"],
+      "table_mentions": ["Ticket"]
+    },
+    "sql_paraphrases": ["Find passenger in seat A1.", "A1 seat e ke bosheche?"],
+    "value_spans": [
+      { "text": "A1", "column": "Ticket.seat_num", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_024",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Bus"],
+      "column_info": [
+        {
+          "table_name": "Bus",
+          "column_name": "bus_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Bus", "column_name": "capacity", "data_type": "INT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "40 jon-er (people) beshi (more than) capacity-r koto (how many) bus ache?",
+    "nl_query_english_normalized": "How many buses have a capacity of more than 40 people?",
+    "sql_query_gold": "SELECT count(bus_id) FROM Bus WHERE capacity > 40;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "jon-er",
+        "beshi",
+        "capacity-r",
+        "koto",
+        "bus",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "bus_id": ["Bus.bus_id"],
+      "capacity": ["Bus.capacity"],
+      "table_mentions": ["Bus"]
+    },
+    "sql_paraphrases": [
+      "Count buses with capacity over 40.",
+      "40 er beshi capacity koyta bus er?"
+    ],
+    "value_spans": [
+      { "text": "40", "column": "Bus.capacity", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_025",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Bus", "Ticket"],
+      "column_info": [
+        {
+          "table_name": "Bus",
+          "column_name": "bus_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bus",
+          "column_name": "bus_plate",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "bus_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "passenger_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Ticket.bus_id", "Bus.bus_id"]]
+    },
+    "nl_query_code_mixed": "Passenger 'Rahim' kon (which) bus-er (bus) kon (which) plate number-e choreche (boarded)?",
+    "nl_query_english_normalized": "Which bus plate number did passenger 'Rahim' board?",
+    "sql_query_gold": "SELECT T1.bus_plate FROM Bus AS T1 JOIN Ticket AS T2 ON T1.bus_id = T2.bus_id WHERE T2.passenger_name = 'Rahim';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Passenger",
+        "kon",
+        "bus-er",
+        "kon",
+        "plate",
+        "number-e",
+        "choreche"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "bus_plate": ["Bus.bus_plate"],
+      "passenger_name": ["Ticket.passenger_name"],
+      "table_mentions": ["Bus", "Ticket"]
+    },
+    "sql_paraphrases": [
+      "Find bus plate for passenger Rahim.",
+      "Rahim kon bus e utheche tar plate number?"
+    ],
+    "value_spans": [
+      { "text": "Rahim", "column": "Ticket.passenger_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_026_DML",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Bus"],
+      "column_info": [
+        {
+          "table_name": "Bus",
+          "column_name": "bus_plate",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Bus", "column_name": "capacity", "data_type": "INT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) bus (Plate 'Dhaka-Metro-B-123', Capacity 36) add koro.",
+    "nl_query_english_normalized": "Add a new bus (Plate 'Dhaka-Metro-B-123', Capacity 36).",
+    "sql_query_gold": "INSERT INTO Bus (bus_plate, capacity) VALUES ('Dhaka-Metro-B-123', 36);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "bus",
+        "Plate",
+        "Capacity",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "bus_plate": ["Bus.bus_plate"],
+      "capacity": ["Bus.capacity"],
+      "table_mentions": ["Bus"]
+    },
+    "sql_paraphrases": [
+      "Insert new bus Dhaka-Metro-B-123.",
+      "Notun bus add koro plate Dhaka-Metro-B-123."
+    ],
+    "value_spans": [
+      {
+        "text": "Dhaka-Metro-B-123",
+        "column": "Bus.bus_plate",
+        "type": "STRING"
+      },
+      { "text": "36", "column": "Bus.capacity", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_027_DML",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Route"],
+      "column_info": [
+        { "table_name": "Route", "column_name": "origin", "data_type": "TEXT" },
+        {
+          "table_name": "Route",
+          "column_name": "destination",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) route 'Chattogram' theke (from) 'Sylhet' add koro.",
+    "nl_query_english_normalized": "Add a new route from 'Chattogram' to 'Sylhet'.",
+    "sql_query_gold": "INSERT INTO Route (origin, destination) VALUES ('Chattogram', 'Sylhet');",
+    "linguistic_annotations": {
+      "code_switched_words": ["Ekti", "notun", "route", "theke", "add", "koro"],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "origin": ["Route.origin"],
+      "destination": ["Route.destination"],
+      "table_mentions": ["Route"]
+    },
+    "sql_paraphrases": [
+      "Insert new route Chattogram to Sylhet.",
+      "Notun route Chattogram-Sylhet add koro."
+    ],
+    "value_spans": [
+      { "text": "Chattogram", "column": "Route.origin", "type": "STRING" },
+      { "text": "Sylhet", "column": "Route.destination", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_028_DML",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Ticket"],
+      "column_info": [
+        { "table_name": "Ticket", "column_name": "bus_id", "data_type": "INT" },
+        {
+          "table_name": "Ticket",
+          "column_name": "route_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "passenger_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "seat_num",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) ticket issue koro: Bus ID 1, Route ID 2, Passenger 'Lina', Seat 'B2'.",
+    "nl_query_english_normalized": "Issue a new ticket: Bus ID 1, Route ID 2, Passenger 'Lina', Seat 'B2'.",
+    "sql_query_gold": "INSERT INTO Ticket (bus_id, route_id, passenger_name, seat_num) VALUES (1, 2, 'Lina', 'B2');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "ticket",
+        "issue",
+        "koro",
+        "Bus",
+        "ID",
+        "Route",
+        "ID",
+        "Passenger",
+        "Lina",
+        "Seat"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "bus_id": ["Ticket.bus_id"],
+      "route_id": ["Ticket.route_id"],
+      "passenger_name": ["Ticket.passenger_name"],
+      "seat_num": ["Ticket.seat_num"],
+      "table_mentions": ["Ticket"]
+    },
+    "sql_paraphrases": [
+      "Insert new ticket for Lina.",
+      "Lina r jonno notun ticket issue koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Ticket.bus_id", "type": "NUMBER" },
+      { "text": "2", "column": "Ticket.route_id", "type": "NUMBER" },
+      { "text": "Lina", "column": "Ticket.passenger_name", "type": "STRING" },
+      { "text": "B2", "column": "Ticket.seat_num", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_029_DML",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Bus"],
+      "column_info": [
+        {
+          "table_name": "Bus",
+          "column_name": "bus_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Bus", "column_name": "capacity", "data_type": "INT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Bus ID 3-er capacity update kore 40 koro.",
+    "nl_query_english_normalized": "Update the capacity of Bus ID 3 to 40.",
+    "sql_query_gold": "UPDATE Bus SET capacity = 40 WHERE bus_id = 3;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Bus",
+        "ID",
+        "er",
+        "capacity",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "capacity": ["Bus.capacity"],
+      "bus_id": ["Bus.bus_id"],
+      "table_mentions": ["Bus"]
+    },
+    "sql_paraphrases": [
+      "Set bus 3's capacity to 40.",
+      "Bus 3 er capacity 40 koro."
+    ],
+    "value_spans": [
+      { "text": "3", "column": "Bus.bus_id", "type": "NUMBER" },
+      { "text": "40", "column": "Bus.capacity", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_030_DML",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Ticket"],
+      "column_info": [
+        {
+          "table_name": "Ticket",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "seat_num",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ticket ID 101-er seat number change kore 'C1' koro.",
+    "nl_query_english_normalized": "Change the seat number of Ticket ID 101 to 'C1'.",
+    "sql_query_gold": "UPDATE Ticket SET seat_num = 'C1' WHERE ticket_id = 101;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ticket",
+        "ID",
+        "er",
+        "seat",
+        "number",
+        "change",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "seat_num": ["Ticket.seat_num"],
+      "ticket_id": ["Ticket.ticket_id"],
+      "table_mentions": ["Ticket"]
+    },
+    "sql_paraphrases": [
+      "Set ticket 101's seat to C1.",
+      "Ticket 101 er seat C1 koro."
+    ],
+    "value_spans": [
+      { "text": "101", "column": "Ticket.ticket_id", "type": "NUMBER" },
+      { "text": "C1", "column": "Ticket.seat_num", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_031_DML",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Bus"],
+      "column_info": [
+        {
+          "table_name": "Bus",
+          "column_name": "bus_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Bus ID 10 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete bus ID 10 (Test).",
+    "sql_query_gold": "DELETE FROM Bus WHERE bus_id = 10;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Bus", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "bus_id": ["Bus.bus_id"],
+      "table_mentions": ["Bus"]
+    },
+    "sql_paraphrases": ["Remove bus 10.", "Bus 10 delete koro."],
+    "value_spans": [{ "text": "10", "column": "Bus.bus_id", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_032_DML",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Route"],
+      "column_info": [
+        {
+          "table_name": "Route",
+          "column_name": "route_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Route ID 5 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete route ID 5 (Test).",
+    "sql_query_gold": "DELETE FROM Route WHERE route_id = 5;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Route", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "route_id": ["Route.route_id"],
+      "table_mentions": ["Route"]
+    },
+    "sql_paraphrases": ["Remove route 5.", "Route 5 delete koro."],
+    "value_spans": [
+      { "text": "5", "column": "Route.route_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_033_DML",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Ticket"],
+      "column_info": [
+        {
+          "table_name": "Ticket",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ticket ID 200 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete ticket ID 200 (Test).",
+    "sql_query_gold": "DELETE FROM Ticket WHERE ticket_id = 200;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Ticket", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "ticket_id": ["Ticket.ticket_id"],
+      "table_mentions": ["Ticket"]
+    },
+    "sql_paraphrases": ["Remove ticket 200.", "Ticket 200 delete koro."],
+    "value_spans": [
+      { "text": "200", "column": "Ticket.ticket_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_034_DML",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Ticket"],
+      "column_info": [
+        {
+          "table_name": "Ticket",
+          "column_name": "passenger_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Passenger 'Test Passenger'-er shob (all) ticket delete koro.",
+    "nl_query_english_normalized": "Delete all tickets for 'Test Passenger'.",
+    "sql_query_gold": "DELETE FROM Ticket WHERE passenger_name = 'Test Passenger';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Passenger",
+        "Test",
+        "Passenger",
+        "er",
+        "shob",
+        "ticket",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "passenger_name": ["Ticket.passenger_name"],
+      "table_mentions": ["Ticket"]
+    },
+    "sql_paraphrases": [
+      "Remove Test Passenger's tickets.",
+      "Test Passenger er shob ticket delete koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Test Passenger",
+        "column": "Ticket.passenger_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_035",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Bus", "Ticket"],
+      "column_info": [
+        {
+          "table_name": "Bus",
+          "column_name": "bus_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bus",
+          "column_name": "bus_plate",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "bus_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Ticket.bus_id", "Bus.bus_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) bus-e kotojon (how many) passenger ache?",
+    "nl_query_english_normalized": "How many passengers are on each bus?",
+    "sql_query_gold": "SELECT T1.bus_plate, count(T2.ticket_id) FROM Bus AS T1 JOIN Ticket AS T2 ON T1.bus_id = T2.bus_id GROUP BY T1.bus_plate;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "bus-e",
+        "kotojon",
+        "passenger",
+        "ache"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "bus_plate": ["Bus.bus_plate"],
+      "ticket_id": ["Ticket.ticket_id"],
+      "table_mentions": ["Bus", "Ticket"]
+    },
+    "sql_paraphrases": [
+      "Count passengers per bus.",
+      "Kon bus e koyjon passenger?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_036",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Route", "Ticket"],
+      "column_info": [
+        {
+          "table_name": "Route",
+          "column_name": "route_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Route", "column_name": "origin", "data_type": "TEXT" },
+        {
+          "table_name": "Route",
+          "column_name": "destination",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "route_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Ticket.route_id", "Route.route_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) route-e shobcheye beshi (most) ticket sell hoise?",
+    "nl_query_english_normalized": "Which route has sold the most tickets?",
+    "sql_query_gold": "SELECT T1.origin, T1.destination FROM Route AS T1 JOIN Ticket AS T2 ON T1.route_id = T2.route_id GROUP BY T1.route_id ORDER BY count(T2.ticket_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "route-e",
+        "shobcheye",
+        "beshi",
+        "ticket",
+        "sell",
+        "hoise"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "origin": ["Route.origin"],
+      "destination": ["Route.destination"],
+      "ticket_id": ["Ticket.ticket_id"],
+      "table_mentions": ["Route", "Ticket"]
+    },
+    "sql_paraphrases": [
+      "Find the route with the most tickets sold.",
+      "Kon route e shobcheye beshi ticket bikri hoise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_037_nested",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Bus", "Ticket"],
+      "column_info": [
+        {
+          "table_name": "Bus",
+          "column_name": "bus_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bus",
+          "column_name": "bus_plate",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "bus_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Ticket.bus_id", "Bus.bus_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) bus-er plate dekhao jate (that) ekhono (yet) kono (any) ticket sell hoyni (sold).",
+    "nl_query_english_normalized": "Show plates of buses that have not sold any tickets yet.",
+    "sql_query_gold": "SELECT bus_plate FROM Bus WHERE bus_id NOT IN (SELECT DISTINCT bus_id FROM Ticket);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "bus-er",
+        "plate",
+        "dekhao",
+        "jate",
+        "ekhono",
+        "kono",
+        "ticket",
+        "sell",
+        "hoyni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "bus_plate": ["Bus.bus_plate"],
+      "bus_id": ["Bus.bus_id", "Ticket.bus_id"],
+      "table_mentions": ["Bus", "Ticket"]
+    },
+    "sql_paraphrases": [
+      "Find buses with no tickets sold.",
+      "Kon bus e ekhono ticket bikri hoyni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_038_nested",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Route", "Ticket"],
+      "column_info": [
+        {
+          "table_name": "Route",
+          "column_name": "route_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Route", "column_name": "origin", "data_type": "TEXT" },
+        {
+          "table_name": "Route",
+          "column_name": "destination",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "route_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Ticket.route_id", "Route.route_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) route dekhao jate (that) ekhono (yet) kono (any) passenger jayni (gone).",
+    "nl_query_english_normalized": "Show routes that have not had any passengers yet.",
+    "sql_query_gold": "SELECT origin, destination FROM Route WHERE route_id NOT IN (SELECT DISTINCT route_id FROM Ticket);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "route",
+        "dekhao",
+        "jate",
+        "ekhono",
+        "kono",
+        "passenger",
+        "jayni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "origin": ["Route.origin"],
+      "destination": ["Route.destination"],
+      "route_id": ["Route.route_id", "Ticket.route_id"],
+      "table_mentions": ["Route", "Ticket"]
+    },
+    "sql_paraphrases": [
+      "Find routes with no tickets sold.",
+      "Kon route e ekhono passenger jayni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_039",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Bus"],
+      "column_info": [
+        {
+          "table_name": "Bus",
+          "column_name": "bus_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Bus", "column_name": "capacity", "data_type": "INT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) bus-er average capacity koto?",
+    "nl_query_english_normalized": "What is the average capacity of all buses?",
+    "sql_query_gold": "SELECT avg(capacity) FROM Bus;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Shob", "bus-er", "average", "capacity", "koto"],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "capacity": ["Bus.capacity"],
+      "table_mentions": ["Bus"]
+    },
+    "sql_paraphrases": ["Average bus capacity.", "Bus er gor capacity koto?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_040",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Bus"],
+      "column_info": [
+        {
+          "table_name": "Bus",
+          "column_name": "bus_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bus",
+          "column_name": "bus_plate",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Bus", "column_name": "capacity", "data_type": "INT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye beshi (most) capacity-r 3-ta (3) bus-er plate number dekhao.",
+    "nl_query_english_normalized": "Show the plate numbers of the 3 buses with the most capacity.",
+    "sql_query_gold": "SELECT bus_plate FROM Bus ORDER BY capacity DESC LIMIT 3;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "beshi",
+        "capacity-r",
+        "ta",
+        "bus-er",
+        "plate",
+        "number",
+        "dekhao"
+      ],
+      "intent": "SELECT_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "bus_plate": ["Bus.bus_plate"],
+      "capacity": ["Bus.capacity"],
+      "table_mentions": ["Bus"]
+    },
+    "sql_paraphrases": [
+      "Top 3 buses by capacity.",
+      "Shobcheye beshi capacity kon 3ta bus er?"
+    ],
+    "value_spans": [{ "text": "3", "column": "LIMIT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_041",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Ticket"],
+      "column_info": [
+        {
+          "table_name": "Ticket",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "passenger_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Total kotojon (how many) passenger ticket kineche (bought)?",
+    "nl_query_english_normalized": "How many passengers bought tickets in total?",
+    "sql_query_gold": "SELECT count(ticket_id) FROM Ticket;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Total",
+        "kotojon",
+        "passenger",
+        "ticket",
+        "kineche"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "ticket_id": ["Ticket.ticket_id"],
+      "table_mentions": ["Ticket"]
+    },
+    "sql_paraphrases": [
+      "Count all tickets sold.",
+      "Total koyta ticket bikri hoise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_042",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Ticket"],
+      "column_info": [
+        {
+          "table_name": "Ticket",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "passenger_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kotojon (how many) unique passenger ভ্রমণ (travel) koreche?",
+    "nl_query_english_normalized": "How many unique passengers have traveled?",
+    "sql_query_gold": "SELECT count(DISTINCT passenger_name) FROM Ticket;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kotojon",
+        "unique",
+        "passenger",
+        "vromon",
+        "koreche"
+      ],
+      "intent": "SELECT_AGGREGATE_DISTINCT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "passenger_name": ["Ticket.passenger_name"],
+      "table_mentions": ["Ticket"]
+    },
+    "sql_paraphrases": [
+      "Count distinct passengers.",
+      "Kotojon alada passenger travel korse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_043_DML_nested",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Ticket", "Route"],
+      "column_info": [
+        {
+          "table_name": "Ticket",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "route_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Route",
+          "column_name": "route_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Route", "column_name": "origin", "data_type": "TEXT" }
+      ],
+      "foreign_keys": [["Ticket.route_id", "Route.route_id"]]
+    },
+    "nl_query_code_mixed": "'Dhaka' theke (from) shuru (starts) hoy emon (such) shob (all) route-er ticket delete koro.",
+    "nl_query_english_normalized": "Delete all tickets for routes that start from 'Dhaka'.",
+    "sql_query_gold": "DELETE FROM Ticket WHERE route_id IN (SELECT route_id FROM Route WHERE origin = 'Dhaka');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "theke",
+        "shuru",
+        "hoy",
+        "emon",
+        "shob",
+        "route-er",
+        "ticket",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "route_id": ["Ticket.route_id", "Route.route_id"],
+      "origin": ["Route.origin"],
+      "table_mentions": ["Ticket", "Route"]
+    },
+    "sql_paraphrases": [
+      "Remove all tickets for routes originating from Dhaka.",
+      "Dhaka theke shuru shob route er ticket delete koro."
+    ],
+    "value_spans": [
+      { "text": "Dhaka", "column": "Route.origin", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_044_DML_nested",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Ticket", "Bus"],
+      "column_info": [
+        {
+          "table_name": "Ticket",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "bus_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Bus",
+          "column_name": "bus_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Bus", "column_name": "capacity", "data_type": "INT" }
+      ],
+      "foreign_keys": [["Ticket.bus_id", "Bus.bus_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) bus-er ticket delete koro jader (whose) capacity 40-er kom (less than 40).",
+    "nl_query_english_normalized": "Delete all tickets for buses whose capacity is less than 40.",
+    "sql_query_gold": "DELETE FROM Ticket WHERE bus_id IN (SELECT bus_id FROM Bus WHERE capacity < 40);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "bus-er",
+        "ticket",
+        "delete",
+        "koro",
+        "jader",
+        "capacity",
+        "er",
+        "kom"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "bus_id": ["Ticket.bus_id", "Bus.bus_id"],
+      "capacity": ["Bus.capacity"],
+      "table_mentions": ["Ticket", "Bus"]
+    },
+    "sql_paraphrases": [
+      "Remove tickets for buses with capacity < 40.",
+      "40 er kom capacity bus er ticket delete koro."
+    ],
+    "value_spans": [
+      { "text": "40", "column": "Bus.capacity", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_045",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Ticket"],
+      "column_info": [
+        {
+          "table_name": "Ticket",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "passenger_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Ali' naam-e (named) kotojon (how many) passenger ache?",
+    "nl_query_english_normalized": "How many passengers are named 'Ali'?",
+    "sql_query_gold": "SELECT count(ticket_id) FROM Ticket WHERE passenger_name = 'Ali';",
+    "linguistic_annotations": {
+      "code_switched_words": ["naam-e", "kotojon", "passenger", "ache"],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "ticket_id": ["Ticket.ticket_id"],
+      "passenger_name": ["Ticket.passenger_name"],
+      "table_mentions": ["Ticket"]
+    },
+    "sql_paraphrases": [
+      "Count passengers named Ali.",
+      "Ali naam e koyjon passenger?"
+    ],
+    "value_spans": [
+      { "text": "Ali", "column": "Ticket.passenger_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_046",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Ticket"],
+      "column_info": [
+        {
+          "table_name": "Ticket",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "passenger_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kotojon (how many) passenger-er naam (name) 'S' diye shuru (starts with)?",
+    "nl_query_english_normalized": "How many passengers' names start with 'S'?",
+    "sql_query_gold": "SELECT count(ticket_id) FROM Ticket WHERE passenger_name LIKE 'S%';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kotojon",
+        "passenger-er",
+        "naam",
+        "diye",
+        "shuru"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "ticket_id": ["Ticket.ticket_id"],
+      "passenger_name": ["Ticket.passenger_name"],
+      "table_mentions": ["Ticket"]
+    },
+    "sql_paraphrases": [
+      "Count passengers with names starting with S.",
+      "Koyjon passenger er naam 'S' diye shuru?"
+    ],
+    "value_spans": [
+      { "text": "S", "column": "Ticket.passenger_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_047",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Ticket"],
+      "column_info": [
+        {
+          "table_name": "Ticket",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "passenger_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "seat_num",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) passenger-der naam (name) ar seat number dekhao, naam-er (name) basis-e (based on) sort kore (sorted).",
+    "nl_query_english_normalized": "Show all passenger names and seat numbers, sorted by name.",
+    "sql_query_gold": "SELECT passenger_name, seat_num FROM Ticket ORDER BY passenger_name ASC;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "passenger-der",
+        "naam",
+        "ar",
+        "seat",
+        "number",
+        "dekhao",
+        "naam-er",
+        "basis-e",
+        "sort",
+        "kore"
+      ],
+      "intent": "SELECT_ORDERBY",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "passenger_name": ["Ticket.passenger_name"],
+      "seat_num": ["Ticket.seat_num"],
+      "table_mentions": ["Ticket"]
+    },
+    "sql_paraphrases": [
+      "List passengers and seats, sorted by passenger name.",
+      "Passenger der naam ar seat number, naam onujayi sort koro."
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_048",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Bus"],
+      "column_info": [
+        {
+          "table_name": "Bus",
+          "column_name": "bus_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Bus", "column_name": "bus_plate", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto (how many) bus-er plate number 'Dhaka-Metro' diye shuru (starts with)?",
+    "nl_query_english_normalized": "How many bus plate numbers start with 'Dhaka-Metro'?",
+    "sql_query_gold": "SELECT count(bus_id) FROM Bus WHERE bus_plate LIKE 'Dhaka-Metro%';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Koto",
+        "bus-er",
+        "plate",
+        "number",
+        "diye",
+        "shuru"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "bus_id": ["Bus.bus_id"],
+      "bus_plate": ["Bus.bus_plate"],
+      "table_mentions": ["Bus"]
+    },
+    "sql_paraphrases": [
+      "Count buses with plates starting with Dhaka-Metro.",
+      "Koyta bus er plate 'Dhaka-Metro' diye shuru?"
+    ],
+    "value_spans": [
+      { "text": "Dhaka-Metro", "column": "Bus.bus_plate", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_049",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Route"],
+      "column_info": [
+        {
+          "table_name": "Route",
+          "column_name": "route_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Route",
+          "column_name": "destination",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Rajshahi'-te (to) shesh (ends) hoy emon (such) koto (how many) route ache?",
+    "nl_query_english_normalized": "How many routes are there that end in 'Rajshahi'?",
+    "sql_query_gold": "SELECT count(route_id) FROM Route WHERE destination = 'Rajshahi';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "te",
+        "shesh",
+        "hoy",
+        "emon",
+        "koto",
+        "route",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "route_id": ["Route.route_id"],
+      "destination": ["Route.destination"],
+      "table_mentions": ["Route"]
+    },
+    "sql_paraphrases": [
+      "Count routes ending in Rajshahi.",
+      "Koyta route Rajshahi te giye shesh hoy?"
+    ],
+    "value_spans": [
+      { "text": "Rajshahi", "column": "Route.destination", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "transport_db",
+    "query_id": "trans_050",
+    "db_schema": {
+      "db_name": "Bus Transport System",
+      "table_names": ["Bus", "Ticket", "Route"],
+      "column_info": [
+        {
+          "table_name": "Bus",
+          "column_name": "bus_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bus",
+          "column_name": "bus_plate",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "bus_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Ticket",
+          "column_name": "route_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Route",
+          "column_name": "route_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Route", "column_name": "origin", "data_type": "TEXT" }
+      ],
+      "foreign_keys": [
+        ["Ticket.bus_id", "Bus.bus_id"],
+        ["Ticket.route_id", "Route.route_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Dhaka' theke (from) jaowa (going) shob (all) bus-er plate number dekhao.",
+    "nl_query_english_normalized": "Show the plate numbers of all buses going from 'Dhaka'.",
+    "sql_query_gold": "SELECT DISTINCT T1.bus_plate FROM Bus AS T1 JOIN Ticket AS T2 ON T1.bus_id = T2.bus_id JOIN Route AS T3 ON T2.route_id = T3.route_id WHERE T3.origin = 'Dhaka';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "theke",
+        "jaowa",
+        "shob",
+        "bus-er",
+        "plate",
+        "number",
+        "dekhao"
+      ],
+      "intent": "SELECT_JOIN_FILTER_DISTINCT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "bus_plate": ["Bus.bus_plate"],
+      "origin": ["Route.origin"],
+      "table_mentions": ["Bus", "Ticket", "Route"]
+    },
+    "sql_paraphrases": [
+      "Find bus plates for routes starting from Dhaka.",
+      "Dhaka theke jaowa bus gulor plate number ki?"
+    ],
+    "value_spans": [
+      { "text": "Dhaka", "column": "Route.origin", "type": "STRING" }
+    ]
+  }
+]

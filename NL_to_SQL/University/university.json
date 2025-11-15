@@ -1,0 +1,4373 @@
+[
+  {
+    "db_id": "university_db",
+    "query_id": "uni_001",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Teachers"],
+      "column_info": [
+        {
+          "table_name": "Teachers",
+          "column_name": "teacher_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Teachers",
+          "column_name": "t_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Teachers",
+          "column_name": "t_salary",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob shikkhok-der (teachers) naam (name) dekhao jader (whose) salary 80,000 taka-r beshi (more than).",
+    "nl_query_english_normalized": "Show the names of teachers whose salary is more than 80,000.",
+    "sql_query_gold": "SELECT T1.t_name FROM Teachers AS T1 WHERE T1.t_salary > 80000;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "shikkhok-der",
+        "naam",
+        "dekhao",
+        "jader",
+        "taka-r",
+        "beshi"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "t_name": ["Teachers.t_name"],
+      "salary": ["Teachers.t_salary"],
+      "table_mentions": ["Teachers"]
+    },
+    "sql_paraphrases": [
+      "Find teachers earning over 80k.",
+      "80,000 er opor salary paay kon shikkhok?"
+    ],
+    "value_spans": [
+      { "text": "80,000", "column": "Teachers.t_salary", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_002",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Students", "Departments"],
+      "column_info": [
+        {
+          "table_name": "Students",
+          "column_name": "student_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Students",
+          "column_name": "st_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Students",
+          "column_name": "dept_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Departments",
+          "column_name": "dept_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Departments",
+          "column_name": "dept_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Students.dept_id", "Departments.dept_id"]]
+    },
+    "nl_query_code_mixed": "'CSE' department-er shob chhatro-der (students) naam (name) list koro.",
+    "nl_query_english_normalized": "List the names of all students in the 'CSE' department.",
+    "sql_query_gold": "SELECT T1.st_name FROM Students AS T1 JOIN Departments AS T2 ON T1.dept_id = T2.dept_id WHERE T2.dept_name = 'CSE';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "department-er",
+        "shob",
+        "chhatro-der",
+        "naam",
+        "koro"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "st_name": ["Students.st_name"],
+      "dept_name": ["Departments.dept_name"],
+      "table_mentions": ["Students", "Departments"]
+    },
+    "sql_paraphrases": [
+      "Find all students in CSE.",
+      "CSE-te kon kon student pore?"
+    ],
+    "value_spans": [
+      { "text": "CSE", "column": "Departments.dept_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_003_nested",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Students"],
+      "column_info": [
+        {
+          "table_name": "Students",
+          "column_name": "student_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Students",
+          "column_name": "st_name",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Students", "column_name": "gpa", "data_type": "REAL" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob chhatro-der (students) naam (name) dekhao jader (whose) GPA average GPA-er cheye (than) beshi (more).",
+    "nl_query_english_normalized": "Show the names of students whose GPA is higher than the average GPA.",
+    "sql_query_gold": "SELECT st_name FROM Students WHERE gpa > (SELECT avg(gpa) FROM Students);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "shob",
+        "chhatro-der",
+        "naam",
+        "dekhao",
+        "jader",
+        "cheye",
+        "beshi"
+      ],
+      "intent": "SELECT_FILTER_NESTED_AGGREGATE",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "st_name": ["Students.st_name"],
+      "gpa": ["Students.gpa"],
+      "table_mentions": ["Students"]
+    },
+    "sql_paraphrases": [
+      "Find students with above-average GPA.",
+      "Average GPA theke beshi paowa student কারা?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_004",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Departments"],
+      "column_info": [
+        {
+          "table_name": "Departments",
+          "column_name": "dept_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Departments",
+          "column_name": "dept_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "University-te total koto gula (how many) department ache?",
+    "nl_query_english_normalized": "How many total departments are in the university?",
+    "sql_query_gold": "SELECT count(*) FROM Departments;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "University-te",
+        "total",
+        "koto",
+        "gula",
+        "department",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "dept_id": ["Departments.dept_id"],
+      "table_mentions": ["Departments"]
+    },
+    "sql_paraphrases": [
+      "Count all departments.",
+      "Total koyta department ache?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_005",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Teachers", "Departments"],
+      "column_info": [
+        {
+          "table_name": "Teachers",
+          "column_name": "teacher_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Teachers",
+          "column_name": "t_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Teachers",
+          "column_name": "dept_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Departments",
+          "column_name": "dept_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Departments",
+          "column_name": "dept_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Teachers.dept_id", "Departments.dept_id"]]
+    },
+    "nl_query_code_mixed": "'EEE' department-er shob shikkhok-der (teachers) naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the names of all teachers in the 'EEE' department.",
+    "sql_query_gold": "SELECT T1.t_name FROM Teachers AS T1 JOIN Departments AS T2 ON T1.dept_id = T2.dept_id WHERE T2.dept_name = 'EEE';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "department-er",
+        "shob",
+        "shikkhok-der",
+        "naam",
+        "dekhao"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "t_name": ["Teachers.t_name"],
+      "dept_name": ["Departments.dept_name"],
+      "table_mentions": ["Teachers", "Departments"]
+    },
+    "sql_paraphrases": [
+      "Find all teachers in EEE.",
+      "EEE department e kon sir ra achen?"
+    ],
+    "value_spans": [
+      { "text": "EEE", "column": "Departments.dept_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_006",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Students", "Enrollment", "Courses"],
+      "column_info": [
+        {
+          "table_name": "Students",
+          "column_name": "student_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Students",
+          "column_name": "st_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Enrollment",
+          "column_name": "enroll_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Enrollment",
+          "column_name": "student_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Enrollment",
+          "column_name": "course_id",
+          "data_type": "TEXT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Courses",
+          "column_name": "course_id",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Courses",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [
+        ["Enrollment.student_id", "Students.student_id"],
+        ["Enrollment.course_id", "Courses.course_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Student 'Rahim'-ke (student) kon kon (which) course-e enroll kora hoise?",
+    "nl_query_english_normalized": "Which courses is student 'Rahim' enrolled in?",
+    "sql_query_gold": "SELECT T3.c_name FROM Students AS T1 JOIN Enrollment AS T2 ON T1.student_id = T2.student_id JOIN Courses AS T3 ON T2.course_id = T3.course_id WHERE T1.st_name = 'Rahim';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "ke",
+        "kon",
+        "kon",
+        "course-e",
+        "enroll",
+        "kora",
+        "hoise"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Courses.c_name"],
+      "st_name": ["Students.st_name"],
+      "table_mentions": ["Students", "Enrollment", "Courses"]
+    },
+    "sql_paraphrases": [
+      "Find courses for Rahim.",
+      "Rahim kon kon course nise?"
+    ],
+    "value_spans": [
+      { "text": "Rahim", "column": "Students.st_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_007",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Courses"],
+      "column_info": [
+        {
+          "table_name": "Courses",
+          "column_name": "course_id",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Courses",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Courses",
+          "column_name": "credits",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) 3 credit-er course-gular (courses) naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the names of all 3 credit courses.",
+    "sql_query_gold": "SELECT c_name FROM Courses WHERE credits = 3;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "credit-er",
+        "course-gular",
+        "naam",
+        "dekhao"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Courses.c_name"],
+      "credits": ["Courses.credits"],
+      "table_mentions": ["Courses"]
+    },
+    "sql_paraphrases": [
+      "Find 3-credit courses.",
+      "3 credit er ki ki course ache?"
+    ],
+    "value_spans": [
+      { "text": "3", "column": "Courses.credits", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_008_nested",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Students", "Enrollment"],
+      "column_info": [
+        {
+          "table_name": "Students",
+          "column_name": "student_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Students",
+          "column_name": "st_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Enrollment",
+          "column_name": "enroll_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Enrollment",
+          "column_name": "student_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Enrollment.student_id", "Students.student_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) chhatro-ra (students) ekhono (yet) kono (any) course-e enroll koreni (hasn't enrolled)?",
+    "nl_query_english_normalized": "Which students haven't enrolled in any course yet?",
+    "sql_query_gold": "SELECT st_name FROM Students WHERE student_id NOT IN (SELECT DISTINCT student_id FROM Enrollment);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "chhatro-ra",
+        "ekhono",
+        "kono",
+        "course-e",
+        "enroll",
+        "koreni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "st_name": ["Students.st_name"],
+      "student_id": ["Students.student_id", "Enrollment.student_id"],
+      "table_mentions": ["Students", "Enrollment"]
+    },
+    "sql_paraphrases": [
+      "Find students with no enrollment.",
+      "Kon student ekhono course ney nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_009_DML",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Departments"],
+      "column_info": [
+        {
+          "table_name": "Departments",
+          "column_name": "dept_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Departments",
+          "column_name": "dept_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) department 'Bangla' (ID 5) add koro.",
+    "nl_query_english_normalized": "Add a new department 'Bangla' (ID 5).",
+    "sql_query_gold": "INSERT INTO Departments (dept_id, dept_name) VALUES (5, 'Bangla');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "department",
+        "Bangla",
+        "ID",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "dept_id": ["Departments.dept_id"],
+      "dept_name": ["Departments.dept_name"],
+      "table_mentions": ["Departments"]
+    },
+    "sql_paraphrases": [
+      "Insert new department Bangla.",
+      "Notun department Bangla add koro."
+    ],
+    "value_spans": [
+      { "text": "5", "column": "Departments.dept_id", "type": "NUMBER" },
+      { "text": "Bangla", "column": "Departments.dept_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_010_DML",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Teachers"],
+      "column_info": [
+        {
+          "table_name": "Teachers",
+          "column_name": "t_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Teachers",
+          "column_name": "t_salary",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Teachers",
+          "column_name": "dept_id",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) shikkhok (teacher) 'Dr. Amin' (Salary 75000, Dept ID 1) add koro.",
+    "nl_query_english_normalized": "Add a new teacher 'Dr. Amin' (Salary 75000, Dept ID 1).",
+    "sql_query_gold": "INSERT INTO Teachers (t_name, t_salary, dept_id) VALUES ('Dr. Amin', 75000, 1);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "shikkhok",
+        "Salary",
+        "Dept",
+        "ID",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "t_name": ["Teachers.t_name"],
+      "t_salary": ["Teachers.t_salary"],
+      "dept_id": ["Teachers.dept_id"],
+      "table_mentions": ["Teachers"]
+    },
+    "sql_paraphrases": [
+      "Insert new teacher Dr. Amin.",
+      "Notun teacher Dr. Amin add koro."
+    ],
+    "value_spans": [
+      { "text": "Dr. Amin", "column": "Teachers.t_name", "type": "STRING" },
+      { "text": "75000", "column": "Teachers.t_salary", "type": "NUMBER" },
+      { "text": "1", "column": "Teachers.dept_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_011_DML",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Students"],
+      "column_info": [
+        {
+          "table_name": "Students",
+          "column_name": "st_name",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Students", "column_name": "gpa", "data_type": "REAL" },
+        {
+          "table_name": "Students",
+          "column_name": "dept_id",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) chhatro (student) 'Laila' (GPA 3.8, Dept ID 2) add koro.",
+    "nl_query_english_normalized": "Add a new student 'Laila' (GPA 3.8, Dept ID 2).",
+    "sql_query_gold": "INSERT INTO Students (st_name, gpa, dept_id) VALUES ('Laila', 3.8, 2);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "chhatro",
+        "GPA",
+        "Dept",
+        "ID",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "st_name": ["Students.st_name"],
+      "gpa": ["Students.gpa"],
+      "dept_id": ["Students.dept_id"],
+      "table_mentions": ["Students"]
+    },
+    "sql_paraphrases": [
+      "Insert new student Laila.",
+      "Notun student Laila add koro."
+    ],
+    "value_spans": [
+      { "text": "Laila", "column": "Students.st_name", "type": "STRING" },
+      { "text": "3.8", "column": "Students.gpa", "type": "NUMBER" },
+      { "text": "2", "column": "Students.dept_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_012_DML",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Courses"],
+      "column_info": [
+        {
+          "table_name": "Courses",
+          "column_name": "course_id",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Courses",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Courses",
+          "column_name": "credits",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) course 'Physics 101' (ID 'PHY101', Credits 3) add koro.",
+    "nl_query_english_normalized": "Add a new course 'Physics 101' (ID 'PHY101', Credits 3).",
+    "sql_query_gold": "INSERT INTO Courses (course_id, c_name, credits) VALUES ('PHY101', 'Physics 101', 3);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "course",
+        "ID",
+        "Credits",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "course_id": ["Courses.course_id"],
+      "c_name": ["Courses.c_name"],
+      "credits": ["Courses.credits"],
+      "table_mentions": ["Courses"]
+    },
+    "sql_paraphrases": [
+      "Insert new course Physics 101.",
+      "Notun course PHY101 add koro."
+    ],
+    "value_spans": [
+      { "text": "PHY101", "column": "Courses.course_id", "type": "STRING" },
+      { "text": "Physics 101", "column": "Courses.c_name", "type": "STRING" },
+      { "text": "3", "column": "Courses.credits", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_013_DML",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Enrollment"],
+      "column_info": [
+        {
+          "table_name": "Enrollment",
+          "column_name": "student_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Enrollment",
+          "column_name": "course_id",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Enrollment",
+          "column_name": "semester",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Student ID 1-ke (student) 'CSE101' course-e (in) 'Fall 2025' semester-e enroll koro.",
+    "nl_query_english_normalized": "Enroll Student ID 1 in course 'CSE101' for 'Fall 2025' semester.",
+    "sql_query_gold": "INSERT INTO Enrollment (student_id, course_id, semester) VALUES (1, 'CSE101', 'Fall 2025');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Student",
+        "ID",
+        "ke",
+        "course-e",
+        "semester-e",
+        "enroll",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "student_id": ["Enrollment.student_id"],
+      "course_id": ["Enrollment.course_id"],
+      "semester": ["Enrollment.semester"],
+      "table_mentions": ["Enrollment"]
+    },
+    "sql_paraphrases": [
+      "Insert enrollment for student 1 in CSE101.",
+      "Student 1 ke CSE101 e enroll koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Enrollment.student_id", "type": "NUMBER" },
+      { "text": "CSE101", "column": "Enrollment.course_id", "type": "STRING" },
+      { "text": "Fall 2025", "column": "Enrollment.semester", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_014_DML",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Teachers"],
+      "column_info": [
+        {
+          "table_name": "Teachers",
+          "column_name": "teacher_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Teachers",
+          "column_name": "t_salary",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Teacher ID 1-er salary update kore 85000 koro.",
+    "nl_query_english_normalized": "Update the salary of Teacher ID 1 to 85000.",
+    "sql_query_gold": "UPDATE Teachers SET t_salary = 85000 WHERE teacher_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Teacher",
+        "ID",
+        "er",
+        "salary",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "t_salary": ["Teachers.t_salary"],
+      "teacher_id": ["Teachers.teacher_id"],
+      "table_mentions": ["Teachers"]
+    },
+    "sql_paraphrases": [
+      "Set teacher 1's salary to 85000.",
+      "Teacher 1 er salary 85000 koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Teachers.teacher_id", "type": "NUMBER" },
+      { "text": "85000", "column": "Teachers.t_salary", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_015_DML",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Students"],
+      "column_info": [
+        {
+          "table_name": "Students",
+          "column_name": "student_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Students", "column_name": "gpa", "data_type": "REAL" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Student ID 2-er GPA update kore 3.9 koro.",
+    "nl_query_english_normalized": "Update the GPA of Student ID 2 to 3.9.",
+    "sql_query_gold": "UPDATE Students SET gpa = 3.9 WHERE student_id = 2;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Student",
+        "ID",
+        "er",
+        "GPA",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "gpa": ["Students.gpa"],
+      "student_id": ["Students.student_id"],
+      "table_mentions": ["Students"]
+    },
+    "sql_paraphrases": [
+      "Set student 2's GPA to 3.9.",
+      "Student 2 er GPA 3.9 koro."
+    ],
+    "value_spans": [
+      { "text": "2", "column": "Students.student_id", "type": "NUMBER" },
+      { "text": "3.9", "column": "Students.gpa", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_016_DML",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Enrollment"],
+      "column_info": [
+        {
+          "table_name": "Enrollment",
+          "column_name": "enroll_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Enrollment ID 101 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete enrollment ID 101 (Test).",
+    "sql_query_gold": "DELETE FROM Enrollment WHERE enroll_id = 101;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Enrollment", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "enroll_id": ["Enrollment.enroll_id"],
+      "table_mentions": ["Enrollment"]
+    },
+    "sql_paraphrases": [
+      "Remove enrollment 101.",
+      "Enrollment 101 delete koro."
+    ],
+    "value_spans": [
+      { "text": "101", "column": "Enrollment.enroll_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_017_DML",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Students"],
+      "column_info": [
+        {
+          "table_name": "Students",
+          "column_name": "student_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Student ID 7 (Test Student) delete koro.",
+    "nl_query_english_normalized": "Delete student ID 7 (Test Student).",
+    "sql_query_gold": "DELETE FROM Students WHERE student_id = 7;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Student",
+        "ID",
+        "Test",
+        "Student",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "student_id": ["Students.student_id"],
+      "table_mentions": ["Students"]
+    },
+    "sql_paraphrases": ["Remove student 7.", "Student 7 delete koro."],
+    "value_spans": [
+      { "text": "7", "column": "Students.student_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_018_DML",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Teachers"],
+      "column_info": [
+        {
+          "table_name": "Teachers",
+          "column_name": "teacher_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Teacher ID 6 (Test Teacher) delete koro.",
+    "nl_query_english_normalized": "Delete teacher ID 6 (Test Teacher).",
+    "sql_query_gold": "DELETE FROM Teachers WHERE teacher_id = 6;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Teacher",
+        "ID",
+        "Test",
+        "Teacher",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "teacher_id": ["Teachers.teacher_id"],
+      "table_mentions": ["Teachers"]
+    },
+    "sql_paraphrases": ["Remove teacher 6.", "Teacher 6 delete koro."],
+    "value_spans": [
+      { "text": "6", "column": "Teachers.teacher_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_019_DML_nested",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Departments", "Teachers"],
+      "column_info": [
+        {
+          "table_name": "Departments",
+          "column_name": "dept_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Departments",
+          "column_name": "dept_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Teachers",
+          "column_name": "teacher_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Teachers",
+          "column_name": "dept_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Teachers.dept_id", "Departments.dept_id"]]
+    },
+    "nl_query_code_mixed": "'Bangla' department-er shob (all) teacher-der delete koro.",
+    "nl_query_english_normalized": "Delete all teachers from the 'Bangla' department.",
+    "sql_query_gold": "DELETE FROM Teachers WHERE dept_id = (SELECT dept_id FROM Departments WHERE dept_name = 'Bangla');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "department-er",
+        "shob",
+        "teacher-der",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "dept_id": ["Teachers.dept_id", "Departments.dept_id"],
+      "dept_name": ["Departments.dept_name"],
+      "table_mentions": ["Teachers", "Departments"]
+    },
+    "sql_paraphrases": [
+      "Remove all teachers from Bangla dept.",
+      "Bangla department er shob teacher delete koro."
+    ],
+    "value_spans": [
+      { "text": "Bangla", "column": "Departments.dept_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_020_DML_nested",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Departments", "Students"],
+      "column_info": [
+        {
+          "table_name": "Departments",
+          "column_name": "dept_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Departments",
+          "column_name": "dept_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Students",
+          "column_name": "student_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Students",
+          "column_name": "dept_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Students.dept_id", "Departments.dept_id"]]
+    },
+    "nl_query_code_mixed": "'ME' department-er shob (all) chhatro-der (students) delete koro.",
+    "nl_query_english_normalized": "Delete all students from the 'ME' department.",
+    "sql_query_gold": "DELETE FROM Students WHERE dept_id = (SELECT dept_id FROM Departments WHERE dept_name = 'ME');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "department-er",
+        "shob",
+        "chhatro-der",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "dept_id": ["Students.dept_id", "Departments.dept_id"],
+      "dept_name": ["Departments.dept_name"],
+      "table_mentions": ["Students", "Departments"]
+    },
+    "sql_paraphrases": [
+      "Remove all students from ME dept.",
+      "ME department er shob student delete koro."
+    ],
+    "value_spans": [
+      { "text": "ME", "column": "Departments.dept_name", "type": "STRING" }
+    ]
+  },
+
+  {
+    "db_id": "university_db",
+    "query_id": "uni_021",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Students"],
+      "column_info": [
+        {
+          "table_name": "Students",
+          "column_name": "student_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Students",
+          "column_name": "st_name",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Students", "column_name": "gpa", "data_type": "REAL" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) student-der naam (name) ar GPA dekhao.",
+    "nl_query_english_normalized": "Show the name and GPA of all students.",
+    "sql_query_gold": "SELECT st_name, gpa FROM Students;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "student-der",
+        "naam",
+        "ar",
+        "GPA",
+        "dekhao"
+      ],
+      "intent": "SELECT",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "st_name": ["Students.st_name"],
+      "gpa": ["Students.gpa"],
+      "table_mentions": ["Students"]
+    },
+    "sql_paraphrases": [
+      "List all students and their GPAs.",
+      "Shob student er naam ar GPA list koro."
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_022",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Teachers", "Departments"],
+      "column_info": [
+        {
+          "table_name": "Teachers",
+          "column_name": "teacher_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Teachers",
+          "column_name": "t_salary",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Teachers",
+          "column_name": "dept_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Departments",
+          "column_name": "dept_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Departments",
+          "column_name": "dept_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Teachers.dept_id", "Departments.dept_id"]]
+    },
+    "nl_query_code_mixed": "'CSE' department-er shikkhok-der (teachers) average salary koto?",
+    "nl_query_english_normalized": "What is the average salary of teachers in the 'CSE' department?",
+    "sql_query_gold": "SELECT avg(T1.t_salary) FROM Teachers AS T1 JOIN Departments AS T2 ON T1.dept_id = T2.dept_id WHERE T2.dept_name = 'CSE';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "department-er",
+        "shikkhok-der",
+        "average",
+        "salary",
+        "koto"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "t_salary": ["Teachers.t_salary"],
+      "dept_name": ["Departments.dept_name"],
+      "table_mentions": ["Teachers", "Departments"]
+    },
+    "sql_paraphrases": [
+      "Average salary for CSE teachers.",
+      "CSE department er teacher der gor beton koto?"
+    ],
+    "value_spans": [
+      { "text": "CSE", "column": "Departments.dept_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_023",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Students"],
+      "column_info": [
+        {
+          "table_name": "Students",
+          "column_name": "student_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Students",
+          "column_name": "st_name",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Students", "column_name": "gpa", "data_type": "REAL" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye beshi (highest) GPA paowa (obtained) 5 jon student-er naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the names of the top 5 students with the highest GPA.",
+    "sql_query_gold": "SELECT st_name FROM Students ORDER BY gpa DESC LIMIT 5;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "beshi",
+        "paowa",
+        "jon",
+        "student-er",
+        "naam",
+        "dekhao"
+      ],
+      "intent": "SELECT_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "st_name": ["Students.st_name"],
+      "gpa": ["Students.gpa"],
+      "table_mentions": ["Students"]
+    },
+    "sql_paraphrases": [
+      "Top 5 students by GPA.",
+      "Shobcheye bhalo GPA kon 5 jon er?"
+    ],
+    "value_spans": [{ "text": "5", "column": "LIMIT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_024",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Students", "Departments"],
+      "column_info": [
+        {
+          "table_name": "Students",
+          "column_name": "student_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Students",
+          "column_name": "dept_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Departments",
+          "column_name": "dept_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Departments",
+          "column_name": "dept_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Students.dept_id", "Departments.dept_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) department-e kotojon (how many) chhatro (student) ache?",
+    "nl_query_english_normalized": "How many students are in each department?",
+    "sql_query_gold": "SELECT T2.dept_name, count(T1.student_id) FROM Students AS T1 JOIN Departments AS T2 ON T1.dept_id = T2.dept_id GROUP BY T2.dept_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "department-e",
+        "kotojon",
+        "chhatro",
+        "ache"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "dept_name": ["Departments.dept_name"],
+      "student_id": ["Students.student_id"],
+      "table_mentions": ["Students", "Departments"]
+    },
+    "sql_paraphrases": [
+      "Count students per department.",
+      "Kon department e koyjon student?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_025",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Students", "Enrollment", "Courses"],
+      "column_info": [
+        {
+          "table_name": "Students",
+          "column_name": "student_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Students",
+          "column_name": "st_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Enrollment",
+          "column_name": "enroll_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Enrollment",
+          "column_name": "student_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Enrollment",
+          "column_name": "course_id",
+          "data_type": "TEXT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Courses",
+          "column_name": "course_id",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Courses",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [
+        ["Enrollment.student_id", "Students.student_id"],
+        ["Enrollment.course_id", "Courses.course_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Course 'Intro to Programming'-e kon kon (which) chhatro (student) enroll korse?",
+    "nl_query_english_normalized": "Which students are enrolled in the course 'Intro to Programming'?",
+    "sql_query_gold": "SELECT T1.st_name FROM Students AS T1 JOIN Enrollment AS T2 ON T1.student_id = T2.student_id JOIN Courses AS T3 ON T2.course_id = T3.course_id WHERE T3.c_name = 'Intro to Programming';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Course",
+        "e",
+        "kon",
+        "kon",
+        "chhatro",
+        "enroll",
+        "korse"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "st_name": ["Students.st_name"],
+      "c_name": ["Courses.c_name"],
+      "table_mentions": ["Students", "Enrollment", "Courses"]
+    },
+    "sql_paraphrases": [
+      "Find students in 'Intro to Programming'.",
+      "'Intro to Programming' course e kara ache?"
+    ],
+    "value_spans": [
+      {
+        "text": "Intro to Programming",
+        "column": "Courses.c_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_026",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Students"],
+      "column_info": [
+        {
+          "table_name": "Students",
+          "column_name": "student_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Students", "column_name": "gpa", "data_type": "REAL" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) chhatro-der (students) average GPA koto?",
+    "nl_query_english_normalized": "What is the average GPA of all students?",
+    "sql_query_gold": "SELECT avg(gpa) FROM Students;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Shob", "chhatro-der", "average", "GPA", "koto"],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "gpa": ["Students.gpa"],
+      "table_mentions": ["Students"]
+    },
+    "sql_paraphrases": [
+      "Average student GPA.",
+      "Shob student er gor GPA koto?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_027",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Teachers"],
+      "column_info": [
+        {
+          "table_name": "Teachers",
+          "column_name": "teacher_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Teachers",
+          "column_name": "t_salary",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "University-r shobcheye beshi (highest) salary koto?",
+    "nl_query_english_normalized": "What is the highest salary in the university?",
+    "sql_query_gold": "SELECT max(t_salary) FROM Teachers;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "University-r",
+        "shobcheye",
+        "beshi",
+        "salary",
+        "koto"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "t_salary": ["Teachers.t_salary"],
+      "table_mentions": ["Teachers"]
+    },
+    "sql_paraphrases": [
+      "Find the maximum teacher salary.",
+      "Shobcheye beshi salary koto?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_028",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Students"],
+      "column_info": [
+        {
+          "table_name": "Students",
+          "column_name": "student_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Students",
+          "column_name": "st_name",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Students", "column_name": "gpa", "data_type": "REAL" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob student-der naam (name) dekhao jader (whose) GPA 3.5 er kom (less than).",
+    "nl_query_english_normalized": "Show the names of students whose GPA is less than 3.5.",
+    "sql_query_gold": "SELECT st_name FROM Students WHERE gpa < 3.5;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "student-der",
+        "naam",
+        "dekhao",
+        "jader",
+        "er",
+        "kom"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "st_name": ["Students.st_name"],
+      "gpa": ["Students.gpa"],
+      "table_mentions": ["Students"]
+    },
+    "sql_paraphrases": [
+      "Find students with GPA below 3.5.",
+      "Kara 3.5 er kom GPA paiche?"
+    ],
+    "value_spans": [
+      { "text": "3.5", "column": "Students.gpa", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_029",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Teachers", "Departments"],
+      "column_info": [
+        {
+          "table_name": "Teachers",
+          "column_name": "teacher_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Teachers",
+          "column_name": "dept_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Departments",
+          "column_name": "dept_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Departments",
+          "column_name": "dept_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Teachers.dept_id", "Departments.dept_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) department-e shobcheye beshi (most) shikkhok (teacher) ache?",
+    "nl_query_english_normalized": "Which department has the most teachers?",
+    "sql_query_gold": "SELECT T2.dept_name FROM Teachers AS T1 JOIN Departments AS T2 ON T1.dept_id = T2.dept_id GROUP BY T2.dept_name ORDER BY count(T1.teacher_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "department-e",
+        "shobcheye",
+        "beshi",
+        "shikkhok",
+        "ache"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "dept_name": ["Departments.dept_name"],
+      "teacher_id": ["Teachers.teacher_id"],
+      "table_mentions": ["Teachers", "Departments"]
+    },
+    "sql_paraphrases": [
+      "Find department with the most teachers.",
+      "Kon department e shobcheye beshi teacher?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_030",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Enrollment", "Courses"],
+      "column_info": [
+        {
+          "table_name": "Enrollment",
+          "column_name": "enroll_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Enrollment",
+          "column_name": "course_id",
+          "data_type": "TEXT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Courses",
+          "column_name": "course_id",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Courses",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Enrollment.course_id", "Courses.course_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) course-e shobcheye kom (fewest) chhatro (student) enroll korse?",
+    "nl_query_english_normalized": "Which course has the fewest student enrollments?",
+    "sql_query_gold": "SELECT T2.c_name FROM Enrollment AS T1 JOIN Courses AS T2 ON T1.course_id = T2.course_id GROUP BY T2.c_name ORDER BY count(T1.student_id) ASC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "course-e",
+        "shobcheye",
+        "kom",
+        "chhatro",
+        "enroll",
+        "korse"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Courses.c_name"],
+      "student_id": ["Enrollment.student_id"],
+      "table_mentions": ["Enrollment", "Courses"]
+    },
+    "sql_paraphrases": [
+      "Find the course with the fewest students.",
+      "Kon course e shobcheye kom student?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_031_DML",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Departments"],
+      "column_info": [
+        {
+          "table_name": "Departments",
+          "column_name": "dept_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Departments",
+          "column_name": "dept_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) department 'Physics' (ID 6) add koro.",
+    "nl_query_english_normalized": "Add a new department 'Physics' (ID 6).",
+    "sql_query_gold": "INSERT INTO Departments (dept_id, dept_name) VALUES (6, 'Physics');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "department",
+        "ID",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "dept_id": ["Departments.dept_id"],
+      "dept_name": ["Departments.dept_name"],
+      "table_mentions": ["Departments"]
+    },
+    "sql_paraphrases": [
+      "Insert new department Physics.",
+      "Notun department Physics add koro."
+    ],
+    "value_spans": [
+      { "text": "6", "column": "Departments.dept_id", "type": "NUMBER" },
+      { "text": "Physics", "column": "Departments.dept_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_032_DML",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Teachers"],
+      "column_info": [
+        {
+          "table_name": "Teachers",
+          "column_name": "t_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Teachers",
+          "column_name": "t_salary",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Teachers",
+          "column_name": "dept_id",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) shikkhok (teacher) 'Prof. Azad' (Salary 95000, Dept ID 2) add koro.",
+    "nl_query_english_normalized": "Add a new teacher 'Prof. Azad' (Salary 95000, Dept ID 2).",
+    "sql_query_gold": "INSERT INTO Teachers (t_name, t_salary, dept_id) VALUES ('Prof. Azad', 95000, 2);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "shikkhok",
+        "Salary",
+        "Dept",
+        "ID",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "t_name": ["Teachers.t_name"],
+      "t_salary": ["Teachers.t_salary"],
+      "dept_id": ["Teachers.dept_id"],
+      "table_mentions": ["Teachers"]
+    },
+    "sql_paraphrases": [
+      "Insert new teacher Prof. Azad.",
+      "Notun teacher Prof. Azad add koro."
+    ],
+    "value_spans": [
+      { "text": "Prof. Azad", "column": "Teachers.t_name", "type": "STRING" },
+      { "text": "95000", "column": "Teachers.t_salary", "type": "NUMBER" },
+      { "text": "2", "column": "Teachers.dept_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_033_DML",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Students"],
+      "column_info": [
+        {
+          "table_name": "Students",
+          "column_name": "st_name",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Students", "column_name": "gpa", "data_type": "REAL" },
+        {
+          "table_name": "Students",
+          "column_name": "dept_id",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) chhatro (student) 'Mina' (GPA 3.95, Dept ID 1) add koro.",
+    "nl_query_english_normalized": "Add a new student 'Mina' (GPA 3.95, Dept ID 1).",
+    "sql_query_gold": "INSERT INTO Students (st_name, gpa, dept_id) VALUES ('Mina', 3.95, 1);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "chhatro",
+        "GPA",
+        "Dept",
+        "ID",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "st_name": ["Students.st_name"],
+      "gpa": ["Students.gpa"],
+      "dept_id": ["Students.dept_id"],
+      "table_mentions": ["Students"]
+    },
+    "sql_paraphrases": [
+      "Insert new student Mina.",
+      "Notun student Mina add koro."
+    ],
+    "value_spans": [
+      { "text": "Mina", "column": "Students.st_name", "type": "STRING" },
+      { "text": "3.95", "column": "Students.gpa", "type": "NUMBER" },
+      { "text": "1", "column": "Students.dept_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_034_DML",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Courses"],
+      "column_info": [
+        {
+          "table_name": "Courses",
+          "column_name": "course_id",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Courses",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Courses",
+          "column_name": "credits",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) course 'Data Structures' (ID 'CSE201', Credits 4) add koro.",
+    "nl_query_english_normalized": "Add a new course 'Data Structures' (ID 'CSE201', Credits 4).",
+    "sql_query_gold": "INSERT INTO Courses (course_id, c_name, credits) VALUES ('CSE201', 'Data Structures', 4);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "course",
+        "ID",
+        "Credits",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "course_id": ["Courses.course_id"],
+      "c_name": ["Courses.c_name"],
+      "credits": ["Courses.credits"],
+      "table_mentions": ["Courses"]
+    },
+    "sql_paraphrases": [
+      "Insert new course Data Structures.",
+      "Notun course CSE201 add koro."
+    ],
+    "value_spans": [
+      { "text": "CSE201", "column": "Courses.course_id", "type": "STRING" },
+      {
+        "text": "Data Structures",
+        "column": "Courses.c_name",
+        "type": "STRING"
+      },
+      { "text": "4", "column": "Courses.credits", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_035_DML",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Enrollment"],
+      "column_info": [
+        {
+          "table_name": "Enrollment",
+          "column_name": "student_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Enrollment",
+          "column_name": "course_id",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Enrollment",
+          "column_name": "semester",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Student ID 3-ke (student) 'EEE101' course-e (in) 'Spring 2026' semester-e enroll koro.",
+    "nl_query_english_normalized": "Enroll Student ID 3 in course 'EEE101' for 'Spring 2026' semester.",
+    "sql_query_gold": "INSERT INTO Enrollment (student_id, course_id, semester) VALUES (3, 'EEE101', 'Spring 2026');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Student",
+        "ID",
+        "ke",
+        "course-e",
+        "semester-e",
+        "enroll",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "student_id": ["Enrollment.student_id"],
+      "course_id": ["Enrollment.course_id"],
+      "semester": ["Enrollment.semester"],
+      "table_mentions": ["Enrollment"]
+    },
+    "sql_paraphrases": [
+      "Insert enrollment for student 3 in EEE101.",
+      "Student 3 ke EEE101 e enroll koro."
+    ],
+    "value_spans": [
+      { "text": "3", "column": "Enrollment.student_id", "type": "NUMBER" },
+      { "text": "EEE101", "column": "Enrollment.course_id", "type": "STRING" },
+      {
+        "text": "Spring 2026",
+        "column": "Enrollment.semester",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_036_DML",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Teachers"],
+      "column_info": [
+        {
+          "table_name": "Teachers",
+          "column_name": "teacher_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Teachers",
+          "column_name": "dept_id",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Teacher ID 2-er department change kore Dept ID 1 koro.",
+    "nl_query_english_normalized": "Change the department of Teacher ID 2 to Dept ID 1.",
+    "sql_query_gold": "UPDATE Teachers SET dept_id = 1 WHERE teacher_id = 2;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Teacher",
+        "ID",
+        "er",
+        "department",
+        "change",
+        "kore",
+        "Dept",
+        "ID",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "dept_id": ["Teachers.dept_id"],
+      "teacher_id": ["Teachers.teacher_id"],
+      "table_mentions": ["Teachers"]
+    },
+    "sql_paraphrases": [
+      "Set teacher 2's department to 1.",
+      "Teacher 2 er dept 1 koro."
+    ],
+    "value_spans": [
+      { "text": "2", "column": "Teachers.teacher_id", "type": "NUMBER" },
+      { "text": "1", "column": "Teachers.dept_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_037_DML",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Students"],
+      "column_info": [
+        {
+          "table_name": "Students",
+          "column_name": "student_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Students", "column_name": "gpa", "data_type": "REAL" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Student ID 1-er GPA 0.1 barie (increase) dao.",
+    "nl_query_english_normalized": "Increase the GPA of Student ID 1 by 0.1.",
+    "sql_query_gold": "UPDATE Students SET gpa = gpa + 0.1 WHERE student_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Student", "ID", "er", "GPA", "barie", "dao"],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "gpa": ["Students.gpa"],
+      "student_id": ["Students.student_id"],
+      "table_mentions": ["Students"]
+    },
+    "sql_paraphrases": [
+      "Add 0.1 to student 1's GPA.",
+      "Student 1 er GPA 0.1 barao."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Students.student_id", "type": "NUMBER" },
+      { "text": "0.1", "column": "Students.gpa", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_038_DML",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Courses"],
+      "column_info": [
+        {
+          "table_name": "Courses",
+          "column_name": "course_id",
+          "data_type": "TEXT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Course 'PHY101' (Test) delete koro.",
+    "nl_query_english_normalized": "Delete course 'PHY101' (Test).",
+    "sql_query_gold": "DELETE FROM Courses WHERE course_id = 'PHY101';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Course", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "course_id": ["Courses.course_id"],
+      "table_mentions": ["Courses"]
+    },
+    "sql_paraphrases": ["Remove course PHY101.", "Course PHY101 delete koro."],
+    "value_spans": [
+      { "text": "PHY101", "column": "Courses.course_id", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_039_DML",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Departments"],
+      "column_info": [
+        {
+          "table_name": "Departments",
+          "column_name": "dept_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Department ID 6 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete department ID 6 (Test).",
+    "sql_query_gold": "DELETE FROM Departments WHERE dept_id = 6;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Department", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "dept_id": ["Departments.dept_id"],
+      "table_mentions": ["Departments"]
+    },
+    "sql_paraphrases": ["Remove department 6.", "Department 6 delete koro."],
+    "value_spans": [
+      { "text": "6", "column": "Departments.dept_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_040_DML",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Students"],
+      "column_info": [
+        {
+          "table_name": "Students",
+          "column_name": "student_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Students", "column_name": "gpa", "data_type": "REAL" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) student jader (whose) GPA 2.0 er kom (less than) tader (them) delete koro.",
+    "nl_query_english_normalized": "Delete all students whose GPA is less than 2.0.",
+    "sql_query_gold": "DELETE FROM Students WHERE gpa < 2.0;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "student",
+        "jader",
+        "GPA",
+        "er",
+        "kom",
+        "tader",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "gpa": ["Students.gpa"],
+      "table_mentions": ["Students"]
+    },
+    "sql_paraphrases": [
+      "Remove students with GPA below 2.0.",
+      "Jader GPA 2.0 er kom tader delete koro."
+    ],
+    "value_spans": [
+      { "text": "2.0", "column": "Students.gpa", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_041",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Students", "Enrollment"],
+      "column_info": [
+        {
+          "table_name": "Students",
+          "column_name": "student_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Students",
+          "column_name": "st_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Enrollment",
+          "column_name": "enroll_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Enrollment",
+          "column_name": "student_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Enrollment.student_id", "Students.student_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) student koto (how many) course-e enroll korse?",
+    "nl_query_english_normalized": "How many courses is each student enrolled in?",
+    "sql_query_gold": "SELECT T1.st_name, count(T2.course_id) FROM Students AS T1 JOIN Enrollment AS T2 ON T1.student_id = T2.student_id GROUP BY T1.st_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "student",
+        "koto",
+        "course-e",
+        "enroll",
+        "korse"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "st_name": ["Students.st_name"],
+      "course_id": ["Enrollment.course_id"],
+      "table_mentions": ["Students", "Enrollment"]
+    },
+    "sql_paraphrases": [
+      "Count courses per student.",
+      "Kon student koyta course nise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_042_nested",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Teachers", "Departments"],
+      "column_info": [
+        {
+          "table_name": "Teachers",
+          "column_name": "teacher_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Teachers",
+          "column_name": "t_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Teachers",
+          "column_name": "t_salary",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Departments",
+          "column_name": "dept_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Departments",
+          "column_name": "dept_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Teachers.dept_id", "Departments.dept_id"]]
+    },
+    "nl_query_code_mixed": "'CSE' department-er oi shob (those) teacher-der naam (name) dekhao jader (whose) salary shob (all) teacher-er average salary theke beshi (more than).",
+    "nl_query_english_normalized": "Show names of teachers in 'CSE' department whose salary is greater than the average salary of all teachers.",
+    "sql_query_gold": "SELECT T1.t_name FROM Teachers AS T1 JOIN Departments AS T2 ON T1.dept_id = T2.dept_id WHERE T2.dept_name = 'CSE' AND T1.t_salary > (SELECT avg(t_salary) FROM Teachers);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "department-er",
+        "oi",
+        "shob",
+        "teacher-der",
+        "naam",
+        "dekhao",
+        "jader",
+        "salary",
+        "shob",
+        "teacher-er",
+        "average",
+        "salary",
+        "theke",
+        "beshi"
+      ],
+      "intent": "SELECT_JOIN_FILTER_NESTED_AGGREGATE",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "t_name": ["Teachers.t_name"],
+      "dept_name": ["Departments.dept_name"],
+      "t_salary": ["Teachers.t_salary"],
+      "table_mentions": ["Teachers", "Departments"]
+    },
+    "sql_paraphrases": [
+      "Find CSE teachers with above-average salary.",
+      "CSE er kon teacher average salary theke beshi pay?"
+    ],
+    "value_spans": [
+      { "text": "CSE", "column": "Departments.dept_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_043",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Students"],
+      "column_info": [
+        {
+          "table_name": "Students",
+          "column_name": "student_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Students",
+          "column_name": "st_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Student 'Rahim' ba (or) 'Karim'-er naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the names of student 'Rahim' or 'Karim'.",
+    "sql_query_gold": "SELECT st_name FROM Students WHERE st_name = 'Rahim' OR st_name = 'Karim';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Student", "ba", "er", "naam", "dekhao"],
+      "intent": "SELECT_FILTER_OR",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "st_name": ["Students.st_name"],
+      "table_mentions": ["Students"]
+    },
+    "sql_paraphrases": [
+      "Find students named Rahim or Karim.",
+      "Rahim ba Karim naam e student khujo."
+    ],
+    "value_spans": [
+      { "text": "Rahim", "column": "Students.st_name", "type": "STRING" },
+      { "text": "Karim", "column": "Students.st_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_044",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Courses"],
+      "column_info": [
+        {
+          "table_name": "Courses",
+          "column_name": "course_id",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Courses",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Courses",
+          "column_name": "credits",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "3 credit ba (or) 4 credit-er shob (all) course dekhao.",
+    "nl_query_english_normalized": "Show all courses with 3 or 4 credits.",
+    "sql_query_gold": "SELECT c_name FROM Courses WHERE credits = 3 OR credits = 4;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "credit",
+        "ba",
+        "credit-er",
+        "shob",
+        "course",
+        "dekhao"
+      ],
+      "intent": "SELECT_FILTER_OR",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Courses.c_name"],
+      "credits": ["Courses.credits"],
+      "table_mentions": ["Courses"]
+    },
+    "sql_paraphrases": [
+      "Find 3 or 4 credit courses.",
+      "3 credit ba 4 credit er course list."
+    ],
+    "value_spans": [
+      { "text": "3", "column": "Courses.credits", "type": "NUMBER" },
+      { "text": "4", "column": "Courses.credits", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_045_nested",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Teachers", "Departments"],
+      "column_info": [
+        {
+          "table_name": "Teachers",
+          "column_name": "teacher_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Teachers",
+          "column_name": "t_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Teachers",
+          "column_name": "dept_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Departments",
+          "column_name": "dept_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Departments",
+          "column_name": "dept_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Teachers.dept_id", "Departments.dept_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) department-er naam (name) dekhao jekhane (where) kono (no) teacher nai (are).",
+    "nl_query_english_normalized": "Show names of departments that have no teachers.",
+    "sql_query_gold": "SELECT dept_name FROM Departments WHERE dept_id NOT IN (SELECT DISTINCT dept_id FROM Teachers);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "department-er",
+        "naam",
+        "dekhao",
+        "jekhane",
+        "kono",
+        "teacher",
+        "nai"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "dept_name": ["Departments.dept_name"],
+      "dept_id": ["Departments.dept_id", "Teachers.dept_id"],
+      "table_mentions": ["Departments", "Teachers"]
+    },
+    "sql_paraphrases": [
+      "Find departments with no teachers.",
+      "Kon department e kono teacher nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_046",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Students", "Enrollment"],
+      "column_info": [
+        {
+          "table_name": "Students",
+          "column_name": "student_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Students",
+          "column_name": "st_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Enrollment",
+          "column_name": "enroll_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Enrollment",
+          "column_name": "student_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Enrollment",
+          "column_name": "semester",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Enrollment.student_id", "Students.student_id"]]
+    },
+    "nl_query_code_mixed": "'Fall 2025' semester-e kotojon (how many) student enroll korse?",
+    "nl_query_english_normalized": "How many students enrolled in 'Fall 2025' semester?",
+    "sql_query_gold": "SELECT count(DISTINCT student_id) FROM Enrollment WHERE semester = 'Fall 2025';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "semester-e",
+        "kotojon",
+        "student",
+        "enroll",
+        "korse"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "student_id": ["Enrollment.student_id"],
+      "semester": ["Enrollment.semester"],
+      "table_mentions": ["Enrollment"]
+    },
+    "sql_paraphrases": [
+      "Count students in Fall 2025.",
+      "Fall 2025 e koyjon student enroll korse?"
+    ],
+    "value_spans": [
+      { "text": "Fall 2025", "column": "Enrollment.semester", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_047",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Teachers"],
+      "column_info": [
+        {
+          "table_name": "Teachers",
+          "column_name": "teacher_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Teachers",
+          "column_name": "t_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Teachers",
+          "column_name": "t_salary",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) teacher-der naam (name) dekhao, salary-r opor (on) base kore sort (sorted) koro.",
+    "nl_query_english_normalized": "Show all teacher names, sorted based on salary.",
+    "sql_query_gold": "SELECT t_name FROM Teachers ORDER BY t_salary DESC;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "teacher-der",
+        "naam",
+        "dekhao",
+        "salary-r",
+        "opor",
+        "base",
+        "kore",
+        "sort",
+        "koro"
+      ],
+      "intent": "SELECT_ORDERBY",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "t_name": ["Teachers.t_name"],
+      "t_salary": ["Teachers.t_salary"],
+      "table_mentions": ["Teachers"]
+    },
+    "sql_paraphrases": [
+      "List teachers sorted by salary.",
+      "Teacher der naam salary onujayi dekhao."
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_048",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Teachers", "Departments"],
+      "column_info": [
+        {
+          "table_name": "Teachers",
+          "column_name": "teacher_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Teachers",
+          "column_name": "t_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Teachers",
+          "column_name": "dept_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Departments",
+          "column_name": "dept_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Departments",
+          "column_name": "dept_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Teachers.dept_id", "Departments.dept_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) department-er shobcheye beshi (highest) salary prapto (earning) teacher-er naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the name of the highest earning teacher in each department.",
+    "sql_query_gold": "SELECT T2.dept_name, T1.t_name FROM Teachers AS T1 JOIN Departments AS T2 ON T1.dept_id = T2.dept_id WHERE (T2.dept_name , T1.t_salary) IN (SELECT T2.dept_name ,  max(T1.t_salary) FROM Teachers AS T1 JOIN Departments AS T2 ON T1.dept_id = T2.dept_id GROUP BY T2.dept_name);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "department-er",
+        "shobcheye",
+        "beshi",
+        "salary",
+        "prapto",
+        "teacher-er",
+        "naam",
+        "dekhao"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "dept_name": ["Departments.dept_name"],
+      "t_name": ["Teachers.t_name"],
+      "t_salary": ["Teachers.t_salary"],
+      "table_mentions": ["Teachers", "Departments"]
+    },
+    "sql_paraphrases": [
+      "Find highest paid teacher per department.",
+      "Prottek department er highest salary paowa teacher ke?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_049",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Students"],
+      "column_info": [
+        {
+          "table_name": "Students",
+          "column_name": "student_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Students",
+          "column_name": "st_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Student 'Mina' ba (or) 'Laila'-ke (them) khujo (find).",
+    "nl_query_english_normalized": "Find students 'Mina' or 'Laila'.",
+    "sql_query_gold": "SELECT * FROM Students WHERE st_name = 'Mina' OR st_name = 'Laila';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Student", "ba", "ke", "khujo"],
+      "intent": "SELECT_FILTER_OR",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "st_name": ["Students.st_name"],
+      "table_mentions": ["Students"]
+    },
+    "sql_paraphrases": [
+      "Find students named Mina or Laila.",
+      "Mina ba Laila ke khujo."
+    ],
+    "value_spans": [
+      { "text": "Mina", "column": "Students.st_name", "type": "STRING" },
+      { "text": "Laila", "column": "Students.st_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "university_db",
+    "query_id": "uni_050",
+    "db_schema": {
+      "db_name": "University Records",
+      "table_names": ["Teachers", "Departments"],
+      "column_info": [
+        {
+          "table_name": "Teachers",
+          "column_name": "teacher_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Teachers",
+          "column_name": "t_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Teachers",
+          "column_name": "dept_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Students",
+          "column_name": "student_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Students",
+          "column_name": "dept_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Departments",
+          "column_name": "dept_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Departments",
+          "column_name": "dept_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [
+        ["Teachers.dept_id", "Departments.dept_id"],
+        ["Students.dept_id", "Departments.dept_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Oi department-gular (departments) naam (name) dekhao jekhane (where) student-er cheye (than students) teacher beshi (more).",
+    "nl_query_english_normalized": "Show names of departments where there are more teachers than students.",
+    "sql_query_gold": "SELECT T1.dept_name FROM Departments AS T1 JOIN (SELECT dept_id, count(student_id) AS s_count FROM Students GROUP BY dept_id) AS T2 ON T1.dept_id = T2.dept_id JOIN (SELECT dept_id, count(teacher_id) AS t_count FROM Teachers GROUP BY dept_id) AS T3 ON T1.dept_id = T3.dept_id WHERE T3.t_count > T2.s_count;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "department-gular",
+        "naam",
+        "dekhao",
+        "jekhane",
+        "student-er",
+        "cheye",
+        "teacher",
+        "beshi"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "dept_name": ["Departments.dept_name"],
+      "student_id": ["Students.student_id"],
+      "teacher_id": ["Teachers.teacher_id"],
+      "table_mentions": ["Departments", "Students", "Teachers"]
+    },
+    "sql_paraphrases": [
+      "Find departments with more teachers than students.",
+      "Kon department e student er cheye teacher beshi?"
+    ],
+    "value_spans": []
+  },
+
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_021",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "specialization",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) doctor-der naam (name) ar specialization dekhao.",
+    "nl_query_english_normalized": "Show the name and specialization of all doctors.",
+    "sql_query_gold": "SELECT doc_name, specialization FROM Doctors;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "doctor-der",
+        "naam",
+        "ar",
+        "specialization",
+        "dekhao"
+      ],
+      "intent": "SELECT",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "doc_name": ["Doctors.doc_name"],
+      "specialization": ["Doctors.specialization"],
+      "table_mentions": ["Doctors"]
+    },
+    "sql_paraphrases": [
+      "List all doctors and their specializations.",
+      "Shob doctor er naam ar special field ki?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_022",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_address",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Mirpur' elakar (area) shob rogi-der (patients) naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the names of all patients from the 'Mirpur' area.",
+    "sql_query_gold": "SELECT p_name FROM Patients WHERE p_address = 'Mirpur';",
+    "linguistic_annotations": {
+      "code_switched_words": ["elakar", "shob", "rogi-der", "naam", "dekhao"],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Patients.p_name"],
+      "p_address": ["Patients.p_address"],
+      "table_mentions": ["Patients"]
+    },
+    "sql_paraphrases": [
+      "Find patients from Mirpur.",
+      "Mirpur theke kon kon rogi ache?"
+    ],
+    "value_spans": [
+      { "text": "Mirpur", "column": "Patients.p_address", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_023",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors", "Appointments"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": [["Appointments.doc_id", "Doctors.doc_id"]]
+    },
+    "nl_query_code_mixed": "'Dr. Hamid' koto (how many) appointment attend korse?",
+    "nl_query_english_normalized": "How many appointments did 'Dr. Hamid' attend?",
+    "sql_query_gold": "SELECT count(T1.app_id) FROM Appointments AS T1 JOIN Doctors AS T2 ON T1.doc_id = T2.doc_id WHERE T2.doc_name = 'Dr. Hamid';",
+    "linguistic_annotations": {
+      "code_switched_words": ["koto", "appointment", "attend", "korse"],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "app_id": ["Appointments.app_id"],
+      "doc_name": ["Doctors.doc_name"],
+      "table_mentions": ["Appointments", "Doctors"]
+    },
+    "sql_paraphrases": [
+      "Count Dr. Hamid's appointments.",
+      "Dr. Hamid koyta appointment dekheche?"
+    ],
+    "value_spans": [
+      { "text": "Dr. Hamid", "column": "Doctors.doc_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_024",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients", "Appointments"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Appointments.patient_id", "Patients.patient_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) rogi-der (patients) naam (name) dekhao jara (who) ekhono (yet) kono (any) appointment ney nai (hasn't taken).",
+    "nl_query_english_normalized": "Show names of patients who haven't taken any appointments yet.",
+    "sql_query_gold": "SELECT p_name FROM Patients WHERE patient_id NOT IN (SELECT DISTINCT patient_id FROM Appointments);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "rogi-der",
+        "naam",
+        "dekhao",
+        "jara",
+        "ekhono",
+        "kono",
+        "appointment",
+        "ney",
+        "nai"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Patients.p_name"],
+      "patient_id": ["Patients.patient_id", "Appointments.patient_id"],
+      "table_mentions": ["Patients", "Appointments"]
+    },
+    "sql_paraphrases": [
+      "Find patients with no appointments.",
+      "Kon rogi ekhono appointment ney ni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_025_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "specialization",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) doctor 'Dr. Bithi' (Specialization 'Gynae') add koro.",
+    "nl_query_english_normalized": "Add a new doctor 'Dr. Bithi' (Specialization 'Gynae').",
+    "sql_query_gold": "INSERT INTO Doctors (doc_name, specialization) VALUES ('Dr. Bithi', 'Gynae');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "doctor",
+        "Specialization",
+        "Gynae",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "doc_name": ["Doctors.doc_name"],
+      "specialization": ["Doctors.specialization"],
+      "table_mentions": ["Doctors"]
+    },
+    "sql_paraphrases": [
+      "Insert new doctor Dr. Bithi.",
+      "Notun doctor Dr. Bithi add koro."
+    ],
+    "value_spans": [
+      { "text": "Dr. Bithi", "column": "Doctors.doc_name", "type": "STRING" },
+      { "text": "Gynae", "column": "Doctors.specialization", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_026_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_address",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_phone",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) rogi (patient) 'Kashem' (Address 'Bogra', Phone '017...789') add koro.",
+    "nl_query_english_normalized": "Add a new patient 'Kashem' (Address 'Bogra', Phone '017...789').",
+    "sql_query_gold": "INSERT INTO Patients (p_name, p_address, p_phone) VALUES ('Kashem', 'Bogra', '01711111789');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "rogi",
+        "Address",
+        "Bogra",
+        "Phone",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Patients.p_name"],
+      "p_address": ["Patients.p_address"],
+      "p_phone": ["Patients.p_phone"],
+      "table_mentions": ["Patients"]
+    },
+    "sql_paraphrases": [
+      "Insert new patient Kashem.",
+      "Notun rogi Kashem add koro."
+    ],
+    "value_spans": [
+      { "text": "Kashem", "column": "Patients.p_name", "type": "STRING" },
+      { "text": "Bogra", "column": "Patients.p_address", "type": "STRING" },
+      { "text": "017...789", "column": "Patients.p_phone", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_027_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Appointments"],
+      "column_info": [
+        {
+          "table_name": "Appointments",
+          "column_name": "patient_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "doc_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Patient ID 1 ar Doctor ID 2 er jonno (for) '2025-11-20' tarikh-e (on date) ekti appointment add koro.",
+    "nl_query_english_normalized": "Add an appointment for Patient ID 1 and Doctor ID 2 on date '2025-11-20'.",
+    "sql_query_gold": "INSERT INTO Appointments (patient_id, doc_id, app_date) VALUES (1, 2, '2025-11-20');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "ar",
+        "er",
+        "jonno",
+        "tarikh-e",
+        "ekti",
+        "appointment",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "patient_id": ["Appointments.patient_id"],
+      "doc_id": ["Appointments.doc_id"],
+      "app_date": ["Appointments.app_date"],
+      "table_mentions": ["Appointments"]
+    },
+    "sql_paraphrases": [
+      "Insert new appointment for patient 1, doc 2.",
+      "Patient 1 ar Doctor 2 er appointment add koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Appointments.patient_id", "type": "NUMBER" },
+      { "text": "2", "column": "Appointments.doc_id", "type": "NUMBER" },
+      {
+        "text": "2025-11-20",
+        "column": "Appointments.app_date",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_028_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_phone",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Patient ID 3-er phone number update kore '019...111' koro.",
+    "nl_query_english_normalized": "Update the phone number of Patient ID 3 to '019...111'.",
+    "sql_query_gold": "UPDATE Patients SET p_phone = '01911111111' WHERE patient_id = 3;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Patient",
+        "ID",
+        "er",
+        "phone",
+        "number",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "p_phone": ["Patients.p_phone"],
+      "patient_id": ["Patients.patient_id"],
+      "table_mentions": ["Patients"]
+    },
+    "sql_paraphrases": [
+      "Set patient 3's phone to 019...111.",
+      "Patient 3 er phone 019...111 koro."
+    ],
+    "value_spans": [
+      { "text": "3", "column": "Patients.patient_id", "type": "NUMBER" },
+      { "text": "019...111", "column": "Patients.p_phone", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_029_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "specialization",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Doctor ID 1-er specialization change kore 'Cardiologist' koro.",
+    "nl_query_english_normalized": "Change the specialization of Doctor ID 1 to 'Cardiologist'.",
+    "sql_query_gold": "UPDATE Doctors SET specialization = 'Cardiologist' WHERE doc_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Doctor",
+        "ID",
+        "er",
+        "specialization",
+        "change",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "specialization": ["Doctors.specialization"],
+      "doc_id": ["Doctors.doc_id"],
+      "table_mentions": ["Doctors"]
+    },
+    "sql_paraphrases": [
+      "Set doctor 1's specialization to Cardiologist.",
+      "Doctor 1 er specialization 'Cardiologist' koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Doctors.doc_id", "type": "NUMBER" },
+      {
+        "text": "Cardiologist",
+        "column": "Doctors.specialization",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_030_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Appointments"],
+      "column_info": [
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Appointment ID 101 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete appointment ID 101 (Test).",
+    "sql_query_gold": "DELETE FROM Appointments WHERE app_id = 101;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Appointment", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "app_id": ["Appointments.app_id"],
+      "table_mentions": ["Appointments"]
+    },
+    "sql_paraphrases": [
+      "Remove appointment 101.",
+      "Appointment 101 delete koro."
+    ],
+    "value_spans": [
+      { "text": "101", "column": "Appointments.app_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_031_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Patient ID 5 (Test Patient) delete koro.",
+    "nl_query_english_normalized": "Delete patient ID 5 (Test Patient).",
+    "sql_query_gold": "DELETE FROM Patients WHERE patient_id = 5;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Patient",
+        "ID",
+        "Test",
+        "Patient",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "patient_id": ["Patients.patient_id"],
+      "table_mentions": ["Patients"]
+    },
+    "sql_paraphrases": ["Remove patient 5.", "Patient 5 delete koro."],
+    "value_spans": [
+      { "text": "5", "column": "Patients.patient_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_032_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Doctor ID 4 (Test Doctor) delete koro.",
+    "nl_query_english_normalized": "Delete doctor ID 4 (Test Doctor).",
+    "sql_query_gold": "DELETE FROM Doctors WHERE doc_id = 4;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Doctor",
+        "ID",
+        "Test",
+        "Doctor",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "doc_id": ["Doctors.doc_id"],
+      "table_mentions": ["Doctors"]
+    },
+    "sql_paraphrases": ["Remove doctor 4.", "Doctor 4 delete koro."],
+    "value_spans": [
+      { "text": "4", "column": "Doctors.doc_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_033_DML_nested",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors", "Appointments"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "specialization",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Appointments.doc_id", "Doctors.doc_id"]]
+    },
+    "nl_query_code_mixed": "'Gynae' specialization-er shob (all) doctor-der (doctors) appointment delete koro.",
+    "nl_query_english_normalized": "Delete all appointments for doctors with 'Gynae' specialization.",
+    "sql_query_gold": "DELETE FROM Appointments WHERE doc_id IN (SELECT doc_id FROM Doctors WHERE specialization = 'Gynae');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "specialization-er",
+        "shob",
+        "doctor-der",
+        "appointment",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "doc_id": ["Appointments.doc_id", "Doctors.doc_id"],
+      "specialization": ["Doctors.specialization"],
+      "table_mentions": ["Appointments", "Doctors"]
+    },
+    "sql_paraphrases": [
+      "Remove all Gynae appointments.",
+      "Gynae doctor der shob appointment delete koro."
+    ],
+    "value_spans": [
+      { "text": "Gynae", "column": "Doctors.specialization", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_034_DML_nested",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients", "Appointments"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_address",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Appointments.patient_id", "Patients.patient_id"]]
+    },
+    "nl_query_code_mixed": "'Bogra' elakar (area) shob (all) rogi-der (patients) appointment delete koro.",
+    "nl_query_english_normalized": "Delete all appointments for patients from the 'Bogra' area.",
+    "sql_query_gold": "DELETE FROM Appointments WHERE patient_id IN (SELECT patient_id FROM Patients WHERE p_address = 'Bogra');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "elakar",
+        "shob",
+        "rogi-der",
+        "appointment",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "patient_id": ["Appointments.patient_id", "Patients.patient_id"],
+      "p_address": ["Patients.p_address"],
+      "table_mentions": ["Appointments", "Patients"]
+    },
+    "sql_paraphrases": [
+      "Remove all appointments from Bogra patients.",
+      "Bogra r rogi der shob appointment delete koro."
+    ],
+    "value_spans": [
+      { "text": "Bogra", "column": "Patients.p_address", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_035",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "specialization",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) specialization-e kotojon (how many) doctor achen?",
+    "nl_query_english_normalized": "How many doctors are in each specialization?",
+    "sql_query_gold": "SELECT specialization, count(doc_id) FROM Doctors GROUP BY specialization;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "specialization-e",
+        "kotojon",
+        "doctor",
+        "achen"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "specialization": ["Doctors.specialization"],
+      "doc_id": ["Doctors.doc_id"],
+      "table_mentions": ["Doctors"]
+    },
+    "sql_paraphrases": [
+      "Count doctors per specialization.",
+      "Kon specialization e koyjon doctor?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_036",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients", "Appointments"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Appointments.patient_id", "Patients.patient_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) rogi (patient) shobcheye beshi (most) appointment nise (has taken)?",
+    "nl_query_english_normalized": "Which patient has taken the most appointments?",
+    "sql_query_gold": "SELECT T1.p_name FROM Patients AS T1 JOIN Appointments AS T2 ON T1.patient_id = T2.patient_id GROUP BY T1.p_name ORDER BY count(T2.app_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "rogi",
+        "shobcheye",
+        "beshi",
+        "appointment",
+        "nise"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Patients.p_name"],
+      "app_id": ["Appointments.app_id"],
+      "table_mentions": ["Patients", "Appointments"]
+    },
+    "sql_paraphrases": [
+      "Find patient with the most appointments.",
+      "Kon rogi shobcheye beshi bar doctor dekhaise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_037",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Appointments"],
+      "column_info": [
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "October 2025-e total koto (how many) appointment chilo (were there)?",
+    "nl_query_english_normalized": "How many total appointments were there in October 2025?",
+    "sql_query_gold": "SELECT count(app_id) FROM Appointments WHERE app_date BETWEEN '2025-10-01' AND '2025-10-31';",
+    "linguistic_annotations": {
+      "code_switched_words": ["e", "total", "koto", "appointment", "chilo"],
+      "intent": "SELECT_AGGREGATE_FILTER_BETWEEN",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "app_id": ["Appointments.app_id"],
+      "app_date": ["Appointments.app_date"],
+      "table_mentions": ["Appointments"]
+    },
+    "sql_paraphrases": [
+      "Count appointments in October 2025.",
+      "October 2025 e total koyta appointment?"
+    ],
+    "value_spans": [
+      {
+        "text": "October 2025",
+        "column": "Appointments.app_date",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_038",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors", "Appointments"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Appointments.doc_id", "Doctors.doc_id"]]
+    },
+    "nl_query_code_mixed": "Oi doctor-der (doctors) naam (name) dekhao jara (who) 5-tar beshi (more than 5) rogi (patient) dekheche.",
+    "nl_query_english_normalized": "Show names of doctors who have seen more than 5 patients (appointments).",
+    "sql_query_gold": "SELECT T1.doc_name FROM Doctors AS T1 JOIN Appointments AS T2 ON T1.doc_id = T2.doc_id GROUP BY T1.doc_name HAVING count(T2.app_id) > 5;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "doctor-der",
+        "naam",
+        "dekhao",
+        "jara",
+        "tar",
+        "beshi",
+        "rogi",
+        "dekheche"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_HAVING",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "doc_name": ["Doctors.doc_name"],
+      "app_id": ["Appointments.app_id"],
+      "table_mentions": ["Doctors", "Appointments"]
+    },
+    "sql_paraphrases": [
+      "Find doctors with more than 5 appointments.",
+      "Kon doctor 5 tar beshi rogi dekheche?"
+    ],
+    "value_spans": [{ "text": "5", "column": "HAVING_COUNT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_039",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Total kotojon (how many) rogi (patient) register kora ache?",
+    "nl_query_english_normalized": "How many patients are registered in total?",
+    "sql_query_gold": "SELECT count(patient_id) FROM Patients;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Total",
+        "kotojon",
+        "rogi",
+        "register",
+        "kora",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "patient_id": ["Patients.patient_id"],
+      "table_mentions": ["Patients"]
+    },
+    "sql_paraphrases": ["Count all patients.", "Total koyjon rogi ache?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_040",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients", "Appointments", "Doctors"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "specialization",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [
+        ["Appointments.patient_id", "Patients.patient_id"],
+        ["Appointments.doc_id", "Doctors.doc_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Cardiologist'-er kache (to) kon kon (which) rogi (patient) appointment niyeche (has taken)?",
+    "nl_query_english_normalized": "Which patients have taken appointments with a 'Cardiologist'?",
+    "sql_query_gold": "SELECT T1.p_name FROM Patients AS T1 JOIN Appointments AS T2 ON T1.patient_id = T2.patient_id JOIN Doctors AS T3 ON T2.doc_id = T3.doc_id WHERE T3.specialization = 'Cardiologist';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "er",
+        "kache",
+        "kon",
+        "kon",
+        "rogi",
+        "appointment",
+        "niyeche"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Patients.p_name"],
+      "specialization": ["Doctors.specialization"],
+      "table_mentions": ["Patients", "Appointments", "Doctors"]
+    },
+    "sql_paraphrases": [
+      "Find patients who visited a Cardiologist.",
+      "Kon rogi Cardiologist dekhaise?"
+    ],
+    "value_spans": [
+      {
+        "text": "Cardiologist",
+        "column": "Doctors.specialization",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_041",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Dr. Salma' naam-e (named) kono (any) doctor achen (is there)?",
+    "nl_query_english_normalized": "Is there any doctor named 'Dr. Salma'?",
+    "sql_query_gold": "SELECT * FROM Doctors WHERE doc_name = 'Dr. Salma';",
+    "linguistic_annotations": {
+      "code_switched_words": ["naam-e", "kono", "doctor", "achen"],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "doc_name": ["Doctors.doc_name"],
+      "table_mentions": ["Doctors"]
+    },
+    "sql_paraphrases": [
+      "Find doctor Dr. Salma.",
+      "Dr. Salma naam e doctor ache?"
+    ],
+    "value_spans": [
+      { "text": "Dr. Salma", "column": "Doctors.doc_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_042",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_address",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Dhanmondi' ba (or) 'Gulshan'-er rogi-der (patients) naam (name) dekhao.",
+    "nl_query_english_normalized": "Show names of patients from 'Dhanmondi' or 'Gulshan'.",
+    "sql_query_gold": "SELECT p_name FROM Patients WHERE p_address = 'Dhanmondi' OR p_address = 'Gulshan';",
+    "linguistic_annotations": {
+      "code_switched_words": ["ba", "er", "rogi-der", "naam", "dekhao"],
+      "intent": "SELECT_FILTER_OR",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Patients.p_name"],
+      "p_address": ["Patients.p_address"],
+      "table_mentions": ["Patients"]
+    },
+    "sql_paraphrases": [
+      "Find patients in Dhanmondi or Gulshan.",
+      "Dhanmondi ba Gulshan er rogi list."
+    ],
+    "value_spans": [
+      { "text": "Dhanmondi", "column": "Patients.p_address", "type": "STRING" },
+      { "text": "Gulshan", "column": "Patients.p_address", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_043",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors", "Appointments"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": [["Appointments.doc_id", "Doctors.doc_id"]]
+    },
+    "nl_query_code_mixed": "October 15, 2025-e kon kon (which) doctor-er appointment chilo (had)?",
+    "nl_query_english_normalized": "Which doctors had appointments on October 15, 2025?",
+    "sql_query_gold": "SELECT DISTINCT T1.doc_name FROM Doctors AS T1 JOIN Appointments AS T2 ON T1.doc_id = T2.doc_id WHERE T2.app_date = '2025-10-15';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "e",
+        "kon",
+        "kon",
+        "doctor-er",
+        "appointment",
+        "chilo"
+      ],
+      "intent": "SELECT_JOIN_FILTER_DISTINCT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "doc_name": ["Doctors.doc_name"],
+      "app_date": ["Appointments.app_date"],
+      "table_mentions": ["Doctors", "Appointments"]
+    },
+    "sql_paraphrases": [
+      "Find doctors with appointments on Oct 15, 2025.",
+      "Oct 15, 2025 e kon doctor ra busy chilo?"
+    ],
+    "value_spans": [
+      {
+        "text": "October 15, 2025",
+        "column": "Appointments.app_date",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_044_nested",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients", "Doctors", "Appointments"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [
+        ["Appointments.patient_id", "Patients.patient_id"],
+        ["Appointments.doc_id", "Doctors.doc_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Oi shob (those) rogi-der (patients) naam (name) dekhao jara (who) 'Dr. Hamid'-ke dekhiyeche (visited) kintu (but) 'Dr. Salma'-ke dekhayni (hasn't visited).",
+    "nl_query_english_normalized": "Show names of patients who visited 'Dr. Hamid' but not 'Dr. Salma'.",
+    "sql_query_gold": "SELECT T1.p_name FROM Patients AS T1 JOIN Appointments AS T2 ON T1.patient_id = T2.patient_id JOIN Doctors AS T3 ON T2.doc_id = T3.doc_id WHERE T3.doc_name = 'Dr. Hamid' AND T1.patient_id NOT IN (SELECT T2.patient_id FROM Appointments AS T2 JOIN Doctors AS T3 ON T2.doc_id = T3.doc_id WHERE T3.doc_name = 'Dr. Salma');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "rogi-der",
+        "naam",
+        "dekhao",
+        "jara",
+        "ke",
+        "dekhiyeche",
+        "kintu",
+        "ke",
+        "dekhayni"
+      ],
+      "intent": "SELECT_JOIN_FILTER_NESTED_NOT_IN",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Patients.p_name"],
+      "doc_name": ["Doctors.doc_name"],
+      "patient_id": ["Patients.patient_id", "Appointments.patient_id"],
+      "table_mentions": ["Patients", "Appointments", "Doctors"]
+    },
+    "sql_paraphrases": [
+      "Find patients of Dr. Hamid but not Dr. Salma.",
+      "Kara Dr. Hamid ke dekhaise kintu Dr. Salma ke dekhayni?"
+    ],
+    "value_spans": [
+      { "text": "Dr. Hamid", "column": "Doctors.doc_name", "type": "STRING" },
+      { "text": "Dr. Salma", "column": "Doctors.doc_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_045",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) doctor-der naam (name) alphabetical order-e (in) dekhao.",
+    "nl_query_english_normalized": "Show all doctor names in alphabetical order.",
+    "sql_query_gold": "SELECT doc_name FROM Doctors ORDER BY doc_name ASC;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "doctor-der",
+        "naam",
+        "alphabetical",
+        "order-e",
+        "dekhao"
+      ],
+      "intent": "SELECT_ORDERBY",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "doc_name": ["Doctors.doc_name"],
+      "table_mentions": ["Doctors"]
+    },
+    "sql_paraphrases": [
+      "List doctor names sorted alphabetically.",
+      "Doctor der naam A-Z sort kore dekhao."
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_046",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_address",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) elaka (area) theke (from) kotojon (how many) rogi (patient) ache?",
+    "nl_query_english_normalized": "How many patients are from each area?",
+    "sql_query_gold": "SELECT p_address, count(patient_id) FROM Patients GROUP BY p_address;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "elaka",
+        "theke",
+        "kotojon",
+        "rogi",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "p_address": ["Patients.p_address"],
+      "patient_id": ["Patients.patient_id"],
+      "table_mentions": ["Patients"]
+    },
+    "sql_paraphrases": ["Count patients per area.", "Kon elakay koyjon rogi?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_047_nested",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors", "Appointments"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Appointments.doc_id", "Doctors.doc_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) doctor ekhono (yet) kono (any) rogi (patient) dekheni (hasn't seen)?",
+    "nl_query_english_normalized": "Which doctors haven't seen any patients yet?",
+    "sql_query_gold": "SELECT doc_name FROM Doctors WHERE doc_id NOT IN (SELECT DISTINCT doc_id FROM Appointments);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "doctor",
+        "ekhono",
+        "kono",
+        "rogi",
+        "dekheni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "doc_name": ["Doctors.doc_name"],
+      "doc_id": ["Doctors.doc_id", "Appointments.doc_id"],
+      "table_mentions": ["Doctors", "Appointments"]
+    },
+    "sql_paraphrases": [
+      "Find doctors with no appointments.",
+      "Kon doctor ekhono rogi dekheni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_048",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) rogi-der (patients) naam (name) reverse alphabetical order-e dekhao.",
+    "nl_query_english_normalized": "Show all patient names in reverse alphabetical order.",
+    "sql_query_gold": "SELECT p_name FROM Patients ORDER BY p_name DESC;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "rogi-der",
+        "naam",
+        "reverse",
+        "alphabetical",
+        "order-e",
+        "dekhao"
+      ],
+      "intent": "SELECT_ORDERBY",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Patients.p_name"],
+      "table_mentions": ["Patients"]
+    },
+    "sql_paraphrases": [
+      "List patient names sorted Z-A.",
+      "Rogi-der naam Z-A sort kore dekhao."
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_049_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_address",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) 'Mirpur' er rogi-der (patients) address update kore 'Mirpur, Dhaka' koro.",
+    "nl_query_english_normalized": "Update the address of all patients from 'Mirpur' to 'Mirpur, Dhaka'.",
+    "sql_query_gold": "UPDATE Patients SET p_address = 'Mirpur, Dhaka' WHERE p_address = 'Mirpur';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "er",
+        "rogi-der",
+        "address",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "p_address": ["Patients.p_address"],
+      "table_mentions": ["Patients"]
+    },
+    "sql_paraphrases": [
+      "Set Mirpur patients' address to 'Mirpur, Dhaka'.",
+      "Mirpur er rogi-der address 'Mirpur, Dhaka' koro."
+    ],
+    "value_spans": [
+      { "text": "Mirpur", "column": "Patients.p_address", "type": "STRING" },
+      {
+        "text": "Mirpur, Dhaka",
+        "column": "Patients.p_address",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_050_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) rogi (patient) jader (whose) naam (name) 'Test' diye shuru (starts with) tader (them) delete koro.",
+    "nl_query_english_normalized": "Delete all patients whose name starts with 'Test'.",
+    "sql_query_gold": "DELETE FROM Patients WHERE p_name LIKE 'Test%';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "rogi",
+        "jader",
+        "naam",
+        "diye",
+        "shuru",
+        "tader",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_LIKE",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Patients.p_name"],
+      "table_mentions": ["Patients"]
+    },
+    "sql_paraphrases": [
+      "Remove patients with names starting with Test.",
+      "Jader naam 'Test' diye shuru tader delete koro."
+    ],
+    "value_spans": [
+      { "text": "Test", "column": "Patients.p_name", "type": "STRING" }
+    ]
+  }
+]

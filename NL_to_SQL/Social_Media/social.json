@@ -1,0 +1,2668 @@
+[
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_001",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["SocialUsers", "Posts", "Comments"],
+      "column_info": [
+        {
+          "table_name": "SocialUsers",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "username",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "join_date",
+          "data_type": "DATE"
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "post_text",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Posts", "column_name": "likes", "data_type": "INT" }
+      ],
+      "foreign_keys": [["Posts.user_id", "SocialUsers.user_id"]]
+    },
+    "nl_query_code_mixed": "User 'nafiz_178' shobcheye beshi (most) like paowa (received) post-ta (post) konta (which one)?",
+    "nl_query_english_normalized": "Which is the most liked post from user 'nafiz_178'?",
+    "sql_query_gold": "SELECT T1.post_text FROM Posts AS T1 JOIN SocialUsers AS T2 ON T1.user_id = T2.user_id WHERE T2.username = 'nafiz_178' ORDER BY T1.likes DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "shobcheye",
+        "beshi",
+        "paowa",
+        "post-ta",
+        "konta"
+      ],
+      "intent": "SELECT_JOIN_FILTER_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "post_text": ["Posts.post_text"],
+      "username": ["SocialUsers.username"],
+      "likes": ["Posts.likes"],
+      "table_mentions": ["Posts", "SocialUsers"]
+    },
+    "sql_paraphrases": [
+      "Find the top post by nafiz_178.",
+      "nafiz_178 er highest liked post?"
+    ],
+    "value_spans": [
+      {
+        "text": "nafiz_178",
+        "column": "SocialUsers.username",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_002_nested",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["SocialUsers", "Comments"],
+      "column_info": [
+        {
+          "table_name": "SocialUsers",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "username",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "comment_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Comments.user_id", "SocialUsers.user_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob user-der naam (name) dekhao jara (who) kono (any) comment koreni (hasn't made).",
+    "nl_query_english_normalized": "Show the names of users who have not made any comments.",
+    "sql_query_gold": "SELECT username FROM SocialUsers WHERE user_id NOT IN (SELECT DISTINCT user_id FROM Comments);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "user-der",
+        "naam",
+        "dekhao",
+        "jara",
+        "kono",
+        "koreni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "username": ["SocialUsers.username"],
+      "user_id": ["SocialUsers.user_id", "Comments.user_id"],
+      "table_mentions": ["SocialUsers", "Comments"]
+    },
+    "sql_paraphrases": [
+      "Find users who never commented.",
+      "Kara kokhono comment koreni tader list."
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_003",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["Posts"],
+      "column_info": [
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Posts", "column_name": "likes", "data_type": "INT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Total koto gula (how many) like porse (received) shob (all) post milie (combined)?",
+    "nl_query_english_normalized": "How many total likes have been received on all posts combined?",
+    "sql_query_gold": "SELECT sum(likes) FROM Posts;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Total",
+        "koto",
+        "gula",
+        "like",
+        "porse",
+        "shob",
+        "post",
+        "milie"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "likes": ["Posts.likes"],
+      "table_mentions": ["Posts"]
+    },
+    "sql_paraphrases": ["Sum of all likes.", "Total like koto?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_004",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["SocialUsers", "Posts", "Comments"],
+      "column_info": [
+        {
+          "table_name": "SocialUsers",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "username",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "comment_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "comment_text",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [
+        ["Posts.user_id", "SocialUsers.user_id"],
+        ["Comments.post_id", "Posts.post_id"]
+      ]
+    },
+    "nl_query_code_mixed": "User 'tarek_bd'-er shob (all) post-e (on posts) koto gula (how many) comment porse (received)?",
+    "nl_query_english_normalized": "How many comments were received on all posts by user 'tarek_bd'?",
+    "sql_query_gold": "SELECT count(T1.comment_id) FROM Comments AS T1 JOIN Posts AS T2 ON T1.post_id = T2.post_id JOIN SocialUsers AS T3 ON T2.user_id = T3.user_id WHERE T3.username = 'tarek_bd';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "er",
+        "shob",
+        "post-e",
+        "koto",
+        "gula",
+        "comment",
+        "porse"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "comment_id": ["Comments.comment_id"],
+      "username": ["SocialUsers.username"],
+      "table_mentions": ["Comments", "Posts", "SocialUsers"]
+    },
+    "sql_paraphrases": [
+      "Count comments on tarek_bd's posts.",
+      "tarek_bd er post e total comment koto?"
+    ],
+    "value_spans": [
+      { "text": "tarek_bd", "column": "SocialUsers.username", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_005",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["SocialUsers", "Posts"],
+      "column_info": [
+        {
+          "table_name": "SocialUsers",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "username",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Posts.user_id", "SocialUsers.user_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) user koto gula (how many) kore (each) post korse (made)?",
+    "nl_query_english_normalized": "How many posts did each user make?",
+    "sql_query_gold": "SELECT T1.username, count(T2.post_id) FROM SocialUsers AS T1 JOIN Posts AS T2 ON T1.user_id = T2.user_id GROUP BY T1.username;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "user",
+        "koto",
+        "gula",
+        "kore",
+        "post",
+        "korse"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "username": ["SocialUsers.username"],
+      "post_id": ["Posts.post_id"],
+      "table_mentions": ["SocialUsers", "Posts"]
+    },
+    "sql_paraphrases": ["Count posts per user.", "Kon user koyta post korse?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_006",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["SocialUsers", "Posts"],
+      "column_info": [
+        {
+          "table_name": "SocialUsers",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "username",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Posts.user_id", "SocialUsers.user_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) user shobcheye beshi (most) post korse (made)?",
+    "nl_query_english_normalized": "Which user made the most posts?",
+    "sql_query_gold": "SELECT T1.username FROM SocialUsers AS T1 JOIN Posts AS T2 ON T1.user_id = T2.user_id GROUP BY T1.username ORDER BY count(T2.post_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "user",
+        "shobcheye",
+        "beshi",
+        "post",
+        "korse"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "username": ["SocialUsers.username"],
+      "post_id": ["Posts.post_id"],
+      "table_mentions": ["SocialUsers", "Posts"]
+    },
+    "sql_paraphrases": [
+      "Find the most active user (by posts).",
+      "Ke shobcheye beshi post korse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_007_nested",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["SocialUsers", "Posts"],
+      "column_info": [
+        {
+          "table_name": "SocialUsers",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "username",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Posts.user_id", "SocialUsers.user_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) user-ra ekhono (yet) kono (any) post koreni (haven't made)?",
+    "nl_query_english_normalized": "Which users haven't made any posts yet?",
+    "sql_query_gold": "SELECT username FROM SocialUsers WHERE user_id NOT IN (SELECT DISTINCT user_id FROM Posts);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "user-ra",
+        "ekhono",
+        "kono",
+        "post",
+        "koreni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "username": ["SocialUsers.username"],
+      "user_id": ["SocialUsers.user_id", "Posts.user_id"],
+      "table_mentions": ["SocialUsers", "Posts"]
+    },
+    "sql_paraphrases": [
+      "Find users who have not posted.",
+      "Kon user ekhono post koreni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_008_nested",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["Posts", "Comments"],
+      "column_info": [
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "post_text",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "comment_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Comments.post_id", "Posts.post_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) post-gulate (posts) kono (any) comment poreni (hasn't received)?",
+    "nl_query_english_normalized": "Which posts have not received any comments?",
+    "sql_query_gold": "SELECT post_text FROM Posts WHERE post_id NOT IN (SELECT DISTINCT post_id FROM Comments);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "post-gulate",
+        "kono",
+        "comment",
+        "poreni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "post_text": ["Posts.post_text"],
+      "post_id": ["Posts.post_id", "Comments.post_id"],
+      "table_mentions": ["Posts", "Comments"]
+    },
+    "sql_paraphrases": [
+      "Find posts with no comments.",
+      "Kon post e kono comment nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_009_DML",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["SocialUsers"],
+      "column_info": [
+        {
+          "table_name": "SocialUsers",
+          "column_name": "username",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "join_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) user 'akash_71' add koro.",
+    "nl_query_english_normalized": "Add a new user 'akash_71'.",
+    "sql_query_gold": "INSERT INTO SocialUsers (username, join_date) VALUES ('akash_71', '2025-10-24');",
+    "linguistic_annotations": {
+      "code_switched_words": ["Ekti", "notun", "user", "add", "koro"],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "username": ["SocialUsers.username"],
+      "join_date": ["SocialUsers.join_date"],
+      "table_mentions": ["SocialUsers"]
+    },
+    "sql_paraphrases": [
+      "Insert new user akash_71.",
+      "Notun user akash_71 add koro."
+    ],
+    "value_spans": [
+      { "text": "akash_71", "column": "SocialUsers.username", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_010_DML",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["Posts"],
+      "column_info": [
+        { "table_name": "Posts", "column_name": "user_id", "data_type": "INT" },
+        {
+          "table_name": "Posts",
+          "column_name": "post_text",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "post_time",
+          "data_type": "DATETIME"
+        },
+        { "table_name": "Posts", "column_name": "likes", "data_type": "INT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "User ID 1-er jonno (for) ekti notun (new) post 'Hello Dhaka!' add koro.",
+    "nl_query_english_normalized": "Add a new post 'Hello Dhaka!' for User ID 1.",
+    "sql_query_gold": "INSERT INTO Posts (user_id, post_text, post_time, likes) VALUES (1, 'Hello Dhaka!', '2025-10-24 18:30:00', 0);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "User",
+        "ID",
+        "er",
+        "jonno",
+        "ekti",
+        "notun",
+        "post",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "user_id": ["Posts.user_id"],
+      "post_text": ["Posts.post_text"],
+      "post_time": ["Posts.post_time"],
+      "likes": ["Posts.likes"],
+      "table_mentions": ["Posts"]
+    },
+    "sql_paraphrases": [
+      "Insert post 'Hello Dhaka!' for user 1.",
+      "User 1 er notun post add koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Posts.user_id", "type": "NUMBER" },
+      { "text": "Hello Dhaka!", "column": "Posts.post_text", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_011_DML",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["Comments"],
+      "column_info": [
+        {
+          "table_name": "Comments",
+          "column_name": "post_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "user_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "comment_text",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "comment_time",
+          "data_type": "DATETIME"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Post ID 101-e User ID 2-er ekti notun (new) comment 'Nice pic!' add koro.",
+    "nl_query_english_normalized": "Add a new comment 'Nice pic!' from User ID 2 to Post ID 101.",
+    "sql_query_gold": "INSERT INTO Comments (post_id, user_id, comment_text, comment_time) VALUES (101, 2, 'Nice pic!', '2025-10-24 18:35:00');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Post",
+        "ID",
+        "e",
+        "User",
+        "ID",
+        "er",
+        "ekti",
+        "notun",
+        "comment",
+        "Nice",
+        "pic",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "post_id": ["Comments.post_id"],
+      "user_id": ["Comments.user_id"],
+      "comment_text": ["Comments.comment_text"],
+      "comment_time": ["Comments.comment_time"],
+      "table_mentions": ["Comments"]
+    },
+    "sql_paraphrases": [
+      "Insert comment 'Nice pic!' on post 101 by user 2.",
+      "Post 101 e user 2 er comment add koro."
+    ],
+    "value_spans": [
+      { "text": "101", "column": "Comments.post_id", "type": "NUMBER" },
+      { "text": "2", "column": "Comments.user_id", "type": "NUMBER" },
+      {
+        "text": "Nice pic!",
+        "column": "Comments.comment_text",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_012_DML",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["Posts"],
+      "column_info": [
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Posts", "column_name": "likes", "data_type": "INT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Post ID 101-er like 1 barie (increase) dao.",
+    "nl_query_english_normalized": "Increase the likes of post ID 101 by 1.",
+    "sql_query_gold": "UPDATE Posts SET likes = likes + 1 WHERE post_id = 101;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Post", "ID", "er", "like", "barie", "dao"],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "likes": ["Posts.likes"],
+      "post_id": ["Posts.post_id"],
+      "table_mentions": ["Posts"]
+    },
+    "sql_paraphrases": [
+      "Increment likes for post 101.",
+      "Post 101 er like 1 barao."
+    ],
+    "value_spans": [
+      { "text": "101", "column": "Posts.post_id", "type": "NUMBER" },
+      { "text": "1", "column": "Posts.likes", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_013_DML",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["Posts"],
+      "column_info": [
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "post_text",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Post ID 102-er text change kore 'Updated post!' koro.",
+    "nl_query_english_normalized": "Change the text of post ID 102 to 'Updated post!'.",
+    "sql_query_gold": "UPDATE Posts SET post_text = 'Updated post!' WHERE post_id = 102;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Post",
+        "ID",
+        "er",
+        "text",
+        "change",
+        "kore",
+        "Updated",
+        "post",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "post_text": ["Posts.post_text"],
+      "post_id": ["Posts.post_id"],
+      "table_mentions": ["Posts"]
+    },
+    "sql_paraphrases": [
+      "Update post 102's text.",
+      "Post 102 er text update koro."
+    ],
+    "value_spans": [
+      { "text": "102", "column": "Posts.post_id", "type": "NUMBER" },
+      { "text": "Updated post!", "column": "Posts.post_text", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_014_DML",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["SocialUsers"],
+      "column_info": [
+        {
+          "table_name": "SocialUsers",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "username",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "User ID 3-er username change kore 'laila_new' koro.",
+    "nl_query_english_normalized": "Change the username of user ID 3 to 'laila_new'.",
+    "sql_query_gold": "UPDATE SocialUsers SET username = 'laila_new' WHERE user_id = 3;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "User",
+        "ID",
+        "er",
+        "username",
+        "change",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "username": ["SocialUsers.username"],
+      "user_id": ["SocialUsers.user_id"],
+      "table_mentions": ["SocialUsers"]
+    },
+    "sql_paraphrases": [
+      "Update user 3's username.",
+      "User 3 er username update koro."
+    ],
+    "value_spans": [
+      { "text": "3", "column": "SocialUsers.user_id", "type": "NUMBER" },
+      {
+        "text": "laila_new",
+        "column": "SocialUsers.username",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_015_DML",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["Comments"],
+      "column_info": [
+        {
+          "table_name": "Comments",
+          "column_name": "comment_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Comment ID 301-ta (the) delete kore dao.",
+    "nl_query_english_normalized": "Delete comment ID 301.",
+    "sql_query_gold": "DELETE FROM Comments WHERE comment_id = 301;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Comment", "ID", "ta", "delete", "kore", "dao"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "comment_id": ["Comments.comment_id"],
+      "table_mentions": ["Comments"]
+    },
+    "sql_paraphrases": ["Remove comment 301.", "Comment 301 delete koro."],
+    "value_spans": [
+      { "text": "301", "column": "Comments.comment_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_016_DML",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["Posts"],
+      "column_info": [
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Post ID 105 (Test Post) delete koro.",
+    "nl_query_english_normalized": "Delete post ID 105 (Test Post).",
+    "sql_query_gold": "DELETE FROM Posts WHERE post_id = 105;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Post", "ID", "Test", "Post", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "post_id": ["Posts.post_id"],
+      "table_mentions": ["Posts"]
+    },
+    "sql_paraphrases": ["Remove post 105.", "Post 105 delete koro."],
+    "value_spans": [
+      { "text": "105", "column": "Posts.post_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_017_DML",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["SocialUsers"],
+      "column_info": [
+        {
+          "table_name": "SocialUsers",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "User ID 6 (Test User) delete koro.",
+    "nl_query_english_normalized": "Delete user ID 6 (Test User).",
+    "sql_query_gold": "DELETE FROM SocialUsers WHERE user_id = 6;",
+    "linguistic_annotations": {
+      "code_switched_words": ["User", "ID", "Test", "User", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "user_id": ["SocialUsers.user_id"],
+      "table_mentions": ["SocialUsers"]
+    },
+    "sql_paraphrases": ["Remove user 6.", "User 6 delete koro."],
+    "value_spans": [
+      { "text": "6", "column": "SocialUsers.user_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_018_DML_nested",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["SocialUsers", "Comments"],
+      "column_info": [
+        {
+          "table_name": "SocialUsers",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "username",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "comment_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Comments.user_id", "SocialUsers.user_id"]]
+    },
+    "nl_query_code_mixed": "User 'tarek_bd'-er shob (all) comment delete kore dao.",
+    "nl_query_english_normalized": "Delete all comments from user 'tarek_bd'.",
+    "sql_query_gold": "DELETE FROM Comments WHERE user_id = (SELECT user_id FROM SocialUsers WHERE username = 'tarek_bd');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "User",
+        "er",
+        "shob",
+        "comment",
+        "delete",
+        "kore",
+        "dao"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "user_id": ["Comments.user_id", "SocialUsers.user_id"],
+      "username": ["SocialUsers.username"],
+      "table_mentions": ["Comments", "SocialUsers"]
+    },
+    "sql_paraphrases": [
+      "Remove all comments by tarek_bd.",
+      "tarek_bd er shob comment delete koro."
+    ],
+    "value_spans": [
+      { "text": "tarek_bd", "column": "SocialUsers.username", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_019_DML_nested",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["SocialUsers", "Posts"],
+      "column_info": [
+        {
+          "table_name": "SocialUsers",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "username",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Posts.user_id", "SocialUsers.user_id"]]
+    },
+    "nl_query_code_mixed": "User 'nafiz_178'-er shob (all) post delete koro.",
+    "nl_query_english_normalized": "Delete all posts from user 'nafiz_178'.",
+    "sql_query_gold": "DELETE FROM Posts WHERE user_id = (SELECT user_id FROM SocialUsers WHERE username = 'nafiz_178');",
+    "linguistic_annotations": {
+      "code_switched_words": ["User", "er", "shob", "post", "delete", "koro"],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "user_id": ["Posts.user_id", "SocialUsers.user_id"],
+      "username": ["SocialUsers.username"],
+      "table_mentions": ["Posts", "SocialUsers"]
+    },
+    "sql_paraphrases": [
+      "Remove all posts by nafiz_178.",
+      "nafiz_178 er shob post delete koro."
+    ],
+    "value_spans": [
+      {
+        "text": "nafiz_178",
+        "column": "SocialUsers.username",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_020",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["SocialUsers"],
+      "column_info": [
+        {
+          "table_name": "SocialUsers",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "join_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "2024-e koto jon (how many) notun (new) user join korse (joined)?",
+    "nl_query_english_normalized": "How many new users joined in 2024?",
+    "sql_query_gold": "SELECT count(*) FROM SocialUsers WHERE strftime('%Y', join_date) = '2024';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "e",
+        "koto",
+        "jon",
+        "notun",
+        "user",
+        "join",
+        "korse"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "user_id": ["SocialUsers.user_id"],
+      "join_date": ["SocialUsers.join_date"],
+      "table_mentions": ["SocialUsers"]
+    },
+    "sql_paraphrases": [
+      "Count users who joined in 2024.",
+      "2024 e koyjon notun user?"
+    ],
+    "value_spans": [
+      { "text": "2024", "column": "SocialUsers.join_date", "type": "DATE_YEAR" }
+    ]
+  },
+
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_021",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["SocialUsers", "Posts", "Comments"],
+      "column_info": [
+        {
+          "table_name": "SocialUsers",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "username",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "join_date",
+          "data_type": "DATE"
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Posts.user_id", "SocialUsers.user_id"]]
+    },
+    "nl_query_code_mixed": "Shob (all) user-der (users) username ar tader (their) join date dekhao.",
+    "nl_query_english_normalized": "Show all usernames and their join dates.",
+    "sql_query_gold": "SELECT username, join_date FROM SocialUsers;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "user-der",
+        "username",
+        "ar",
+        "tader",
+        "join",
+        "date",
+        "dekhao"
+      ],
+      "intent": "SELECT",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "username": ["SocialUsers.username"],
+      "join_date": ["SocialUsers.join_date"],
+      "table_mentions": ["SocialUsers"]
+    },
+    "sql_paraphrases": [
+      "List all usernames and join dates.",
+      "Shob user er username ar join date list koro."
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_022",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["Posts"],
+      "column_info": [
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Posts", "column_name": "likes", "data_type": "INT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kon (which) post-gulor (posts) like 100-er beshi (more than)?",
+    "nl_query_english_normalized": "Which posts have more than 100 likes?",
+    "sql_query_gold": "SELECT post_id FROM Posts WHERE likes > 100;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Kon", "post-gulor", "like", "er", "beshi"],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "post_id": ["Posts.post_id"],
+      "likes": ["Posts.likes"],
+      "table_mentions": ["Posts"]
+    },
+    "sql_paraphrases": [
+      "Find posts with over 100 likes.",
+      "Kon post er like 100 er opore?"
+    ],
+    "value_spans": [
+      { "text": "100", "column": "Posts.likes", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_023",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["SocialUsers", "Posts"],
+      "column_info": [
+        {
+          "table_name": "SocialUsers",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "username",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "post_text",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Posts.user_id", "SocialUsers.user_id"]]
+    },
+    "nl_query_code_mixed": "User 'anika_12' ki ki (what) post korche?",
+    "nl_query_english_normalized": "What posts did user 'anika_12' make?",
+    "sql_query_gold": "SELECT T1.post_text FROM Posts AS T1 JOIN SocialUsers AS T2 ON T1.user_id = T2.user_id WHERE T2.username = 'anika_12';",
+    "linguistic_annotations": {
+      "code_switched_words": ["User", "ki", "ki", "post", "korche"],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "post_text": ["Posts.post_text"],
+      "username": ["SocialUsers.username"],
+      "table_mentions": ["Posts", "SocialUsers"]
+    },
+    "sql_paraphrases": [
+      "Find posts by anika_12.",
+      "anika_12 ki ki post korse?"
+    ],
+    "value_spans": [
+      { "text": "anika_12", "column": "SocialUsers.username", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_024",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["Posts", "Comments"],
+      "column_info": [
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "comment_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "comment_text",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Comments.post_id", "Posts.post_id"]]
+    },
+    "nl_query_code_mixed": "Post ID 5-er shob (all) comment dekhao.",
+    "nl_query_english_normalized": "Show all comments for Post ID 5.",
+    "sql_query_gold": "SELECT comment_text FROM Comments WHERE post_id = 5;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Post", "ID", "er", "shob", "comment", "dekhao"],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "comment_text": ["Comments.comment_text"],
+      "post_id": ["Comments.post_id"],
+      "table_mentions": ["Comments"]
+    },
+    "sql_paraphrases": [
+      "Find comments on post 5.",
+      "Post 5 er comment gulo ki?"
+    ],
+    "value_spans": [
+      { "text": "5", "column": "Comments.post_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_025",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["SocialUsers", "Comments"],
+      "column_info": [
+        {
+          "table_name": "SocialUsers",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "username",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "comment_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "comment_text",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Comments.user_id", "SocialUsers.user_id"]]
+    },
+    "nl_query_code_mixed": "User 'rakib_07' kon (which) comment-gulo korche?",
+    "nl_query_english_normalized": "Which comments did user 'rakib_07' make?",
+    "sql_query_gold": "SELECT T1.comment_text FROM Comments AS T1 JOIN SocialUsers AS T2 ON T1.user_id = T2.user_id WHERE T2.username = 'rakib_07';",
+    "linguistic_annotations": {
+      "code_switched_words": ["User", "kon", "comment-gulo", "korche"],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "comment_text": ["Comments.comment_text"],
+      "username": ["SocialUsers.username"],
+      "table_mentions": ["Comments", "SocialUsers"]
+    },
+    "sql_paraphrases": [
+      "Find comments by rakib_07.",
+      "rakib_07 kon comment korse?"
+    ],
+    "value_spans": [
+      { "text": "rakib_07", "column": "SocialUsers.username", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_026_DML",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["SocialUsers"],
+      "column_info": [
+        {
+          "table_name": "SocialUsers",
+          "column_name": "username",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "join_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) user add koro: Username 'test_user', Join Date '2025-10-25'.",
+    "nl_query_english_normalized": "Add a new user: Username 'test_user', Join Date '2025-10-25'.",
+    "sql_query_gold": "INSERT INTO SocialUsers (username, join_date) VALUES ('test_user', '2025-10-25');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "user",
+        "add",
+        "koro",
+        "Username",
+        "Join",
+        "Date"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "username": ["SocialUsers.username"],
+      "join_date": ["SocialUsers.join_date"],
+      "table_mentions": ["SocialUsers"]
+    },
+    "sql_paraphrases": [
+      "Insert new user test_user.",
+      "Notun user test_user add koro."
+    ],
+    "value_spans": [
+      {
+        "text": "test_user",
+        "column": "SocialUsers.username",
+        "type": "STRING"
+      },
+      {
+        "text": "2025-10-25",
+        "column": "SocialUsers.join_date",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_027_DML",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["Posts"],
+      "column_info": [
+        { "table_name": "Posts", "column_name": "user_id", "data_type": "INT" },
+        {
+          "table_name": "Posts",
+          "column_name": "post_text",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Posts", "column_name": "likes", "data_type": "INT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) post add koro: User ID 1, Text 'Ajker weather khub shundor!', Likes 0.",
+    "nl_query_english_normalized": "Add a new post: User ID 1, Text 'Ajker weather khub shundor!', Likes 0.",
+    "sql_query_gold": "INSERT INTO Posts (user_id, post_text, likes) VALUES (1, 'Ajker weather khub shundor!', 0);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "post",
+        "add",
+        "koro",
+        "User",
+        "ID",
+        "Text",
+        "Ajker",
+        "weather",
+        "khub",
+        "shundor",
+        "Likes"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "user_id": ["Posts.user_id"],
+      "post_text": ["Posts.post_text"],
+      "likes": ["Posts.likes"],
+      "table_mentions": ["Posts"]
+    },
+    "sql_paraphrases": [
+      "Insert new post from user 1 about weather.",
+      "User 1 er jonno notun post add koro weather niye."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Posts.user_id", "type": "NUMBER" },
+      {
+        "text": "Ajker weather khub shundor!",
+        "column": "Posts.post_text",
+        "type": "STRING"
+      },
+      { "text": "0", "column": "Posts.likes", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_028_DML",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["Comments"],
+      "column_info": [
+        {
+          "table_name": "Comments",
+          "column_name": "post_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "user_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "comment_text",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) comment add koro: Post ID 1, User ID 2, Text 'Agree!'.",
+    "nl_query_english_normalized": "Add a new comment: Post ID 1, User ID 2, Text 'Agree!'.",
+    "sql_query_gold": "INSERT INTO Comments (post_id, user_id, comment_text) VALUES (1, 2, 'Agree!');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "comment",
+        "add",
+        "koro",
+        "Post",
+        "ID",
+        "User",
+        "ID",
+        "Text",
+        "Agree"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "post_id": ["Comments.post_id"],
+      "user_id": ["Comments.user_id"],
+      "comment_text": ["Comments.comment_text"],
+      "table_mentions": ["Comments"]
+    },
+    "sql_paraphrases": [
+      "Insert new comment on post 1 from user 2.",
+      "Post 1 e user 2 er notun comment add koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Comments.post_id", "type": "NUMBER" },
+      { "text": "2", "column": "Comments.user_id", "type": "NUMBER" },
+      { "text": "Agree!", "column": "Comments.comment_text", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_029_DML",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["SocialUsers"],
+      "column_info": [
+        {
+          "table_name": "SocialUsers",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "username",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "User ID 1-er username update kore 'rahim_updated' koro.",
+    "nl_query_english_normalized": "Update the username of User ID 1 to 'rahim_updated'.",
+    "sql_query_gold": "UPDATE SocialUsers SET username = 'rahim_updated' WHERE user_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "User",
+        "ID",
+        "er",
+        "username",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "username": ["SocialUsers.username"],
+      "user_id": ["SocialUsers.user_id"],
+      "table_mentions": ["SocialUsers"]
+    },
+    "sql_paraphrases": [
+      "Set user 1's username to rahim_updated.",
+      "User 1 er username rahim_updated koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "SocialUsers.user_id", "type": "NUMBER" },
+      {
+        "text": "rahim_updated",
+        "column": "SocialUsers.username",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_030_DML",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["Posts"],
+      "column_info": [
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Posts", "column_name": "likes", "data_type": "INT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Post ID 1-er like 1 barie (increment) dao.",
+    "nl_query_english_normalized": "Increment the likes of Post ID 1 by 1.",
+    "sql_query_gold": "UPDATE Posts SET likes = likes + 1 WHERE post_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Post", "ID", "er", "like", "barie", "dao"],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "likes": ["Posts.likes"],
+      "post_id": ["Posts.post_id"],
+      "table_mentions": ["Posts"]
+    },
+    "sql_paraphrases": ["Add 1 like to post 1.", "Post 1 er like 1 baraw."],
+    "value_spans": [
+      { "text": "1", "column": "Posts.post_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_031_DML",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["Comments"],
+      "column_info": [
+        {
+          "table_name": "Comments",
+          "column_name": "comment_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "comment_text",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Comment ID 1-er text update kore 'Nice post!' koro.",
+    "nl_query_english_normalized": "Update the text of Comment ID 1 to 'Nice post!'.",
+    "sql_query_gold": "UPDATE Comments SET comment_text = 'Nice post!' WHERE comment_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Comment",
+        "ID",
+        "er",
+        "text",
+        "update",
+        "kore",
+        "Nice",
+        "post",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "comment_text": ["Comments.comment_text"],
+      "comment_id": ["Comments.comment_id"],
+      "table_mentions": ["Comments"]
+    },
+    "sql_paraphrases": [
+      "Set comment 1's text to Nice post!.",
+      "Comment 1 er text Nice post! koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Comments.comment_id", "type": "NUMBER" },
+      {
+        "text": "Nice post!",
+        "column": "Comments.comment_text",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_032_DML",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["SocialUsers"],
+      "column_info": [
+        {
+          "table_name": "SocialUsers",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "User ID 10 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete user ID 10 (Test).",
+    "sql_query_gold": "DELETE FROM SocialUsers WHERE user_id = 10;",
+    "linguistic_annotations": {
+      "code_switched_words": ["User", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "user_id": ["SocialUsers.user_id"],
+      "table_mentions": ["SocialUsers"]
+    },
+    "sql_paraphrases": ["Remove user 10.", "User 10 delete koro."],
+    "value_spans": [
+      { "text": "10", "column": "SocialUsers.user_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_033_DML",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["Posts"],
+      "column_info": [
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Post ID 100 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete post ID 100 (Test).",
+    "sql_query_gold": "DELETE FROM Posts WHERE post_id = 100;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Post", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "post_id": ["Posts.post_id"],
+      "table_mentions": ["Posts"]
+    },
+    "sql_paraphrases": ["Remove post 100.", "Post 100 delete koro."],
+    "value_spans": [
+      { "text": "100", "column": "Posts.post_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_034_DML",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["Comments"],
+      "column_info": [
+        {
+          "table_name": "Comments",
+          "column_name": "comment_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Comment ID 200 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete comment ID 200 (Test).",
+    "sql_query_gold": "DELETE FROM Comments WHERE comment_id = 200;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Comment", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "comment_id": ["Comments.comment_id"],
+      "table_mentions": ["Comments"]
+    },
+    "sql_paraphrases": ["Remove comment 200.", "Comment 200 delete koro."],
+    "value_spans": [
+      { "text": "200", "column": "Comments.comment_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_035",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["SocialUsers", "Posts"],
+      "column_info": [
+        {
+          "table_name": "SocialUsers",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "username",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Posts.user_id", "SocialUsers.user_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) user koto (how many) post korche?",
+    "nl_query_english_normalized": "How many posts did each user make?",
+    "sql_query_gold": "SELECT T1.username, count(T2.post_id) FROM SocialUsers AS T1 JOIN Posts AS T2 ON T1.user_id = T2.user_id GROUP BY T1.username;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Prottek", "user", "koto", "post", "korche"],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "username": ["SocialUsers.username"],
+      "post_id": ["Posts.post_id"],
+      "table_mentions": ["SocialUsers", "Posts"]
+    },
+    "sql_paraphrases": ["Count posts per user.", "Kon user koyta post korse?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_036",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["Posts", "Comments"],
+      "column_info": [
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "post_text",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "comment_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Comments.post_id", "Posts.post_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) post-e koto (how many) comment porche?",
+    "nl_query_english_normalized": "How many comments were made on each post?",
+    "sql_query_gold": "SELECT T1.post_id, T1.post_text, count(T2.comment_id) FROM Posts AS T1 LEFT JOIN Comments AS T2 ON T1.post_id = T2.post_id GROUP BY T1.post_id, T1.post_text;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Prottek", "post-e", "koto", "comment", "porche"],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "post_id": ["Posts.post_id", "Comments.post_id"],
+      "post_text": ["Posts.post_text"],
+      "comment_id": ["Comments.comment_id"],
+      "table_mentions": ["Posts", "Comments"]
+    },
+    "sql_paraphrases": [
+      "Count comments per post.",
+      "Kon post e koyta comment?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_037",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["SocialUsers", "Comments"],
+      "column_info": [
+        {
+          "table_name": "SocialUsers",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "username",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "comment_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Comments.user_id", "SocialUsers.user_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) user shobcheye beshi (most) comment korche?",
+    "nl_query_english_normalized": "Which user made the most comments?",
+    "sql_query_gold": "SELECT T1.username FROM SocialUsers AS T1 JOIN Comments AS T2 ON T1.user_id = T2.user_id GROUP BY T1.username ORDER BY count(T2.comment_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "user",
+        "shobcheye",
+        "beshi",
+        "comment",
+        "korche"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "username": ["SocialUsers.username"],
+      "comment_id": ["Comments.comment_id"],
+      "table_mentions": ["SocialUsers", "Comments"]
+    },
+    "sql_paraphrases": [
+      "Find the user with the most comments.",
+      "Kon user shobcheye beshi comment korse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_038",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["Posts"],
+      "column_info": [
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Posts", "column_name": "likes", "data_type": "INT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Average koto (how many) like pore prottek (each) post-e?",
+    "nl_query_english_normalized": "How many likes does each post get on average?",
+    "sql_query_gold": "SELECT avg(likes) FROM Posts;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Average",
+        "koto",
+        "like",
+        "pore",
+        "prottek",
+        "post-e"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "likes": ["Posts.likes"],
+      "table_mentions": ["Posts"]
+    },
+    "sql_paraphrases": [
+      "Average likes per post.",
+      "Gore koyta like pore prottek post e?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_039",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["SocialUsers", "Posts"],
+      "column_info": [
+        {
+          "table_name": "SocialUsers",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "username",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        { "table_name": "Posts", "column_name": "likes", "data_type": "INT" }
+      ],
+      "foreign_keys": [["Posts.user_id", "SocialUsers.user_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) user-er post-gulote (posts) average koto (how many) like pore?",
+    "nl_query_english_normalized": "How many likes does each user's posts get on average?",
+    "sql_query_gold": "SELECT T1.username, avg(T2.likes) FROM SocialUsers AS T1 JOIN Posts AS T2 ON T1.user_id = T2.user_id GROUP BY T1.username;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "user-er",
+        "post-gulote",
+        "average",
+        "koto",
+        "like",
+        "pore"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "username": ["SocialUsers.username"],
+      "likes": ["Posts.likes"],
+      "table_mentions": ["SocialUsers", "Posts"]
+    },
+    "sql_paraphrases": [
+      "Average likes per user's posts.",
+      "Kon user er post e gore koyta like pore?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_040",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["SocialUsers", "Posts"],
+      "column_info": [
+        {
+          "table_name": "SocialUsers",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "username",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        { "table_name": "Posts", "column_name": "likes", "data_type": "INT" }
+      ],
+      "foreign_keys": [["Posts.user_id", "SocialUsers.user_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) user-er post-e shobcheye beshi (most) average like pore?",
+    "nl_query_english_normalized": "Which user's posts get the most average likes?",
+    "sql_query_gold": "SELECT T1.username FROM SocialUsers AS T1 JOIN Posts AS T2 ON T1.user_id = T2.user_id GROUP BY T1.username ORDER BY avg(T2.likes) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "user-er",
+        "post-e",
+        "shobcheye",
+        "beshi",
+        "average",
+        "like",
+        "pore"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "username": ["SocialUsers.username"],
+      "likes": ["Posts.likes"],
+      "table_mentions": ["SocialUsers", "Posts"]
+    },
+    "sql_paraphrases": [
+      "Find the user with the highest average likes per post.",
+      "Kon user er post e shobcheye beshi gor like?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_041",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["SocialUsers"],
+      "column_info": [
+        {
+          "table_name": "SocialUsers",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "username",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "join_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kon (which) user shobcheye recently (most recently) join korche?",
+    "nl_query_english_normalized": "Which user joined most recently?",
+    "sql_query_gold": "SELECT username FROM SocialUsers ORDER BY join_date DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "user",
+        "shobcheye",
+        "recently",
+        "join",
+        "korche"
+      ],
+      "intent": "SELECT_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "username": ["SocialUsers.username"],
+      "join_date": ["SocialUsers.join_date"],
+      "table_mentions": ["SocialUsers"]
+    },
+    "sql_paraphrases": ["Find the newest user.", "Shobcheye notun user ke?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_042",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["Posts"],
+      "column_info": [
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "post_text",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kon (which) post-gulor (posts) text-e 'Rajshahi' kotha-ta (word) ache?",
+    "nl_query_english_normalized": "Which posts contain the word 'Rajshahi' in their text?",
+    "sql_query_gold": "SELECT post_id FROM Posts WHERE post_text LIKE '%Rajshahi%';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "post-gulor",
+        "text-e",
+        "Rajshahi",
+        "kotha-ta",
+        "ache"
+      ],
+      "intent": "SELECT_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "post_id": ["Posts.post_id"],
+      "post_text": ["Posts.post_text"],
+      "table_mentions": ["Posts"]
+    },
+    "sql_paraphrases": [
+      "Find posts mentioning Rajshahi.",
+      "Kon post e Rajshahi lekha ache?"
+    ],
+    "value_spans": [
+      { "text": "Rajshahi", "column": "Posts.post_text", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_043",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["Comments"],
+      "column_info": [
+        {
+          "table_name": "Comments",
+          "column_name": "comment_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "comment_text",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto (how many) comment-e 'thanks' kotha-ta (word) ache?",
+    "nl_query_english_normalized": "How many comments contain the word 'thanks'?",
+    "sql_query_gold": "SELECT count(comment_id) FROM Comments WHERE comment_text LIKE '%thanks%';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Koto",
+        "comment-e",
+        "thanks",
+        "kotha-ta",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "comment_id": ["Comments.comment_id"],
+      "comment_text": ["Comments.comment_text"],
+      "table_mentions": ["Comments"]
+    },
+    "sql_paraphrases": [
+      "Count comments containing 'thanks'.",
+      "Koyta comment e 'thanks' ache?"
+    ],
+    "value_spans": [
+      { "text": "thanks", "column": "Comments.comment_text", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_044_DML",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["Posts"],
+      "column_info": [
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Posts", "column_name": "likes", "data_type": "INT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) post jader (whose) like 10-er kom (less than 10) tader (their) like 0 kore dao.",
+    "nl_query_english_normalized": "Set the likes to 0 for all posts whose likes are less than 10.",
+    "sql_query_gold": "UPDATE Posts SET likes = 0 WHERE likes < 10;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "post",
+        "jader",
+        "like",
+        "er",
+        "kom",
+        "tader",
+        "like",
+        "kore",
+        "dao"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "likes": ["Posts.likes"],
+      "table_mentions": ["Posts"]
+    },
+    "sql_paraphrases": [
+      "Reset likes for posts with less than 10 likes.",
+      "Jader like 10 er kom tader like 0 koro."
+    ],
+    "value_spans": [{ "text": "10", "column": "Posts.likes", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_045_DML_nested",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["Comments", "SocialUsers"],
+      "column_info": [
+        {
+          "table_name": "Comments",
+          "column_name": "comment_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "username",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Comments.user_id", "SocialUsers.user_id"]]
+    },
+    "nl_query_code_mixed": "User 'test_user'-er shob (all) comment delete koro.",
+    "nl_query_english_normalized": "Delete all comments made by user 'test_user'.",
+    "sql_query_gold": "DELETE FROM Comments WHERE user_id = (SELECT user_id FROM SocialUsers WHERE username = 'test_user');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "User",
+        "test_user",
+        "er",
+        "shob",
+        "comment",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "user_id": ["Comments.user_id", "SocialUsers.user_id"],
+      "username": ["SocialUsers.username"],
+      "table_mentions": ["Comments", "SocialUsers"]
+    },
+    "sql_paraphrases": [
+      "Remove all comments from test_user.",
+      "test_user er shob comment delete koro."
+    ],
+    "value_spans": [
+      {
+        "text": "test_user",
+        "column": "SocialUsers.username",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_046",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["Posts"],
+      "column_info": [
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "post_time",
+          "data_type": "DATETIME"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kon (which) 5-ta (5) post shobcheye recently (most recently) kora hoise?",
+    "nl_query_english_normalized": "Which are the 5 most recently made posts?",
+    "sql_query_gold": "SELECT post_id FROM Posts ORDER BY post_time DESC LIMIT 5;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "ta",
+        "post",
+        "shobcheye",
+        "recently",
+        "kora",
+        "hoise"
+      ],
+      "intent": "SELECT_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "post_id": ["Posts.post_id"],
+      "post_time": ["Posts.post_time"],
+      "table_mentions": ["Posts"]
+    },
+    "sql_paraphrases": [
+      "Find the latest 5 posts.",
+      "Shobcheye recent 5ta post konta?"
+    ],
+    "value_spans": [{ "text": "5", "column": "LIMIT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_047",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["SocialUsers"],
+      "column_info": [
+        {
+          "table_name": "SocialUsers",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "username",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kotojon (how many) user-er username 'admin' diye shuru (starts with)?",
+    "nl_query_english_normalized": "How many usernames start with 'admin'?",
+    "sql_query_gold": "SELECT count(user_id) FROM SocialUsers WHERE username LIKE 'admin%';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kotojon",
+        "user-er",
+        "username",
+        "admin",
+        "diye",
+        "shuru"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "user_id": ["SocialUsers.user_id"],
+      "username": ["SocialUsers.username"],
+      "table_mentions": ["SocialUsers"]
+    },
+    "sql_paraphrases": [
+      "Count usernames starting with admin.",
+      "Koyta username 'admin' diye shuru?"
+    ],
+    "value_spans": [
+      { "text": "admin", "column": "SocialUsers.username", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_048",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["Posts", "Comments"],
+      "column_info": [
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "post_text",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "comment_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Comments.post_id", "Posts.post_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) post dekhao jate (that have) 5-tar beshi (more than 5) comment ache.",
+    "nl_query_english_normalized": "Show posts that have more than 5 comments.",
+    "sql_query_gold": "SELECT T1.post_text FROM Posts AS T1 JOIN Comments AS T2 ON T1.post_id = T2.post_id GROUP BY T1.post_id, T1.post_text HAVING count(T2.comment_id) > 5;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "post",
+        "dekhao",
+        "jate",
+        "tar",
+        "beshi",
+        "comment",
+        "ache"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_HAVING",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "post_text": ["Posts.post_text"],
+      "post_id": ["Posts.post_id", "Comments.post_id"],
+      "comment_id": ["Comments.comment_id"],
+      "table_mentions": ["Posts", "Comments"]
+    },
+    "sql_paraphrases": [
+      "Find posts with more than 5 comments.",
+      "Kon post e 5 tar beshi comment?"
+    ],
+    "value_spans": [{ "text": "5", "column": "HAVING_COUNT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_049",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["SocialUsers", "Posts"],
+      "column_info": [
+        {
+          "table_name": "SocialUsers",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "username",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Posts.user_id", "SocialUsers.user_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) user dekhao jara (who have) 10-tar kom (less than 10) post korche.",
+    "nl_query_english_normalized": "Show users who have made less than 10 posts.",
+    "sql_query_gold": "SELECT T1.username FROM SocialUsers AS T1 JOIN Posts AS T2 ON T1.user_id = T2.user_id GROUP BY T1.username HAVING count(T2.post_id) < 10;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "user",
+        "dekhao",
+        "jara",
+        "tar",
+        "kom",
+        "post",
+        "korche"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_HAVING",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "username": ["SocialUsers.username"],
+      "post_id": ["Posts.post_id"],
+      "table_mentions": ["SocialUsers", "Posts"]
+    },
+    "sql_paraphrases": [
+      "Find users with less than 10 posts.",
+      "Kon user 10 tar kom post korse?"
+    ],
+    "value_spans": [
+      { "text": "10", "column": "HAVING_COUNT", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "social_media_db",
+    "query_id": "social_050",
+    "db_schema": {
+      "db_name": "Social Media Platform",
+      "table_names": ["SocialUsers", "Posts", "Comments"],
+      "column_info": [
+        {
+          "table_name": "SocialUsers",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SocialUsers",
+          "column_name": "username",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Posts",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "comment_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Comments",
+          "column_name": "post_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [
+        ["Posts.user_id", "SocialUsers.user_id"],
+        ["Comments.post_id", "Posts.post_id"]
+      ]
+    },
+    "nl_query_code_mixed": "User 'anika_12'-er post-gular (posts) upor (on) koto (how many) comment porche?",
+    "nl_query_english_normalized": "How many comments were made on user 'anika_12'-s posts?",
+    "sql_query_gold": "SELECT count(T3.comment_id) FROM SocialUsers AS T1 JOIN Posts AS T2 ON T1.user_id = T2.user_id JOIN Comments AS T3 ON T2.post_id = T3.post_id WHERE T1.username = 'anika_12';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "User",
+        "er",
+        "post-gular",
+        "upor",
+        "koto",
+        "comment",
+        "porche"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "comment_id": ["Comments.comment_id"],
+      "username": ["SocialUsers.username"],
+      "table_mentions": ["SocialUsers", "Posts", "Comments"]
+    },
+    "sql_paraphrases": [
+      "Count comments on anika_12's posts.",
+      "anika_12 er post e koyta comment?"
+    ],
+    "value_spans": [
+      { "text": "anika_12", "column": "SocialUsers.username", "type": "STRING" }
+    ]
+  }
+]

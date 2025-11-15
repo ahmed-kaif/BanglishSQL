@@ -1,0 +1,1627 @@
+[
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_001",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": [
+        "Products",
+        "Suppliers",
+        "Customers",
+        "Orders",
+        "OrderDetails"
+      ],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT",
+          "meaning": "Product name, e.g., Chal, Dal"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "price_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Miniket Chal'-er daam (price) koto?",
+    "nl_query_english_normalized": "What is the price of 'Miniket Chal'?",
+    "sql_query_gold": "SELECT price_taka FROM Products WHERE p_name = 'Miniket Chal';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Chal", "er", "daam", "koto"],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "price_taka": ["Products.price_taka"],
+      "p_name": ["Products.p_name"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Find the price of Miniket Chal.",
+      "Miniket Chal er daam koto?"
+    ],
+    "value_spans": [
+      { "text": "Miniket Chal", "column": "Products.p_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_002",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "stock_kg",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto (how much) kg 'Moshur Dal' stock-e ache?",
+    "nl_query_english_normalized": "How many kg of 'Moshur Dal' are in stock?",
+    "sql_query_gold": "SELECT stock_kg FROM Products WHERE p_name = 'Moshur Dal';",
+    "linguistic_annotations": {
+      "code_switched_words": ["koto", "kg", "Dal", "stock-e", "ache"],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "stock_kg": ["Products.stock_kg"],
+      "p_name": ["Products.p_name"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Get stock for Moshur Dal.",
+      "Moshur Dal koto kg stock ache?"
+    ],
+    "value_spans": [
+      { "text": "Moshur Dal", "column": "Products.p_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_003",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "category",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Saban' (Soap) category-r shob (all) product-er naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the names of all products in the 'Saban' (Soap) category.",
+    "sql_query_gold": "SELECT p_name FROM Products WHERE category = 'Saban';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Saban",
+        "Soap",
+        "category-r",
+        "shob",
+        "product-er",
+        "naam",
+        "dekhao"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Products.p_name"],
+      "category": ["Products.category"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Find all products in the Soap category.",
+      "Saban category te ki ki product ache?"
+    ],
+    "value_spans": [
+      { "text": "Saban", "column": "Products.category", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_004",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "stock_kg",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto (how many) product-er stock 10 kg-er kom (less than 10 kg)?",
+    "nl_query_english_normalized": "How many products have stock less than 10 kg?",
+    "sql_query_gold": "SELECT count(prod_id) FROM Products WHERE stock_kg < 10;",
+    "linguistic_annotations": {
+      "code_switched_words": ["koto", "product-er", "stock", "kg-er", "kom"],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "prod_id": ["Products.prod_id"],
+      "stock_kg": ["Products.stock_kg"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Count products with stock under 10 kg.",
+      "Koyta product er stock 10 kg er kom?"
+    ],
+    "value_spans": [
+      { "text": "10", "column": "Products.stock_kg", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_005",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["Customers"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "address_area",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Mirpur'-elakar (area) shob (all) customer-er naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the names of all customers from the 'Mirpur' area.",
+    "sql_query_gold": "SELECT c_name FROM Customers WHERE address_area = 'Mirpur';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "elakar",
+        "shob",
+        "customer-er",
+        "naam",
+        "dekhao"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Customers.c_name"],
+      "address_area": ["Customers.address_area"],
+      "table_mentions": ["Customers"]
+    },
+    "sql_paraphrases": [
+      "Find all customers in Mirpur.",
+      "Mirpur e kon kon customer ache?"
+    ],
+    "value_spans": [
+      { "text": "Mirpur", "column": "Customers.address_area", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_006_DML",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "category",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "price_taka",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "stock_kg",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) product 'Rupchanda Soyabean Tel' (Category 'Tel', Price 180, Stock 50) add koro.",
+    "nl_query_english_normalized": "Add a new product 'Rupchanda Soyabean Tel' (Category 'Tel', Price 180, Stock 50).",
+    "sql_query_gold": "INSERT INTO Products (p_name, category, price_taka, stock_kg) VALUES ('Rupchanda Soyabean Tel', 'Tel', 180, 50);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "product",
+        "Rupchanda",
+        "Soyabean",
+        "Tel",
+        "Category",
+        "Price",
+        "Stock",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Products.p_name"],
+      "category": ["Products.category"],
+      "price_taka": ["Products.price_taka"],
+      "stock_kg": ["Products.stock_kg"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Insert new product Rupchanda Tel.",
+      "Notun product Rupchanda Tel add koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Rupchanda Soyabean Tel",
+        "column": "Products.p_name",
+        "type": "STRING"
+      },
+      { "text": "Tel", "column": "Products.category", "type": "STRING" },
+      { "text": "180", "column": "Products.price_taka", "type": "NUMBER" },
+      { "text": "50", "column": "Products.stock_kg", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_007_DML",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["Customers"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "phone",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "address_area",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) customer 'Jamal Bhuiyan' (Phone '017...') (Area 'Dhanmondi') add koro.",
+    "nl_query_english_normalized": "Add a new customer 'Jamal Bhuiyan' (Phone '017...') (Area 'Dhanmondi').",
+    "sql_query_gold": "INSERT INTO Customers (c_name, phone, address_area) VALUES ('Jamal Bhuiyan', '01711111111', 'Dhanmondi');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "customer",
+        "Jamal",
+        "Bhuiyan",
+        "Phone",
+        "Area",
+        "Dhanmondi",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Customers.c_name"],
+      "phone": ["Customers.phone"],
+      "address_area": ["Customers.address_area"],
+      "table_mentions": ["Customers"]
+    },
+    "sql_paraphrases": [
+      "Insert new customer Jamal Bhuiyan.",
+      "Notun customer Jamal Bhuiyan add koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Jamal Bhuiyan",
+        "column": "Customers.c_name",
+        "type": "STRING"
+      },
+      { "text": "017...", "column": "Customers.phone", "type": "STRING" },
+      {
+        "text": "Dhanmondi",
+        "column": "Customers.address_area",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_008_DML",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["Suppliers"],
+      "column_info": [
+        {
+          "table_name": "Suppliers",
+          "column_name": "s_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Suppliers",
+          "column_name": "s_contact",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Suppliers",
+          "column_name": "s_city",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) supplier 'PRAN Group' (Contact '016...', City 'Dhaka') add koro.",
+    "nl_query_english_normalized": "Add a new supplier 'PRAN Group' (Contact '016...', City 'Dhaka').",
+    "sql_query_gold": "INSERT INTO Suppliers (s_name, s_contact, s_city) VALUES ('PRAN Group', '01611111111', 'Dhaka');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "supplier",
+        "PRAN",
+        "Group",
+        "Contact",
+        "City",
+        "Dhaka",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "s_name": ["Suppliers.s_name"],
+      "s_contact": ["Suppliers.s_contact"],
+      "s_city": ["Suppliers.s_city"],
+      "table_mentions": ["Suppliers"]
+    },
+    "sql_paraphrases": [
+      "Insert new supplier PRAN Group.",
+      "Notun supplier PRAN Group add koro."
+    ],
+    "value_spans": [
+      { "text": "PRAN Group", "column": "Suppliers.s_name", "type": "STRING" },
+      { "text": "016...", "column": "Suppliers.s_contact", "type": "STRING" },
+      { "text": "Dhaka", "column": "Suppliers.s_city", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_009_DML",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["Orders"],
+      "column_info": [
+        {
+          "table_name": "Orders",
+          "column_name": "cust_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "order_date",
+          "data_type": "DATE"
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "total_bill_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) order add koro: Customer ID 1, Date '2025-10-25', Total 500 Taka.",
+    "nl_query_english_normalized": "Add a new order: Customer ID 1, Date '2025-10-25', Total 500 Taka.",
+    "sql_query_gold": "INSERT INTO Orders (cust_id, order_date, total_bill_taka) VALUES (1, '2025-10-25', 500);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "order",
+        "add",
+        "koro",
+        "Customer",
+        "ID",
+        "Date",
+        "Total",
+        "Taka"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "cust_id": ["Orders.cust_id"],
+      "order_date": ["Orders.order_date"],
+      "total_bill_taka": ["Orders.total_bill_taka"],
+      "table_mentions": ["Orders"]
+    },
+    "sql_paraphrases": [
+      "Insert new order for customer 1.",
+      "Notun order add koro customer 1 er jonno."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Orders.cust_id", "type": "NUMBER" },
+      { "text": "2025-10-25", "column": "Orders.order_date", "type": "STRING" },
+      { "text": "500", "column": "Orders.total_bill_taka", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_010_DML",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["OrderDetails"],
+      "column_info": [
+        {
+          "table_name": "OrderDetails",
+          "column_name": "order_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "prod_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "quantity",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) order detail add koro: Order ID 1, Product ID 1, Quantity 5 kg.",
+    "nl_query_english_normalized": "Add a new order detail: Order ID 1, Product ID 1, Quantity 5 kg.",
+    "sql_query_gold": "INSERT INTO OrderDetails (order_id, prod_id, quantity) VALUES (1, 1, 5);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "order",
+        "detail",
+        "add",
+        "koro",
+        "Order",
+        "ID",
+        "Product",
+        "ID",
+        "Quantity",
+        "kg"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "order_id": ["OrderDetails.order_id"],
+      "prod_id": ["OrderDetails.prod_id"],
+      "quantity": ["OrderDetails.quantity"],
+      "table_mentions": ["OrderDetails"]
+    },
+    "sql_paraphrases": [
+      "Insert new order detail for order 1.",
+      "Notun order detail add koro order 1 er jonno."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "OrderDetails.order_id", "type": "NUMBER" },
+      { "text": "1", "column": "OrderDetails.prod_id", "type": "NUMBER" },
+      { "text": "5", "column": "OrderDetails.quantity", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_011_DML",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "price_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Miniket Chal'-er daam (price) update kore 75 taka koro.",
+    "nl_query_english_normalized": "Update the price of 'Miniket Chal' to 75 taka.",
+    "sql_query_gold": "UPDATE Products SET price_taka = 75 WHERE p_name = 'Miniket Chal';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Chal",
+        "er",
+        "daam",
+        "update",
+        "kore",
+        "taka",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "price_taka": ["Products.price_taka"],
+      "p_name": ["Products.p_name"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Set Miniket Chal price to 75.",
+      "Miniket Chal er daam 75 taka koro."
+    ],
+    "value_spans": [
+      { "text": "75", "column": "Products.price_taka", "type": "NUMBER" },
+      { "text": "Miniket Chal", "column": "Products.p_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_012_DML",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "stock_kg",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Moshur Dal'-er stock 10 kg barie (increase) dao.",
+    "nl_query_english_normalized": "Increase the stock of 'Moshur Dal' by 10 kg.",
+    "sql_query_gold": "UPDATE Products SET stock_kg = stock_kg + 10 WHERE p_name = 'Moshur Dal';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Dal", "er", "stock", "kg", "barie", "dao"],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "stock_kg": ["Products.stock_kg"],
+      "p_name": ["Products.p_name"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Add 10 kg to Moshur Dal stock.",
+      "Moshur Dal er stock 10 kg barao."
+    ],
+    "value_spans": [
+      { "text": "10", "column": "Products.stock_kg", "type": "NUMBER" },
+      { "text": "Moshur Dal", "column": "Products.p_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_013_DML",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["Customers"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "address_area",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Customer ID 1-er address update kore 'Gulshan' koro.",
+    "nl_query_english_normalized": "Update the address of Customer ID 1 to 'Gulshan'.",
+    "sql_query_gold": "UPDATE Customers SET address_area = 'Gulshan' WHERE cust_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Customer",
+        "ID",
+        "er",
+        "address",
+        "update",
+        "kore",
+        "Gulshan",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "address_area": ["Customers.address_area"],
+      "cust_id": ["Customers.cust_id"],
+      "table_mentions": ["Customers"]
+    },
+    "sql_paraphrases": [
+      "Set customer 1's address to Gulshan.",
+      "Customer 1 er address Gulshan koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Customers.cust_id", "type": "NUMBER" },
+      {
+        "text": "Gulshan",
+        "column": "Customers.address_area",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_014_DML",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Product ID 100 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete product ID 100 (Test).",
+    "sql_query_gold": "DELETE FROM Products WHERE prod_id = 100;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Product", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "prod_id": ["Products.prod_id"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": ["Remove product 100.", "Product 100 delete koro."],
+    "value_spans": [
+      { "text": "100", "column": "Products.prod_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_015_DML",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["Customers"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Customer ID 50 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete customer ID 50 (Test).",
+    "sql_query_gold": "DELETE FROM Customers WHERE cust_id = 50;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Customer", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "cust_id": ["Customers.cust_id"],
+      "table_mentions": ["Customers"]
+    },
+    "sql_paraphrases": ["Remove customer 50.", "Customer 50 delete koro."],
+    "value_spans": [
+      { "text": "50", "column": "Customers.cust_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_016_DML",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["Orders"],
+      "column_info": [
+        {
+          "table_name": "Orders",
+          "column_name": "order_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Order ID 200 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete order ID 200 (Test).",
+    "sql_query_gold": "DELETE FROM Orders WHERE order_id = 200;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Order", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "order_id": ["Orders.order_id"],
+      "table_mentions": ["Orders"]
+    },
+    "sql_paraphrases": ["Remove order 200.", "Order 200 delete koro."],
+    "value_spans": [
+      { "text": "200", "column": "Orders.order_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_017",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["Orders"],
+      "column_info": [
+        {
+          "table_name": "Orders",
+          "column_name": "order_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "total_bill_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) order-er average bill koto?",
+    "nl_query_english_normalized": "What is the average bill of all orders?",
+    "sql_query_gold": "SELECT avg(total_bill_taka) FROM Orders;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Shob", "order-er", "average", "bill", "koto"],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "total_bill_taka": ["Orders.total_bill_taka"],
+      "table_mentions": ["Orders"]
+    },
+    "sql_paraphrases": ["Average order bill.", "Shob order er gor bill koto?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_018",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["Customers", "Orders"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "order_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "total_bill_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": [["Orders.cust_id", "Customers.cust_id"]]
+    },
+    "nl_query_code_mixed": "Shobcheye beshi (most) takar (taka) order kon (which) customer korche?",
+    "nl_query_english_normalized": "Which customer made the order with the most taka?",
+    "sql_query_gold": "SELECT T1.c_name FROM Customers AS T1 JOIN Orders AS T2 ON T1.cust_id = T2.cust_id ORDER BY T2.total_bill_taka DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "beshi",
+        "takar",
+        "order",
+        "kon",
+        "customer",
+        "korche"
+      ],
+      "intent": "SELECT_JOIN_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Customers.c_name"],
+      "total_bill_taka": ["Orders.total_bill_taka"],
+      "table_mentions": ["Customers", "Orders"]
+    },
+    "sql_paraphrases": [
+      "Find the customer with the highest single order.",
+      "Kon customer shobcheye boro order korse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_019_nested",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["Customers", "Orders"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "order_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Orders.cust_id", "Customers.cust_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) customer-er naam (name) dekhao jara (who) kokhono (never) order koreni (ordered).",
+    "nl_query_english_normalized": "Show names of customers who have never ordered.",
+    "sql_query_gold": "SELECT c_name FROM Customers WHERE cust_id NOT IN (SELECT DISTINCT cust_id FROM Orders);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "customer-er",
+        "naam",
+        "dekhao",
+        "jara",
+        "kokhono",
+        "order",
+        "koreni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Customers.c_name"],
+      "cust_id": ["Customers.cust_id", "Orders.cust_id"],
+      "table_mentions": ["Customers", "Orders"]
+    },
+    "sql_paraphrases": [
+      "Find customers with no orders.",
+      "Kon customer kokhono order koreni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_020_nested",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["Products", "OrderDetails"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "order_detail_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["OrderDetails.prod_id", "Products.prod_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) product-er naam (name) dekhao ja (which) kokhono (never) sell hoyni (been sold).",
+    "nl_query_english_normalized": "Show names of products that have never been sold.",
+    "sql_query_gold": "SELECT p_name FROM Products WHERE prod_id NOT IN (SELECT DISTINCT prod_id FROM OrderDetails);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "product-er",
+        "naam",
+        "dekhao",
+        "ja",
+        "kokhono",
+        "sell",
+        "hoyni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Products.p_name"],
+      "prod_id": ["Products.prod_id", "OrderDetails.prod_id"],
+      "table_mentions": ["Products", "OrderDetails"]
+    },
+    "sql_paraphrases": [
+      "Find products that never sold.",
+      "Kon product kokhono sell hoyni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_021",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["Customers", "Orders"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "address_area",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "order_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Orders.cust_id", "Customers.cust_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) elaka (area) theke (from) koto (how many) order asche?",
+    "nl_query_english_normalized": "How many orders came from each area?",
+    "sql_query_gold": "SELECT T1.address_area, count(T2.order_id) FROM Customers AS T1 JOIN Orders AS T2 ON T1.cust_id = T2.cust_id GROUP BY T1.address_area;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "elaka",
+        "theke",
+        "koto",
+        "order",
+        "asche"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "address_area": ["Customers.address_area"],
+      "order_id": ["Orders.order_id"],
+      "table_mentions": ["Customers", "Orders"]
+    },
+    "sql_paraphrases": [
+      "Count orders per customer area.",
+      "Kon elaka theke koyta order asche?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_022",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["Products", "OrderDetails"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "order_detail_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "quantity",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": [["OrderDetails.prod_id", "Products.prod_id"]]
+    },
+    "nl_query_code_mixed": "Shobcheye beshi (most) sell hoyeche kon (which) 3-ta (3) product?",
+    "nl_query_english_normalized": "Which are the 3 best-selling products?",
+    "sql_query_gold": "SELECT T1.p_name FROM Products AS T1 JOIN OrderDetails AS T2 ON T1.prod_id = T2.prod_id GROUP BY T1.p_name ORDER BY sum(T2.quantity) DESC LIMIT 3;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "beshi",
+        "sell",
+        "hoyeche",
+        "kon",
+        "ta",
+        "product"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Products.p_name"],
+      "quantity": ["OrderDetails.quantity"],
+      "table_mentions": ["Products", "OrderDetails"]
+    },
+    "sql_paraphrases": [
+      "Top 3 selling products by quantity.",
+      "Kon 3 ta product shobcheye beshi sell hoise?"
+    ],
+    "value_spans": [{ "text": "3", "column": "LIMIT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_023",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["Customers", "Orders"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "order_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "total_bill_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": [["Orders.cust_id", "Customers.cust_id"]]
+    },
+    "nl_query_code_mixed": "Shobcheye beshi (most) taka khoroch (spent) korche kon (which) 5-jon (5) customer?",
+    "nl_query_english_normalized": "Which 5 customers spent the most money?",
+    "sql_query_gold": "SELECT T1.c_name FROM Customers AS T1 JOIN Orders AS T2 ON T1.cust_id = T2.cust_id GROUP BY T1.c_name ORDER BY sum(T2.total_bill_taka) DESC LIMIT 5;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "beshi",
+        "taka",
+        "khoroch",
+        "korche",
+        "kon",
+        "jon",
+        "customer"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Customers.c_name"],
+      "total_bill_taka": ["Orders.total_bill_taka"],
+      "table_mentions": ["Customers", "Orders"]
+    },
+    "sql_paraphrases": [
+      "Top 5 customers by total spending.",
+      "Kon 5 customer shobcheye beshi khoroch korse?"
+    ],
+    "value_spans": [{ "text": "5", "column": "LIMIT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_024",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob (those) product-er naam (name) dekhao jetar (which) naam-e 'Lal' (Red) kotha-ta (word) ache.",
+    "nl_query_english_normalized": "Show names of products that have the word 'Lal' (Red) in their name.",
+    "sql_query_gold": "SELECT p_name FROM Products WHERE p_name LIKE '%Lal%';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "product-er",
+        "naam",
+        "dekhao",
+        "jetar",
+        "naam-e",
+        "Lal",
+        "Red",
+        "kotha-ta",
+        "ache"
+      ],
+      "intent": "SELECT_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Products.p_name"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Find products with 'Lal' in the name.",
+      "Kon product er naam e 'Lal' ache?"
+    ],
+    "value_spans": [
+      { "text": "Lal", "column": "Products.p_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_025",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["Suppliers", "Products"],
+      "column_info": [
+        {
+          "table_name": "Suppliers",
+          "column_name": "supplier_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Suppliers",
+          "column_name": "s_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "supplier_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Products.supplier_id", "Suppliers.supplier_id"]]
+    },
+    "nl_query_code_mixed": "Supplier 'PRAN Group' kon kon (which) product supply dey?",
+    "nl_query_english_normalized": "Which products does supplier 'PRAN Group' supply?",
+    "sql_query_gold": "SELECT T1.p_name FROM Products AS T1 JOIN Suppliers AS T2 ON T1.supplier_id = T2.supplier_id WHERE T2.s_name = 'PRAN Group';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Supplier",
+        "PRAN",
+        "Group",
+        "kon",
+        "kon",
+        "product",
+        "supply",
+        "dey"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Products.p_name"],
+      "s_name": ["Suppliers.s_name"],
+      "table_mentions": ["Products", "Suppliers"]
+    },
+    "sql_paraphrases": [
+      "Find products supplied by PRAN Group.",
+      "PRAN Group kon product gulo dey?"
+    ],
+    "value_spans": [
+      { "text": "PRAN Group", "column": "Suppliers.s_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_026",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "category",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "price_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) category-r gor (average) daam (price) koto?",
+    "nl_query_english_normalized": "What is the average price for each category?",
+    "sql_query_gold": "SELECT category, avg(price_taka) FROM Products GROUP BY category;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Prottek", "category-r", "gor", "daam", "koto"],
+      "intent": "SELECT_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "category": ["Products.category"],
+      "price_taka": ["Products.price_taka"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Average price per category.",
+      "Kon categoryr gor daam koto?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_027_DML",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "price_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) product-er daam (price) 5 taka barie (increase) dao.",
+    "nl_query_english_normalized": "Increase the price of all products by 5 taka.",
+    "sql_query_gold": "UPDATE Products SET price_taka = price_taka + 5;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "product-er",
+        "daam",
+        "taka",
+        "barie",
+        "dao"
+      ],
+      "intent": "UPDATE",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "price_taka": ["Products.price_taka"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Add 5 taka to all product prices.",
+      "Shob product er daam 5 taka barao."
+    ],
+    "value_spans": [
+      { "text": "5", "column": "Products.price_taka", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_028",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["Orders"],
+      "column_info": [
+        {
+          "table_name": "Orders",
+          "column_name": "order_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "order_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kon (which) maash-e (month) shobcheye beshi (most) order porche?",
+    "nl_query_english_normalized": "Which month had the most orders?",
+    "sql_query_gold": "SELECT strftime('%Y-%m', order_date) AS month, count(order_id) FROM Orders GROUP BY month ORDER BY count(order_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "maash-e",
+        "shobcheye",
+        "beshi",
+        "order",
+        "porche"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY_ORDERBY_LIMIT_DATE",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "order_date": ["Orders.order_date"],
+      "order_id": ["Orders.order_id"],
+      "table_mentions": ["Orders"]
+    },
+    "sql_paraphrases": [
+      "Find the month with the most orders.",
+      "Kon mashe shobcheye beshi order hoise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_029_DML_nested",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["OrderDetails", "Products"],
+      "column_info": [
+        {
+          "table_name": "OrderDetails",
+          "column_name": "order_detail_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["OrderDetails.prod_id", "Products.prod_id"]]
+    },
+    "nl_query_code_mixed": "'Miniket Chal'-er shob (all) order record delete koro.",
+    "nl_query_english_normalized": "Delete all order records for 'Miniket Chal'.",
+    "sql_query_gold": "DELETE FROM OrderDetails WHERE prod_id = (SELECT prod_id FROM Products WHERE p_name = 'Miniket Chal');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Chal",
+        "er",
+        "shob",
+        "order",
+        "record",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "prod_id": ["OrderDetails.prod_id", "Products.prod_id"],
+      "p_name": ["Products.p_name"],
+      "table_mentions": ["OrderDetails", "Products"]
+    },
+    "sql_paraphrases": [
+      "Remove all order details for Miniket Chal.",
+      "Miniket Chal er shob order delete koro."
+    ],
+    "value_spans": [
+      { "text": "Miniket Chal", "column": "Products.p_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "grocery_store_db",
+    "query_id": "groc_030_DML_nested",
+    "db_schema": {
+      "db_name": "Grocery Store Management",
+      "table_names": ["Orders", "Customers"],
+      "column_info": [
+        {
+          "table_name": "Orders",
+          "column_name": "order_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Orders.cust_id", "Customers.cust_id"]]
+    },
+    "nl_query_code_mixed": "Customer 'Jamal Bhuiyan'-er shob (all) order delete koro.",
+    "nl_query_english_normalized": "Delete all orders for customer 'Jamal Bhuiyan'.",
+    "sql_query_gold": "DELETE FROM Orders WHERE cust_id = (SELECT cust_id FROM Customers WHERE c_name = 'Jamal Bhuiyan');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Customer",
+        "Jamal",
+        "Bhuiyan",
+        "er",
+        "shob",
+        "order",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "cust_id": ["Orders.cust_id", "Customers.cust_id"],
+      "c_name": ["Customers.c_name"],
+      "table_mentions": ["Orders", "Customers"]
+    },
+    "sql_paraphrases": [
+      "Remove all orders from Jamal Bhuiyan.",
+      "Jamal Bhuiyan er shob order delete koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Jamal Bhuiyan",
+        "column": "Customers.c_name",
+        "type": "STRING"
+      }
+    ]
+  }
+]

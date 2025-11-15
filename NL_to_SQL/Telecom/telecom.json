@@ -1,0 +1,2684 @@
+[
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_001",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Plans", "Users", "CallRecords"],
+      "column_info": [
+        {
+          "table_name": "Plans",
+          "column_name": "plan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "plan_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "monthly_fee",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Users",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Users",
+          "column_name": "phone_number",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Users",
+          "column_name": "plan_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_duration_min",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": [
+        ["Users.plan_id", "Plans.plan_id"],
+        ["CallRecords.user_id", "Users.user_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Postpaid 5GB' plan-er mashik (monthly) fee koto?",
+    "nl_query_english_normalized": "What is the monthly fee for the 'Postpaid 5GB' plan?",
+    "sql_query_gold": "SELECT monthly_fee FROM Plans WHERE plan_name = 'Postpaid 5GB';",
+    "linguistic_annotations": {
+      "code_switched_words": ["plan-er", "mashik", "fee", "koto"],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "monthly_fee": ["Plans.monthly_fee"],
+      "plan_name": ["Plans.plan_name"],
+      "table_mentions": ["Plans"]
+    },
+    "sql_paraphrases": [
+      "Find fee for Postpaid 5GB plan.",
+      "Postpaid 5GB plan er daam koto?"
+    ],
+    "value_spans": [
+      { "text": "Postpaid 5GB", "column": "Plans.plan_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_002",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users"],
+      "column_info": [
+        {
+          "table_name": "Users",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Users",
+          "column_name": "user_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Users",
+          "column_name": "phone_number",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'01711223344' number-tar (number) user-er (user) naam (name) ki?",
+    "nl_query_english_normalized": "What is the name of the user for number '01711223344'?",
+    "sql_query_gold": "SELECT user_name FROM Users WHERE phone_number = '01711223344';",
+    "linguistic_annotations": {
+      "code_switched_words": ["number-tar", "user-er", "naam", "ki"],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "user_name": ["Users.user_name"],
+      "phone_number": ["Users.phone_number"],
+      "table_mentions": ["Users"]
+    },
+    "sql_paraphrases": [
+      "Find user by phone number 01711223344.",
+      "01711223344 number ta kar?"
+    ],
+    "value_spans": [
+      {
+        "text": "01711223344",
+        "column": "Users.phone_number",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_003",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users"],
+      "column_info": [
+        {
+          "table_name": "Users",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Amader total kotojon (how many) user ache?",
+    "nl_query_english_normalized": "How many total users do we have?",
+    "sql_query_gold": "SELECT count(*) FROM Users;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Amader", "total", "kotojon", "user", "ache"],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "user_id": ["Users.user_id"],
+      "table_mentions": ["Users"]
+    },
+    "sql_paraphrases": ["Count all users.", "Total user koyjon?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_004",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["CallRecords"],
+      "column_info": [
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_duration_min",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "User ID 1 total koto minute (how many minutes) kotha bolse (talked)?",
+    "nl_query_english_normalized": "How many total minutes did user ID 1 talk?",
+    "sql_query_gold": "SELECT sum(call_duration_min) FROM CallRecords WHERE user_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "User",
+        "ID",
+        "total",
+        "koto",
+        "minute",
+        "kotha",
+        "bolse"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "call_duration_min": ["CallRecords.call_duration_min"],
+      "user_id": ["CallRecords.user_id"],
+      "table_mentions": ["CallRecords"]
+    },
+    "sql_paraphrases": [
+      "Total call duration for user 1.",
+      "1 number user koto min kotha bolse?"
+    ],
+    "value_spans": [
+      { "text": "1", "column": "CallRecords.user_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_005",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users", "Plans"],
+      "column_info": [
+        {
+          "table_name": "Users",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Users",
+          "column_name": "user_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Users",
+          "column_name": "plan_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "plan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "plan_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Users.plan_id", "Plans.plan_id"]]
+    },
+    "nl_query_code_mixed": "'Prepaid' plan-e kon kon (which) user ache?",
+    "nl_query_english_normalized": "Which users are on the 'Prepaid' plan?",
+    "sql_query_gold": "SELECT T1.user_name FROM Users AS T1 JOIN Plans AS T2 ON T1.plan_id = T2.plan_id WHERE T2.plan_name = 'Prepaid';",
+    "linguistic_annotations": {
+      "code_switched_words": ["plan-e", "kon", "kon", "user", "ache"],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "user_name": ["Users.user_name"],
+      "plan_name": ["Plans.plan_name"],
+      "table_mentions": ["Users", "Plans"]
+    },
+    "sql_paraphrases": [
+      "Find users on Prepaid plan.",
+      "Prepaid plan kara use kore?"
+    ],
+    "value_spans": [
+      { "text": "Prepaid", "column": "Plans.plan_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_006",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users", "CallRecords"],
+      "column_info": [
+        {
+          "table_name": "Users",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Users",
+          "column_name": "user_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_duration_min",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": [["CallRecords.user_id", "Users.user_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) user-ra 60 minute-er beshi (more than) call korse (made)?",
+    "nl_query_english_normalized": "Which users made calls longer than 60 minutes?",
+    "sql_query_gold": "SELECT T1.user_name FROM Users AS T1 JOIN CallRecords AS T2 ON T1.user_id = T2.user_id WHERE T2.call_duration_min > 60;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "user-ra",
+        "minute-er",
+        "beshi",
+        "call",
+        "korse"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "user_name": ["Users.user_name"],
+      "call_duration_min": ["CallRecords.call_duration_min"],
+      "table_mentions": ["Users", "CallRecords"]
+    },
+    "sql_paraphrases": [
+      "Find users with calls over 60 minutes.",
+      "Kara 60 min er beshi kotha bolse?"
+    ],
+    "value_spans": [
+      {
+        "text": "60",
+        "column": "CallRecords.call_duration_min",
+        "type": "NUMBER"
+      }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_007",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users", "Plans"],
+      "column_info": [
+        {
+          "table_name": "Users",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Users",
+          "column_name": "plan_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "plan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "plan_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Users.plan_id", "Plans.plan_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) plan-e kotojon (how many) kore (each) user ache?",
+    "nl_query_english_normalized": "How many users are there in each plan?",
+    "sql_query_gold": "SELECT T2.plan_name, count(T1.user_id) FROM Users AS T1 JOIN Plans AS T2 ON T1.plan_id = T2.plan_id GROUP BY T2.plan_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "plan-e",
+        "kotojon",
+        "kore",
+        "user",
+        "ache"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "plan_name": ["Plans.plan_name"],
+      "user_id": ["Users.user_id"],
+      "table_mentions": ["Users", "Plans"]
+    },
+    "sql_paraphrases": ["Count users per plan.", "Kon plan e kotojon user?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_008",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users", "Plans", "CallRecords"],
+      "column_info": [
+        {
+          "table_name": "Users",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Users",
+          "column_name": "plan_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "plan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "plan_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_duration_min",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": [
+        ["Users.plan_id", "Plans.plan_id"],
+        ["CallRecords.user_id", "Users.user_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Postpaid 5GB' user-der average call duration koto?",
+    "nl_query_english_normalized": "What is the average call duration for 'Postpaid 5GB' users?",
+    "sql_query_gold": "SELECT avg(T1.call_duration_min) FROM CallRecords AS T1 JOIN Users AS T2 ON T1.user_id = T2.user_id JOIN Plans AS T3 ON T2.plan_id = T3.plan_id WHERE T3.plan_name = 'Postpaid 5GB';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "user-der",
+        "average",
+        "call",
+        "duration",
+        "koto"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "call_duration_min": ["CallRecords.call_duration_min"],
+      "plan_name": ["Plans.plan_name"],
+      "table_mentions": ["CallRecords", "Users", "Plans"]
+    },
+    "sql_paraphrases": [
+      "Average call time for Postpaid 5GB users.",
+      "Postpaid 5GB user ra gore koto min kotha bole?"
+    ],
+    "value_spans": [
+      { "text": "Postpaid 5GB", "column": "Plans.plan_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_009",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["CallRecords"],
+      "column_info": [
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_duration_min",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye lomba (longest) 5-ta (5) call-er duration dekhao.",
+    "nl_query_english_normalized": "Show the duration of the 5 longest calls.",
+    "sql_query_gold": "SELECT call_duration_min FROM CallRecords ORDER BY call_duration_min DESC LIMIT 5;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "lomba",
+        "5-ta",
+        "call-er",
+        "duration",
+        "dekhao"
+      ],
+      "intent": "SELECT_ORDERBY_LIMIT",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "call_duration_min": ["CallRecords.call_duration_min"],
+      "table_mentions": ["CallRecords"]
+    },
+    "sql_paraphrases": [
+      "Top 5 longest call durations.",
+      "Shobcheye boro 5ta call koto min er?"
+    ],
+    "value_spans": [{ "text": "5", "column": "LIMIT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_010",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users", "CallRecords"],
+      "column_info": [
+        {
+          "table_name": "Users",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Users",
+          "column_name": "user_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_duration_min",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": [["CallRecords.user_id", "Users.user_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) user shobcheye beshi (most) kotha bolse (talked)?",
+    "nl_query_english_normalized": "Which user talked the most?",
+    "sql_query_gold": "SELECT T1.user_name FROM Users AS T1 JOIN CallRecords AS T2 ON T1.user_id = T2.user_id GROUP BY T1.user_name ORDER BY sum(T2.call_duration_min) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "user",
+        "shobcheye",
+        "beshi",
+        "kotha",
+        "bolse"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "user_name": ["Users.user_name"],
+      "call_duration_min": ["CallRecords.call_duration_min"],
+      "table_mentions": ["Users", "CallRecords"]
+    },
+    "sql_paraphrases": [
+      "Find user with highest total call duration.",
+      "Ke shobcheye beshi kotha bolse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_011_nested",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users", "CallRecords"],
+      "column_info": [
+        {
+          "table_name": "Users",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Users",
+          "column_name": "user_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["CallRecords.user_id", "Users.user_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob user-der (users) naam (name) dekhao jara (who) ekhono (yet) kono (any) call koreni (haven't made).",
+    "nl_query_english_normalized": "Show names of users who haven't made any calls yet.",
+    "sql_query_gold": "SELECT user_name FROM Users WHERE user_id NOT IN (SELECT DISTINCT user_id FROM CallRecords);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "user-der",
+        "naam",
+        "dekhao",
+        "jara",
+        "ekhono",
+        "kono",
+        "call",
+        "koreni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "user_name": ["Users.user_name"],
+      "user_id": ["Users.user_id", "CallRecords.user_id"],
+      "table_mentions": ["Users", "CallRecords"]
+    },
+    "sql_paraphrases": [
+      "Find users who made no calls.",
+      "Kon user ekhono call koreni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_012_nested",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Plans", "Users"],
+      "column_info": [
+        {
+          "table_name": "Plans",
+          "column_name": "plan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "plan_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Users",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Users",
+          "column_name": "plan_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Users.plan_id", "Plans.plan_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) plan-gula (plans) kono (any) user-i (user) use korena (doesn't use)?",
+    "nl_query_english_normalized": "Which plans are not used by any user?",
+    "sql_query_gold": "SELECT plan_name FROM Plans WHERE plan_id NOT IN (SELECT DISTINCT plan_id FROM Users);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "plan-gula",
+        "kono",
+        "user-i",
+        "use",
+        "korena"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "plan_name": ["Plans.plan_name"],
+      "plan_id": ["Plans.plan_id", "Users.plan_id"],
+      "table_mentions": ["Plans", "Users"]
+    },
+    "sql_paraphrases": [
+      "Find plans with no users.",
+      "Kon plan e kono user nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_013_DML",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Plans"],
+      "column_info": [
+        {
+          "table_name": "Plans",
+          "column_name": "plan_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "monthly_fee",
+          "data_type": "REAL"
+        },
+        { "table_name": "Plans", "column_name": "data_gb", "data_type": "INT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) plan 'Student Pack' (fee 199, data 10GB) add koro.",
+    "nl_query_english_normalized": "Add a new plan 'Student Pack' (fee 199, data 10GB).",
+    "sql_query_gold": "INSERT INTO Plans (plan_name, monthly_fee, data_gb) VALUES ('Student Pack', 199, 10);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "plan",
+        "fee",
+        "data",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "plan_name": ["Plans.plan_name"],
+      "monthly_fee": ["Plans.monthly_fee"],
+      "data_gb": ["Plans.data_gb"],
+      "table_mentions": ["Plans"]
+    },
+    "sql_paraphrases": [
+      "Insert new Student Pack plan.",
+      "Notun Student Pack add koro."
+    ],
+    "value_spans": [
+      { "text": "Student Pack", "column": "Plans.plan_name", "type": "STRING" },
+      { "text": "199", "column": "Plans.monthly_fee", "type": "NUMBER" },
+      { "text": "10GB", "column": "Plans.data_gb", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_014_DML",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users"],
+      "column_info": [
+        {
+          "table_name": "Users",
+          "column_name": "user_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Users",
+          "column_name": "phone_number",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Users", "column_name": "plan_id", "data_type": "INT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Notun (new) user 'Babul' (phone '015...')-ke Plan ID 2-te add koro.",
+    "nl_query_english_normalized": "Add new user 'Babul' (phone '015...') to Plan ID 2.",
+    "sql_query_gold": "INSERT INTO Users (user_name, phone_number, plan_id) VALUES ('Babul', '01511223344', 2);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Notun",
+        "user",
+        "phone",
+        "ke",
+        "Plan",
+        "ID",
+        "te",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "user_name": ["Users.user_name"],
+      "phone_number": ["Users.phone_number"],
+      "plan_id": ["Users.plan_id"],
+      "table_mentions": ["Users"]
+    },
+    "sql_paraphrases": [
+      "Insert user Babul with plan 2.",
+      "Babul ke plan 2 te add koro."
+    ],
+    "value_spans": [
+      { "text": "Babul", "column": "Users.user_name", "type": "STRING" },
+      { "text": "015...", "column": "Users.phone_number", "type": "STRING" },
+      { "text": "2", "column": "Users.plan_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_015_DML",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["CallRecords"],
+      "column_info": [
+        {
+          "table_name": "CallRecords",
+          "column_name": "user_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_duration_min",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "User ID 1-er jonno (for) 15 minute-er ekti notun (new) call record add koro.",
+    "nl_query_english_normalized": "Add a new 15-minute call record for user ID 1.",
+    "sql_query_gold": "INSERT INTO CallRecords (user_id, call_duration_min, call_date) VALUES (1, 15, '2025-10-24');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "User",
+        "ID",
+        "er",
+        "jonno",
+        "minute-er",
+        "ekti",
+        "notun",
+        "call",
+        "record",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "user_id": ["CallRecords.user_id"],
+      "call_duration_min": ["CallRecords.call_duration_min"],
+      "call_date": ["CallRecords.call_date"],
+      "table_mentions": ["CallRecords"]
+    },
+    "sql_paraphrases": [
+      "Insert 15 min call for user 1.",
+      "User 1 er 15 min call add koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "CallRecords.user_id", "type": "NUMBER" },
+      {
+        "text": "15",
+        "column": "CallRecords.call_duration_min",
+        "type": "NUMBER"
+      }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_016_DML",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users"],
+      "column_info": [
+        {
+          "table_name": "Users",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Users", "column_name": "plan_id", "data_type": "INT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "User ID 2-er plan change kore (to) Plan ID 3 koro.",
+    "nl_query_english_normalized": "Change user ID 2's plan to Plan ID 3.",
+    "sql_query_gold": "UPDATE Users SET plan_id = 3 WHERE user_id = 2;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "User",
+        "ID",
+        "er",
+        "plan",
+        "change",
+        "kore",
+        "Plan",
+        "ID",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "plan_id": ["Users.plan_id"],
+      "user_id": ["Users.user_id"],
+      "table_mentions": ["Users"]
+    },
+    "sql_paraphrases": ["Update plan for user 2.", "User 2 er plan ID 3 koro."],
+    "value_spans": [
+      { "text": "2", "column": "Users.user_id", "type": "NUMBER" },
+      { "text": "3", "column": "Users.plan_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_017_DML",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Plans"],
+      "column_info": [
+        {
+          "table_name": "Plans",
+          "column_name": "plan_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "monthly_fee",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Prepaid' plan-er fee 10% barie (increase) dao.",
+    "nl_query_english_normalized": "Increase the fee for the 'Prepaid' plan by 10%.",
+    "sql_query_gold": "UPDATE Plans SET monthly_fee = monthly_fee * 1.10 WHERE plan_name = 'Prepaid';",
+    "linguistic_annotations": {
+      "code_switched_words": ["plan-er", "fee", "barie", "dao"],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "monthly_fee": ["Plans.monthly_fee"],
+      "plan_name": ["Plans.plan_name"],
+      "table_mentions": ["Plans"]
+    },
+    "sql_paraphrases": [
+      "Increase Prepaid plan fee by 10%.",
+      "Prepaid plan er fee 10% barao."
+    ],
+    "value_spans": [
+      { "text": "Prepaid", "column": "Plans.plan_name", "type": "STRING" },
+      { "text": "10%", "column": "Plans.monthly_fee", "type": "PERCENTAGE" }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_018_DML",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["CallRecords"],
+      "column_info": [
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_duration_min",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Call ID 1001-er duration update kore 25 minute koro.",
+    "nl_query_english_normalized": "Update the duration of call ID 1001 to 25 minutes.",
+    "sql_query_gold": "UPDATE CallRecords SET call_duration_min = 25 WHERE call_id = 1001;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Call",
+        "ID",
+        "er",
+        "duration",
+        "update",
+        "kore",
+        "minute",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "call_duration_min": ["CallRecords.call_duration_min"],
+      "call_id": ["CallRecords.call_id"],
+      "table_mentions": ["CallRecords"]
+    },
+    "sql_paraphrases": [
+      "Set call 1001 duration to 25.",
+      "Call ID 1001 er duration 25 min koro."
+    ],
+    "value_spans": [
+      { "text": "1001", "column": "CallRecords.call_id", "type": "NUMBER" },
+      {
+        "text": "25",
+        "column": "CallRecords.call_duration_min",
+        "type": "NUMBER"
+      }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_019_DML",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["CallRecords"],
+      "column_info": [
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Call ID 1005-ta (the) delete kore dao.",
+    "nl_query_english_normalized": "Delete call ID 1005.",
+    "sql_query_gold": "DELETE FROM CallRecords WHERE call_id = 1005;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Call", "ID", "ta", "delete", "kore", "dao"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "call_id": ["CallRecords.call_id"],
+      "table_mentions": ["CallRecords"]
+    },
+    "sql_paraphrases": [
+      "Remove call 1005.",
+      "1005 number call ta muchhe felo."
+    ],
+    "value_spans": [
+      { "text": "1005", "column": "CallRecords.call_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_020_DML",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users"],
+      "column_info": [
+        {
+          "table_name": "Users",
+          "column_name": "phone_number",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'015...' number-er (number) user-ke (user) delete koro.",
+    "nl_query_english_normalized": "Delete the user with number '015...'.",
+    "sql_query_gold": "DELETE FROM Users WHERE phone_number = '01511223344';",
+    "linguistic_annotations": {
+      "code_switched_words": ["number-er", "user-ke", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "phone_number": ["Users.phone_number"],
+      "table_mentions": ["Users"]
+    },
+    "sql_paraphrases": [
+      "Remove user 01511223344.",
+      "015... number ta delete koro."
+    ],
+    "value_spans": [
+      { "text": "015...", "column": "Users.phone_number", "type": "STRING" }
+    ]
+  },
+
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_021",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users", "Plans"],
+      "column_info": [
+        {
+          "table_name": "Users",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Users",
+          "column_name": "phone_number",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "plan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "plan_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Users.plan_id", "Plans.plan_id"]]
+    },
+    "nl_query_code_mixed": "Shob (all) user-der phone number ar tader (their) plan-er naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the phone number and plan name for all users.",
+    "sql_query_gold": "SELECT T1.phone_number, T2.plan_name FROM Users AS T1 JOIN Plans AS T2 ON T1.plan_id = T2.plan_id;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "user-der",
+        "phone",
+        "number",
+        "ar",
+        "tader",
+        "plan-er",
+        "naam",
+        "dekhao"
+      ],
+      "intent": "SELECT_JOIN",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "phone_number": ["Users.phone_number"],
+      "plan_name": ["Plans.plan_name"],
+      "table_mentions": ["Users", "Plans"]
+    },
+    "sql_paraphrases": [
+      "List all users with their phone and plan name.",
+      "Shob user er phone number ar plan er naam ki?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_022",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Plans"],
+      "column_info": [
+        {
+          "table_name": "Plans",
+          "column_name": "plan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "plan_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "monthly_fee",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Prepaid' plan-gulor (plans) average monthly fee koto?",
+    "nl_query_english_normalized": "What is the average monthly fee for 'Prepaid' plans?",
+    "sql_query_gold": "SELECT avg(monthly_fee) FROM Plans WHERE plan_name LIKE '%Prepaid%';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "plan-gulor",
+        "average",
+        "monthly",
+        "fee",
+        "koto"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "monthly_fee": ["Plans.monthly_fee"],
+      "plan_name": ["Plans.plan_name"],
+      "table_mentions": ["Plans"]
+    },
+    "sql_paraphrases": [
+      "Average fee for Prepaid plans.",
+      "Prepaid plan gulor gor fee koto?"
+    ],
+    "value_spans": [
+      { "text": "Prepaid", "column": "Plans.plan_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_023",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users"],
+      "column_info": [
+        {
+          "table_name": "Users",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Users",
+          "column_name": "phone_number",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kotojon (how many) user-er phone number '017' diye shuru (starts with)?",
+    "nl_query_english_normalized": "How many users' phone numbers start with '017'?",
+    "sql_query_gold": "SELECT count(user_id) FROM Users WHERE phone_number LIKE '017%';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kotojon",
+        "user-er",
+        "phone",
+        "number",
+        "diye",
+        "shuru"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "user_id": ["Users.user_id"],
+      "phone_number": ["Users.phone_number"],
+      "table_mentions": ["Users"]
+    },
+    "sql_paraphrases": [
+      "Count users with 017 numbers.",
+      "Koyjon user er number 017 diye shuru?"
+    ],
+    "value_spans": [
+      { "text": "017", "column": "Users.phone_number", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_024_DML",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Plans"],
+      "column_info": [
+        {
+          "table_name": "Plans",
+          "column_name": "plan_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "monthly_fee",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) plan 'Student Pack' (Fee 200 Taka) add koro.",
+    "nl_query_english_normalized": "Add a new plan 'Student Pack' (Fee 200 Taka).",
+    "sql_query_gold": "INSERT INTO Plans (plan_name, monthly_fee) VALUES ('Student Pack', 200);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "plan",
+        "Student",
+        "Pack",
+        "Fee",
+        "Taka",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "plan_name": ["Plans.plan_name"],
+      "monthly_fee": ["Plans.monthly_fee"],
+      "table_mentions": ["Plans"]
+    },
+    "sql_paraphrases": [
+      "Insert new plan Student Pack.",
+      "Notun plan Student Pack add koro."
+    ],
+    "value_spans": [
+      { "text": "Student Pack", "column": "Plans.plan_name", "type": "STRING" },
+      { "text": "200", "column": "Plans.monthly_fee", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_025_DML",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users"],
+      "column_info": [
+        {
+          "table_name": "Users",
+          "column_name": "phone_number",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Users", "column_name": "plan_id", "data_type": "INT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) user add koro, Phone '015...123', Plan ID 1.",
+    "nl_query_english_normalized": "Add a new user, Phone '015...123', Plan ID 1.",
+    "sql_query_gold": "INSERT INTO Users (phone_number, plan_id) VALUES ('01511111123', 1);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "user",
+        "add",
+        "koro",
+        "Phone",
+        "Plan",
+        "ID"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "phone_number": ["Users.phone_number"],
+      "plan_id": ["Users.plan_id"],
+      "table_mentions": ["Users"]
+    },
+    "sql_paraphrases": [
+      "Insert new user 015...123.",
+      "Notun user add koro 015...123."
+    ],
+    "value_spans": [
+      { "text": "015...123", "column": "Users.phone_number", "type": "STRING" },
+      { "text": "1", "column": "Users.plan_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_026_DML",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["CallRecords"],
+      "column_info": [
+        {
+          "table_name": "CallRecords",
+          "column_name": "user_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_duration_min",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) call record add koro: User ID 1, Duration 15 minutes.",
+    "nl_query_english_normalized": "Add a new call record: User ID 1, Duration 15 minutes.",
+    "sql_query_gold": "INSERT INTO CallRecords (user_id, call_duration_min) VALUES (1, 15);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "call",
+        "record",
+        "add",
+        "koro",
+        "User",
+        "ID",
+        "Duration",
+        "minutes"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "user_id": ["CallRecords.user_id"],
+      "call_duration_min": ["CallRecords.call_duration_min"],
+      "table_mentions": ["CallRecords"]
+    },
+    "sql_paraphrases": [
+      "Insert new call record for user 1.",
+      "User 1 er jonno notun call record add koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "CallRecords.user_id", "type": "NUMBER" },
+      {
+        "text": "15",
+        "column": "CallRecords.call_duration_min",
+        "type": "NUMBER"
+      }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_027_DML",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Plans"],
+      "column_info": [
+        {
+          "table_name": "Plans",
+          "column_name": "plan_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "monthly_fee",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Postpaid' plan-er fee update kore 500 taka koro.",
+    "nl_query_english_normalized": "Update the fee of the 'Postpaid' plan to 500 taka.",
+    "sql_query_gold": "UPDATE Plans SET monthly_fee = 500 WHERE plan_name = 'Postpaid';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "plan-er",
+        "fee",
+        "update",
+        "kore",
+        "taka",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "monthly_fee": ["Plans.monthly_fee"],
+      "plan_name": ["Plans.plan_name"],
+      "table_mentions": ["Plans"]
+    },
+    "sql_paraphrases": [
+      "Set Postpaid plan fee to 500.",
+      "Postpaid plan er fee 500 koro."
+    ],
+    "value_spans": [
+      { "text": "500", "column": "Plans.monthly_fee", "type": "NUMBER" },
+      { "text": "Postpaid", "column": "Plans.plan_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_028_DML",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users"],
+      "column_info": [
+        {
+          "table_name": "Users",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Users", "column_name": "plan_id", "data_type": "INT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "User ID 2-er plan change kore Plan ID 3 koro.",
+    "nl_query_english_normalized": "Change the plan of User ID 2 to Plan ID 3.",
+    "sql_query_gold": "UPDATE Users SET plan_id = 3 WHERE user_id = 2;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "User",
+        "ID",
+        "er",
+        "plan",
+        "change",
+        "kore",
+        "Plan",
+        "ID",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "plan_id": ["Users.plan_id"],
+      "user_id": ["Users.user_id"],
+      "table_mentions": ["Users"]
+    },
+    "sql_paraphrases": ["Set user 2's plan to 3.", "User 2 er plan 3 koro."],
+    "value_spans": [
+      { "text": "2", "column": "Users.user_id", "type": "NUMBER" },
+      { "text": "3", "column": "Users.plan_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_029_DML",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Plans"],
+      "column_info": [
+        {
+          "table_name": "Plans",
+          "column_name": "plan_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Plan ID 10 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete plan ID 10 (Test).",
+    "sql_query_gold": "DELETE FROM Plans WHERE plan_id = 10;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Plan", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "plan_id": ["Plans.plan_id"],
+      "table_mentions": ["Plans"]
+    },
+    "sql_paraphrases": ["Remove plan 10.", "Plan 10 delete koro."],
+    "value_spans": [
+      { "text": "10", "column": "Plans.plan_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_030_DML",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users"],
+      "column_info": [
+        {
+          "table_name": "Users",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "User ID 100 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete user ID 100 (Test).",
+    "sql_query_gold": "DELETE FROM Users WHERE user_id = 100;",
+    "linguistic_annotations": {
+      "code_switched_words": ["User", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "user_id": ["Users.user_id"],
+      "table_mentions": ["Users"]
+    },
+    "sql_paraphrases": ["Remove user 100.", "User 100 delete koro."],
+    "value_spans": [
+      { "text": "100", "column": "Users.user_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_031_DML",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["CallRecords"],
+      "column_info": [
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Call ID 500 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete call ID 500 (Test).",
+    "sql_query_gold": "DELETE FROM CallRecords WHERE call_id = 500;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Call", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "call_id": ["CallRecords.call_id"],
+      "table_mentions": ["CallRecords"]
+    },
+    "sql_paraphrases": ["Remove call 500.", "Call 500 delete koro."],
+    "value_spans": [
+      { "text": "500", "column": "CallRecords.call_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_032",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users", "CallRecords"],
+      "column_info": [
+        {
+          "table_name": "Users",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Users",
+          "column_name": "phone_number",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_duration_min",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": [["CallRecords.user_id", "Users.user_id"]]
+    },
+    "nl_query_code_mixed": "User '017...123' total koto (how many) minute kotha (talk) bolche?",
+    "nl_query_english_normalized": "How many minutes did user '017...123' talk in total?",
+    "sql_query_gold": "SELECT sum(T1.call_duration_min) FROM CallRecords AS T1 JOIN Users AS T2 ON T1.user_id = T2.user_id WHERE T2.phone_number = '01711111123';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "User",
+        "total",
+        "koto",
+        "minute",
+        "kotha",
+        "bolche"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "call_duration_min": ["CallRecords.call_duration_min"],
+      "phone_number": ["Users.phone_number"],
+      "table_mentions": ["CallRecords", "Users"]
+    },
+    "sql_paraphrases": [
+      "Total call duration for user 017...123.",
+      "User 017...123 total koto minute kotha bolse?"
+    ],
+    "value_spans": [
+      { "text": "017...123", "column": "Users.phone_number", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_033",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users", "Plans"],
+      "column_info": [
+        {
+          "table_name": "Users",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "plan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "plan_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Users.plan_id", "Plans.plan_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) plan-e kotojon (how many) user ache?",
+    "nl_query_english_normalized": "How many users are on each plan?",
+    "sql_query_gold": "SELECT T1.plan_name, count(T2.user_id) FROM Plans AS T1 JOIN Users AS T2 ON T1.plan_id = T2.plan_id GROUP BY T1.plan_name;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Prottek", "plan-e", "kotojon", "user", "ache"],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "plan_name": ["Plans.plan_name"],
+      "user_id": ["Users.user_id"],
+      "table_mentions": ["Plans", "Users"]
+    },
+    "sql_paraphrases": ["Count users per plan.", "Kon plan e koyjon user?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_034",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users", "Plans", "CallRecords"],
+      "column_info": [
+        {
+          "table_name": "Users",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Users",
+          "column_name": "plan_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "plan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "plan_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_duration_min",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": [
+        ["Users.plan_id", "Plans.plan_id"],
+        ["CallRecords.user_id", "Users.user_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Prottek (each) plan-er average call duration koto?",
+    "nl_query_english_normalized": "What is the average call duration for each plan?",
+    "sql_query_gold": "SELECT T1.plan_name, avg(T2.call_duration_min) FROM Plans AS T1 JOIN Users AS T3 ON T1.plan_id = T3.plan_id JOIN CallRecords AS T2 ON T3.user_id = T2.user_id GROUP BY T1.plan_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "plan-er",
+        "average",
+        "call",
+        "duration",
+        "koto"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "plan_name": ["Plans.plan_name"],
+      "call_duration_min": ["CallRecords.call_duration_min"],
+      "table_mentions": ["Plans", "Users", "CallRecords"]
+    },
+    "sql_paraphrases": [
+      "Average call duration per plan.",
+      "Kon plan er gor call duration koto?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_035",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users", "CallRecords"],
+      "column_info": [
+        {
+          "table_name": "Users",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Users",
+          "column_name": "phone_number",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["CallRecords.user_id", "Users.user_id"]]
+    },
+    "nl_query_code_mixed": "Shobcheye beshi (most) call korche kon (which) 3-ta (3) user?",
+    "nl_query_english_normalized": "Which 3 users made the most calls?",
+    "sql_query_gold": "SELECT T1.phone_number FROM Users AS T1 JOIN CallRecords AS T2 ON T1.user_id = T2.user_id GROUP BY T1.phone_number ORDER BY count(T2.call_id) DESC LIMIT 3;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "beshi",
+        "call",
+        "korche",
+        "kon",
+        "ta",
+        "user"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "phone_number": ["Users.phone_number"],
+      "call_id": ["CallRecords.call_id"],
+      "table_mentions": ["Users", "CallRecords"]
+    },
+    "sql_paraphrases": [
+      "Find the top 3 users by call count.",
+      "Kon 3 jon user shobcheye beshi call korse?"
+    ],
+    "value_spans": [{ "text": "3", "column": "LIMIT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_036_nested",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users", "CallRecords"],
+      "column_info": [
+        {
+          "table_name": "Users",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Users",
+          "column_name": "phone_number",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["CallRecords.user_id", "Users.user_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) user-der number dekhao jara (who) ekhono (yet) kono (any) call koreni (made).",
+    "nl_query_english_normalized": "Show numbers of users who have not made any calls yet.",
+    "sql_query_gold": "SELECT phone_number FROM Users WHERE user_id NOT IN (SELECT DISTINCT user_id FROM CallRecords);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "user-der",
+        "number",
+        "dekhao",
+        "jara",
+        "ekhono",
+        "kono",
+        "call",
+        "koreni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "phone_number": ["Users.phone_number"],
+      "user_id": ["Users.user_id", "CallRecords.user_id"],
+      "table_mentions": ["Users", "CallRecords"]
+    },
+    "sql_paraphrases": [
+      "Find users who never made a call.",
+      "Kon user ekhono call koreni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_037_nested",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Plans", "Users"],
+      "column_info": [
+        {
+          "table_name": "Plans",
+          "column_name": "plan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "plan_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Users",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Users",
+          "column_name": "plan_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Users.plan_id", "Plans.plan_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) plan-er naam (name) dekhao jate (that) kono (any) user subscribe koreni (subscribed).",
+    "nl_query_english_normalized": "Show names of plans that have no users subscribed.",
+    "sql_query_gold": "SELECT plan_name FROM Plans WHERE plan_id NOT IN (SELECT DISTINCT plan_id FROM Users);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "plan-er",
+        "naam",
+        "dekhao",
+        "jate",
+        "kono",
+        "user",
+        "subscribe",
+        "koreni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "plan_name": ["Plans.plan_name"],
+      "plan_id": ["Plans.plan_id", "Users.plan_id"],
+      "table_mentions": ["Plans", "Users"]
+    },
+    "sql_paraphrases": [
+      "Find plans with no users.",
+      "Kon plan e kono user nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_038_nested",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users", "CallRecords"],
+      "column_info": [
+        {
+          "table_name": "Users",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Users",
+          "column_name": "phone_number",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_duration_min",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": [["CallRecords.user_id", "Users.user_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) user-der number dekhao jader (whose) call duration average duration-er cheye (than) beshi (more).",
+    "nl_query_english_normalized": "Show numbers of users whose call duration is more than the average duration.",
+    "sql_query_gold": "SELECT T1.phone_number FROM Users AS T1 JOIN CallRecords AS T2 ON T1.user_id = T2.user_id WHERE T2.call_duration_min > (SELECT avg(call_duration_min) FROM CallRecords);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "user-der",
+        "number",
+        "dekhao",
+        "jader",
+        "call",
+        "duration",
+        "average",
+        "duration-er",
+        "cheye",
+        "beshi"
+      ],
+      "intent": "SELECT_JOIN_FILTER_NESTED_AGGREGATE",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "phone_number": ["Users.phone_number"],
+      "call_duration_min": ["CallRecords.call_duration_min"],
+      "table_mentions": ["Users", "CallRecords"]
+    },
+    "sql_paraphrases": [
+      "Find users with above-average call duration.",
+      "Kon user average er cheye beshi kotha bolse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_039_DML_nested",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users", "Plans"],
+      "column_info": [
+        {
+          "table_name": "Users",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Users",
+          "column_name": "plan_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "plan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "plan_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Users.plan_id", "Plans.plan_id"]]
+    },
+    "nl_query_code_mixed": "'Postpaid' plan-er shob (all) user-der (users) delete koro.",
+    "nl_query_english_normalized": "Delete all users on the 'Postpaid' plan.",
+    "sql_query_gold": "DELETE FROM Users WHERE plan_id = (SELECT plan_id FROM Plans WHERE plan_name = 'Postpaid');",
+    "linguistic_annotations": {
+      "code_switched_words": ["plan-er", "shob", "user-der", "delete", "koro"],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "plan_id": ["Users.plan_id", "Plans.plan_id"],
+      "plan_name": ["Plans.plan_name"],
+      "table_mentions": ["Users", "Plans"]
+    },
+    "sql_paraphrases": [
+      "Remove all Postpaid users.",
+      "Postpaid plan er shob user delete koro."
+    ],
+    "value_spans": [
+      { "text": "Postpaid", "column": "Plans.plan_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_040_DML_nested",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["CallRecords", "Users"],
+      "column_info": [
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Users",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Users",
+          "column_name": "phone_number",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["CallRecords.user_id", "Users.user_id"]]
+    },
+    "nl_query_code_mixed": "User '017...123'-er shob (all) call record delete koro.",
+    "nl_query_english_normalized": "Delete all call records for user '017...123'.",
+    "sql_query_gold": "DELETE FROM CallRecords WHERE user_id = (SELECT user_id FROM Users WHERE phone_number = '01711111123');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "User",
+        "er",
+        "shob",
+        "call",
+        "record",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "user_id": ["CallRecords.user_id", "Users.user_id"],
+      "phone_number": ["Users.phone_number"],
+      "table_mentions": ["CallRecords", "Users"]
+    },
+    "sql_paraphrases": [
+      "Remove all call records for 017...123.",
+      "User 017...123 er shob call record delete koro."
+    ],
+    "value_spans": [
+      { "text": "017...123", "column": "Users.phone_number", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_041",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Plans"],
+      "column_info": [
+        {
+          "table_name": "Plans",
+          "column_name": "plan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "plan_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "monthly_fee",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye kom (least) daami (expensive) plan-er naam (name) ki?",
+    "nl_query_english_normalized": "What is the name of the least expensive plan?",
+    "sql_query_gold": "SELECT plan_name FROM Plans ORDER BY monthly_fee ASC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "kom",
+        "daami",
+        "plan-er",
+        "naam",
+        "ki"
+      ],
+      "intent": "SELECT_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "plan_name": ["Plans.plan_name"],
+      "monthly_fee": ["Plans.monthly_fee"],
+      "table_mentions": ["Plans"]
+    },
+    "sql_paraphrases": [
+      "Find the cheapest plan.",
+      "Shobcheye kom daami plan konta?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_042",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Plans"],
+      "column_info": [
+        {
+          "table_name": "Plans",
+          "column_name": "plan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "plan_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "monthly_fee",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye daami (most expensive) 3-ta (3) plan-er naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the names of the 3 most expensive plans.",
+    "sql_query_gold": "SELECT plan_name FROM Plans ORDER BY monthly_fee DESC LIMIT 3;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "daami",
+        "ta",
+        "plan-er",
+        "naam",
+        "dekhao"
+      ],
+      "intent": "SELECT_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "plan_name": ["Plans.plan_name"],
+      "monthly_fee": ["Plans.monthly_fee"],
+      "table_mentions": ["Plans"]
+    },
+    "sql_paraphrases": [
+      "Top 3 most expensive plans.",
+      "Shobcheye daami 3ta plan konta?"
+    ],
+    "value_spans": [{ "text": "3", "column": "LIMIT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_043",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["CallRecords"],
+      "column_info": [
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_duration_min",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Total koto (how many) minute call kora hoise?",
+    "nl_query_english_normalized": "How many minutes have been called in total?",
+    "sql_query_gold": "SELECT sum(call_duration_min) FROM CallRecords;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Total",
+        "koto",
+        "minute",
+        "call",
+        "kora",
+        "hoise"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "call_duration_min": ["CallRecords.call_duration_min"],
+      "table_mentions": ["CallRecords"]
+    },
+    "sql_paraphrases": [
+      "Sum of all call durations.",
+      "Total koto minute kotha bola hoise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_044",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["CallRecords"],
+      "column_info": [
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_duration_min",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye lomba (longest) call-er duration koto chilo?",
+    "nl_query_english_normalized": "What was the duration of the longest call?",
+    "sql_query_gold": "SELECT max(call_duration_min) FROM CallRecords;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "lomba",
+        "call-er",
+        "duration",
+        "koto",
+        "chilo"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "call_duration_min": ["CallRecords.call_duration_min"],
+      "table_mentions": ["CallRecords"]
+    },
+    "sql_paraphrases": [
+      "Max call duration.",
+      "Shobcheye beshi koto minute kotha bolse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_045",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users", "CallRecords"],
+      "column_info": [
+        {
+          "table_name": "Users",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Users",
+          "column_name": "phone_number",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_duration_min",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": [["CallRecords.user_id", "Users.user_id"]]
+    },
+    "nl_query_code_mixed": "Shobcheye beshi (most) kotha (talk) bolche kon (which) 5-ta (5) user?",
+    "nl_query_english_normalized": "Which 5 users talked the most?",
+    "sql_query_gold": "SELECT T1.phone_number FROM Users AS T1 JOIN CallRecords AS T2 ON T1.user_id = T2.user_id GROUP BY T1.phone_number ORDER BY sum(T2.call_duration_min) DESC LIMIT 5;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "beshi",
+        "kotha",
+        "bolche",
+        "kon",
+        "ta",
+        "user"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "phone_number": ["Users.phone_number"],
+      "call_duration_min": ["CallRecords.call_duration_min"],
+      "table_mentions": ["Users", "CallRecords"]
+    },
+    "sql_paraphrases": [
+      "Find the top 5 users by total call duration.",
+      "Kon 5 jon user shobcheye beshi kotha bolse?"
+    ],
+    "value_spans": [{ "text": "5", "column": "LIMIT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_046",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users"],
+      "column_info": [
+        {
+          "table_name": "Users",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Users",
+          "column_name": "phone_number",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Total kotojon (how many) user ache?",
+    "nl_query_english_normalized": "How many users are there in total?",
+    "sql_query_gold": "SELECT count(user_id) FROM Users;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Total", "kotojon", "user", "ache"],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "user_id": ["Users.user_id"],
+      "table_mentions": ["Users"]
+    },
+    "sql_paraphrases": ["Count all users.", "Total koyjon user ache?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_047",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Plans"],
+      "column_info": [
+        {
+          "table_name": "Plans",
+          "column_name": "plan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "plan_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Total koto (how many) dhoroner (types of) plan ache?",
+    "nl_query_english_normalized": "How many types of plans are there in total?",
+    "sql_query_gold": "SELECT count(plan_id) FROM Plans;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Total", "koto", "dhoroner", "plan", "ache"],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "plan_id": ["Plans.plan_id"],
+      "table_mentions": ["Plans"]
+    },
+    "sql_paraphrases": ["Count all plans.", "Total koyta plan ache?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_048",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["CallRecords"],
+      "column_info": [
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "CallRecords",
+          "column_name": "call_duration_min",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob (those) call record dekhao jader (whose) duration 60 minute-er beshi (more than 60 minutes).",
+    "nl_query_english_normalized": "Show call records whose duration is more than 60 minutes.",
+    "sql_query_gold": "SELECT call_id FROM CallRecords WHERE call_duration_min > 60;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "call",
+        "record",
+        "dekhao",
+        "jader",
+        "duration",
+        "minute-er",
+        "beshi"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "call_id": ["CallRecords.call_id"],
+      "call_duration_min": ["CallRecords.call_duration_min"],
+      "table_mentions": ["CallRecords"]
+    },
+    "sql_paraphrases": [
+      "Find call records longer than 60 minutes.",
+      "Kon call record 60 min er beshi?"
+    ],
+    "value_spans": [
+      {
+        "text": "60",
+        "column": "CallRecords.call_duration_min",
+        "type": "NUMBER"
+      }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_049",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Plans"],
+      "column_info": [
+        {
+          "table_name": "Plans",
+          "column_name": "plan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "plan_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Plans",
+          "column_name": "monthly_fee",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob (those) plan dekhao jader (whose) fee 100 theke (from) 300 takar moddhe (between).",
+    "nl_query_english_normalized": "Show plans whose fee is between 100 and 300 taka.",
+    "sql_query_gold": "SELECT plan_name FROM Plans WHERE monthly_fee BETWEEN 100 AND 300;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "plan",
+        "dekhao",
+        "jader",
+        "fee",
+        "theke",
+        "takar",
+        "moddhe"
+      ],
+      "intent": "SELECT_FILTER_BETWEEN",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "plan_name": ["Plans.plan_name"],
+      "monthly_fee": ["Plans.monthly_fee"],
+      "table_mentions": ["Plans"]
+    },
+    "sql_paraphrases": [
+      "Find plans with fee between 100 and 300.",
+      "Kon plan er fee 100 theke 300 takar moddhe?"
+    ],
+    "value_spans": [
+      { "text": "100", "column": "Plans.monthly_fee", "type": "NUMBER" },
+      { "text": "300", "column": "Plans.monthly_fee", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "telecom_db",
+    "query_id": "tel_050",
+    "db_schema": {
+      "db_name": "Telecom User Data",
+      "table_names": ["Users"],
+      "column_info": [
+        {
+          "table_name": "Users",
+          "column_name": "user_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Users",
+          "column_name": "phone_number",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kotojon (how many) user-er phone number '123' diye shesh (ends with) hoy?",
+    "nl_query_english_normalized": "How many users' phone numbers end with '123'?",
+    "sql_query_gold": "SELECT count(user_id) FROM Users WHERE phone_number LIKE '%123';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kotojon",
+        "user-er",
+        "phone",
+        "number",
+        "diye",
+        "shesh",
+        "hoy"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "user_id": ["Users.user_id"],
+      "phone_number": ["Users.phone_number"],
+      "table_mentions": ["Users"]
+    },
+    "sql_paraphrases": [
+      "Count users with numbers ending in 123.",
+      "Koyjon user er number 123 diye shesh?"
+    ],
+    "value_spans": [
+      { "text": "123", "column": "Users.phone_number", "type": "STRING" }
+    ]
+  }
+]

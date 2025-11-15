@@ -1,0 +1,2782 @@
+[
+  {
+    "db_id": "real_estate_db",
+    "query_id": "re_001",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties", "Agents", "Clients"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "p_address",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "p_area",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "price",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "status",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Agents",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Agents",
+          "column_name": "a_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Agents",
+          "column_name": "a_phone",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Clients",
+          "column_name": "client_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Clients",
+          "column_name": "client_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Clients",
+          "column_name": "budget",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Clients",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [
+        ["Properties.agent_id", "Agents.agent_id"],
+        ["Clients.agent_id", "Agents.agent_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Shob (all) agent-der naam (name) ar phone number-er list dao.",
+    "nl_query_english_normalized": "Give a list of all agent names and their phone numbers.",
+    "sql_query_gold": "SELECT a_name, a_phone FROM Agents;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "agent-der",
+        "naam",
+        "ar",
+        "phone",
+        "number-er",
+        "list",
+        "dao"
+      ],
+      "intent": "SELECT",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "a_name": ["Agents.a_name"],
+      "a_phone": ["Agents.a_phone"],
+      "table_mentions": ["Agents"]
+    },
+    "sql_paraphrases": [
+      "List all agents and their phones.",
+      "Shob agent er naam ar phone number."
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "re_002",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "p_address",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "p_area",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Gulshan' elaka-r (area) shob (all) property-r address gula (addresses) dekhao.",
+    "nl_query_english_normalized": "Show the addresses of all properties in the 'Gulshan' area.",
+    "sql_query_gold": "SELECT p_address FROM Properties WHERE p_area = 'Gulshan';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "elaka-r",
+        "shob",
+        "property-r",
+        "address",
+        "gula",
+        "dekhao"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "p_address": ["Properties.p_address"],
+      "p_area": ["Properties.p_area"],
+      "table_mentions": ["Properties"]
+    },
+    "sql_paraphrases": [
+      "Find properties in Gulshan.",
+      "Gulshan e ki ki property ache?"
+    ],
+    "value_spans": [
+      { "text": "Gulshan", "column": "Properties.p_area", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "re_003",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob property dekhao jader (whose) daam (price) 2 koti (crore) taka-r beshi (more than).",
+    "nl_query_english_normalized": "Show properties whose price is more than 2 crore taka.",
+    "sql_query_gold": "SELECT prop_id FROM Properties WHERE price > 20000000;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "property",
+        "dekhao",
+        "jader",
+        "daam",
+        "koti",
+        "taka-r",
+        "beshi"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "prop_id": ["Properties.prop_id"],
+      "price": ["Properties.price"],
+      "table_mentions": ["Properties"]
+    },
+    "sql_paraphrases": [
+      "Find properties over 20M.",
+      "2 kotir beshi daam er property?"
+    ],
+    "value_spans": [
+      { "text": "2 koti", "column": "Properties.price", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "re_004",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "p_area",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Mirpur'-e property-r average daam (price) koto?",
+    "nl_query_english_normalized": "What is the average price of properties in 'Mirpur'?",
+    "sql_query_gold": "SELECT avg(price) FROM Properties WHERE p_area = 'Mirpur';",
+    "linguistic_annotations": {
+      "code_switched_words": ["e", "property-r", "average", "daam", "koto"],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "price": ["Properties.price"],
+      "p_area": ["Properties.p_area"],
+      "table_mentions": ["Properties"]
+    },
+    "sql_paraphrases": [
+      "Average property price in Mirpur.",
+      "Mirpur e gor flat er daam?"
+    ],
+    "value_spans": [
+      { "text": "Mirpur", "column": "Properties.p_area", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "re_005",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "status",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto gulo (how many) property ekhon (now) 'For Sale' status-e ache?",
+    "nl_query_english_normalized": "How many properties are currently in 'For Sale' status?",
+    "sql_query_gold": "SELECT count(*) FROM Properties WHERE status = 'For Sale';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Koto",
+        "gulo",
+        "property",
+        "ekhon",
+        "status-e",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "prop_id": ["Properties.prop_id"],
+      "status": ["Properties.status"],
+      "table_mentions": ["Properties"]
+    },
+    "sql_paraphrases": [
+      "Count properties available for sale.",
+      "Koyta flat sell hobe?"
+    ],
+    "value_spans": [
+      { "text": "For Sale", "column": "Properties.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "re_006",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties", "Agents"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "p_address",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Agents",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Agents", "column_name": "a_name", "data_type": "TEXT" }
+      ],
+      "foreign_keys": [["Properties.agent_id", "Agents.agent_id"]]
+    },
+    "nl_query_code_mixed": "Agent 'Rofiq' kon (which) property-gula (properties) manage kore? Address dekhao.",
+    "nl_query_english_normalized": "Which properties does agent 'Rofiq' manage? Show the address.",
+    "sql_query_gold": "SELECT T1.p_address FROM Properties AS T1 JOIN Agents AS T2 ON T1.agent_id = T2.agent_id WHERE T2.a_name = 'Rofiq';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Agent",
+        "kon",
+        "property-gula",
+        "manage",
+        "kore",
+        "Address",
+        "dekhao"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "p_address": ["Properties.p_address"],
+      "a_name": ["Agents.a_name"],
+      "table_mentions": ["Properties", "Agents"]
+    },
+    "sql_paraphrases": [
+      "Find properties managed by Rofiq.",
+      "Rofiq er property gular address."
+    ],
+    "value_spans": [
+      { "text": "Rofiq", "column": "Agents.a_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "re_007",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties", "Agents"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "p_area",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Agents",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Agents", "column_name": "a_name", "data_type": "TEXT" }
+      ],
+      "foreign_keys": [["Properties.agent_id", "Agents.agent_id"]]
+    },
+    "nl_query_code_mixed": "Agent 'Rofiq' er 'Gulshan' elaka-y (area) koto (how many) property ache?",
+    "nl_query_english_normalized": "How many properties does agent 'Rofiq' have in the 'Gulshan' area?",
+    "sql_query_gold": "SELECT count(T1.prop_id) FROM Properties AS T1 JOIN Agents AS T2 ON T1.agent_id = T2.agent_id WHERE T2.a_name = 'Rofiq' AND T1.p_area = 'Gulshan';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Agent",
+        "er",
+        "elaka-y",
+        "koto",
+        "property",
+        "ache"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "prop_id": ["Properties.prop_id"],
+      "a_name": ["Agents.a_name"],
+      "p_area": ["Properties.p_area"],
+      "table_mentions": ["Properties", "Agents"]
+    },
+    "sql_paraphrases": [
+      "Count Rofiq's properties in Gulshan.",
+      "Rofiq er koyta property Gulshan e?"
+    ],
+    "value_spans": [
+      { "text": "Rofiq", "column": "Agents.a_name", "type": "STRING" },
+      { "text": "Gulshan", "column": "Properties.p_area", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "re_008",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties", "Agents"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Agents",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Agents", "column_name": "a_name", "data_type": "TEXT" }
+      ],
+      "foreign_keys": [["Properties.agent_id", "Agents.agent_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) agent er koto (how many) property list kora ache?",
+    "nl_query_english_normalized": "How many properties are listed for each agent?",
+    "sql_query_gold": "SELECT T2.a_name, count(T1.prop_id) FROM Properties AS T1 JOIN Agents AS T2 ON T1.agent_id = T2.agent_id GROUP BY T2.a_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "agent",
+        "er",
+        "koto",
+        "property",
+        "list",
+        "kora",
+        "ache"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "a_name": ["Agents.a_name"],
+      "prop_id": ["Properties.prop_id"],
+      "table_mentions": ["Properties", "Agents"]
+    },
+    "sql_paraphrases": [
+      "Count properties per agent.",
+      "Kon agent er koyta property?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "re_009",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "p_address",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye daami (most expensive) 3-ta property-r address ar daam (price) dekhao.",
+    "nl_query_english_normalized": "Show the address and price of the 3 most expensive properties.",
+    "sql_query_gold": "SELECT p_address, price FROM Properties ORDER BY price DESC LIMIT 3;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "daami",
+        "3-ta",
+        "property-r",
+        "address",
+        "ar",
+        "daam",
+        "dekhao"
+      ],
+      "intent": "SELECT_ORDERBY_LIMIT",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "p_address": ["Properties.p_address"],
+      "price": ["Properties.price"],
+      "table_mentions": ["Properties"]
+    },
+    "sql_paraphrases": [
+      "Top 3 most expensive properties.",
+      "Shobcheye beshi daami 3ta property."
+    ],
+    "value_spans": [{ "text": "3", "column": "LIMIT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "re_010",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Clients"],
+      "column_info": [
+        {
+          "table_name": "Clients",
+          "column_name": "client_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Clients",
+          "column_name": "client_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Clients",
+          "column_name": "budget",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob client-der naam (name) dekhao jader (whose) budget 80 lakh theke 1.2 koti (crore) er moddhe (between).",
+    "nl_query_english_normalized": "Show names of clients whose budget is between 80 lakh and 1.2 crore.",
+    "sql_query_gold": "SELECT client_name FROM Clients WHERE budget BETWEEN 8000000 AND 12000000;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "client-der",
+        "naam",
+        "dekhao",
+        "jader",
+        "budget",
+        "lakh",
+        "theke",
+        "koti",
+        "er",
+        "moddhe"
+      ],
+      "intent": "SELECT_FILTER_BETWEEN",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "client_name": ["Clients.client_name"],
+      "budget": ["Clients.budget"],
+      "table_mentions": ["Clients"]
+    },
+    "sql_paraphrases": [
+      "Find clients with budget 8M to 12M.",
+      "80 lakh theke 1.2 kotir client."
+    ],
+    "value_spans": [
+      { "text": "80 lakh", "column": "Clients.budget", "type": "NUMBER" },
+      { "text": "1.2 koti", "column": "Clients.budget", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "re_011_nested",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Agents", "Properties"],
+      "column_info": [
+        {
+          "table_name": "Agents",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Agents",
+          "column_name": "a_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Properties.agent_id", "Agents.agent_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) agent-ra ekhono (yet) kono (any) property list koreni (hasn't listed)?",
+    "nl_query_english_normalized": "Which agents haven't listed any property yet?",
+    "sql_query_gold": "SELECT a_name FROM Agents WHERE agent_id NOT IN (SELECT agent_id FROM Properties);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "agent-ra",
+        "ekhono",
+        "kono",
+        "property",
+        "list",
+        "koreni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "a_name": ["Agents.a_name"],
+      "agent_id": ["Agents.agent_id", "Properties.agent_id"],
+      "table_mentions": ["Agents", "Properties"]
+    },
+    "sql_paraphrases": [
+      "Find agents with no properties.",
+      "Kon agent er kono property nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "re_012_nested",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "p_address",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob property-r address dekhao jegular (which) daam (price) average daam-er cheye beshi (more than average price).",
+    "nl_query_english_normalized": "Show addresses of properties whose price is more than the average price.",
+    "sql_query_gold": "SELECT p_address FROM Properties WHERE price > (SELECT avg(price) FROM Properties);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "property-r",
+        "address",
+        "dekhao",
+        "jegular",
+        "daam",
+        "average",
+        "daam-er",
+        "cheye",
+        "beshi"
+      ],
+      "intent": "SELECT_FILTER_NESTED_AGGREGATE",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "p_address": ["Properties.p_address"],
+      "price": ["Properties.price"],
+      "table_mentions": ["Properties"]
+    },
+    "sql_paraphrases": [
+      "Find properties with above-average price.",
+      "Gor daam er cheye beshi daami property."
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "re_013",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Clients", "Agents"],
+      "column_info": [
+        {
+          "table_name": "Clients",
+          "column_name": "client_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Clients",
+          "column_name": "client_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Clients",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Agents",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Agents", "column_name": "a_name", "data_type": "TEXT" }
+      ],
+      "foreign_keys": [["Clients.agent_id", "Agents.agent_id"]]
+    },
+    "nl_query_code_mixed": "Client 'Nasim'-er agent-er naam (name) ki?",
+    "nl_query_english_normalized": "What is the name of client 'Nasim''s agent?",
+    "sql_query_gold": "SELECT T2.a_name FROM Clients AS T1 JOIN Agents AS T2 ON T1.agent_id = T2.agent_id WHERE T1.client_name = 'Nasim';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Client", "er", "agent-er", "naam", "ki"],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "a_name": ["Agents.a_name"],
+      "client_name": ["Clients.client_name"],
+      "table_mentions": ["Clients", "Agents"]
+    },
+    "sql_paraphrases": ["Find Nasim's agent.", "Nasim er agent ke?"],
+    "value_spans": [
+      { "text": "Nasim", "column": "Clients.client_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "re_014",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Clients", "Agents"],
+      "column_info": [
+        {
+          "table_name": "Clients",
+          "column_name": "client_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Clients",
+          "column_name": "budget",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Clients",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Agents",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Agents", "column_name": "a_name", "data_type": "TEXT" }
+      ],
+      "foreign_keys": [["Clients.agent_id", "Agents.agent_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) agent-er client-der total budget koto?",
+    "nl_query_english_normalized": "What is the total budget of clients for each agent?",
+    "sql_query_gold": "SELECT T2.a_name, sum(T1.budget) FROM Clients AS T1 JOIN Agents AS T2 ON T1.agent_id = T2.agent_id GROUP BY T2.a_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "agent-er",
+        "client-der",
+        "total",
+        "budget",
+        "koto"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "a_name": ["Agents.a_name"],
+      "budget": ["Clients.budget"],
+      "table_mentions": ["Clients", "Agents"]
+    },
+    "sql_paraphrases": [
+      "Total client budget per agent.",
+      "Kon agent er client der total budget koto?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "re_015_DML",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Agents"],
+      "column_info": [
+        {
+          "table_name": "Agents",
+          "column_name": "a_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Agents",
+          "column_name": "a_phone",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) agent 'Kamal' (phone: '01711...888') add koro.",
+    "nl_query_english_normalized": "Add a new agent 'Kamal' (phone: '01711...888').",
+    "sql_query_gold": "INSERT INTO Agents (a_name, a_phone) VALUES ('Kamal', '01711000888');",
+    "linguistic_annotations": {
+      "code_switched_words": ["Ekti", "notun", "agent", "phone", "add", "koro"],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "a_name": ["Agents.a_name"],
+      "a_phone": ["Agents.a_phone"],
+      "table_mentions": ["Agents"]
+    },
+    "sql_paraphrases": [
+      "Insert new agent Kamal.",
+      "Notun agent Kamal ke add koro."
+    ],
+    "value_spans": [
+      { "text": "Kamal", "column": "Agents.a_name", "type": "STRING" },
+      { "text": "01711...888", "column": "Agents.a_phone", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "re_016_DML",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "p_address",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "p_area",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "price",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "status",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "agent_id",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Dhanmondi'-te ekti notun (new) property add koro, daam (price) 3 koti (crore), status 'For Sale', agent ID 501.",
+    "nl_query_english_normalized": "Add a new property in 'Dhanmondi', price 3 crore, status 'For Sale', agent ID 501.",
+    "sql_query_gold": "INSERT INTO Properties (p_address, p_area, price, status, agent_id) VALUES ('House 10, Rd 5, Dhanmondi', 'Dhanmondi', 30000000, 'For Sale', 501);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "te",
+        "ekti",
+        "notun",
+        "property",
+        "add",
+        "koro",
+        "daam",
+        "koti",
+        "status",
+        "agent",
+        "ID"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "p_address": ["Properties.p_address"],
+      "p_area": ["Properties.p_area"],
+      "price": ["Properties.price"],
+      "status": ["Properties.status"],
+      "agent_id": ["Properties.agent_id"],
+      "table_mentions": ["Properties"]
+    },
+    "sql_paraphrases": [
+      "Insert new property in Dhanmondi.",
+      "Dhanmondi te notun property add koro."
+    ],
+    "value_spans": [
+      { "text": "Dhanmondi", "column": "Properties.p_area", "type": "STRING" },
+      { "text": "3 koti", "column": "Properties.price", "type": "NUMBER" },
+      { "text": "For Sale", "column": "Properties.status", "type": "STRING" },
+      { "text": "501", "column": "Properties.agent_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "re_017_DML",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Property ID 101-er daam (price) change kore 2.5 koti (crore) koro.",
+    "nl_query_english_normalized": "Change the price of property ID 101 to 2.5 crore.",
+    "sql_query_gold": "UPDATE Properties SET price = 25000000 WHERE prop_id = 101;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Property",
+        "ID",
+        "er",
+        "daam",
+        "change",
+        "kore",
+        "koti",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "price": ["Properties.price"],
+      "prop_id": ["Properties.prop_id"],
+      "table_mentions": ["Properties"]
+    },
+    "sql_paraphrases": [
+      "Update price for property 101.",
+      "101 ID-r propertyr daam 2.5 koti koro."
+    ],
+    "value_spans": [
+      { "text": "101", "column": "Properties.prop_id", "type": "NUMBER" },
+      { "text": "2.5 koti", "column": "Properties.price", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "re_018_DML",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Clients"],
+      "column_info": [
+        {
+          "table_name": "Clients",
+          "column_name": "client_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Clients",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Client ID 201-ke (to) agent ID 502-er shathe (with) assign koro.",
+    "nl_query_english_normalized": "Assign client ID 201 to agent ID 502.",
+    "sql_query_gold": "UPDATE Clients SET agent_id = 502 WHERE client_id = 201;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Client",
+        "ID",
+        "ke",
+        "agent",
+        "ID",
+        "er",
+        "shathe",
+        "assign",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "agent_id": ["Clients.agent_id"],
+      "client_id": ["Clients.client_id"],
+      "table_mentions": ["Clients"]
+    },
+    "sql_paraphrases": [
+      "Update agent for client 201.",
+      "Client 201 ke agent 502 er under e dao."
+    ],
+    "value_spans": [
+      { "text": "201", "column": "Clients.client_id", "type": "NUMBER" },
+      { "text": "502", "column": "Clients.agent_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "re_019_DML",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "status",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) 'Sold' property-gula (properties) database theke delete kore dao.",
+    "nl_query_english_normalized": "Delete all 'Sold' properties from the database.",
+    "sql_query_gold": "DELETE FROM Properties WHERE status = 'Sold';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "property-gula",
+        "database",
+        "theke",
+        "delete",
+        "kore",
+        "dao"
+      ],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "status": ["Properties.status"],
+      "table_mentions": ["Properties"]
+    },
+    "sql_paraphrases": [
+      "Remove all sold properties.",
+      "Jegula sell hoye geche shegula muchhe felo."
+    ],
+    "value_spans": [
+      { "text": "Sold", "column": "Properties.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "re_020",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties", "Agents"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "p_area",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Agents",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Agents", "column_name": "a_name", "data_type": "TEXT" }
+      ],
+      "foreign_keys": [["Properties.agent_id", "Agents.agent_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) agent-ra 'Mirpur' elaka-y (area) property manage kore?",
+    "nl_query_english_normalized": "Which agents manage properties in the 'Mirpur' area?",
+    "sql_query_gold": "SELECT DISTINCT T2.a_name FROM Properties AS T1 JOIN Agents AS T2 ON T1.agent_id = T2.agent_id WHERE T1.p_area = 'Mirpur';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "agent-ra",
+        "elaka-y",
+        "property",
+        "manage",
+        "kore"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "a_name": ["Agents.a_name"],
+      "p_area": ["Properties.p_area"],
+      "table_mentions": ["Properties", "Agents"]
+    },
+    "sql_paraphrases": [
+      "Find agents with properties in Mirpur.",
+      "Mirpur e kon kon agent er property ache?"
+    ],
+    "value_spans": [
+      { "text": "Mirpur", "column": "Properties.p_area", "type": "STRING" }
+    ]
+  },
+
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_001",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "p_area",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Mirpur' elakay (area) shobcheye kom daami (lowest price) flat-er (flat) daam (price) koto?",
+    "nl_query_english_normalized": "What is the price of the lowest-priced flat in the 'Mirpur' area?",
+    "sql_query_gold": "SELECT min(price) FROM Properties WHERE p_area = 'Mirpur';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "elakay",
+        "shobcheye",
+        "kom",
+        "daami",
+        "flat-er",
+        "daam",
+        "koto"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "price": ["Properties.price"],
+      "p_area": ["Properties.p_area"],
+      "table_mentions": ["Properties"]
+    },
+    "sql_paraphrases": [
+      "Find the minimum flat price in Mirpur.",
+      "Mirpur e shobcheye shosta flat er daam?"
+    ],
+    "value_spans": [
+      { "text": "Mirpur", "column": "Properties.p_area", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_002",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties", "Agents"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Agents",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Agents", "column_name": "a_name", "data_type": "TEXT" }
+      ],
+      "foreign_keys": [["Properties.agent_id", "Agents.agent_id"]]
+    },
+    "nl_query_code_mixed": "Agent 'Rofiq' er under-e kotogulo (how many) property list kora ache?",
+    "nl_query_english_normalized": "How many properties are listed under agent 'Rofiq'?",
+    "sql_query_gold": "SELECT count(T1.prop_id) FROM Properties AS T1 JOIN Agents AS T2 ON T1.agent_id = T2.agent_id WHERE T2.a_name = 'Rofiq';",
+    "linguistic_annotations": {
+      "code_switched_words": ["er", "under-e", "kotogulo", "kora", "ache"],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "prop_id": ["Properties.prop_id"],
+      "a_name": ["Agents.a_name"],
+      "table_mentions": ["Properties", "Agents"]
+    },
+    "sql_paraphrases": [
+      "Count Rofiq's properties.",
+      "Agent Rofiq koyta property list korse?"
+    ],
+    "value_spans": [
+      { "text": "Rofiq", "column": "Agents.a_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_003",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "p_area",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Gulshan'-e 2 koti (20 million) taka-r niche (under) ki ki (what) property ache?",
+    "nl_query_english_normalized": "What properties are available in 'Gulshan' under 20 million?",
+    "sql_query_gold": "SELECT p_address FROM Properties WHERE p_area = 'Gulshan' AND price < 20000000;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "e",
+        "koti",
+        "taka-r",
+        "niche",
+        "ki",
+        "ki",
+        "property",
+        "ache"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "p_address": ["Properties.p_address"],
+      "p_area": ["Properties.p_area"],
+      "price": ["Properties.price"],
+      "table_mentions": ["Properties"]
+    },
+    "sql_paraphrases": [
+      "Find properties in Gulshan cheaper than 20M.",
+      "Gulshan e 2 kotir kom daame ki flat ache?"
+    ],
+    "value_spans": [
+      { "text": "Gulshan", "column": "Properties.p_area", "type": "STRING" },
+      { "text": "2 koti", "column": "Properties.price", "type": "NUMBER" },
+      { "text": "20 million", "column": "Properties.price", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_004",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Clients"],
+      "column_info": [
+        {
+          "table_name": "Clients",
+          "column_name": "client_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Clients",
+          "column_name": "client_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Clients",
+          "column_name": "budget",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) client-der average budget koto?",
+    "nl_query_english_normalized": "What is the average budget of all clients?",
+    "sql_query_gold": "SELECT avg(budget) FROM Clients;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "client-der",
+        "average",
+        "budget",
+        "koto"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "budget": ["Clients.budget"],
+      "table_mentions": ["Clients"]
+    },
+    "sql_paraphrases": [
+      "Average client budget.",
+      "Client der gor budget koto?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_005",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties", "Agents"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "p_area",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Agents",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Agents", "column_name": "a_name", "data_type": "TEXT" }
+      ],
+      "foreign_keys": [["Properties.agent_id", "Agents.agent_id"]]
+    },
+    "nl_query_code_mixed": "'Dhanmondi' elakar (area) shob property kon (which) agent handle kore?",
+    "nl_query_english_normalized": "Which agent handles all properties in the 'Dhanmondi' area?",
+    "sql_query_gold": "SELECT T2.a_name FROM Properties AS T1 JOIN Agents AS T2 ON T1.agent_id = T2.agent_id WHERE T1.p_area = 'Dhanmondi' GROUP BY T2.a_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "elakar",
+        "shob",
+        "property",
+        "kon",
+        "agent",
+        "handle",
+        "kore"
+      ],
+      "intent": "SELECT_JOIN_FILTER_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "a_name": ["Agents.a_name"],
+      "p_area": ["Properties.p_area"],
+      "table_mentions": ["Properties", "Agents"]
+    },
+    "sql_paraphrases": [
+      "Find agents for Dhanmondi properties.",
+      "Dhanmondi r property kon agent dekhe?"
+    ],
+    "value_spans": [
+      { "text": "Dhanmondi", "column": "Properties.p_area", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_006",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "p_address",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "price",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "status",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) 'Sold' property-gular (properties) address and price dekhao.",
+    "nl_query_english_normalized": "Show the address and price of all 'Sold' properties.",
+    "sql_query_gold": "SELECT p_address, price FROM Properties WHERE status = 'Sold';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "property-gular",
+        "address",
+        "and",
+        "price",
+        "dekhao"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "p_address": ["Properties.p_address"],
+      "price": ["Properties.price"],
+      "status": ["Properties.status"],
+      "table_mentions": ["Properties"]
+    },
+    "sql_paraphrases": [
+      "Find all sold properties.",
+      "Kon kon property sell hoye geche?"
+    ],
+    "value_spans": [
+      { "text": "Sold", "column": "Properties.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_007",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Clients"],
+      "column_info": [
+        {
+          "table_name": "Clients",
+          "column_name": "client_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Clients",
+          "column_name": "client_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Clients",
+          "column_name": "budget",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi client-er naam (name) dekhao jar (whose) budget shobcheye beshi (highest).",
+    "nl_query_english_normalized": "Show the name of the client with the highest budget.",
+    "sql_query_gold": "SELECT client_name FROM Clients ORDER BY budget DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "client-er",
+        "naam",
+        "dekhao",
+        "jar",
+        "budget",
+        "shobcheye",
+        "beshi"
+      ],
+      "intent": "SELECT_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "client_name": ["Clients.client_name"],
+      "budget": ["Clients.budget"],
+      "table_mentions": ["Clients"]
+    },
+    "sql_paraphrases": [
+      "Find client with max budget.",
+      "Shobcheye beshi budget kon client er?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_008_DML",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Agents"],
+      "column_info": [
+        {
+          "table_name": "Agents",
+          "column_name": "a_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Agents",
+          "column_name": "a_phone",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) agent 'Kamal' (phone '017...123') add koro.",
+    "nl_query_english_normalized": "Add a new agent 'Kamal' (phone '017...123').",
+    "sql_query_gold": "INSERT INTO Agents (a_name, a_phone) VALUES ('Kamal', '01711111123');",
+    "linguistic_annotations": {
+      "code_switched_words": ["Ekti", "notun", "agent", "phone", "add", "koro"],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "a_name": ["Agents.a_name"],
+      "a_phone": ["Agents.a_phone"],
+      "table_mentions": ["Agents"]
+    },
+    "sql_paraphrases": [
+      "Insert new agent Kamal.",
+      "Notun agent Kamal add koro."
+    ],
+    "value_spans": [
+      { "text": "Kamal", "column": "Agents.a_name", "type": "STRING" },
+      { "text": "017...123", "column": "Agents.a_phone", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_009_DML",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Clients"],
+      "column_info": [
+        {
+          "table_name": "Clients",
+          "column_name": "client_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Clients",
+          "column_name": "budget",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) client 'Mr. Alom' (budget 5 koti) add koro.",
+    "nl_query_english_normalized": "Add a new client 'Mr. Alom' (budget 50 million).",
+    "sql_query_gold": "INSERT INTO Clients (client_name, budget) VALUES ('Mr. Alom', 50000000);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "client",
+        "budget",
+        "koti",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "client_name": ["Clients.client_name"],
+      "budget": ["Clients.budget"],
+      "table_mentions": ["Clients"]
+    },
+    "sql_paraphrases": [
+      "Insert new client Mr. Alom.",
+      "Notun client Mr. Alom add koro."
+    ],
+    "value_spans": [
+      { "text": "Mr. Alom", "column": "Clients.client_name", "type": "STRING" },
+      { "text": "5 koti", "column": "Clients.budget", "type": "NUMBER" },
+      { "text": "50 million", "column": "Clients.budget", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_010_DML",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "p_address",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "p_area",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "price",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "agent_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "status",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) property ('House 10, Mirpur', 'Mirpur', 1 koti, agent 1) add koro.",
+    "nl_query_english_normalized": "Add a new property ('House 10, Mirpur', 'Mirpur', 10 million, agent 1).",
+    "sql_query_gold": "INSERT INTO Properties (p_address, p_area, price, agent_id, status) VALUES ('House 10, Mirpur', 'Mirpur', 10000000, 1, 'For Sale');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "property",
+        "koti",
+        "agent",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "p_address": ["Properties.p_address"],
+      "p_area": ["Properties.p_area"],
+      "price": ["Properties.price"],
+      "agent_id": ["Properties.agent_id"],
+      "status": ["Properties.status"],
+      "table_mentions": ["Properties"]
+    },
+    "sql_paraphrases": [
+      "Insert new property in Mirpur.",
+      "Notun property Mirpur e add koro."
+    ],
+    "value_spans": [
+      {
+        "text": "House 10, Mirpur",
+        "column": "Properties.p_address",
+        "type": "STRING"
+      },
+      { "text": "Mirpur", "column": "Properties.p_area", "type": "STRING" },
+      { "text": "1 koti", "column": "Properties.price", "type": "NUMBER" },
+      { "text": "10 million", "column": "Properties.price", "type": "NUMBER" },
+      { "text": "1", "column": "Properties.agent_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_011_DML",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "status",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Property ID 101-er status update kore 'Sold' koro.",
+    "nl_query_english_normalized": "Update the status of Property ID 101 to 'Sold'.",
+    "sql_query_gold": "UPDATE Properties SET status = 'Sold' WHERE prop_id = 101;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Property",
+        "ID",
+        "er",
+        "status",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "status": ["Properties.status"],
+      "prop_id": ["Properties.prop_id"],
+      "table_mentions": ["Properties"]
+    },
+    "sql_paraphrases": [
+      "Set property 101's status to Sold.",
+      "Property 101 'Sold' mark koro."
+    ],
+    "value_spans": [
+      { "text": "101", "column": "Properties.prop_id", "type": "NUMBER" },
+      { "text": "Sold", "column": "Properties.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_012_DML",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Agents"],
+      "column_info": [
+        {
+          "table_name": "Agents",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Agents",
+          "column_name": "a_phone",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Agent ID 2-er phone number change kore '018...456' koro.",
+    "nl_query_english_normalized": "Change the phone number of Agent ID 2 to '018...456'.",
+    "sql_query_gold": "UPDATE Agents SET a_phone = '01811111456' WHERE agent_id = 2;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Agent",
+        "ID",
+        "er",
+        "phone",
+        "number",
+        "change",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "a_phone": ["Agents.a_phone"],
+      "agent_id": ["Agents.agent_id"],
+      "table_mentions": ["Agents"]
+    },
+    "sql_paraphrases": [
+      "Update agent 2's phone.",
+      "Agent 2 er phone update koro."
+    ],
+    "value_spans": [
+      { "text": "2", "column": "Agents.agent_id", "type": "NUMBER" },
+      { "text": "018...456", "column": "Agents.a_phone", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_013_DML",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Clients"],
+      "column_info": [
+        {
+          "table_name": "Clients",
+          "column_name": "client_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Clients",
+          "column_name": "budget",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Client ID 1-er budget 50 lakh (5 million) barie (increase) dao.",
+    "nl_query_english_normalized": "Increase the budget of Client ID 1 by 5 million.",
+    "sql_query_gold": "UPDATE Clients SET budget = budget + 5000000 WHERE client_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Client",
+        "ID",
+        "er",
+        "budget",
+        "lakh",
+        "barie",
+        "dao"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "budget": ["Clients.budget"],
+      "client_id": ["Clients.client_id"],
+      "table_mentions": ["Clients"]
+    },
+    "sql_paraphrases": [
+      "Add 5M to client 1's budget.",
+      "Client 1 er budget 50 lakh barao."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Clients.client_id", "type": "NUMBER" },
+      { "text": "50 lakh", "column": "Clients.budget", "type": "NUMBER" },
+      { "text": "5 million", "column": "Clients.budget", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_014_DML",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Property ID 105 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete property ID 105 (Test).",
+    "sql_query_gold": "DELETE FROM Properties WHERE prop_id = 105;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Property", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "prop_id": ["Properties.prop_id"],
+      "table_mentions": ["Properties"]
+    },
+    "sql_paraphrases": ["Remove property 105.", "Property 105 delete koro."],
+    "value_spans": [
+      { "text": "105", "column": "Properties.prop_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_015_DML",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Agents"],
+      "column_info": [
+        {
+          "table_name": "Agents",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Agent ID 5 (Test Agent) delete koro.",
+    "nl_query_english_normalized": "Delete agent ID 5 (Test Agent).",
+    "sql_query_gold": "DELETE FROM Agents WHERE agent_id = 5;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Agent", "ID", "Test", "Agent", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "agent_id": ["Agents.agent_id"],
+      "table_mentions": ["Agents"]
+    },
+    "sql_paraphrases": ["Remove agent 5.", "Agent 5 delete koro."],
+    "value_spans": [
+      { "text": "5", "column": "Agents.agent_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_016_DML",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Clients"],
+      "column_info": [
+        {
+          "table_name": "Clients",
+          "column_name": "client_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Client ID 4 (Test Client) delete koro.",
+    "nl_query_english_normalized": "Delete client ID 4 (Test Client).",
+    "sql_query_gold": "DELETE FROM Clients WHERE client_id = 4;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Client",
+        "ID",
+        "Test",
+        "Client",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "client_id": ["Clients.client_id"],
+      "table_mentions": ["Clients"]
+    },
+    "sql_paraphrases": ["Remove client 4.", "Client 4 delete koro."],
+    "value_spans": [
+      { "text": "4", "column": "Clients.client_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_017_DML_nested",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Agents", "Properties"],
+      "column_info": [
+        {
+          "table_name": "Agents",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Agents",
+          "column_name": "a_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Properties.agent_id", "Agents.agent_id"]]
+    },
+    "nl_query_code_mixed": "Agent 'Rofiq'-er listed shob (all) property delete koro.",
+    "nl_query_english_normalized": "Delete all properties listed by agent 'Rofiq'.",
+    "sql_query_gold": "DELETE FROM Properties WHERE agent_id = (SELECT agent_id FROM Agents WHERE a_name = 'Rofiq');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Agent",
+        "er",
+        "listed",
+        "shob",
+        "property",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "agent_id": ["Properties.agent_id", "Agents.agent_id"],
+      "a_name": ["Agents.a_name"],
+      "table_mentions": ["Properties", "Agents"]
+    },
+    "sql_paraphrases": [
+      "Remove all of Rofiq's properties.",
+      "Rofiq er shob property delete koro."
+    ],
+    "value_spans": [
+      { "text": "Rofiq", "column": "Agents.a_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_018",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "p_area",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) elakay (area) koto (how many) property 'For Sale' ache?",
+    "nl_query_english_normalized": "How many properties are 'For Sale' in each area?",
+    "sql_query_gold": "SELECT p_area, count(prop_id) FROM Properties WHERE status = 'For Sale' GROUP BY p_area;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "elakay",
+        "koto",
+        "property",
+        "For",
+        "Sale",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "p_area": ["Properties.p_area"],
+      "prop_id": ["Properties.prop_id"],
+      "status": ["Properties.status"],
+      "table_mentions": ["Properties"]
+    },
+    "sql_paraphrases": [
+      "Count 'For Sale' properties per area.",
+      "Kon elakay koyta property sell hobe?"
+    ],
+    "value_spans": [
+      { "text": "For Sale", "column": "Properties.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_019_nested",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Agents", "Properties"],
+      "column_info": [
+        {
+          "table_name": "Agents",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Agents",
+          "column_name": "a_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Properties.agent_id", "Agents.agent_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) agent-ra ekhono (yet) kono (any) property list koreni (hasn't listed)?",
+    "nl_query_english_normalized": "Which agents haven't listed any properties yet?",
+    "sql_query_gold": "SELECT a_name FROM Agents WHERE agent_id NOT IN (SELECT DISTINCT agent_id FROM Properties);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "agent-ra",
+        "ekhono",
+        "kono",
+        "property",
+        "list",
+        "koreni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "a_name": ["Agents.a_name"],
+      "agent_id": ["Agents.agent_id", "Properties.agent_id"],
+      "table_mentions": ["Agents", "Properties"]
+    },
+    "sql_paraphrases": [
+      "Find agents with no properties.",
+      "Kon agent ekhono property list koreni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_020_nested",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Clients", "Properties"],
+      "column_info": [
+        {
+          "table_name": "Clients",
+          "column_name": "client_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Clients",
+          "column_name": "client_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Clients",
+          "column_name": "budget",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kon (which) client-der budget average property price-er cheye (than) beshi (more)?",
+    "nl_query_english_normalized": "Which clients have a budget higher than the average property price?",
+    "sql_query_gold": "SELECT client_name FROM Clients WHERE budget > (SELECT avg(price) FROM Properties);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "client-der",
+        "budget",
+        "average",
+        "property",
+        "price-er",
+        "cheye",
+        "beshi"
+      ],
+      "intent": "SELECT_FILTER_NESTED_AGGREGATE",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "client_name": ["Clients.client_name"],
+      "budget": ["Clients.budget"],
+      "price": ["Properties.price"],
+      "table_mentions": ["Clients", "Properties"]
+    },
+    "sql_paraphrases": [
+      "Find clients with budget > average property price.",
+      "Kar budget average property price theke beshi?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_021",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "p_area",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) area-r shobcheye daami (most expensive) property-r price koto?",
+    "nl_query_english_normalized": "What is the price of the most expensive property in each area?",
+    "sql_query_gold": "SELECT p_area, max(price) FROM Properties GROUP BY p_area;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "area-r",
+        "shobcheye",
+        "daami",
+        "property-r",
+        "price",
+        "koto"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "p_area": ["Properties.p_area"],
+      "price": ["Properties.price"],
+      "table_mentions": ["Properties"]
+    },
+    "sql_paraphrases": [
+      "Find max property price per area.",
+      "Kon elakay shobcheye daami flat koto?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_022",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "p_address",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) property-r address dekhao, daam (price) onujayi (according to) sort kore (sorted).",
+    "nl_query_english_normalized": "Show all property addresses, sorted by price.",
+    "sql_query_gold": "SELECT p_address FROM Properties ORDER BY price DESC;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "property-r",
+        "address",
+        "dekhao",
+        "daam",
+        "onujayi",
+        "sort",
+        "kore"
+      ],
+      "intent": "SELECT_ORDERBY",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "p_address": ["Properties.p_address"],
+      "price": ["Properties.price"],
+      "table_mentions": ["Properties"]
+    },
+    "sql_paraphrases": [
+      "List properties sorted by price.",
+      "Property address dekhao, daam er upor sort kore."
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_023",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties", "Agents"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "p_area",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Agents",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Agents", "column_name": "a_name", "data_type": "TEXT" }
+      ],
+      "foreign_keys": [["Properties.agent_id", "Agents.agent_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) agent 'Mirpur' AND 'Gulshan' dui (both) elakatei (in areas) property list korse?",
+    "nl_query_english_normalized": "Which agents have listed properties in both 'Mirpur' AND 'Gulshan' areas?",
+    "sql_query_gold": "SELECT T2.a_name FROM Properties AS T1 JOIN Agents AS T2 ON T1.agent_id = T2.agent_id WHERE T1.p_area = 'Mirpur' INTERSECT SELECT T2.a_name FROM Properties AS T1 JOIN Agents AS T2 ON T1.agent_id = T2.agent_id WHERE T1.p_area = 'Gulshan';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "agent",
+        "AND",
+        "dui",
+        "elakatei",
+        "property",
+        "list",
+        "korse"
+      ],
+      "intent": "SELECT_JOIN_FILTER_INTERSECT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "a_name": ["Agents.a_name"],
+      "p_area": ["Properties.p_area"],
+      "table_mentions": ["Properties", "Agents"]
+    },
+    "sql_paraphrases": [
+      "Find agents working in both Mirpur and Gulshan.",
+      "Kon agent Mirpur Gulshan dub jaygay kaj kore?"
+    ],
+    "value_spans": [
+      { "text": "Mirpur", "column": "Properties.p_area", "type": "STRING" },
+      { "text": "Gulshan", "column": "Properties.p_area", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_024",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Clients", "Properties"],
+      "column_info": [
+        {
+          "table_name": "Clients",
+          "column_name": "client_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Clients",
+          "column_name": "client_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Clients",
+          "column_name": "budget",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "p_area",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Client 'Mr. Alom' er budget diye (with) 'Gulshan' elakay (area) kono (any) property pawa jabe (available)?",
+    "nl_query_english_normalized": "Are there any properties available in 'Gulshan' area within 'Mr. Alom's budget?",
+    "sql_query_gold": "SELECT T1.p_address FROM Properties AS T1 WHERE T1.p_area = 'Gulshan' AND T1.price <= (SELECT T2.budget FROM Clients AS T2 WHERE T2.client_name = 'Mr. Alom');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "er",
+        "budget",
+        "diye",
+        "elakay",
+        "kono",
+        "property",
+        "pawa",
+        "jabe"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "p_address": ["Properties.p_address"],
+      "p_area": ["Properties.p_area"],
+      "price": ["Properties.price"],
+      "budget": ["Clients.budget"],
+      "client_name": ["Clients.client_name"],
+      "table_mentions": ["Properties", "Clients"]
+    },
+    "sql_paraphrases": [
+      "Find Gulshan properties within Mr. Alom's budget.",
+      "Mr. Alom er budget e Gulshan e flat ache?"
+    ],
+    "value_spans": [
+      { "text": "Mr. Alom", "column": "Clients.client_name", "type": "STRING" },
+      { "text": "Gulshan", "column": "Properties.p_area", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_025",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Agents"],
+      "column_info": [
+        {
+          "table_name": "Agents",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Agents", "column_name": "a_name", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Total kotojon (how many) agent ache?",
+    "nl_query_english_normalized": "How many agents are there in total?",
+    "sql_query_gold": "SELECT count(agent_id) FROM Agents;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Total", "kotojon", "agent", "ache"],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "agent_id": ["Agents.agent_id"],
+      "table_mentions": ["Agents"]
+    },
+    "sql_paraphrases": ["Count all agents.", "Total koyjon agent?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_026",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Clients"],
+      "column_info": [
+        {
+          "table_name": "Clients",
+          "column_name": "client_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Clients",
+          "column_name": "client_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Clients",
+          "column_name": "budget",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye kom (lowest) budget kon (which) client-er?",
+    "nl_query_english_normalized": "Which client has the lowest budget?",
+    "sql_query_gold": "SELECT client_name FROM Clients ORDER BY budget ASC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Shobcheye", "kom", "budget", "kon", "client-er"],
+      "intent": "SELECT_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "client_name": ["Clients.client_name"],
+      "budget": ["Clients.budget"],
+      "table_mentions": ["Clients"]
+    },
+    "sql_paraphrases": [
+      "Find client with min budget.",
+      "Shobcheye kom budget kar?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_027",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "p_area",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Mirpur' e 1 koti (10M) theke (from) 2 koti (20M) er moddhe (between) ki ki flat ache?",
+    "nl_query_english_normalized": "What flats are available in 'Mirpur' between 10 million and 20 million?",
+    "sql_query_gold": "SELECT p_address FROM Properties WHERE p_area = 'Mirpur' AND price BETWEEN 10000000 AND 20000000;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "e",
+        "koti",
+        "theke",
+        "koti",
+        "er",
+        "moddhe",
+        "ki",
+        "ki",
+        "flat",
+        "ache"
+      ],
+      "intent": "SELECT_FILTER_BETWEEN",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "p_address": ["Properties.p_address"],
+      "p_area": ["Properties.p_area"],
+      "price": ["Properties.price"],
+      "table_mentions": ["Properties"]
+    },
+    "sql_paraphrases": [
+      "Find Mirpur properties between 10M and 20M.",
+      "Mirpur e 1-2 kotir moddhe flat?"
+    ],
+    "value_spans": [
+      { "text": "Mirpur", "column": "Properties.p_area", "type": "STRING" },
+      { "text": "1 koti", "column": "Properties.price", "type": "NUMBER" },
+      { "text": "10M", "column": "Properties.price", "type": "NUMBER" },
+      { "text": "2 koti", "column": "Properties.price", "type": "NUMBER" },
+      { "text": "20M", "column": "Properties.price", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_028",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Agents", "Properties"],
+      "column_info": [
+        {
+          "table_name": "Agents",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Agents",
+          "column_name": "a_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": [["Properties.agent_id", "Agents.agent_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) agent total koto (how much) taka-r property list korse?",
+    "nl_query_english_normalized": "What is the total value of properties listed by each agent?",
+    "sql_query_gold": "SELECT T2.a_name, sum(T1.price) FROM Properties AS T1 JOIN Agents AS T2 ON T1.agent_id = T2.agent_id GROUP BY T2.a_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "agent",
+        "total",
+        "koto",
+        "taka-r",
+        "property",
+        "list",
+        "korse"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "a_name": ["Agents.a_name"],
+      "price": ["Properties.price"],
+      "table_mentions": ["Properties", "Agents"]
+    },
+    "sql_paraphrases": [
+      "Find total property value per agent.",
+      "Kon agent koto takar property list korse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_029",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "p_address",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "p_area",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Mirpur' ba (or) 'Gulshan'-e ache emon (such) shob property dekhao.",
+    "nl_query_english_normalized": "Show all properties that are in 'Mirpur' or 'Gulshan'.",
+    "sql_query_gold": "SELECT p_address FROM Properties WHERE p_area = 'Mirpur' OR p_area = 'Gulshan';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "ba",
+        "e",
+        "ache",
+        "emon",
+        "shob",
+        "property",
+        "dekhao"
+      ],
+      "intent": "SELECT_FILTER_OR",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "p_address": ["Properties.p_address"],
+      "p_area": ["Properties.p_area"],
+      "table_mentions": ["Properties"]
+    },
+    "sql_paraphrases": [
+      "Find properties in Mirpur or Gulshan.",
+      "Mirpur othoba Gulshan er property list."
+    ],
+    "value_spans": [
+      { "text": "Mirpur", "column": "Properties.p_area", "type": "STRING" },
+      { "text": "Gulshan", "column": "Properties.p_area", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "real_estate_db",
+    "query_id": "estate_030_DML",
+    "db_schema": {
+      "db_name": "Real Estate Listings",
+      "table_names": ["Properties"],
+      "column_info": [
+        {
+          "table_name": "Properties",
+          "column_name": "prop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "p_area",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Properties",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Dhanmondi' elakar (area) shob (all) property-r daam (price) 10% barie (increase) dao.",
+    "nl_query_english_normalized": "Increase the price of all properties in the 'Dhanmondi' area by 10%.",
+    "sql_query_gold": "UPDATE Properties SET price = price * 1.10 WHERE p_area = 'Dhanmondi';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "elakar",
+        "shob",
+        "property-r",
+        "daam",
+        "barie",
+        "dao"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "price": ["Properties.price"],
+      "p_area": ["Properties.p_area"],
+      "table_mentions": ["Properties"]
+    },
+    "sql_paraphrases": [
+      "Increase Dhanmondi property prices by 10%.",
+      "Dhanmondi r shob flat er daam 10% barao."
+    ],
+    "value_spans": [
+      { "text": "10%", "column": "Properties.price", "type": "NUMBER" },
+      { "text": "Dhanmondi", "column": "Properties.p_area", "type": "STRING" }
+    ]
+  }
+]

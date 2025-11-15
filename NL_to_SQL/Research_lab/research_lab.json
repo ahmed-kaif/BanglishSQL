@@ -1,0 +1,1664 @@
+[
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_001",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": [
+        "Researchers",
+        "Labs",
+        "Projects",
+        "Publications",
+        "ProjectMembers",
+        "PublicationAuthors"
+      ],
+      "column_info": [
+        {
+          "table_name": "Researchers",
+          "column_name": "researcher_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Researchers",
+          "column_name": "r_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Researchers",
+          "column_name": "field",
+          "data_type": "TEXT",
+          "meaning": "e.g., AI, Bioinformatics"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'AI' field-e kon kon (which) researcher kaj (work) kore?",
+    "nl_query_english_normalized": "Which researchers work in the 'AI' field?",
+    "sql_query_gold": "SELECT r_name FROM Researchers WHERE field = 'AI';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "field-e",
+        "kon",
+        "kon",
+        "researcher",
+        "kaj",
+        "kore"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "r_name": ["Researchers.r_name"],
+      "field": ["Researchers.field"],
+      "table_mentions": ["Researchers"]
+    },
+    "sql_paraphrases": [
+      "Find researchers in AI.",
+      "AI field e kon researcher kaj kore?"
+    ],
+    "value_spans": [
+      { "text": "AI", "column": "Researchers.field", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_002",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["Labs"],
+      "column_info": [
+        {
+          "table_name": "Labs",
+          "column_name": "lab_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Labs", "column_name": "location", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'RUET'-location-e koto (how many) lab ache?",
+    "nl_query_english_normalized": "How many labs are at the 'RUET' location?",
+    "sql_query_gold": "SELECT count(lab_id) FROM Labs WHERE location = 'RUET';",
+    "linguistic_annotations": {
+      "code_switched_words": ["location-e", "koto", "lab", "ache"],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "lab_id": ["Labs.lab_id"],
+      "location": ["Labs.location"],
+      "table_mentions": ["Labs"]
+    },
+    "sql_paraphrases": ["Count labs at RUET.", "RUET te koyta lab ache?"],
+    "value_spans": [
+      { "text": "RUET", "column": "Labs.location", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_003",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["Researchers", "Labs"],
+      "column_info": [
+        {
+          "table_name": "Researchers",
+          "column_name": "researcher_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Researchers",
+          "column_name": "r_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Researchers",
+          "column_name": "lab_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Labs",
+          "column_name": "lab_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Labs", "column_name": "lab_name", "data_type": "TEXT" }
+      ],
+      "foreign_keys": [["Researchers.lab_id", "Labs.lab_id"]]
+    },
+    "nl_query_code_mixed": "'AI Lab'-e kon kon (which) researcher ache?",
+    "nl_query_english_normalized": "Which researchers are in the 'AI Lab'?",
+    "sql_query_gold": "SELECT T1.r_name FROM Researchers AS T1 JOIN Labs AS T2 ON T1.lab_id = T2.lab_id WHERE T2.lab_name = 'AI Lab';",
+    "linguistic_annotations": {
+      "code_switched_words": ["e", "kon", "kon", "researcher", "ache"],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "r_name": ["Researchers.r_name"],
+      "lab_name": ["Labs.lab_name"],
+      "table_mentions": ["Researchers", "Labs"]
+    },
+    "sql_paraphrases": [
+      "Find researchers in AI Lab.",
+      "AI Lab e kon researcher ache?"
+    ],
+    "value_spans": [
+      { "text": "AI Lab", "column": "Labs.lab_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_004",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["Researchers", "Projects"],
+      "column_info": [
+        {
+          "table_name": "Researchers",
+          "column_name": "researcher_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Researchers",
+          "column_name": "r_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Projects",
+          "column_name": "project_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Projects",
+          "column_name": "project_title",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Projects",
+          "column_name": "lead_researcher_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [
+        ["Projects.lead_researcher_id", "Researchers.researcher_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Dr. Amin' kon (which) project lead korchen?",
+    "nl_query_english_normalized": "Which project is 'Dr. Amin' leading?",
+    "sql_query_gold": "SELECT T1.project_title FROM Projects AS T1 JOIN Researchers AS T2 ON T1.lead_researcher_id = T2.researcher_id WHERE T2.r_name = 'Dr. Amin';",
+    "linguistic_annotations": {
+      "code_switched_words": ["kon", "project", "lead", "korchen"],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "project_title": ["Projects.project_title"],
+      "r_name": ["Researchers.r_name"],
+      "table_mentions": ["Researchers", "Projects"]
+    },
+    "sql_paraphrases": [
+      "Find projects led by Dr. Amin.",
+      "Dr. Amin kon project er lead?"
+    ],
+    "value_spans": [
+      { "text": "Dr. Amin", "column": "Researchers.r_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_005",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["Projects"],
+      "column_info": [
+        {
+          "table_name": "Projects",
+          "column_name": "project_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Projects",
+          "column_name": "budget_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) project-er total budget koto?",
+    "nl_query_english_normalized": "What is the total budget of all projects?",
+    "sql_query_gold": "SELECT sum(budget_taka) FROM Projects;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Shob", "project-er", "total", "budget", "koto"],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "budget_taka": ["Projects.budget_taka"],
+      "table_mentions": ["Projects"]
+    },
+    "sql_paraphrases": [
+      "Sum of all project budgets.",
+      "Shob project milay total budget koto?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_006_DML",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["Labs"],
+      "column_info": [
+        {
+          "table_name": "Labs",
+          "column_name": "lab_name",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Labs", "column_name": "location", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) lab 'CSE Lab' (Location 'RUET') add koro.",
+    "nl_query_english_normalized": "Add a new lab 'CSE Lab' (Location 'RUET').",
+    "sql_query_gold": "INSERT INTO Labs (lab_name, location) VALUES ('CSE Lab', 'RUET');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "lab",
+        "CSE",
+        "Lab",
+        "Location",
+        "RUET",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "lab_name": ["Labs.lab_name"],
+      "location": ["Labs.location"],
+      "table_mentions": ["Labs"]
+    },
+    "sql_paraphrases": [
+      "Insert new lab CSE Lab.",
+      "Notun lab CSE Lab add koro."
+    ],
+    "value_spans": [
+      { "text": "CSE Lab", "column": "Labs.lab_name", "type": "STRING" },
+      { "text": "RUET", "column": "Labs.location", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_007_DML",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["Researchers"],
+      "column_info": [
+        {
+          "table_name": "Researchers",
+          "column_name": "r_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Researchers",
+          "column_name": "field",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Researchers",
+          "column_name": "lab_id",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) researcher 'Dr. Salma' (Field 'AI', Lab ID 1) add koro.",
+    "nl_query_english_normalized": "Add a new researcher 'Dr. Salma' (Field 'AI', Lab ID 1).",
+    "sql_query_gold": "INSERT INTO Researchers (r_name, field, lab_id) VALUES ('Dr. Salma', 'AI', 1);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "researcher",
+        "Dr",
+        "Salma",
+        "Field",
+        "AI",
+        "Lab",
+        "ID",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "r_name": ["Researchers.r_name"],
+      "field": ["Researchers.field"],
+      "lab_id": ["Researchers.lab_id"],
+      "table_mentions": ["Researchers"]
+    },
+    "sql_paraphrases": [
+      "Insert new researcher Dr. Salma.",
+      "Notun researcher Dr. Salma add koro."
+    ],
+    "value_spans": [
+      { "text": "Dr. Salma", "column": "Researchers.r_name", "type": "STRING" },
+      { "text": "AI", "column": "Researchers.field", "type": "STRING" },
+      { "text": "1", "column": "Researchers.lab_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_008_DML",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["Projects"],
+      "column_info": [
+        {
+          "table_name": "Projects",
+          "column_name": "project_title",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Projects",
+          "column_name": "lead_researcher_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Projects",
+          "column_name": "budget_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) project 'Bangla NLP' (Lead ID 1, Budget 500000 Taka) add koro.",
+    "nl_query_english_normalized": "Add a new project 'Bangla NLP' (Lead ID 1, Budget 500000 Taka).",
+    "sql_query_gold": "INSERT INTO Projects (project_title, lead_researcher_id, budget_taka) VALUES ('Bangla NLP', 1, 500000);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "project",
+        "Bangla",
+        "NLP",
+        "Lead",
+        "ID",
+        "Budget",
+        "Taka",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "project_title": ["Projects.project_title"],
+      "lead_researcher_id": ["Projects.lead_researcher_id"],
+      "budget_taka": ["Projects.budget_taka"],
+      "table_mentions": ["Projects"]
+    },
+    "sql_paraphrases": [
+      "Insert new project Bangla NLP.",
+      "Notun project Bangla NLP add koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Bangla NLP",
+        "column": "Projects.project_title",
+        "type": "STRING"
+      },
+      {
+        "text": "1",
+        "column": "Projects.lead_researcher_id",
+        "type": "NUMBER"
+      },
+      { "text": "500000", "column": "Projects.budget_taka", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_009_DML",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["Publications"],
+      "column_info": [
+        {
+          "table_name": "Publications",
+          "column_name": "title",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Publications",
+          "column_name": "journal",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Publications",
+          "column_name": "publication_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) publication 'Paper 1' (Journal 'IEEE', Date '2025-01-01') add koro.",
+    "nl_query_english_normalized": "Add a new publication 'Paper 1' (Journal 'IEEE', Date '2025-01-01').",
+    "sql_query_gold": "INSERT INTO Publications (title, journal, publication_date) VALUES ('Paper 1', 'IEEE', '2025-01-01');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "publication",
+        "Paper",
+        "Journal",
+        "IEEE",
+        "Date",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "title": ["Publications.title"],
+      "journal": ["Publications.journal"],
+      "publication_date": ["Publications.publication_date"],
+      "table_mentions": ["Publications"]
+    },
+    "sql_paraphrases": [
+      "Insert new publication Paper 1.",
+      "Notun publication Paper 1 add koro."
+    ],
+    "value_spans": [
+      { "text": "Paper 1", "column": "Publications.title", "type": "STRING" },
+      { "text": "IEEE", "column": "Publications.journal", "type": "STRING" },
+      {
+        "text": "2025-01-01",
+        "column": "Publications.publication_date",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_010_DML",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["ProjectMembers"],
+      "column_info": [
+        {
+          "table_name": "ProjectMembers",
+          "column_name": "project_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "ProjectMembers",
+          "column_name": "researcher_id",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Project ID 1-e Researcher ID 2-ke (to) add koro.",
+    "nl_query_english_normalized": "Add Researcher ID 2 to Project ID 1.",
+    "sql_query_gold": "INSERT INTO ProjectMembers (project_id, researcher_id) VALUES (1, 2);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Project",
+        "ID",
+        "e",
+        "Researcher",
+        "ID",
+        "ke",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "project_id": ["ProjectMembers.project_id"],
+      "researcher_id": ["ProjectMembers.researcher_id"],
+      "table_mentions": ["ProjectMembers"]
+    },
+    "sql_paraphrases": [
+      "Insert new project member.",
+      "Project 1 e researcher 2 ke add koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "ProjectMembers.project_id", "type": "NUMBER" },
+      {
+        "text": "2",
+        "column": "ProjectMembers.researcher_id",
+        "type": "NUMBER"
+      }
+    ]
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_011_DML",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["PublicationAuthors"],
+      "column_info": [
+        {
+          "table_name": "PublicationAuthors",
+          "column_name": "pub_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "PublicationAuthors",
+          "column_name": "researcher_id",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Publication ID 1-e Researcher ID 1-ke (to) author hishebe (as) add koro.",
+    "nl_query_english_normalized": "Add Researcher ID 1 as an author to Publication ID 1.",
+    "sql_query_gold": "INSERT INTO PublicationAuthors (pub_id, researcher_id) VALUES (1, 1);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Publication",
+        "ID",
+        "e",
+        "Researcher",
+        "ID",
+        "ke",
+        "author",
+        "hishebe",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "pub_id": ["PublicationAuthors.pub_id"],
+      "researcher_id": ["PublicationAuthors.researcher_id"],
+      "table_mentions": ["PublicationAuthors"]
+    },
+    "sql_paraphrases": [
+      "Insert new publication author.",
+      "Publication 1 e researcher 1 ke author add koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "PublicationAuthors.pub_id", "type": "NUMBER" },
+      {
+        "text": "1",
+        "column": "PublicationAuthors.researcher_id",
+        "type": "NUMBER"
+      }
+    ]
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_012_DML",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["Projects"],
+      "column_info": [
+        {
+          "table_name": "Projects",
+          "column_name": "project_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Projects",
+          "column_name": "budget_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Project ID 1-er budget update kore 600000 taka koro.",
+    "nl_query_english_normalized": "Update the budget of Project ID 1 to 600000 taka.",
+    "sql_query_gold": "UPDATE Projects SET budget_taka = 600000 WHERE project_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Project",
+        "ID",
+        "er",
+        "budget",
+        "update",
+        "kore",
+        "taka",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "budget_taka": ["Projects.budget_taka"],
+      "project_id": ["Projects.project_id"],
+      "table_mentions": ["Projects"]
+    },
+    "sql_paraphrases": [
+      "Set project 1's budget to 600000.",
+      "Project 1 er budget 600000 koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Projects.project_id", "type": "NUMBER" },
+      { "text": "600000", "column": "Projects.budget_taka", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_013_DML",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["Researchers"],
+      "column_info": [
+        {
+          "table_name": "Researchers",
+          "column_name": "researcher_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Researchers",
+          "column_name": "field",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Researcher ID 2-er field change kore 'Data Science' koro.",
+    "nl_query_english_normalized": "Change the field of Researcher ID 2 to 'Data Science'.",
+    "sql_query_gold": "UPDATE Researchers SET field = 'Data Science' WHERE researcher_id = 2;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Researcher",
+        "ID",
+        "er",
+        "field",
+        "change",
+        "kore",
+        "Data",
+        "Science",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "field": ["Researchers.field"],
+      "researcher_id": ["Researchers.researcher_id"],
+      "table_mentions": ["Researchers"]
+    },
+    "sql_paraphrases": [
+      "Set researcher 2's field to Data Science.",
+      "Researcher 2 er field Data Science koro."
+    ],
+    "value_spans": [
+      { "text": "2", "column": "Researchers.researcher_id", "type": "NUMBER" },
+      {
+        "text": "Data Science",
+        "column": "Researchers.field",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_014_DML",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["Projects"],
+      "column_info": [
+        {
+          "table_name": "Projects",
+          "column_name": "project_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Project ID 10 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete project ID 10 (Test).",
+    "sql_query_gold": "DELETE FROM Projects WHERE project_id = 10;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Project", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "project_id": ["Projects.project_id"],
+      "table_mentions": ["Projects"]
+    },
+    "sql_paraphrases": ["Remove project 10.", "Project 10 delete koro."],
+    "value_spans": [
+      { "text": "10", "column": "Projects.project_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_015_DML",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["Researchers"],
+      "column_info": [
+        {
+          "table_name": "Researchers",
+          "column_name": "researcher_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Researcher ID 20 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete researcher ID 20 (Test).",
+    "sql_query_gold": "DELETE FROM Researchers WHERE researcher_id = 20;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Researcher", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "researcher_id": ["Researchers.researcher_id"],
+      "table_mentions": ["Researchers"]
+    },
+    "sql_paraphrases": ["Remove researcher 20.", "Researcher 20 delete koro."],
+    "value_spans": [
+      { "text": "20", "column": "Researchers.researcher_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_016_DML",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["Publications"],
+      "column_info": [
+        {
+          "table_name": "Publications",
+          "column_name": "pub_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Publication ID 30 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete publication ID 30 (Test).",
+    "sql_query_gold": "DELETE FROM Publications WHERE pub_id = 30;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Publication", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "pub_id": ["Publications.pub_id"],
+      "table_mentions": ["Publications"]
+    },
+    "sql_paraphrases": [
+      "Remove publication 30.",
+      "Publication 30 delete koro."
+    ],
+    "value_spans": [
+      { "text": "30", "column": "Publications.pub_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_017_DML_nested",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["Projects", "Researchers"],
+      "column_info": [
+        {
+          "table_name": "Projects",
+          "column_name": "project_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Projects",
+          "column_name": "lead_researcher_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Researchers",
+          "column_name": "researcher_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Researchers",
+          "column_name": "r_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [
+        ["Projects.lead_researcher_id", "Researchers.researcher_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Dr. Amin'-er lead kora (led by) shob (all) project delete koro.",
+    "nl_query_english_normalized": "Delete all projects led by 'Dr. Amin'.",
+    "sql_query_gold": "DELETE FROM Projects WHERE lead_researcher_id = (SELECT researcher_id FROM Researchers WHERE r_name = 'Dr. Amin');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "er",
+        "lead",
+        "kora",
+        "shob",
+        "project",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "lead_researcher_id": ["Projects.lead_researcher_id"],
+      "researcher_id": ["Researchers.researcher_id"],
+      "r_name": ["Researchers.r_name"],
+      "table_mentions": ["Projects", "Researchers"]
+    },
+    "sql_paraphrases": [
+      "Remove all projects led by Dr. Amin.",
+      "Dr. Amin er shob project delete koro."
+    ],
+    "value_spans": [
+      { "text": "Dr. Amin", "column": "Researchers.r_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_018_nested",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["Researchers", "ProjectMembers"],
+      "column_info": [
+        {
+          "table_name": "Researchers",
+          "column_name": "researcher_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Researchers",
+          "column_name": "r_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "ProjectMembers",
+          "column_name": "project_member_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "ProjectMembers",
+          "column_name": "researcher_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [
+        ["ProjectMembers.researcher_id", "Researchers.researcher_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Oi shob (those) researcher-der naam (name) dekhao jara (who) kono (any) project-e (in project) nai (not in).",
+    "nl_query_english_normalized": "Show names of researchers who are not in any project.",
+    "sql_query_gold": "SELECT r_name FROM Researchers WHERE researcher_id NOT IN (SELECT DISTINCT researcher_id FROM ProjectMembers);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "researcher-der",
+        "naam",
+        "dekhao",
+        "jara",
+        "kono",
+        "project-e",
+        "nai"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "r_name": ["Researchers.r_name"],
+      "researcher_id": [
+        "Researchers.researcher_id",
+        "ProjectMembers.researcher_id"
+      ],
+      "table_mentions": ["Researchers", "ProjectMembers"]
+    },
+    "sql_paraphrases": [
+      "Find researchers with no project.",
+      "Kon researcher kono project e nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_019_nested",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["Researchers", "PublicationAuthors"],
+      "column_info": [
+        {
+          "table_name": "Researchers",
+          "column_name": "researcher_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Researchers",
+          "column_name": "r_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "PublicationAuthors",
+          "column_name": "pub_author_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "PublicationAuthors",
+          "column_name": "researcher_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [
+        ["PublicationAuthors.researcher_id", "Researchers.researcher_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Oi shob (those) researcher-der naam (name) dekhao jader (whose) kono (any) publication nai (no publication).",
+    "nl_query_english_normalized": "Show names of researchers who have no publications.",
+    "sql_query_gold": "SELECT r_name FROM Researchers WHERE researcher_id NOT IN (SELECT DISTINCT researcher_id FROM PublicationAuthors);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "researcher-der",
+        "naam",
+        "dekhao",
+        "jader",
+        "kono",
+        "publication",
+        "nai"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "r_name": ["Researchers.r_name"],
+      "researcher_id": [
+        "Researchers.researcher_id",
+        "PublicationAuthors.researcher_id"
+      ],
+      "table_mentions": ["Researchers", "PublicationAuthors"]
+    },
+    "sql_paraphrases": [
+      "Find researchers with no publications.",
+      "Kon researcher er kono publication nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_020_nested",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["Projects", "ProjectMembers"],
+      "column_info": [
+        {
+          "table_name": "Projects",
+          "column_name": "project_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Projects",
+          "column_name": "project_title",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "ProjectMembers",
+          "column_name": "project_member_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "ProjectMembers",
+          "column_name": "project_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["ProjectMembers.project_id", "Projects.project_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) project-er title dekhao jate (that has) kono (any) member nai (no member).",
+    "nl_query_english_normalized": "Show titles of projects that have no members.",
+    "sql_query_gold": "SELECT project_title FROM Projects WHERE project_id NOT IN (SELECT DISTINCT project_id FROM ProjectMembers);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "project-er",
+        "title",
+        "dekhao",
+        "jate",
+        "kono",
+        "member",
+        "nai"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "project_title": ["Projects.project_title"],
+      "project_id": ["Projects.project_id", "ProjectMembers.project_id"],
+      "table_mentions": ["Projects", "ProjectMembers"]
+    },
+    "sql_paraphrases": [
+      "Find projects with no members.",
+      "Kon project e kono member nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_021_nested",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["Publications", "PublicationAuthors"],
+      "column_info": [
+        {
+          "table_name": "Publications",
+          "column_name": "pub_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Publications",
+          "column_name": "title",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "PublicationAuthors",
+          "column_name": "pub_author_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "PublicationAuthors",
+          "column_name": "pub_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["PublicationAuthors.pub_id", "Publications.pub_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) publication-er title dekhao jate (that has) kono (any) author nai (no author).",
+    "nl_query_english_normalized": "Show titles of publications that have no authors.",
+    "sql_query_gold": "SELECT title FROM Publications WHERE pub_id NOT IN (SELECT DISTINCT pub_id FROM PublicationAuthors);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "publication-er",
+        "title",
+        "dekhao",
+        "jate",
+        "kono",
+        "author",
+        "nai"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "title": ["Publications.title"],
+      "pub_id": ["Publications.pub_id", "PublicationAuthors.pub_id"],
+      "table_mentions": ["Publications", "PublicationAuthors"]
+    },
+    "sql_paraphrases": [
+      "Find publications with no authors.",
+      "Kon publication e kono author nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_022",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["Researchers", "Labs"],
+      "column_info": [
+        {
+          "table_name": "Researchers",
+          "column_name": "researcher_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Labs",
+          "column_name": "lab_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Labs", "column_name": "lab_name", "data_type": "TEXT" }
+      ],
+      "foreign_keys": [["Researchers.lab_id", "Labs.lab_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) lab-e kotojon (how many) researcher ache?",
+    "nl_query_english_normalized": "How many researchers are in each lab?",
+    "sql_query_gold": "SELECT T1.lab_name, count(T2.researcher_id) FROM Labs AS T1 JOIN Researchers AS T2 ON T1.lab_id = T2.lab_id GROUP BY T1.lab_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "lab-e",
+        "kotojon",
+        "researcher",
+        "ache"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "lab_name": ["Labs.lab_name"],
+      "researcher_id": ["Researchers.researcher_id"],
+      "table_mentions": ["Labs", "Researchers"]
+    },
+    "sql_paraphrases": [
+      "Count researchers per lab.",
+      "Kon lab e koyjon researcher?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_023",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["Researchers"],
+      "column_info": [
+        {
+          "table_name": "Researchers",
+          "column_name": "researcher_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Researchers",
+          "column_name": "field",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) field-e kotojon (how many) researcher ache?",
+    "nl_query_english_normalized": "How many researchers are in each field?",
+    "sql_query_gold": "SELECT field, count(researcher_id) FROM Researchers GROUP BY field;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "field-e",
+        "kotojon",
+        "researcher",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "field": ["Researchers.field"],
+      "researcher_id": ["Researchers.researcher_id"],
+      "table_mentions": ["Researchers"]
+    },
+    "sql_paraphrases": [
+      "Count researchers per field.",
+      "Kon field e koyjon researcher?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_024",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["Researchers", "Projects", "ProjectMembers"],
+      "column_info": [
+        {
+          "table_name": "Researchers",
+          "column_name": "researcher_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Researchers",
+          "column_name": "r_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Projects",
+          "column_name": "project_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Projects",
+          "column_name": "project_title",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "ProjectMembers",
+          "column_name": "project_member_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "ProjectMembers",
+          "column_name": "project_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "ProjectMembers",
+          "column_name": "researcher_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [
+        ["ProjectMembers.project_id", "Projects.project_id"],
+        ["ProjectMembers.researcher_id", "Researchers.researcher_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Bangla NLP' project-e kon kon (which) researcher kaj (work) kore?",
+    "nl_query_english_normalized": "Which researchers work on the 'Bangla NLP' project?",
+    "sql_query_gold": "SELECT T1.r_name FROM Researchers AS T1 JOIN ProjectMembers AS T2 ON T1.researcher_id = T2.researcher_id JOIN Projects AS T3 ON T2.project_id = T3.project_id WHERE T3.project_title = 'Bangla NLP';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "project-e",
+        "kon",
+        "kon",
+        "researcher",
+        "kaj",
+        "kore"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "r_name": ["Researchers.r_name"],
+      "project_title": ["Projects.project_title"],
+      "table_mentions": ["Researchers", "Projects", "ProjectMembers"]
+    },
+    "sql_paraphrases": [
+      "Find researchers in the Bangla NLP project.",
+      "Bangla NLP project e kon researcher kaj kore?"
+    ],
+    "value_spans": [
+      {
+        "text": "Bangla NLP",
+        "column": "Projects.project_title",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_025",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["Researchers", "Publications", "PublicationAuthors"],
+      "column_info": [
+        {
+          "table_name": "Researchers",
+          "column_name": "researcher_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Researchers",
+          "column_name": "r_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Publications",
+          "column_name": "pub_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Publications",
+          "column_name": "title",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "PublicationAuthors",
+          "column_name": "pub_author_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "PublicationAuthors",
+          "column_name": "pub_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "PublicationAuthors",
+          "column_name": "researcher_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [
+        ["PublicationAuthors.pub_id", "Publications.pub_id"],
+        ["PublicationAuthors.researcher_id", "Researchers.researcher_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Dr. Salma' kon kon (which) paper-e author hishebe (as) ache?",
+    "nl_query_english_normalized": "Which papers is 'Dr. Salma' an author on?",
+    "sql_query_gold": "SELECT T1.title FROM Publications AS T1 JOIN PublicationAuthors AS T2 ON T1.pub_id = T2.pub_id JOIN Researchers AS T3 ON T2.researcher_id = T3.researcher_id WHERE T3.r_name = 'Dr. Salma';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "kon",
+        "kon",
+        "paper-e",
+        "author",
+        "hishebe",
+        "ache"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "title": ["Publications.title"],
+      "r_name": ["Researchers.r_name"],
+      "table_mentions": ["Researchers", "Publications", "PublicationAuthors"]
+    },
+    "sql_paraphrases": [
+      "Find publications authored by Dr. Salma.",
+      "Dr. Salma kon paper e author?"
+    ],
+    "value_spans": [
+      { "text": "Dr. Salma", "column": "Researchers.r_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_026",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["Researchers", "PublicationAuthors"],
+      "column_info": [
+        {
+          "table_name": "Researchers",
+          "column_name": "researcher_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Researchers",
+          "column_name": "r_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "PublicationAuthors",
+          "column_name": "pub_author_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "PublicationAuthors",
+          "column_name": "researcher_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [
+        ["PublicationAuthors.researcher_id", "Researchers.researcher_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Kon (which) researcher shobcheye beshi (most) publication korche?",
+    "nl_query_english_normalized": "Which researcher has the most publications?",
+    "sql_query_gold": "SELECT T1.r_name FROM Researchers AS T1 JOIN PublicationAuthors AS T2 ON T1.researcher_id = T2.researcher_id GROUP BY T1.r_name ORDER BY count(T2.pub_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "researcher",
+        "shobcheye",
+        "beshi",
+        "publication",
+        "korche"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "r_name": ["Researchers.r_name"],
+      "pub_id": ["PublicationAuthors.pub_id"],
+      "table_mentions": ["Researchers", "PublicationAuthors"]
+    },
+    "sql_paraphrases": [
+      "Find the researcher with the most publications.",
+      "Kon researcher shobcheye beshi paper publish korse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_027",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["Projects"],
+      "column_info": [
+        {
+          "table_name": "Projects",
+          "column_name": "project_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Projects",
+          "column_name": "project_title",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Projects",
+          "column_name": "budget_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye kom (least) budget-er project-er naam (name) ki?",
+    "nl_query_english_normalized": "What is the name of the project with the least budget?",
+    "sql_query_gold": "SELECT project_title FROM Projects ORDER BY budget_taka ASC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "kom",
+        "budget-er",
+        "project-er",
+        "naam",
+        "ki"
+      ],
+      "intent": "SELECT_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "project_title": ["Projects.project_title"],
+      "budget_taka": ["Projects.budget_taka"],
+      "table_mentions": ["Projects"]
+    },
+    "sql_paraphrases": [
+      "Find the cheapest project.",
+      "Shobcheye kom budget er project konta?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_028",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["Publications"],
+      "column_info": [
+        {
+          "table_name": "Publications",
+          "column_name": "pub_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Publications",
+          "column_name": "journal",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto (how many) publication 'IEEE' journal-e publish hoyeche?",
+    "nl_query_english_normalized": "How many publications were published in the 'IEEE' journal?",
+    "sql_query_gold": "SELECT count(pub_id) FROM Publications WHERE journal = 'IEEE';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Koto",
+        "publication",
+        "IEEE",
+        "journal-e",
+        "publish",
+        "hoyeche"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "pub_id": ["Publications.pub_id"],
+      "journal": ["Publications.journal"],
+      "table_mentions": ["Publications"]
+    },
+    "sql_paraphrases": [
+      "Count publications in IEEE.",
+      "IEEE te koyta publication hoise?"
+    ],
+    "value_spans": [
+      { "text": "IEEE", "column": "Publications.journal", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_029",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["Researchers"],
+      "column_info": [
+        {
+          "table_name": "Researchers",
+          "column_name": "researcher_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Researchers",
+          "column_name": "r_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kotojon (how many) researcher-er naam (name) 'Dr.' diye shuru (starts with) hoy?",
+    "nl_query_english_normalized": "How many researchers' names start with 'Dr.'?",
+    "sql_query_gold": "SELECT count(researcher_id) FROM Researchers WHERE r_name LIKE 'Dr.%';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kotojon",
+        "researcher-er",
+        "naam",
+        "Dr.",
+        "diye",
+        "shuru",
+        "hoy"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "researcher_id": ["Researchers.researcher_id"],
+      "r_name": ["Researchers.r_name"],
+      "table_mentions": ["Researchers"]
+    },
+    "sql_paraphrases": [
+      "Count researchers with 'Dr.' title.",
+      "Koyjon researcher er naam 'Dr.' diye shuru?"
+    ],
+    "value_spans": [
+      { "text": "Dr.", "column": "Researchers.r_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "research_lab_db",
+    "query_id": "lab_030",
+    "db_schema": {
+      "db_name": "Research Lab Management",
+      "table_names": ["Publications"],
+      "column_info": [
+        {
+          "table_name": "Publications",
+          "column_name": "pub_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Publications",
+          "column_name": "title",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Publications",
+          "column_name": "publication_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'2024' saal-e (in year) koto (how many) publication hoyeche?",
+    "nl_query_english_normalized": "How many publications were there in the year '2024'?",
+    "sql_query_gold": "SELECT count(pub_id) FROM Publications WHERE strftime('%Y', publication_date) = '2024';",
+    "linguistic_annotations": {
+      "code_switched_words": ["saal-e", "koto", "publication", "hoyeche"],
+      "intent": "SELECT_AGGREGATE_FILTER_DATE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "pub_id": ["Publications.pub_id"],
+      "publication_date": ["Publications.publication_date"],
+      "table_mentions": ["Publications"]
+    },
+    "sql_paraphrases": [
+      "Count publications from 2024.",
+      "2024 saale koyta publication hoise?"
+    ],
+    "value_spans": [
+      {
+        "text": "2024",
+        "column": "Publications.publication_date",
+        "type": "STRING"
+      }
+    ]
+  }
+]

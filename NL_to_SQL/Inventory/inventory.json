@@ -1,0 +1,2766 @@
+[
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_001",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["InventoryProducts", "Warehouses", "Stock"],
+      "column_info": [
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_location",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "quantity_on_hand",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": [
+        ["Stock.prod_id", "InventoryProducts.prod_id"],
+        ["Stock.w_id", "Warehouses.w_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Gazipur' warehouse-e 'Laptop' product-er koto (how much) stock ache (is available)?",
+    "nl_query_english_normalized": "How much stock of the 'Laptop' product is available in the 'Gazipur' warehouse?",
+    "sql_query_gold": "SELECT T1.quantity_on_hand FROM Stock AS T1 JOIN InventoryProducts AS T2 ON T1.prod_id = T2.prod_id JOIN Warehouses AS T3 ON T1.w_id = T3.w_id WHERE T2.p_name = 'Laptop' AND T3.w_location = 'Gazipur';",
+    "linguistic_annotations": {
+      "code_switched_words": ["warehouse-e", "product-er", "koto", "ache"],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "quantity_on_hand": ["Stock.quantity_on_hand"],
+      "p_name": ["InventoryProducts.p_name"],
+      "w_location": ["Warehouses.w_location"],
+      "table_mentions": ["Stock", "InventoryProducts", "Warehouses"]
+    },
+    "sql_paraphrases": [
+      "Find stock quantity of Laptops in Gazipur.",
+      "Gazipur-e koyta laptop stock ache?"
+    ],
+    "value_spans": [
+      {
+        "text": "Laptop",
+        "column": "InventoryProducts.p_name",
+        "type": "STRING"
+      },
+      { "text": "Gazipur", "column": "Warehouses.w_location", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_002",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Stock"],
+      "column_info": [
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "quantity_on_hand",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob (those) stock entry dekhao jar (whose) quantity 10-er kom (less than 10).",
+    "nl_query_english_normalized": "Show those stock entries whose quantity is less than 10.",
+    "sql_query_gold": "SELECT stock_id FROM Stock WHERE quantity_on_hand < 10;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "stock",
+        "entry",
+        "dekhao",
+        "jar",
+        "quantity",
+        "er",
+        "kom"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "stock_id": ["Stock.stock_id"],
+      "quantity_on_hand": ["Stock.quantity_on_hand"],
+      "table_mentions": ["Stock"]
+    },
+    "sql_paraphrases": [
+      "Find low stock items (less than 10).",
+      "Kon stock 10 tar kom ache?"
+    ],
+    "value_spans": [
+      { "text": "10", "column": "Stock.quantity_on_hand", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_003",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["InventoryProducts", "Stock"],
+      "column_info": [
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "quantity_on_hand",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": [["Stock.prod_id", "InventoryProducts.prod_id"]]
+    },
+    "nl_query_code_mixed": "'Mobile Phone'-er total koto (how many) unit stock ache shob (all) warehouse milie (combined)?",
+    "nl_query_english_normalized": "How many total units of 'Mobile Phone' stock are there, combined from all warehouses?",
+    "sql_query_gold": "SELECT sum(T1.quantity_on_hand) FROM Stock AS T1 JOIN InventoryProducts AS T2 ON T1.prod_id = T2.prod_id WHERE T2.p_name = 'Mobile Phone';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "er",
+        "total",
+        "koto",
+        "unit",
+        "stock",
+        "ache",
+        "shob",
+        "warehouse",
+        "milie"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "quantity_on_hand": ["Stock.quantity_on_hand"],
+      "p_name": ["InventoryProducts.p_name"],
+      "table_mentions": ["Stock", "InventoryProducts"]
+    },
+    "sql_paraphrases": [
+      "Total stock of Mobile Phones.",
+      "Shob milaye koyta Mobile Phone ache?"
+    ],
+    "value_spans": [
+      {
+        "text": "Mobile Phone",
+        "column": "InventoryProducts.p_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_004",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Warehouses", "Stock"],
+      "column_info": [
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_location",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "quantity_on_hand",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": [["Stock.w_id", "Warehouses.w_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) warehouse-e total koto (how many) item ache?",
+    "nl_query_english_normalized": "How many total items are in each warehouse?",
+    "sql_query_gold": "SELECT T1.w_location, sum(T2.quantity_on_hand) FROM Warehouses AS T1 JOIN Stock AS T2 ON T1.w_id = T2.w_id GROUP BY T1.w_location;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "warehouse-e",
+        "total",
+        "koto",
+        "item",
+        "ache"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "w_location": ["Warehouses.w_location"],
+      "quantity_on_hand": ["Stock.quantity_on_hand"],
+      "table_mentions": ["Warehouses", "Stock"]
+    },
+    "sql_paraphrases": [
+      "Sum of stock quantity per warehouse.",
+      "Kon warehouse e total koyta item?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_005",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Warehouses", "Stock"],
+      "column_info": [
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_location",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "quantity_on_hand",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": [["Stock.w_id", "Warehouses.w_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) warehouse-e shobcheye beshi (most) item ache?",
+    "nl_query_english_normalized": "Which warehouse has the most items?",
+    "sql_query_gold": "SELECT T1.w_location FROM Warehouses AS T1 JOIN Stock AS T2 ON T1.w_id = T2.w_id GROUP BY T1.w_location ORDER BY sum(T2.quantity_on_hand) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "warehouse-e",
+        "shobcheye",
+        "beshi",
+        "item",
+        "ache"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "w_location": ["Warehouses.w_location"],
+      "quantity_on_hand": ["Stock.quantity_on_hand"],
+      "table_mentions": ["Warehouses", "Stock"]
+    },
+    "sql_paraphrases": [
+      "Find warehouse with max stock.",
+      "Shobcheye beshi item kon warehouse e?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_006_nested",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["InventoryProducts", "Stock"],
+      "column_info": [
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Stock.prod_id", "InventoryProducts.prod_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) product-gula (products) ekhono (yet) stock-e add kora hoyni (haven't been added)?",
+    "nl_query_english_normalized": "Which products haven't been added to stock yet?",
+    "sql_query_gold": "SELECT p_name FROM InventoryProducts WHERE prod_id NOT IN (SELECT DISTINCT prod_id FROM Stock);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "product-gula",
+        "ekhono",
+        "stock-e",
+        "add",
+        "kora",
+        "hoyni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "p_name": ["InventoryProducts.p_name"],
+      "prod_id": ["InventoryProducts.prod_id", "Stock.prod_id"],
+      "table_mentions": ["InventoryProducts", "Stock"]
+    },
+    "sql_paraphrases": [
+      "Find products with no stock entry.",
+      "Kon product ekhono stock e asheni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_007_nested",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Warehouses", "Stock"],
+      "column_info": [
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_location",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Stock.w_id", "Warehouses.w_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) warehouse-gula (warehouses) ekhono (yet) khali (empty) ache?",
+    "nl_query_english_normalized": "Which warehouses are still empty?",
+    "sql_query_gold": "SELECT w_location FROM Warehouses WHERE w_id NOT IN (SELECT DISTINCT w_id FROM Stock);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "warehouse-gula",
+        "ekhono",
+        "khali",
+        "ache"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "w_location": ["Warehouses.w_location"],
+      "w_id": ["Warehouses.w_id", "Stock.w_id"],
+      "table_mentions": ["Warehouses", "Stock"]
+    },
+    "sql_paraphrases": [
+      "Find empty warehouses.",
+      "Kon warehouse e kono stock nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_008_DML",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["InventoryProducts"],
+      "column_info": [
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "p_category",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) product 'Headphone' (category 'Electronics') add koro.",
+    "nl_query_english_normalized": "Add a new product 'Headphone' (category 'Electronics').",
+    "sql_query_gold": "INSERT INTO InventoryProducts (p_name, p_category) VALUES ('Headphone', 'Electronics');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "product",
+        "category",
+        "Electronics",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "p_name": ["InventoryProducts.p_name"],
+      "p_category": ["InventoryProducts.p_category"],
+      "table_mentions": ["InventoryProducts"]
+    },
+    "sql_paraphrases": [
+      "Insert new product Headphone.",
+      "Notun product Headphone add koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Headphone",
+        "column": "InventoryProducts.p_name",
+        "type": "STRING"
+      },
+      {
+        "text": "Electronics",
+        "column": "InventoryProducts.p_category",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_009_DML",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Warehouses"],
+      "column_info": [
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) warehouse 'Chattogram' location-e add koro.",
+    "nl_query_english_normalized": "Add a new warehouse in 'Chattogram' location.",
+    "sql_query_gold": "INSERT INTO Warehouses (w_location) VALUES ('Chattogram');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "warehouse",
+        "location-e",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "w_location": ["Warehouses.w_location"],
+      "table_mentions": ["Warehouses"]
+    },
+    "sql_paraphrases": [
+      "Insert new warehouse Chattogram.",
+      "Notun warehouse Chattogram add koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Chattogram",
+        "column": "Warehouses.w_location",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_010_DML",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Stock"],
+      "column_info": [
+        { "table_name": "Stock", "column_name": "prod_id", "data_type": "INT" },
+        { "table_name": "Stock", "column_name": "w_id", "data_type": "INT" },
+        {
+          "table_name": "Stock",
+          "column_name": "quantity_on_hand",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Product ID 101-ke (product) Warehouse ID 1-e 50 unit stock add koro.",
+    "nl_query_english_normalized": "Add 50 units stock for Product ID 101 to Warehouse ID 1.",
+    "sql_query_gold": "INSERT INTO Stock (prod_id, w_id, quantity_on_hand) VALUES (101, 1, 50);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Product",
+        "ID",
+        "ke",
+        "Warehouse",
+        "ID",
+        "e",
+        "unit",
+        "stock",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "prod_id": ["Stock.prod_id"],
+      "w_id": ["Stock.w_id"],
+      "quantity_on_hand": ["Stock.quantity_on_hand"],
+      "table_mentions": ["Stock"]
+    },
+    "sql_paraphrases": [
+      "Insert 50 units of product 101 into warehouse 1.",
+      "PID 101, WID 1 e 50 unit add koro."
+    ],
+    "value_spans": [
+      { "text": "101", "column": "Stock.prod_id", "type": "NUMBER" },
+      { "text": "1", "column": "Stock.w_id", "type": "NUMBER" },
+      { "text": "50", "column": "Stock.quantity_on_hand", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_011_DML",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Stock"],
+      "column_info": [
+        { "table_name": "Stock", "column_name": "prod_id", "data_type": "INT" },
+        { "table_name": "Stock", "column_name": "w_id", "data_type": "INT" },
+        {
+          "table_name": "Stock",
+          "column_name": "quantity_on_hand",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Product ID 102, Warehouse ID 1-e stock update kore 120 koro.",
+    "nl_query_english_normalized": "Update the stock of Product ID 102 in Warehouse ID 1 to 120.",
+    "sql_query_gold": "UPDATE Stock SET quantity_on_hand = 120 WHERE prod_id = 102 AND w_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Product",
+        "ID",
+        "Warehouse",
+        "ID",
+        "e",
+        "stock",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "quantity_on_hand": ["Stock.quantity_on_hand"],
+      "prod_id": ["Stock.prod_id"],
+      "w_id": ["Stock.w_id"],
+      "table_mentions": ["Stock"]
+    },
+    "sql_paraphrases": [
+      "Set stock of P102 in W1 to 120.",
+      "PID 102, WID 1 er stock 120 koro."
+    ],
+    "value_spans": [
+      { "text": "102", "column": "Stock.prod_id", "type": "NUMBER" },
+      { "text": "1", "column": "Stock.w_id", "type": "NUMBER" },
+      { "text": "120", "column": "Stock.quantity_on_hand", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_012_DML",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Stock"],
+      "column_info": [
+        { "table_name": "Stock", "column_name": "prod_id", "data_type": "INT" },
+        { "table_name": "Stock", "column_name": "w_id", "data_type": "INT" },
+        {
+          "table_name": "Stock",
+          "column_name": "quantity_on_hand",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Product ID 101, Warehouse ID 1-er stock 10 unit barie (increase) dao.",
+    "nl_query_english_normalized": "Increase the stock of Product ID 101 in Warehouse ID 1 by 10 units.",
+    "sql_query_gold": "UPDATE Stock SET quantity_on_hand = quantity_on_hand + 10 WHERE prod_id = 101 AND w_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Product",
+        "ID",
+        "Warehouse",
+        "ID",
+        "er",
+        "stock",
+        "unit",
+        "barie",
+        "dao"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "quantity_on_hand": ["Stock.quantity_on_hand"],
+      "prod_id": ["Stock.prod_id"],
+      "w_id": ["Stock.w_id"],
+      "table_mentions": ["Stock"]
+    },
+    "sql_paraphrases": [
+      "Add 10 units to P101 in W1.",
+      "PID 101, WID 1 er stock 10 barao."
+    ],
+    "value_spans": [
+      { "text": "101", "column": "Stock.prod_id", "type": "NUMBER" },
+      { "text": "1", "column": "Stock.w_id", "type": "NUMBER" },
+      { "text": "10", "column": "Stock.quantity_on_hand", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_013_DML",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Stock"],
+      "column_info": [
+        { "table_name": "Stock", "column_name": "prod_id", "data_type": "INT" },
+        { "table_name": "Stock", "column_name": "w_id", "data_type": "INT" },
+        {
+          "table_name": "Stock",
+          "column_name": "quantity_on_hand",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Product ID 103, Warehouse ID 2-er stock 5 unit komie (decrease) dao.",
+    "nl_query_english_normalized": "Decrease the stock of Product ID 103 in Warehouse ID 2 by 5 units.",
+    "sql_query_gold": "UPDATE Stock SET quantity_on_hand = quantity_on_hand - 5 WHERE prod_id = 103 AND w_id = 2;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Product",
+        "ID",
+        "Warehouse",
+        "ID",
+        "er",
+        "stock",
+        "unit",
+        "komie",
+        "dao"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "quantity_on_hand": ["Stock.quantity_on_hand"],
+      "prod_id": ["Stock.prod_id"],
+      "w_id": ["Stock.w_id"],
+      "table_mentions": ["Stock"]
+    },
+    "sql_paraphrases": [
+      "Subtract 5 units from P103 in W2.",
+      "PID 103, WID 2 er stock 5 komao."
+    ],
+    "value_spans": [
+      { "text": "103", "column": "Stock.prod_id", "type": "NUMBER" },
+      { "text": "2", "column": "Stock.w_id", "type": "NUMBER" },
+      { "text": "5", "column": "Stock.quantity_on_hand", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_014_DML",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["InventoryProducts"],
+      "column_info": [
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Product ID 108 (Test Product) delete kore dao.",
+    "nl_query_english_normalized": "Delete product ID 108 (Test Product).",
+    "sql_query_gold": "DELETE FROM InventoryProducts WHERE prod_id = 108;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Product",
+        "ID",
+        "Test",
+        "Product",
+        "delete",
+        "kore",
+        "dao"
+      ],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "prod_id": ["InventoryProducts.prod_id"],
+      "table_mentions": ["InventoryProducts"]
+    },
+    "sql_paraphrases": ["Remove product 108.", "Product 108 delete koro."],
+    "value_spans": [
+      { "text": "108", "column": "InventoryProducts.prod_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_015_DML",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Warehouses"],
+      "column_info": [
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Warehouse ID 4 (Test Warehouse) delete koro.",
+    "nl_query_english_normalized": "Delete warehouse ID 4 (Test Warehouse).",
+    "sql_query_gold": "DELETE FROM Warehouses WHERE w_id = 4;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Warehouse",
+        "ID",
+        "Test",
+        "Warehouse",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "w_id": ["Warehouses.w_id"],
+      "table_mentions": ["Warehouses"]
+    },
+    "sql_paraphrases": ["Remove warehouse 4.", "Warehouse 4 delete koro."],
+    "value_spans": [
+      { "text": "4", "column": "Warehouses.w_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_016_DML",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Stock"],
+      "column_info": [
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Stock entry ID 508-ta (the) delete koro.",
+    "nl_query_english_normalized": "Delete stock entry ID 508.",
+    "sql_query_gold": "DELETE FROM Stock WHERE stock_id = 508;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Stock", "entry", "ID", "ta", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "stock_id": ["Stock.stock_id"],
+      "table_mentions": ["Stock"]
+    },
+    "sql_paraphrases": [
+      "Remove stock entry 508.",
+      "Stock entry 508 delete koro."
+    ],
+    "value_spans": [
+      { "text": "508", "column": "Stock.stock_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_017_DML_nested",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["InventoryProducts", "Warehouses", "Stock"],
+      "column_info": [
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_location",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [
+        ["Stock.prod_id", "InventoryProducts.prod_id"],
+        ["Stock.w_id", "Warehouses.w_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Laptop' product-er shob (all) stock 'Gazipur' warehouse theke (from) delete kore dao.",
+    "nl_query_english_normalized": "Delete all stock of the 'Laptop' product from the 'Gazipur' warehouse.",
+    "sql_query_gold": "DELETE FROM Stock WHERE prod_id = (SELECT prod_id FROM InventoryProducts WHERE p_name = 'Laptop') AND w_id = (SELECT w_id FROM Warehouses WHERE w_location = 'Gazipur');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "product-er",
+        "shob",
+        "stock",
+        "warehouse",
+        "theke",
+        "delete",
+        "kore",
+        "dao"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Hard (DML)"
+    },
+    "schema_linking_gold": {
+      "prod_id": ["Stock.prod_id", "InventoryProducts.prod_id"],
+      "p_name": ["InventoryProducts.p_name"],
+      "w_id": ["Stock.w_id", "Warehouses.w_id"],
+      "w_location": ["Warehouses.w_location"],
+      "table_mentions": ["Stock", "InventoryProducts", "Warehouses"]
+    },
+    "sql_paraphrases": [
+      "Remove Laptop stock from Gazipur.",
+      "Gazipur theke Laptop er stock delete koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Laptop",
+        "column": "InventoryProducts.p_name",
+        "type": "STRING"
+      },
+      { "text": "Gazipur", "column": "Warehouses.w_location", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_018_DML_nested",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Warehouses", "Stock"],
+      "column_info": [
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_location",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Stock.w_id", "Warehouses.w_id"]]
+    },
+    "nl_query_code_mixed": "'Rajshahi' warehouse-er shob (all) stock entry delete koro.",
+    "nl_query_english_normalized": "Delete all stock entries for the 'Rajshahi' warehouse.",
+    "sql_query_gold": "DELETE FROM Stock WHERE w_id = (SELECT w_id FROM Warehouses WHERE w_location = 'Rajshahi');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "warehouse-er",
+        "shob",
+        "stock",
+        "entry",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "w_id": ["Stock.w_id", "Warehouses.w_id"],
+      "w_location": ["Warehouses.w_location"],
+      "table_mentions": ["Stock", "Warehouses"]
+    },
+    "sql_paraphrases": [
+      "Delete all stock from Rajshahi warehouse.",
+      "Rajshahi warehouse er shob stock delete koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Rajshahi",
+        "column": "Warehouses.w_location",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_019_DML_nested",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["InventoryProducts", "Stock"],
+      "column_info": [
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Stock.prod_id", "InventoryProducts.prod_id"]]
+    },
+    "nl_query_code_mixed": "'Mouse' product-er (product) shob (all) stock entry delete koro.",
+    "nl_query_english_normalized": "Delete all stock entries for the 'Mouse' product.",
+    "sql_query_gold": "DELETE FROM Stock WHERE prod_id = (SELECT prod_id FROM InventoryProducts WHERE p_name = 'Mouse');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "product-er",
+        "shob",
+        "stock",
+        "entry",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "prod_id": ["Stock.prod_id", "InventoryProducts.prod_id"],
+      "p_name": ["InventoryProducts.p_name"],
+      "table_mentions": ["Stock", "InventoryProducts"]
+    },
+    "sql_paraphrases": [
+      "Delete all stock for Mouse.",
+      "Mouse er shob stock delete koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Mouse",
+        "column": "InventoryProducts.p_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_020",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["InventoryProducts", "Stock"],
+      "column_info": [
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "quantity_on_hand",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": [["Stock.prod_id", "InventoryProducts.prod_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) product-er total koto (how many) quantity ache shob (all) warehouse milie (combined)?",
+    "nl_query_english_normalized": "How many total quantity of each product is there, combined from all warehouses?",
+    "sql_query_gold": "SELECT T2.p_name, sum(T1.quantity_on_hand) FROM Stock AS T1 JOIN InventoryProducts AS T2 ON T1.prod_id = T2.prod_id GROUP BY T2.p_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "product-er",
+        "total",
+        "koto",
+        "quantity",
+        "ache",
+        "shob",
+        "warehouse",
+        "milie"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "p_name": ["InventoryProducts.p_name"],
+      "quantity_on_hand": ["Stock.quantity_on_hand"],
+      "table_mentions": ["Stock", "InventoryProducts"]
+    },
+    "sql_paraphrases": [
+      "Sum of stock for each product.",
+      "Kon product total koyta kore ache?"
+    ],
+    "value_spans": []
+  },
+
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_021",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["InventoryProducts", "Warehouses", "Stock"],
+      "column_info": [
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_location",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": [
+        ["Stock.prod_id", "InventoryProducts.prod_id"],
+        ["Stock.w_id", "Warehouses.w_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Shob (all) product ar tader (their) current stock kon (which) warehouse-e ache dekhao.",
+    "nl_query_english_normalized": "Show all products and which warehouse their current stock is in.",
+    "sql_query_gold": "SELECT T1.p_name, T2.w_location FROM InventoryProducts AS T1 JOIN Stock AS T3 ON T1.prod_id = T3.prod_id JOIN Warehouses AS T2 ON T3.w_id = T2.w_id;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "product",
+        "ar",
+        "tader",
+        "current",
+        "stock",
+        "kon",
+        "warehouse-e",
+        "ache",
+        "dekhao"
+      ],
+      "intent": "SELECT_JOIN",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "p_name": ["InventoryProducts.p_name"],
+      "w_location": ["Warehouses.w_location"],
+      "table_mentions": ["InventoryProducts", "Stock", "Warehouses"]
+    },
+    "sql_paraphrases": [
+      "List all products and their warehouse locations.",
+      "Shob product kon warehouse e ache?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_022",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Warehouses"],
+      "column_info": [
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Total koto (how many) warehouse ache?",
+    "nl_query_english_normalized": "How many warehouses are there in total?",
+    "sql_query_gold": "SELECT count(w_id) FROM Warehouses;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Total", "koto", "warehouse", "ache"],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "w_id": ["Warehouses.w_id"],
+      "table_mentions": ["Warehouses"]
+    },
+    "sql_paraphrases": ["Count all warehouses.", "Total koyta warehouse ache?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_023",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["InventoryProducts"],
+      "column_info": [
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) product-er naam (name) list koro.",
+    "nl_query_english_normalized": "List the names of all products.",
+    "sql_query_gold": "SELECT p_name FROM InventoryProducts;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Shob", "product-er", "naam", "list", "koro"],
+      "intent": "SELECT",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "p_name": ["InventoryProducts.p_name"],
+      "table_mentions": ["InventoryProducts"]
+    },
+    "sql_paraphrases": ["Show all product names.", "Shob product er naam ki?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_024",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Stock"],
+      "column_info": [
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Stock", "column_name": "prod_id", "data_type": "INT" },
+        {
+          "table_name": "Stock",
+          "column_name": "quantity_on_hand",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Product ID 5-er current quantity koto?",
+    "nl_query_english_normalized": "What is the current quantity for Product ID 5?",
+    "sql_query_gold": "SELECT quantity_on_hand FROM Stock WHERE prod_id = 5;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Product",
+        "ID",
+        "er",
+        "current",
+        "quantity",
+        "koto"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "quantity_on_hand": ["Stock.quantity_on_hand"],
+      "prod_id": ["Stock.prod_id"],
+      "table_mentions": ["Stock"]
+    },
+    "sql_paraphrases": [
+      "Find quantity for product 5.",
+      "Product 5 er quantity koto?"
+    ],
+    "value_spans": [
+      { "text": "5", "column": "Stock.prod_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_025",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Stock", "Warehouses"],
+      "column_info": [
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "quantity_on_hand",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Stock.w_id", "Warehouses.w_id"]]
+    },
+    "nl_query_code_mixed": "'Dhaka' warehouse-e total koto (how many) unit stock ache?",
+    "nl_query_english_normalized": "How many units of stock are there in total in the 'Dhaka' warehouse?",
+    "sql_query_gold": "SELECT sum(T1.quantity_on_hand) FROM Stock AS T1 JOIN Warehouses AS T2 ON T1.w_id = T2.w_id WHERE T2.w_location = 'Dhaka';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "warehouse-e",
+        "total",
+        "koto",
+        "unit",
+        "stock",
+        "ache"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "quantity_on_hand": ["Stock.quantity_on_hand"],
+      "w_location": ["Warehouses.w_location"],
+      "table_mentions": ["Stock", "Warehouses"]
+    },
+    "sql_paraphrases": [
+      "Total stock quantity in Dhaka warehouse.",
+      "Dhaka warehouse e total koto stock?"
+    ],
+    "value_spans": [
+      { "text": "Dhaka", "column": "Warehouses.w_location", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_026_DML",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["InventoryProducts"],
+      "column_info": [
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) product 'Mouse' add koro.",
+    "nl_query_english_normalized": "Add a new product 'Mouse'.",
+    "sql_query_gold": "INSERT INTO InventoryProducts (p_name) VALUES ('Mouse');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "product",
+        "Mouse",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "p_name": ["InventoryProducts.p_name"],
+      "table_mentions": ["InventoryProducts"]
+    },
+    "sql_paraphrases": [
+      "Insert new product Mouse.",
+      "Notun product Mouse add koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Mouse",
+        "column": "InventoryProducts.p_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_027_DML",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Warehouses"],
+      "column_info": [
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) warehouse 'Chattogram' add koro.",
+    "nl_query_english_normalized": "Add a new warehouse 'Chattogram'.",
+    "sql_query_gold": "INSERT INTO Warehouses (w_location) VALUES ('Chattogram');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "warehouse",
+        "Chattogram",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "w_location": ["Warehouses.w_location"],
+      "table_mentions": ["Warehouses"]
+    },
+    "sql_paraphrases": [
+      "Insert new warehouse Chattogram.",
+      "Notun warehouse Chattogram add koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Chattogram",
+        "column": "Warehouses.w_location",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_028_DML",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Stock"],
+      "column_info": [
+        { "table_name": "Stock", "column_name": "prod_id", "data_type": "INT" },
+        { "table_name": "Stock", "column_name": "w_id", "data_type": "INT" },
+        {
+          "table_name": "Stock",
+          "column_name": "quantity_on_hand",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) stock entry koro: Product ID 1, Warehouse ID 2, Quantity 100.",
+    "nl_query_english_normalized": "Make a new stock entry: Product ID 1, Warehouse ID 2, Quantity 100.",
+    "sql_query_gold": "INSERT INTO Stock (prod_id, w_id, quantity_on_hand) VALUES (1, 2, 100);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "stock",
+        "entry",
+        "koro",
+        "Product",
+        "ID",
+        "Warehouse",
+        "ID",
+        "Quantity"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "prod_id": ["Stock.prod_id"],
+      "w_id": ["Stock.w_id"],
+      "quantity_on_hand": ["Stock.quantity_on_hand"],
+      "table_mentions": ["Stock"]
+    },
+    "sql_paraphrases": [
+      "Insert new stock for product 1.",
+      "Notun stock entry koro product 1 er jonno."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Stock.prod_id", "type": "NUMBER" },
+      { "text": "2", "column": "Stock.w_id", "type": "NUMBER" },
+      { "text": "100", "column": "Stock.quantity_on_hand", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_029_DML",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["InventoryProducts"],
+      "column_info": [
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Product ID 1-er naam (name) update kore 'Laptop Pro' koro.",
+    "nl_query_english_normalized": "Update the name of Product ID 1 to 'Laptop Pro'.",
+    "sql_query_gold": "UPDATE InventoryProducts SET p_name = 'Laptop Pro' WHERE prod_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Product",
+        "ID",
+        "er",
+        "naam",
+        "update",
+        "kore",
+        "Laptop",
+        "Pro",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "p_name": ["InventoryProducts.p_name"],
+      "prod_id": ["InventoryProducts.prod_id"],
+      "table_mentions": ["InventoryProducts"]
+    },
+    "sql_paraphrases": [
+      "Set product 1's name to Laptop Pro.",
+      "Product 1 er naam Laptop Pro koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "InventoryProducts.prod_id", "type": "NUMBER" },
+      {
+        "text": "Laptop Pro",
+        "column": "InventoryProducts.p_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_030_DML",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Warehouses"],
+      "column_info": [
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Warehouse ID 1-er location update kore 'Savar' koro.",
+    "nl_query_english_normalized": "Update the location of Warehouse ID 1 to 'Savar'.",
+    "sql_query_gold": "UPDATE Warehouses SET w_location = 'Savar' WHERE w_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Warehouse",
+        "ID",
+        "er",
+        "location",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "w_location": ["Warehouses.w_location"],
+      "w_id": ["Warehouses.w_id"],
+      "table_mentions": ["Warehouses"]
+    },
+    "sql_paraphrases": [
+      "Set warehouse 1's location to Savar.",
+      "Warehouse 1 er location Savar koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Warehouses.w_id", "type": "NUMBER" },
+      { "text": "Savar", "column": "Warehouses.w_location", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_031_DML",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Stock"],
+      "column_info": [
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "quantity_on_hand",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Stock entry ID 10-er quantity update kore 150 koro.",
+    "nl_query_english_normalized": "Update the quantity of Stock entry ID 10 to 150.",
+    "sql_query_gold": "UPDATE Stock SET quantity_on_hand = 150 WHERE stock_id = 10;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Stock",
+        "entry",
+        "ID",
+        "er",
+        "quantity",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "quantity_on_hand": ["Stock.quantity_on_hand"],
+      "stock_id": ["Stock.stock_id"],
+      "table_mentions": ["Stock"]
+    },
+    "sql_paraphrases": [
+      "Set stock entry 10's quantity to 150.",
+      "Stock entry 10 er quantity 150 koro."
+    ],
+    "value_spans": [
+      { "text": "10", "column": "Stock.stock_id", "type": "NUMBER" },
+      { "text": "150", "column": "Stock.quantity_on_hand", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_032_DML",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["InventoryProducts"],
+      "column_info": [
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Product ID 100 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete product ID 100 (Test).",
+    "sql_query_gold": "DELETE FROM InventoryProducts WHERE prod_id = 100;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Product", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "prod_id": ["InventoryProducts.prod_id"],
+      "table_mentions": ["InventoryProducts"]
+    },
+    "sql_paraphrases": ["Remove product 100.", "Product 100 delete koro."],
+    "value_spans": [
+      { "text": "100", "column": "InventoryProducts.prod_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_033_DML",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Warehouses"],
+      "column_info": [
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Warehouse ID 50 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete warehouse ID 50 (Test).",
+    "sql_query_gold": "DELETE FROM Warehouses WHERE w_id = 50;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Warehouse", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "w_id": ["Warehouses.w_id"],
+      "table_mentions": ["Warehouses"]
+    },
+    "sql_paraphrases": ["Remove warehouse 50.", "Warehouse 50 delete koro."],
+    "value_spans": [
+      { "text": "50", "column": "Warehouses.w_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_034_DML",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Stock"],
+      "column_info": [
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Stock entry ID 200 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete stock entry ID 200 (Test).",
+    "sql_query_gold": "DELETE FROM Stock WHERE stock_id = 200;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Stock", "entry", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "stock_id": ["Stock.stock_id"],
+      "table_mentions": ["Stock"]
+    },
+    "sql_paraphrases": [
+      "Remove stock entry 200.",
+      "Stock entry 200 delete koro."
+    ],
+    "value_spans": [
+      { "text": "200", "column": "Stock.stock_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_035",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Stock", "Warehouses"],
+      "column_info": [
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "quantity_on_hand",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Stock.w_id", "Warehouses.w_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) warehouse-e average koto (how much) quantity stock ache?",
+    "nl_query_english_normalized": "What is the average stock quantity in each warehouse?",
+    "sql_query_gold": "SELECT T1.w_location, avg(T2.quantity_on_hand) FROM Warehouses AS T1 JOIN Stock AS T2 ON T1.w_id = T2.w_id GROUP BY T1.w_location;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "warehouse-e",
+        "average",
+        "koto",
+        "quantity",
+        "stock",
+        "ache"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "w_location": ["Warehouses.w_location"],
+      "quantity_on_hand": ["Stock.quantity_on_hand"],
+      "table_mentions": ["Warehouses", "Stock"]
+    },
+    "sql_paraphrases": [
+      "Average stock quantity per warehouse.",
+      "Kon warehouse e gore koto stock?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_036",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Stock", "InventoryProducts"],
+      "column_info": [
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "quantity_on_hand",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Stock.prod_id", "InventoryProducts.prod_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) product-er total koto (how much) quantity stock ache (across all warehouses)?",
+    "nl_query_english_normalized": "What is the total stock quantity for each product (across all warehouses)?",
+    "sql_query_gold": "SELECT T1.p_name, sum(T2.quantity_on_hand) FROM InventoryProducts AS T1 JOIN Stock AS T2 ON T1.prod_id = T2.prod_id GROUP BY T1.p_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "product-er",
+        "total",
+        "koto",
+        "quantity",
+        "stock",
+        "ache"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "p_name": ["InventoryProducts.p_name"],
+      "quantity_on_hand": ["Stock.quantity_on_hand"],
+      "table_mentions": ["InventoryProducts", "Stock"]
+    },
+    "sql_paraphrases": [
+      "Total stock quantity per product.",
+      "Kon product er total koto stock?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_037",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Stock", "InventoryProducts"],
+      "column_info": [
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "quantity_on_hand",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Stock.prod_id", "InventoryProducts.prod_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) product-er stock shobcheye beshi (highest)?",
+    "nl_query_english_normalized": "Which product has the highest stock?",
+    "sql_query_gold": "SELECT T1.p_name FROM InventoryProducts AS T1 JOIN Stock AS T2 ON T1.prod_id = T2.prod_id GROUP BY T1.p_name ORDER BY sum(T2.quantity_on_hand) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "product-er",
+        "stock",
+        "shobcheye",
+        "beshi"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "p_name": ["InventoryProducts.p_name"],
+      "quantity_on_hand": ["Stock.quantity_on_hand"],
+      "table_mentions": ["InventoryProducts", "Stock"]
+    },
+    "sql_paraphrases": [
+      "Find the product with the maximum stock.",
+      "Kon product er stock shobcheye beshi?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_038",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Stock", "Warehouses"],
+      "column_info": [
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "quantity_on_hand",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Stock.w_id", "Warehouses.w_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) warehouse-e shobcheye kom (lowest) stock ache?",
+    "nl_query_english_normalized": "Which warehouse has the lowest stock?",
+    "sql_query_gold": "SELECT T1.w_location FROM Warehouses AS T1 JOIN Stock AS T2 ON T1.w_id = T2.w_id GROUP BY T1.w_location ORDER BY sum(T2.quantity_on_hand) ASC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "warehouse-e",
+        "shobcheye",
+        "kom",
+        "stock",
+        "ache"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "w_location": ["Warehouses.w_location"],
+      "quantity_on_hand": ["Stock.quantity_on_hand"],
+      "table_mentions": ["Warehouses", "Stock"]
+    },
+    "sql_paraphrases": [
+      "Find the warehouse with the minimum stock.",
+      "Kon warehouse e stock shobcheye kom?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_039_nested",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["InventoryProducts", "Stock"],
+      "column_info": [
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Stock.prod_id", "InventoryProducts.prod_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) product-er naam (name) dekhao jader (which) kono (any) stock entry nai (no entry exists).",
+    "nl_query_english_normalized": "Show names of products for which no stock entry exists.",
+    "sql_query_gold": "SELECT p_name FROM InventoryProducts WHERE prod_id NOT IN (SELECT DISTINCT prod_id FROM Stock);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "product-er",
+        "naam",
+        "dekhao",
+        "jader",
+        "kono",
+        "stock",
+        "entry",
+        "nai"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "p_name": ["InventoryProducts.p_name"],
+      "prod_id": ["InventoryProducts.prod_id", "Stock.prod_id"],
+      "table_mentions": ["InventoryProducts", "Stock"]
+    },
+    "sql_paraphrases": [
+      "Find products with no stock information.",
+      "Kon product er kono stock entry nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_040_nested",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Warehouses", "Stock"],
+      "column_info": [
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_location",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Stock.w_id", "Warehouses.w_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) warehouse-er location dekhao jekhane (where) kono (any) stock nai (no stock exists).",
+    "nl_query_english_normalized": "Show locations of warehouses where no stock exists.",
+    "sql_query_gold": "SELECT w_location FROM Warehouses WHERE w_id NOT IN (SELECT DISTINCT w_id FROM Stock);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "warehouse-er",
+        "location",
+        "dekhao",
+        "jekhane",
+        "kono",
+        "stock",
+        "nai"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "w_location": ["Warehouses.w_location"],
+      "w_id": ["Warehouses.w_id", "Stock.w_id"],
+      "table_mentions": ["Warehouses", "Stock"]
+    },
+    "sql_paraphrases": [
+      "Find empty warehouses.",
+      "Kon warehouse e kono stock nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_041",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Stock"],
+      "column_info": [
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "quantity_on_hand",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob (those) stock entry dekhao jader (whose) quantity 50-er kom (less than 50).",
+    "nl_query_english_normalized": "Show stock entries whose quantity is less than 50.",
+    "sql_query_gold": "SELECT stock_id FROM Stock WHERE quantity_on_hand < 50;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "stock",
+        "entry",
+        "dekhao",
+        "jader",
+        "quantity",
+        "er",
+        "kom"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "stock_id": ["Stock.stock_id"],
+      "quantity_on_hand": ["Stock.quantity_on_hand"],
+      "table_mentions": ["Stock"]
+    },
+    "sql_paraphrases": [
+      "Find stock entries with quantity below 50.",
+      "Kon stock entryr quantity 50 er kom?"
+    ],
+    "value_spans": [
+      { "text": "50", "column": "Stock.quantity_on_hand", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_042",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Stock", "InventoryProducts"],
+      "column_info": [
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "quantity_on_hand",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Stock.prod_id", "InventoryProducts.prod_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) 3-ta (3) product-er stock shobcheye kom (lowest)?",
+    "nl_query_english_normalized": "Which 3 products have the lowest stock?",
+    "sql_query_gold": "SELECT T1.p_name FROM InventoryProducts AS T1 JOIN Stock AS T2 ON T1.prod_id = T2.prod_id GROUP BY T1.p_name ORDER BY sum(T2.quantity_on_hand) ASC LIMIT 3;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "ta",
+        "product-er",
+        "stock",
+        "shobcheye",
+        "kom"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "p_name": ["InventoryProducts.p_name"],
+      "quantity_on_hand": ["Stock.quantity_on_hand"],
+      "table_mentions": ["InventoryProducts", "Stock"]
+    },
+    "sql_paraphrases": [
+      "Find the 3 products with the minimum stock.",
+      "Kon 3ta product er stock shobcheye kom?"
+    ],
+    "value_spans": [{ "text": "3", "column": "LIMIT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_043",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Stock"],
+      "column_info": [
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "quantity_on_hand",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) stock entry milie (combined) total koto (how much) quantity ache?",
+    "nl_query_english_normalized": "How much quantity is there in total across all stock entries?",
+    "sql_query_gold": "SELECT sum(quantity_on_hand) FROM Stock;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "stock",
+        "entry",
+        "milie",
+        "total",
+        "koto",
+        "quantity",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "quantity_on_hand": ["Stock.quantity_on_hand"],
+      "table_mentions": ["Stock"]
+    },
+    "sql_paraphrases": [
+      "Total quantity of all stock.",
+      "Shob stock milaye total koto quantity?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_044",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["InventoryProducts"],
+      "column_info": [
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Total koto (how many) dhoroner (types of) product ache?",
+    "nl_query_english_normalized": "How many types of products are there in total?",
+    "sql_query_gold": "SELECT count(prod_id) FROM InventoryProducts;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Total", "koto", "dhoroner", "product", "ache"],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "prod_id": ["InventoryProducts.prod_id"],
+      "table_mentions": ["InventoryProducts"]
+    },
+    "sql_paraphrases": [
+      "Count all products.",
+      "Total koy dhoroner product ache?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_045",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Warehouses"],
+      "column_info": [
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) warehouse location alphabetical order-e (alphabetically) dekhao.",
+    "nl_query_english_normalized": "Show all warehouse locations in alphabetical order.",
+    "sql_query_gold": "SELECT w_location FROM Warehouses ORDER BY w_location ASC;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "warehouse",
+        "location",
+        "alphabetical",
+        "order-e",
+        "dekhao"
+      ],
+      "intent": "SELECT_ORDERBY",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "w_location": ["Warehouses.w_location"],
+      "table_mentions": ["Warehouses"]
+    },
+    "sql_paraphrases": [
+      "List all warehouse locations sorted.",
+      "Warehouse location gulo sort kore dekhao."
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_046",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Stock", "Warehouses"],
+      "column_info": [
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "quantity_on_hand",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Stock.w_id", "Warehouses.w_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) warehouse dekhao jekhane (where) kono (any) stock entry-r quantity 0 ache.",
+    "nl_query_english_normalized": "Show warehouses where any stock entry has a quantity of 0.",
+    "sql_query_gold": "SELECT DISTINCT T1.w_location FROM Warehouses AS T1 JOIN Stock AS T2 ON T1.w_id = T2.w_id WHERE T2.quantity_on_hand = 0;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "warehouse",
+        "dekhao",
+        "jekhane",
+        "kono",
+        "stock",
+        "entry-r",
+        "quantity",
+        "ache"
+      ],
+      "intent": "SELECT_JOIN_FILTER_DISTINCT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "w_location": ["Warehouses.w_location"],
+      "quantity_on_hand": ["Stock.quantity_on_hand"],
+      "table_mentions": ["Warehouses", "Stock"]
+    },
+    "sql_paraphrases": [
+      "Find warehouses with zero stock for any item.",
+      "Kon warehouse e kono item er stock 0?"
+    ],
+    "value_spans": [
+      { "text": "0", "column": "Stock.quantity_on_hand", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_047_DML",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Stock"],
+      "column_info": [
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "quantity_on_hand",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) stock entry jader (whose) quantity 0, tader (them) delete koro.",
+    "nl_query_english_normalized": "Delete all stock entries whose quantity is 0.",
+    "sql_query_gold": "DELETE FROM Stock WHERE quantity_on_hand = 0;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "stock",
+        "entry",
+        "jader",
+        "quantity",
+        "tader",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "quantity_on_hand": ["Stock.quantity_on_hand"],
+      "table_mentions": ["Stock"]
+    },
+    "sql_paraphrases": [
+      "Remove stock entries with zero quantity.",
+      "Shob stock entry jader quantity 0, delete koro."
+    ],
+    "value_spans": [
+      { "text": "0", "column": "Stock.quantity_on_hand", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_048_DML_nested",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Stock", "InventoryProducts"],
+      "column_info": [
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Stock.prod_id", "InventoryProducts.prod_id"]]
+    },
+    "nl_query_code_mixed": "'Keyboard' product-er shob (all) stock entry delete koro.",
+    "nl_query_english_normalized": "Delete all stock entries for the 'Keyboard' product.",
+    "sql_query_gold": "DELETE FROM Stock WHERE prod_id = (SELECT prod_id FROM InventoryProducts WHERE p_name = 'Keyboard');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Keyboard",
+        "product-er",
+        "shob",
+        "stock",
+        "entry",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "prod_id": ["Stock.prod_id", "InventoryProducts.prod_id"],
+      "p_name": ["InventoryProducts.p_name"],
+      "table_mentions": ["Stock", "InventoryProducts"]
+    },
+    "sql_paraphrases": [
+      "Remove all stock entries for Keyboard.",
+      "Keyboard product er shob stock entry delete koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Keyboard",
+        "column": "InventoryProducts.p_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_049_DML_nested",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["Stock", "Warehouses"],
+      "column_info": [
+        {
+          "table_name": "Stock",
+          "column_name": "stock_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stock",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Warehouses",
+          "column_name": "w_location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Stock.w_id", "Warehouses.w_id"]]
+    },
+    "nl_query_code_mixed": "'Gazipur' warehouse-er shob (all) stock entry delete koro.",
+    "nl_query_english_normalized": "Delete all stock entries for the 'Gazipur' warehouse.",
+    "sql_query_gold": "DELETE FROM Stock WHERE w_id = (SELECT w_id FROM Warehouses WHERE w_location = 'Gazipur');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Gazipur",
+        "warehouse-er",
+        "shob",
+        "stock",
+        "entry",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "w_id": ["Stock.w_id", "Warehouses.w_id"],
+      "w_location": ["Warehouses.w_location"],
+      "table_mentions": ["Stock", "Warehouses"]
+    },
+    "sql_paraphrases": [
+      "Remove all stock entries for Gazipur warehouse.",
+      "Gazipur warehouse er shob stock entry delete koro."
+    ],
+    "value_spans": [
+      { "text": "Gazipur", "column": "Warehouses.w_location", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "inventory_db",
+    "query_id": "inv_050",
+    "db_schema": {
+      "db_name": "Warehouse Inventory",
+      "table_names": ["InventoryProducts"],
+      "column_info": [
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "InventoryProducts",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto (how many) product-er naam (name) 'L' diye shuru (starts with) hoy?",
+    "nl_query_english_normalized": "How many product names start with 'L'?",
+    "sql_query_gold": "SELECT count(prod_id) FROM InventoryProducts WHERE p_name LIKE 'L%';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Koto",
+        "product-er",
+        "naam",
+        "L",
+        "diye",
+        "shuru",
+        "hoy"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "prod_id": ["InventoryProducts.prod_id"],
+      "p_name": ["InventoryProducts.p_name"],
+      "table_mentions": ["InventoryProducts"]
+    },
+    "sql_paraphrases": [
+      "Count products starting with L.",
+      "Koyta product er naam L diye shuru?"
+    ],
+    "value_spans": [
+      { "text": "L", "column": "InventoryProducts.p_name", "type": "STRING" }
+    ]
+  }
+]

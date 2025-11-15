@@ -1,0 +1,1668 @@
+[
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_001",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": [
+        "Customers",
+        "Stores",
+        "Products",
+        "Inventory",
+        "Sales",
+        "SaleDetails"
+      ],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT",
+          "meaning": "Product name, e.g., Silk Saree"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "price_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Silk Saree'-r daam (price) koto?",
+    "nl_query_english_normalized": "What is the price of the 'Silk Saree'?",
+    "sql_query_gold": "SELECT price_taka FROM Products WHERE p_name = 'Silk Saree';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Saree", "r", "daam", "koto"],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "price_taka": ["Products.price_taka"],
+      "p_name": ["Products.p_name"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Find the price of Silk Saree.",
+      "Silk Saree er daam koto?"
+    ],
+    "value_spans": [
+      { "text": "Silk Saree", "column": "Products.p_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_002",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "category",
+          "data_type": "TEXT",
+          "meaning": "e.g., Saree, Panjabi, Kurti"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Panjabi' category-r shob (all) item-er naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the names of all items in the 'Panjabi' category.",
+    "sql_query_gold": "SELECT p_name FROM Products WHERE category = 'Panjabi';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Panjabi",
+        "category-r",
+        "shob",
+        "item-er",
+        "naam",
+        "dekhao"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Products.p_name"],
+      "category": ["Products.category"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Find all products in the Panjabi category.",
+      "Panjabi category te ki ki item ache?"
+    ],
+    "value_spans": [
+      { "text": "Panjabi", "column": "Products.category", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_003",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["Stores"],
+      "column_info": [
+        {
+          "table_name": "Stores",
+          "column_name": "store_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stores",
+          "column_name": "location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Gulshan' location-e koto (how many) store ache?",
+    "nl_query_english_normalized": "How many stores are in the 'Gulshan' location?",
+    "sql_query_gold": "SELECT count(store_id) FROM Stores WHERE location = 'Gulshan';",
+    "linguistic_annotations": {
+      "code_switched_words": ["location-e", "koto", "store", "ache"],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "store_id": ["Stores.store_id"],
+      "location": ["Stores.location"],
+      "table_mentions": ["Stores"]
+    },
+    "sql_paraphrases": [
+      "Count stores in Gulshan.",
+      "Gulshan e koyta store ache?"
+    ],
+    "value_spans": [
+      { "text": "Gulshan", "column": "Stores.location", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_004",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "price_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye daami (most expensive) product-er daam (price) koto?",
+    "nl_query_english_normalized": "What is the price of the most expensive product?",
+    "sql_query_gold": "SELECT max(price_taka) FROM Products;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "daami",
+        "product-er",
+        "daam",
+        "koto"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "price_taka": ["Products.price_taka"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Find the maximum product price.",
+      "Shobcheye daami jinishtar daam koto?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_005",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["Products", "Inventory", "Stores"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Inventory",
+          "column_name": "inventory_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Inventory",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Inventory",
+          "column_name": "store_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Inventory",
+          "column_name": "stock_quantity",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Stores",
+          "column_name": "store_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stores",
+          "column_name": "location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [
+        ["Inventory.prod_id", "Products.prod_id"],
+        ["Inventory.store_id", "Stores.store_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Gulshan' store-e 'Silk Saree'-r koto (how many) stock ache?",
+    "nl_query_english_normalized": "How much stock of 'Silk Saree' is in the 'Gulshan' store?",
+    "sql_query_gold": "SELECT T1.stock_quantity FROM Inventory AS T1 JOIN Products AS T2 ON T1.prod_id = T2.prod_id JOIN Stores AS T3 ON T1.store_id = T3.store_id WHERE T2.p_name = 'Silk Saree' AND T3.location = 'Gulshan';",
+    "linguistic_annotations": {
+      "code_switched_words": ["store-e", "Saree", "r", "koto", "stock", "ache"],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "stock_quantity": ["Inventory.stock_quantity"],
+      "p_name": ["Products.p_name"],
+      "location": ["Stores.location"],
+      "table_mentions": ["Inventory", "Products", "Stores"]
+    },
+    "sql_paraphrases": [
+      "Find stock of Silk Saree in Gulshan.",
+      "Gulshan e Silk Saree koyta stock ache?"
+    ],
+    "value_spans": [
+      { "text": "Silk Saree", "column": "Products.p_name", "type": "STRING" },
+      { "text": "Gulshan", "column": "Stores.location", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_006_DML",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "category",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "price_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) product 'Denim Jeans' (Category 'Jeans', Price 2000 Taka) add koro.",
+    "nl_query_english_normalized": "Add a new product 'Denim Jeans' (Category 'Jeans', Price 2000 Taka).",
+    "sql_query_gold": "INSERT INTO Products (p_name, category, price_taka) VALUES ('Denim Jeans', 'Jeans', 2000);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "product",
+        "Denim",
+        "Jeans",
+        "Category",
+        "Price",
+        "Taka",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Products.p_name"],
+      "category": ["Products.category"],
+      "price_taka": ["Products.price_taka"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Insert new product Denim Jeans.",
+      "Notun product Denim Jeans add koro."
+    ],
+    "value_spans": [
+      { "text": "Denim Jeans", "column": "Products.p_name", "type": "STRING" },
+      { "text": "Jeans", "column": "Products.category", "type": "STRING" },
+      { "text": "2000", "column": "Products.price_taka", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_007_DML",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["Customers"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "phone",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) customer 'David' (Phone '015...') add koro.",
+    "nl_query_english_normalized": "Add a new customer 'David' (Phone '015...').",
+    "sql_query_gold": "INSERT INTO Customers (c_name, phone) VALUES ('David', '01511111111');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "customer",
+        "David",
+        "Phone",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Customers.c_name"],
+      "phone": ["Customers.phone"],
+      "table_mentions": ["Customers"]
+    },
+    "sql_paraphrases": [
+      "Insert new customer David.",
+      "Notun customer David add koro."
+    ],
+    "value_spans": [
+      { "text": "David", "column": "Customers.c_name", "type": "STRING" },
+      { "text": "015...", "column": "Customers.phone", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_008_DML",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["Stores"],
+      "column_info": [
+        {
+          "table_name": "Stores",
+          "column_name": "location",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Stores",
+          "column_name": "manager_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) store 'Rajshahi Branch' (Manager 'Mr. Rony') add koro.",
+    "nl_query_english_normalized": "Add a new store 'Rajshahi Branch' (Manager 'Mr. Rony').",
+    "sql_query_gold": "INSERT INTO Stores (location, manager_name) VALUES ('Rajshahi Branch', 'Mr. Rony');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "store",
+        "Rajshahi",
+        "Branch",
+        "Manager",
+        "Mr",
+        "Rony",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "location": ["Stores.location"],
+      "manager_name": ["Stores.manager_name"],
+      "table_mentions": ["Stores"]
+    },
+    "sql_paraphrases": [
+      "Insert new store Rajshahi Branch.",
+      "Notun store Rajshahi Branch add koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Rajshahi Branch",
+        "column": "Stores.location",
+        "type": "STRING"
+      },
+      { "text": "Mr. Rony", "column": "Stores.manager_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_009_DML",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["Inventory"],
+      "column_info": [
+        {
+          "table_name": "Inventory",
+          "column_name": "prod_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Inventory",
+          "column_name": "store_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Inventory",
+          "column_name": "stock_quantity",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) inventory record add koro: Product ID 1, Store ID 1, Stock 50.",
+    "nl_query_english_normalized": "Add a new inventory record: Product ID 1, Store ID 1, Stock 50.",
+    "sql_query_gold": "INSERT INTO Inventory (prod_id, store_id, stock_quantity) VALUES (1, 1, 50);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "inventory",
+        "record",
+        "add",
+        "koro",
+        "Product",
+        "ID",
+        "Store",
+        "ID",
+        "Stock"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "prod_id": ["Inventory.prod_id"],
+      "store_id": ["Inventory.store_id"],
+      "stock_quantity": ["Inventory.stock_quantity"],
+      "table_mentions": ["Inventory"]
+    },
+    "sql_paraphrases": [
+      "Insert new inventory for product 1.",
+      "Notun inventory add koro product 1 er jonno."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Inventory.prod_id", "type": "NUMBER" },
+      { "text": "1", "column": "Inventory.store_id", "type": "NUMBER" },
+      { "text": "50", "column": "Inventory.stock_quantity", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_010_DML",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["Sales"],
+      "column_info": [
+        { "table_name": "Sales", "column_name": "cust_id", "data_type": "INT" },
+        {
+          "table_name": "Sales",
+          "column_name": "store_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "total_bill_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) sale add koro: Customer ID 1, Store ID 1, Total 3000 Taka.",
+    "nl_query_english_normalized": "Add a new sale: Customer ID 1, Store ID 1, Total 3000 Taka.",
+    "sql_query_gold": "INSERT INTO Sales (cust_id, store_id, total_bill_taka, sale_date) VALUES (1, 1, 3000, '2025-10-25');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "sale",
+        "add",
+        "koro",
+        "Customer",
+        "ID",
+        "Store",
+        "ID",
+        "Total",
+        "Taka"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "cust_id": ["Sales.cust_id"],
+      "store_id": ["Sales.store_id"],
+      "total_bill_taka": ["Sales.total_bill_taka"],
+      "table_mentions": ["Sales"]
+    },
+    "sql_paraphrases": [
+      "Insert new sale for customer 1.",
+      "Notun sale add koro customer 1 er jonno."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Sales.cust_id", "type": "NUMBER" },
+      { "text": "1", "column": "Sales.store_id", "type": "NUMBER" },
+      { "text": "3000", "column": "Sales.total_bill_taka", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_011_DML",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["SaleDetails"],
+      "column_info": [
+        {
+          "table_name": "SaleDetails",
+          "column_name": "sale_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "SaleDetails",
+          "column_name": "prod_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "SaleDetails",
+          "column_name": "quantity",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "SaleDetails",
+          "column_name": "price_per_unit",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) sale detail add koro: Sale ID 1, Product ID 2, Quantity 1, Price 3000 Taka.",
+    "nl_query_english_normalized": "Add a new sale detail: Sale ID 1, Product ID 2, Quantity 1, Price 3000 Taka.",
+    "sql_query_gold": "INSERT INTO SaleDetails (sale_id, prod_id, quantity, price_per_unit) VALUES (1, 2, 1, 3000);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "sale",
+        "detail",
+        "add",
+        "koro",
+        "Sale",
+        "ID",
+        "Product",
+        "ID",
+        "Quantity",
+        "Price",
+        "Taka"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "sale_id": ["SaleDetails.sale_id"],
+      "prod_id": ["SaleDetails.prod_id"],
+      "quantity": ["SaleDetails.quantity"],
+      "price_per_unit": ["SaleDetails.price_per_unit"],
+      "table_mentions": ["SaleDetails"]
+    },
+    "sql_paraphrases": [
+      "Insert new sale detail for sale 1.",
+      "Notun sale detail add koro sale 1 er jonno."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "SaleDetails.sale_id", "type": "NUMBER" },
+      { "text": "2", "column": "SaleDetails.prod_id", "type": "NUMBER" },
+      { "text": "1", "column": "SaleDetails.quantity", "type": "NUMBER" },
+      {
+        "text": "3000",
+        "column": "SaleDetails.price_per_unit",
+        "type": "NUMBER"
+      }
+    ]
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_012_DML",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "price_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Cotton Panjabi'-r daam (price) update kore 3500 taka koro.",
+    "nl_query_english_normalized": "Update the price of 'Cotton Panjabi' to 3500 taka.",
+    "sql_query_gold": "UPDATE Products SET price_taka = 3500 WHERE p_name = 'Cotton Panjabi';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Panjabi",
+        "r",
+        "daam",
+        "update",
+        "kore",
+        "taka",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "price_taka": ["Products.price_taka"],
+      "p_name": ["Products.p_name"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Set Cotton Panjabi price to 3500.",
+      "Cotton Panjabi r daam 3500 taka koro."
+    ],
+    "value_spans": [
+      { "text": "3500", "column": "Products.price_taka", "type": "NUMBER" },
+      {
+        "text": "Cotton Panjabi",
+        "column": "Products.p_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_013_DML",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["Customers"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "loyalty_points",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Customer ID 1-er loyalty points 100 barie (increase) dao.",
+    "nl_query_english_normalized": "Increase the loyalty points of Customer ID 1 by 100.",
+    "sql_query_gold": "UPDATE Customers SET loyalty_points = loyalty_points + 100 WHERE cust_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Customer",
+        "ID",
+        "er",
+        "loyalty",
+        "points",
+        "barie",
+        "dao"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "loyalty_points": ["Customers.loyalty_points"],
+      "cust_id": ["Customers.cust_id"],
+      "table_mentions": ["Customers"]
+    },
+    "sql_paraphrases": [
+      "Add 100 loyalty points to customer 1.",
+      "Customer 1 er loyalty points 100 barao."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Customers.cust_id", "type": "NUMBER" },
+      { "text": "100", "column": "Customers.loyalty_points", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_014_DML",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["Inventory"],
+      "column_info": [
+        {
+          "table_name": "Inventory",
+          "column_name": "inventory_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Inventory",
+          "column_name": "stock_quantity",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Inventory ID 1-er stock 10 komie (decrease) dao.",
+    "nl_query_english_normalized": "Decrease the stock of Inventory ID 1 by 10.",
+    "sql_query_gold": "UPDATE Inventory SET stock_quantity = stock_quantity - 10 WHERE inventory_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Inventory", "ID", "er", "stock", "komie", "dao"],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "stock_quantity": ["Inventory.stock_quantity"],
+      "inventory_id": ["Inventory.inventory_id"],
+      "table_mentions": ["Inventory"]
+    },
+    "sql_paraphrases": [
+      "Remove 10 from stock of inventory 1.",
+      "Inventory 1 er stock 10 komao."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Inventory.inventory_id", "type": "NUMBER" },
+      { "text": "10", "column": "Inventory.stock_quantity", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_015_DML",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Product ID 100 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete product ID 100 (Test).",
+    "sql_query_gold": "DELETE FROM Products WHERE prod_id = 100;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Product", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "prod_id": ["Products.prod_id"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": ["Remove product 100.", "Product 100 delete koro."],
+    "value_spans": [
+      { "text": "100", "column": "Products.prod_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_016_DML",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["Customers"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Customer ID 50 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete customer ID 50 (Test).",
+    "sql_query_gold": "DELETE FROM Customers WHERE cust_id = 50;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Customer", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "cust_id": ["Customers.cust_id"],
+      "table_mentions": ["Customers"]
+    },
+    "sql_paraphrases": ["Remove customer 50.", "Customer 50 delete koro."],
+    "value_spans": [
+      { "text": "50", "column": "Customers.cust_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_017_DML",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["Sales"],
+      "column_info": [
+        {
+          "table_name": "Sales",
+          "column_name": "sale_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Sale ID 200 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete sale ID 200 (Test).",
+    "sql_query_gold": "DELETE FROM Sales WHERE sale_id = 200;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Sale", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "sale_id": ["Sales.sale_id"],
+      "table_mentions": ["Sales"]
+    },
+    "sql_paraphrases": ["Remove sale 200.", "Sale 200 delete koro."],
+    "value_spans": [
+      { "text": "200", "column": "Sales.sale_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_018_nested",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["Products", "SaleDetails"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "SaleDetails",
+          "column_name": "sale_detail_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SaleDetails",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["SaleDetails.prod_id", "Products.prod_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) product-er naam (name) dekhao ja (which) kokhono (never) sell hoyni (been sold).",
+    "nl_query_english_normalized": "Show names of products that have never been sold.",
+    "sql_query_gold": "SELECT p_name FROM Products WHERE prod_id NOT IN (SELECT DISTINCT prod_id FROM SaleDetails);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "product-er",
+        "naam",
+        "dekhao",
+        "ja",
+        "kokhono",
+        "sell",
+        "hoyni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Products.p_name"],
+      "prod_id": ["Products.prod_id", "SaleDetails.prod_id"],
+      "table_mentions": ["Products", "SaleDetails"]
+    },
+    "sql_paraphrases": [
+      "Find products that never sold.",
+      "Kon product kokhono sell hoyni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_019_nested",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["Customers", "Sales"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "sale_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Sales.cust_id", "Customers.cust_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) customer-er naam (name) dekhao jara (who) kokhono (never) kisu (anything) kineni (bought).",
+    "nl_query_english_normalized": "Show names of customers who have never bought anything.",
+    "sql_query_gold": "SELECT c_name FROM Customers WHERE cust_id NOT IN (SELECT DISTINCT cust_id FROM Sales);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "customer-er",
+        "naam",
+        "dekhao",
+        "jara",
+        "kokhono",
+        "kisu",
+        "kineni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Customers.c_name"],
+      "cust_id": ["Customers.cust_id", "Sales.cust_id"],
+      "table_mentions": ["Customers", "Sales"]
+    },
+    "sql_paraphrases": [
+      "Find customers with no sales.",
+      "Kon customer kokhono kisu kineni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_020_nested",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["Stores", "Sales"],
+      "column_info": [
+        {
+          "table_name": "Stores",
+          "column_name": "store_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stores",
+          "column_name": "location",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "sale_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "store_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Sales.store_id", "Stores.store_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) store-er location dekhao jekhane (where) kono (any) sale hoyni (happened).",
+    "nl_query_english_normalized": "Show locations of stores where no sale has happened.",
+    "sql_query_gold": "SELECT location FROM Stores WHERE store_id NOT IN (SELECT DISTINCT store_id FROM Sales);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "store-er",
+        "location",
+        "dekhao",
+        "jekhane",
+        "kono",
+        "sale",
+        "hoyni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "location": ["Stores.location"],
+      "store_id": ["Stores.store_id", "Sales.store_id"],
+      "table_mentions": ["Stores", "Sales"]
+    },
+    "sql_paraphrases": [
+      "Find stores with no sales.",
+      "Kon store e kono sale hoyni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_021",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "category",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) category-te koto (how many) product ache?",
+    "nl_query_english_normalized": "How many products are in each category?",
+    "sql_query_gold": "SELECT category, count(prod_id) FROM Products GROUP BY category;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "category-te",
+        "koto",
+        "product",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "category": ["Products.category"],
+      "prod_id": ["Products.prod_id"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Count products per category.",
+      "Kon category te koyta product?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_022",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["Stores", "Sales"],
+      "column_info": [
+        {
+          "table_name": "Stores",
+          "column_name": "store_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stores",
+          "column_name": "location",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "sale_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "store_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "total_bill_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": [["Sales.store_id", "Stores.store_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) store-er total koto (how much) sale hoise?",
+    "nl_query_english_normalized": "How much total sale did each store make?",
+    "sql_query_gold": "SELECT T1.location, sum(T2.total_bill_taka) FROM Stores AS T1 JOIN Sales AS T2 ON T1.store_id = T2.store_id GROUP BY T1.location;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "store-er",
+        "total",
+        "koto",
+        "sale",
+        "hoise"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "location": ["Stores.location"],
+      "total_bill_taka": ["Sales.total_bill_taka"],
+      "table_mentions": ["Stores", "Sales"]
+    },
+    "sql_paraphrases": [
+      "Total sales amount per store.",
+      "Kon store e koto takar sale hoise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_023",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["Customers", "Sales"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "sale_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "total_bill_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": [["Sales.cust_id", "Customers.cust_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) customer total koto (how much) takar (taka) khoroch (spent) korche?",
+    "nl_query_english_normalized": "How much taka did each customer spend in total?",
+    "sql_query_gold": "SELECT T1.c_name, sum(T2.total_bill_taka) FROM Customers AS T1 JOIN Sales AS T2 ON T1.cust_id = T2.cust_id GROUP BY T1.c_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "customer",
+        "total",
+        "koto",
+        "takar",
+        "khoroch",
+        "korche"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Customers.c_name"],
+      "total_bill_taka": ["Sales.total_bill_taka"],
+      "table_mentions": ["Customers", "Sales"]
+    },
+    "sql_paraphrases": [
+      "Total spending per customer.",
+      "Kon customer koto takar khoroch korse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_024",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["Products", "SaleDetails"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "SaleDetails",
+          "column_name": "sale_detail_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SaleDetails",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "SaleDetails",
+          "column_name": "quantity",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": [["SaleDetails.prod_id", "Products.prod_id"]]
+    },
+    "nl_query_code_mixed": "Shobcheye beshi (most) sell hoyeche kon (which) 3-ta (3) product?",
+    "nl_query_english_normalized": "Which are the 3 best-selling products?",
+    "sql_query_gold": "SELECT T1.p_name FROM Products AS T1 JOIN SaleDetails AS T2 ON T1.prod_id = T2.prod_id GROUP BY T1.p_name ORDER BY sum(T2.quantity) DESC LIMIT 3;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "beshi",
+        "sell",
+        "hoyeche",
+        "kon",
+        "ta",
+        "product"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Products.p_name"],
+      "quantity": ["SaleDetails.quantity"],
+      "table_mentions": ["Products", "SaleDetails"]
+    },
+    "sql_paraphrases": [
+      "Top 3 selling products by quantity.",
+      "Kon 3 ta product shobcheye beshi sell hoise?"
+    ],
+    "value_spans": [{ "text": "3", "column": "LIMIT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_025",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["Customers", "Sales"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "sale_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "total_bill_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": [["Sales.cust_id", "Customers.cust_id"]]
+    },
+    "nl_query_code_mixed": "Shobcheye beshi (most) taka khoroch (spent) korche kon (which) customer?",
+    "nl_query_english_normalized": "Which customer spent the most money?",
+    "sql_query_gold": "SELECT T1.c_name FROM Customers AS T1 JOIN Sales AS T2 ON T1.cust_id = T2.cust_id GROUP BY T1.c_name ORDER BY sum(T2.total_bill_taka) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "beshi",
+        "taka",
+        "khoroch",
+        "korche",
+        "kon",
+        "customer"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Customers.c_name"],
+      "total_bill_taka": ["Sales.total_bill_taka"],
+      "table_mentions": ["Customers", "Sales"]
+    },
+    "sql_paraphrases": [
+      "Top customer by total spending.",
+      "Kon customer shobcheye beshi khoroch korse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_026",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob (those) product-er naam (name) dekhao jetar (which) naam-e 'Cotton' kotha-ta (word) ache.",
+    "nl_query_english_normalized": "Show names of products that have the word 'Cotton' in their name.",
+    "sql_query_gold": "SELECT p_name FROM Products WHERE p_name LIKE '%Cotton%';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "product-er",
+        "naam",
+        "dekhao",
+        "jetar",
+        "naam-e",
+        "Cotton",
+        "kotha-ta",
+        "ache"
+      ],
+      "intent": "SELECT_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Products.p_name"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Find products with 'Cotton' in the name.",
+      "Kon product er naam e 'Cotton' ache?"
+    ],
+    "value_spans": [
+      { "text": "Cotton", "column": "Products.p_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_027",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "price_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob (those) product dekhao jar (which) daam (price) 1000 theke (from) 2000 takar moddhe (between).",
+    "nl_query_english_normalized": "Show products whose price is between 1000 and 2000 taka.",
+    "sql_query_gold": "SELECT p_name FROM Products WHERE price_taka BETWEEN 1000 AND 2000;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "product",
+        "dekhao",
+        "jar",
+        "daam",
+        "theke",
+        "takar",
+        "moddhe"
+      ],
+      "intent": "SELECT_FILTER_BETWEEN",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Products.p_name"],
+      "price_taka": ["Products.price_taka"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Find products with price between 1000 and 2000.",
+      "Kon product er daam 1000 theke 2000 takar moddhe?"
+    ],
+    "value_spans": [
+      { "text": "1000", "column": "Products.price_taka", "type": "NUMBER" },
+      { "text": "2000", "column": "Products.price_taka", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_028_DML",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "category",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "price_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Saree' category-r shob (all) item-er daam (price) 10% barie (increase) dao.",
+    "nl_query_english_normalized": "Increase the price of all items in the 'Saree' category by 10%.",
+    "sql_query_gold": "UPDATE Products SET price_taka = price_taka * 1.10 WHERE category = 'Saree';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Saree",
+        "category-r",
+        "shob",
+        "item-er",
+        "daam",
+        "barie",
+        "dao"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "price_taka": ["Products.price_taka"],
+      "category": ["Products.category"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Increase Saree prices by 10%.",
+      "Saree r shob item er daam 10% barao."
+    ],
+    "value_spans": [
+      { "text": "10%", "column": "Products.price_taka", "type": "PERCENTAGE" },
+      { "text": "Saree", "column": "Products.category", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_029_DML_nested",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["Sales", "Customers"],
+      "column_info": [
+        {
+          "table_name": "Sales",
+          "column_name": "sale_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Sales.cust_id", "Customers.cust_id"]]
+    },
+    "nl_query_code_mixed": "Customer 'Afia'-r shob (all) sale record delete koro.",
+    "nl_query_english_normalized": "Delete all sale records for customer 'Afia'.",
+    "sql_query_gold": "DELETE FROM Sales WHERE cust_id = (SELECT cust_id FROM Customers WHERE c_name = 'Afia');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Customer",
+        "Afia",
+        "r",
+        "shob",
+        "sale",
+        "record",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "cust_id": ["Sales.cust_id", "Customers.cust_id"],
+      "c_name": ["Customers.c_name"],
+      "table_mentions": ["Sales", "Customers"]
+    },
+    "sql_paraphrases": [
+      "Remove all sales from Afia.",
+      "Afia r shob sale delete koro."
+    ],
+    "value_spans": [
+      { "text": "Afia", "column": "Customers.c_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "fashion_store_db",
+    "query_id": "fs_030_DML_nested",
+    "db_schema": {
+      "db_name": "Fashion Store Management",
+      "table_names": ["SaleDetails", "Products"],
+      "column_info": [
+        {
+          "table_name": "SaleDetails",
+          "column_name": "sale_detail_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SaleDetails",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "category",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["SaleDetails.prod_id", "Products.prod_id"]]
+    },
+    "nl_query_code_mixed": "'Saree' category-r shob (all) sale detail delete koro.",
+    "nl_query_english_normalized": "Delete all sale details for the 'Saree' category.",
+    "sql_query_gold": "DELETE FROM SaleDetails WHERE prod_id IN (SELECT prod_id FROM Products WHERE category = 'Saree');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Saree",
+        "category-r",
+        "shob",
+        "sale",
+        "detail",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Hard (DML)"
+    },
+    "schema_linking_gold": {
+      "prod_id": ["SaleDetails.prod_id", "Products.prod_id"],
+      "category": ["Products.category"],
+      "table_mentions": ["SaleDetails", "Products"]
+    },
+    "sql_paraphrases": [
+      "Remove all sale details for Sarees.",
+      "Saree categoryr shob sale detail delete koro."
+    ],
+    "value_spans": [
+      { "text": "Saree", "column": "Products.category", "type": "STRING" }
+    ]
+  }
+]

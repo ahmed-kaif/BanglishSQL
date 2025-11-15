@@ -1,0 +1,2599 @@
+[
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_001",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Companies", "Jobs", "Applicants"],
+      "column_info": [
+        {
+          "table_name": "Companies",
+          "column_name": "comp_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Companies",
+          "column_name": "comp_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Companies",
+          "column_name": "hq_location",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "comp_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "job_title",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Jobs", "column_name": "status", "data_type": "TEXT" }
+      ],
+      "foreign_keys": [["Jobs.comp_id", "Companies.comp_id"]]
+    },
+    "nl_query_code_mixed": "'Grameenphone'-companyr shob (all) 'Open' job-gular (jobs) title dekhao.",
+    "nl_query_english_normalized": "Show the titles of all 'Open' jobs at the 'Grameenphone' company.",
+    "sql_query_gold": "SELECT T1.job_title FROM Jobs AS T1 JOIN Companies AS T2 ON T1.comp_id = T2.comp_id WHERE T2.comp_name = 'Grameenphone' AND T1.status = 'Open';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "companyr",
+        "shob",
+        "job-gular",
+        "title",
+        "dekhao"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "job_title": ["Jobs.job_title"],
+      "comp_name": ["Companies.comp_name"],
+      "status": ["Jobs.status"],
+      "table_mentions": ["Jobs", "Companies"]
+    },
+    "sql_paraphrases": [
+      "Find open jobs at Grameenphone.",
+      "Grameenphone e ki ki job open ache?"
+    ],
+    "value_spans": [
+      {
+        "text": "Grameenphone",
+        "column": "Companies.comp_name",
+        "type": "STRING"
+      },
+      { "text": "Open", "column": "Jobs.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_002",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Jobs"],
+      "column_info": [
+        {
+          "table_name": "Jobs",
+          "column_name": "job_title",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "salary_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob (those) job dekh_ao jader (whose) salary 80,000 taka-r beshi (more than).",
+    "nl_query_english_normalized": "Show those jobs whose salary is more than 80,000 taka.",
+    "sql_query_gold": "SELECT job_title FROM Jobs WHERE salary_taka > 80000;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "job",
+        "dekh_ao",
+        "jader",
+        "salary",
+        "taka-r",
+        "beshi"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "job_title": ["Jobs.job_title"],
+      "salary_taka": ["Jobs.salary_taka"],
+      "table_mentions": ["Jobs"]
+    },
+    "sql_paraphrases": [
+      "Find jobs with salary over 80k.",
+      "80000 takar beshi salaryr job ki ache?"
+    ],
+    "value_spans": [
+      { "text": "80,000", "column": "Jobs.salary_taka", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_003",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Companies"],
+      "column_info": [
+        {
+          "table_name": "Companies",
+          "column_name": "comp_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Companies",
+          "column_name": "hq_location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Dhaka'-te HQ ache emon (such) shob (all) company-r naam (name) dao.",
+    "nl_query_english_normalized": "Give names of all companies whose HQ is in 'Dhaka'.",
+    "sql_query_gold": "SELECT comp_name FROM Companies WHERE hq_location = 'Dhaka';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "te",
+        "HQ",
+        "ache",
+        "emon",
+        "shob",
+        "company-r",
+        "naam",
+        "dao"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "comp_name": ["Companies.comp_name"],
+      "hq_location": ["Companies.hq_location"],
+      "table_mentions": ["Companies"]
+    },
+    "sql_paraphrases": [
+      "Find companies with Dhaka HQ.",
+      "Dhaka-r company ki ki?"
+    ],
+    "value_spans": [
+      { "text": "Dhaka", "column": "Companies.hq_location", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_004",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Applicants"],
+      "column_info": [
+        {
+          "table_name": "Applicants",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Amra total koto gula (how many) application paisi (received)?",
+    "nl_query_english_normalized": "How many total applications have we received?",
+    "sql_query_gold": "SELECT count(*) FROM Applicants;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Amra",
+        "total",
+        "koto",
+        "gula",
+        "application",
+        "paisi"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "app_id": ["Applicants.app_id"],
+      "table_mentions": ["Applicants"]
+    },
+    "sql_paraphrases": ["Count all applicants.", "Total koyta apply porse?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_005",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Applicants", "Jobs"],
+      "column_info": [
+        {
+          "table_name": "Applicants",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applicants",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "job_title",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Applicants.job_id", "Jobs.job_id"]]
+    },
+    "nl_query_code_mixed": "'Software Engineer' post-er jonno (for) kotojon (how many) apply korse (applied)?",
+    "nl_query_english_normalized": "How many people applied for the 'Software Engineer' post?",
+    "sql_query_gold": "SELECT count(T1.app_id) FROM Applicants AS T1 JOIN Jobs AS T2 ON T1.job_id = T2.job_id WHERE T2.job_title = 'Software Engineer';",
+    "linguistic_annotations": {
+      "code_switched_words": ["post-er", "jonno", "kotojon", "apply", "korse"],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "app_id": ["Applicants.app_id"],
+      "job_title": ["Jobs.job_title"],
+      "table_mentions": ["Applicants", "Jobs"]
+    },
+    "sql_paraphrases": [
+      "Count applicants for Software Engineer.",
+      "Software Engineer post e koyjon apply korse?"
+    ],
+    "value_spans": [
+      {
+        "text": "Software Engineer",
+        "column": "Jobs.job_title",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_006",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Applicants", "Jobs"],
+      "column_info": [
+        {
+          "table_name": "Applicants",
+          "column_name": "app_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applicants",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "job_title",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Applicants.job_id", "Jobs.job_id"]]
+    },
+    "nl_query_code_mixed": "Applicant 'Rahim'-kon (which) job-er jonno (for) apply korse (applied)?",
+    "nl_query_english_normalized": "Which job did applicant 'Rahim' apply for?",
+    "sql_query_gold": "SELECT T2.job_title FROM Applicants AS T1 JOIN Jobs AS T2 ON T1.job_id = T2.job_id WHERE T1.app_name = 'Rahim';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Applicant",
+        "kon",
+        "job-er",
+        "jonno",
+        "apply",
+        "korse"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "job_title": ["Jobs.job_title"],
+      "app_name": ["Applicants.app_name"],
+      "table_mentions": ["Applicants", "Jobs"]
+    },
+    "sql_paraphrases": [
+      "Find the job Rahim applied for.",
+      "Rahim kon job e apply korse?"
+    ],
+    "value_spans": [
+      { "text": "Rahim", "column": "Applicants.app_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_007",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Jobs", "Companies"],
+      "column_info": [
+        {
+          "table_name": "Jobs",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "comp_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Companies",
+          "column_name": "comp_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Companies",
+          "column_name": "comp_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Jobs.comp_id", "Companies.comp_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) company koto gula (how many) kore (each) job post korse (posted)?",
+    "nl_query_english_normalized": "How many jobs did each company post?",
+    "sql_query_gold": "SELECT T2.comp_name, count(T1.job_id) FROM Jobs AS T1 JOIN Companies AS T2 ON T1.comp_id = T2.comp_id GROUP BY T2.comp_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "company",
+        "koto",
+        "gula",
+        "kore",
+        "job",
+        "post",
+        "korse"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "comp_name": ["Companies.comp_name"],
+      "job_id": ["Jobs.job_id"],
+      "table_mentions": ["Jobs", "Companies"]
+    },
+    "sql_paraphrases": [
+      "Count jobs per company.",
+      "Kon company koyta job post korse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_008",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Jobs", "Companies"],
+      "column_info": [
+        {
+          "table_name": "Jobs",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "comp_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "salary_taka",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Companies",
+          "column_name": "comp_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Companies",
+          "column_name": "comp_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Jobs.comp_id", "Companies.comp_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) company shobcheye beshi (highest) salary dey (gives)?",
+    "nl_query_english_normalized": "Which company gives the highest salary?",
+    "sql_query_gold": "SELECT T2.comp_name FROM Jobs AS T1 JOIN Companies AS T2 ON T1.comp_id = T2.comp_id ORDER BY T1.salary_taka DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "company",
+        "shobcheye",
+        "beshi",
+        "salary",
+        "dey"
+      ],
+      "intent": "SELECT_JOIN_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "comp_name": ["Companies.comp_name"],
+      "salary_taka": ["Jobs.salary_taka"],
+      "table_mentions": ["Jobs", "Companies"]
+    },
+    "sql_paraphrases": [
+      "Find company with max salary job.",
+      "Kon companyr job e salary beshi?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_009_nested",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Companies", "Jobs"],
+      "column_info": [
+        {
+          "table_name": "Companies",
+          "column_name": "comp_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Companies",
+          "column_name": "comp_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "comp_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Jobs.comp_id", "Companies.comp_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) company-r naam (name) dao jara (who) kono (any) job post koreni (haven't posted).",
+    "nl_query_english_normalized": "Give names of those companies that haven't posted any jobs.",
+    "sql_query_gold": "SELECT comp_name FROM Companies WHERE comp_id NOT IN (SELECT DISTINCT comp_id FROM Jobs);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "company-r",
+        "naam",
+        "dao",
+        "jara",
+        "kono",
+        "job",
+        "post",
+        "koreni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "comp_name": ["Companies.comp_name"],
+      "comp_id": ["Companies.comp_id", "Jobs.comp_id"],
+      "table_mentions": ["Companies", "Jobs"]
+    },
+    "sql_paraphrases": [
+      "Find companies with no job posts.",
+      "Kon company kono job post koreni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_010_nested",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Jobs", "Applicants"],
+      "column_info": [
+        {
+          "table_name": "Jobs",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "job_title",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applicants",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applicants",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Applicants.job_id", "Jobs.job_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) job-gular (jobs) jonno (for) ekhono (yet) keu (anyone) apply koreni (hasn't applied)?",
+    "nl_query_english_normalized": "For which jobs has no one applied yet?",
+    "sql_query_gold": "SELECT job_title FROM Jobs WHERE job_id NOT IN (SELECT DISTINCT job_id FROM Applicants);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "job-gular",
+        "jonno",
+        "ekhono",
+        "keu",
+        "apply",
+        "koreni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "job_title": ["Jobs.job_title"],
+      "job_id": ["Jobs.job_id", "Applicants.job_id"],
+      "table_mentions": ["Jobs", "Applicants"]
+    },
+    "sql_paraphrases": [
+      "Find jobs with no applicants.",
+      "Kon job e keu apply koreni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_011_DML",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Companies"],
+      "column_info": [
+        {
+          "table_name": "Companies",
+          "column_name": "comp_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Companies",
+          "column_name": "hq_location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) company 'DataSoft' (HQ 'Mohakhali') add koro.",
+    "nl_query_english_normalized": "Add a new company 'DataSoft' (HQ 'Mohakhali').",
+    "sql_query_gold": "INSERT INTO Companies (comp_name, hq_location) VALUES ('DataSoft', 'Mohakhali');",
+    "linguistic_annotations": {
+      "code_switched_words": ["Ekti", "notun", "company", "HQ", "add", "koro"],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "comp_name": ["Companies.comp_name"],
+      "hq_location": ["Companies.hq_location"],
+      "table_mentions": ["Companies"]
+    },
+    "sql_paraphrases": [
+      "Insert new company DataSoft.",
+      "Notun company DataSoft add koro."
+    ],
+    "value_spans": [
+      { "text": "DataSoft", "column": "Companies.comp_name", "type": "STRING" },
+      {
+        "text": "Mohakhali",
+        "column": "Companies.hq_location",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_012_DML",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Jobs"],
+      "column_info": [
+        { "table_name": "Jobs", "column_name": "comp_id", "data_type": "INT" },
+        {
+          "table_name": "Jobs",
+          "column_name": "job_title",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "salary_taka",
+          "data_type": "REAL"
+        },
+        { "table_name": "Jobs", "column_name": "status", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Company ID 1-er jonno (for) ekti notun (new) job 'Marketing Manager' (salary 70000, status 'Open') add koro.",
+    "nl_query_english_normalized": "Add a new job 'Marketing Manager' for company ID 1 (salary 70000, status 'Open').",
+    "sql_query_gold": "INSERT INTO Jobs (comp_id, job_title, salary_taka, status) VALUES (1, 'Marketing Manager', 70000, 'Open');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Company",
+        "ID",
+        "er",
+        "jonno",
+        "ekti",
+        "notun",
+        "job",
+        "salary",
+        "status",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "comp_id": ["Jobs.comp_id"],
+      "job_title": ["Jobs.job_title"],
+      "salary_taka": ["Jobs.salary_taka"],
+      "status": ["Jobs.status"],
+      "table_mentions": ["Jobs"]
+    },
+    "sql_paraphrases": [
+      "Insert new job for company 1.",
+      "Company 1 er notun job add koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Jobs.comp_id", "type": "NUMBER" },
+      {
+        "text": "Marketing Manager",
+        "column": "Jobs.job_title",
+        "type": "STRING"
+      },
+      { "text": "70000", "column": "Jobs.salary_taka", "type": "NUMBER" },
+      { "text": "Open", "column": "Jobs.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_013_DML",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Applicants"],
+      "column_info": [
+        {
+          "table_name": "Applicants",
+          "column_name": "job_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Applicants",
+          "column_name": "app_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applicants",
+          "column_name": "app_email",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Job ID 101-e notun (new) applicant 'Laila' (email 'laila@gmail.com') add koro.",
+    "nl_query_english_normalized": "Add new applicant 'Laila' (email 'laila@gmail.com') for job ID 101.",
+    "sql_query_gold": "INSERT INTO Applicants (job_id, app_name, app_email) VALUES (101, 'Laila', 'laila@gmail.com');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Job",
+        "ID",
+        "e",
+        "notun",
+        "applicant",
+        "email",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "job_id": ["Applicants.job_id"],
+      "app_name": ["Applicants.app_name"],
+      "app_email": ["Applicants.app_email"],
+      "table_mentions": ["Applicants"]
+    },
+    "sql_paraphrases": [
+      "Insert applicant Laila for job 101.",
+      "Job 101 e Laila-r application add koro."
+    ],
+    "value_spans": [
+      { "text": "101", "column": "Applicants.job_id", "type": "NUMBER" },
+      { "text": "Laila", "column": "Applicants.app_name", "type": "STRING" },
+      {
+        "text": "laila@gmail.com",
+        "column": "Applicants.app_email",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_014_DML",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Jobs"],
+      "column_info": [
+        {
+          "table_name": "Jobs",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Jobs", "column_name": "status", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Job ID 102-er status update kore 'Closed' koro.",
+    "nl_query_english_normalized": "Update the status of job ID 102 to 'Closed'.",
+    "sql_query_gold": "UPDATE Jobs SET status = 'Closed' WHERE job_id = 102;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Job",
+        "ID",
+        "er",
+        "status",
+        "update",
+        "kore",
+        "Closed",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "status": ["Jobs.status"],
+      "job_id": ["Jobs.job_id"],
+      "table_mentions": ["Jobs"]
+    },
+    "sql_paraphrases": [
+      "Set job 102 status to Closed.",
+      "Job 102 ke Closed mark koro."
+    ],
+    "value_spans": [
+      { "text": "102", "column": "Jobs.job_id", "type": "NUMBER" },
+      { "text": "Closed", "column": "Jobs.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_015_DML",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Jobs"],
+      "column_info": [
+        {
+          "table_name": "Jobs",
+          "column_name": "job_title",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "salary_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Software Engineer'-er salary update kore 85000 koro.",
+    "nl_query_english_normalized": "Update the salary of 'Software Engineer' to 85000.",
+    "sql_query_gold": "UPDATE Jobs SET salary_taka = 85000 WHERE job_title = 'Software Engineer';",
+    "linguistic_annotations": {
+      "code_switched_words": ["er", "salary", "update", "kore", "koro"],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "salary_taka": ["Jobs.salary_taka"],
+      "job_title": ["Jobs.job_title"],
+      "table_mentions": ["Jobs"]
+    },
+    "sql_paraphrases": [
+      "Set Software Engineer salary to 85000.",
+      "Software Engineer er salary 85000 koro."
+    ],
+    "value_spans": [
+      { "text": "85000", "column": "Jobs.salary_taka", "type": "NUMBER" },
+      {
+        "text": "Software Engineer",
+        "column": "Jobs.job_title",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_016_DML",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Companies"],
+      "column_info": [
+        {
+          "table_name": "Companies",
+          "column_name": "comp_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Companies",
+          "column_name": "hq_location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Pathao'-companyr HQ update kore 'Banani' koro.",
+    "nl_query_english_normalized": "Update the HQ of 'Pathao' company to 'Banani'.",
+    "sql_query_gold": "UPDATE Companies SET hq_location = 'Banani' WHERE comp_name = 'Pathao';",
+    "linguistic_annotations": {
+      "code_switched_words": ["companyr", "HQ", "update", "kore", "koro"],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "hq_location": ["Companies.hq_location"],
+      "comp_name": ["Companies.comp_name"],
+      "table_mentions": ["Companies"]
+    },
+    "sql_paraphrases": [
+      "Change Pathao HQ to Banani.",
+      "Pathao-r HQ Banani te change koro."
+    ],
+    "value_spans": [
+      { "text": "Pathao", "column": "Companies.comp_name", "type": "STRING" },
+      { "text": "Banani", "column": "Companies.hq_location", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_017_DML",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Jobs"],
+      "column_info": [
+        {
+          "table_name": "Jobs",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Job ID 108 (Test Job) delete kore dao.",
+    "nl_query_english_normalized": "Delete job ID 108 (Test Job).",
+    "sql_query_gold": "DELETE FROM Jobs WHERE job_id = 108;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Job",
+        "ID",
+        "Test",
+        "Job",
+        "delete",
+        "kore",
+        "dao"
+      ],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "job_id": ["Jobs.job_id"],
+      "table_mentions": ["Jobs"]
+    },
+    "sql_paraphrases": ["Remove job 108.", "Job 108 delete koro."],
+    "value_spans": [
+      { "text": "108", "column": "Jobs.job_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_018_DML",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Applicants"],
+      "column_info": [
+        {
+          "table_name": "Applicants",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Application ID 505-ta (the) delete koro.",
+    "nl_query_english_normalized": "Delete application ID 505.",
+    "sql_query_gold": "DELETE FROM Applicants WHERE app_id = 505;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Application", "ID", "ta", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "app_id": ["Applicants.app_id"],
+      "table_mentions": ["Applicants"]
+    },
+    "sql_paraphrases": [
+      "Remove application 505.",
+      "Application 505 delete koro."
+    ],
+    "value_spans": [
+      { "text": "505", "column": "Applicants.app_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_019_DML",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Companies"],
+      "column_info": [
+        {
+          "table_name": "Companies",
+          "column_name": "comp_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Company ID 6-ke (company) remove kore dao.",
+    "nl_query_english_normalized": "Remove company ID 6.",
+    "sql_query_gold": "DELETE FROM Companies WHERE comp_id = 6;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Company", "ID", "ke", "remove", "kore", "dao"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "comp_id": ["Companies.comp_id"],
+      "table_mentions": ["Companies"]
+    },
+    "sql_paraphrases": ["Delete company 6.", "Company 6 delete koro."],
+    "value_spans": [
+      { "text": "6", "column": "Companies.comp_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_020",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Jobs", "Companies"],
+      "column_info": [
+        {
+          "table_name": "Jobs",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "comp_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "salary_taka",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Companies",
+          "column_name": "comp_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Companies",
+          "column_name": "comp_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Jobs.comp_id", "Companies.comp_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) company-r average salary koto?",
+    "nl_query_english_normalized": "What is the average salary for each company?",
+    "sql_query_gold": "SELECT T2.comp_name, avg(T1.salary_taka) FROM Jobs AS T1 JOIN Companies AS T2 ON T1.comp_id = T2.comp_id GROUP BY T2.comp_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "company-r",
+        "average",
+        "salary",
+        "koto"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "comp_name": ["Companies.comp_name"],
+      "salary_taka": ["Jobs.salary_taka"],
+      "table_mentions": ["Jobs", "Companies"]
+    },
+    "sql_paraphrases": [
+      "Average salary per company.",
+      "Kon company gore koto salary dey?"
+    ],
+    "value_spans": []
+  },
+
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_021",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Companies", "Jobs", "Applicants"],
+      "column_info": [
+        {
+          "table_name": "Companies",
+          "column_name": "comp_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Companies",
+          "column_name": "comp_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Companies",
+          "column_name": "hq_location",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "job_title",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Jobs.comp_id", "Companies.comp_id"]]
+    },
+    "nl_query_code_mixed": "Shob (all) company-gular (companies) naam (name) ar tader (their) job title-gulo dekhao.",
+    "nl_query_english_normalized": "Show all company names and their job titles.",
+    "sql_query_gold": "SELECT T1.comp_name, T2.job_title FROM Companies AS T1 JOIN Jobs AS T2 ON T1.comp_id = T2.comp_id;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "company-gular",
+        "naam",
+        "ar",
+        "tader",
+        "job",
+        "title-gulo",
+        "dekhao"
+      ],
+      "intent": "SELECT_JOIN",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "comp_name": ["Companies.comp_name"],
+      "job_title": ["Jobs.job_title"],
+      "table_mentions": ["Companies", "Jobs"]
+    },
+    "sql_paraphrases": [
+      "List all companies and their respective job titles.",
+      "Shob company ar tader job title list koro."
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_022",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Jobs"],
+      "column_info": [
+        {
+          "table_name": "Jobs",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "job_title",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Jobs", "column_name": "status", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto (how many) job ekhon (now) 'Open' status-e ache?",
+    "nl_query_english_normalized": "How many jobs are currently in 'Open' status?",
+    "sql_query_gold": "SELECT count(job_id) FROM Jobs WHERE status = 'Open';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Koto",
+        "job",
+        "ekhon",
+        "Open",
+        "status-e",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "job_id": ["Jobs.job_id"],
+      "status": ["Jobs.status"],
+      "table_mentions": ["Jobs"]
+    },
+    "sql_paraphrases": ["Count all open jobs.", "Koyta job ekhon open ache?"],
+    "value_spans": [
+      { "text": "Open", "column": "Jobs.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_023",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Companies"],
+      "column_info": [
+        {
+          "table_name": "Companies",
+          "column_name": "comp_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Companies",
+          "column_name": "comp_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Companies",
+          "column_name": "hq_location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Dhaka'-te HQ thaka (located) company-gulor (companies) naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the names of companies whose HQ is located in 'Dhaka'.",
+    "sql_query_gold": "SELECT comp_name FROM Companies WHERE hq_location = 'Dhaka';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "te",
+        "HQ",
+        "thaka",
+        "company-gulor",
+        "naam",
+        "dekhao"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "comp_name": ["Companies.comp_name"],
+      "hq_location": ["Companies.hq_location"],
+      "table_mentions": ["Companies"]
+    },
+    "sql_paraphrases": [
+      "Find companies with HQ in Dhaka.",
+      "Dhaka-r company konta?"
+    ],
+    "value_spans": [
+      { "text": "Dhaka", "column": "Companies.hq_location", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_024",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Jobs", "Applicants"],
+      "column_info": [
+        {
+          "table_name": "Jobs",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "job_title",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applicants",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applicants",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Applicants",
+          "column_name": "app_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Applicants.job_id", "Jobs.job_id"]]
+    },
+    "nl_query_code_mixed": "'Software Engineer' job-er jonno (for) kon (which) applicant-ra apply korche?",
+    "nl_query_english_normalized": "Which applicants applied for the 'Software Engineer' job?",
+    "sql_query_gold": "SELECT T1.app_name FROM Applicants AS T1 JOIN Jobs AS T2 ON T1.job_id = T2.job_id WHERE T2.job_title = 'Software Engineer';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "job-er",
+        "jonno",
+        "kon",
+        "applicant-ra",
+        "apply",
+        "korche"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "app_name": ["Applicants.app_name"],
+      "job_title": ["Jobs.job_title"],
+      "table_mentions": ["Applicants", "Jobs"]
+    },
+    "sql_paraphrases": [
+      "Find applicants for Software Engineer.",
+      "Software Engineer job e kara apply korse?"
+    ],
+    "value_spans": [
+      {
+        "text": "Software Engineer",
+        "column": "Jobs.job_title",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_025_DML",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Companies"],
+      "column_info": [
+        {
+          "table_name": "Companies",
+          "column_name": "comp_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Companies",
+          "column_name": "hq_location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) company add koro: Name 'BD Tech', HQ 'Rajshahi'.",
+    "nl_query_english_normalized": "Add a new company: Name 'BD Tech', HQ 'Rajshahi'.",
+    "sql_query_gold": "INSERT INTO Companies (comp_name, hq_location) VALUES ('BD Tech', 'Rajshahi');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "company",
+        "add",
+        "koro",
+        "Name",
+        "HQ"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "comp_name": ["Companies.comp_name"],
+      "hq_location": ["Companies.hq_location"],
+      "table_mentions": ["Companies"]
+    },
+    "sql_paraphrases": [
+      "Insert new company BD Tech.",
+      "Notun company BD Tech add koro."
+    ],
+    "value_spans": [
+      { "text": "BD Tech", "column": "Companies.comp_name", "type": "STRING" },
+      {
+        "text": "Rajshahi",
+        "column": "Companies.hq_location",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_026_DML",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Jobs"],
+      "column_info": [
+        { "table_name": "Jobs", "column_name": "comp_id", "data_type": "INT" },
+        {
+          "table_name": "Jobs",
+          "column_name": "job_title",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Jobs", "column_name": "status", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) job add koro: Company ID 1, Title 'Data Analyst', Status 'Open'.",
+    "nl_query_english_normalized": "Add a new job: Company ID 1, Title 'Data Analyst', Status 'Open'.",
+    "sql_query_gold": "INSERT INTO Jobs (comp_id, job_title, status) VALUES (1, 'Data Analyst', 'Open');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "job",
+        "add",
+        "koro",
+        "Company",
+        "ID",
+        "Title",
+        "Data",
+        "Analyst",
+        "Status",
+        "Open"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "comp_id": ["Jobs.comp_id"],
+      "job_title": ["Jobs.job_title"],
+      "status": ["Jobs.status"],
+      "table_mentions": ["Jobs"]
+    },
+    "sql_paraphrases": [
+      "Insert new job Data Analyst.",
+      "Notun job Data Analyst add koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Jobs.comp_id", "type": "NUMBER" },
+      { "text": "Data Analyst", "column": "Jobs.job_title", "type": "STRING" },
+      { "text": "Open", "column": "Jobs.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_027_DML",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Applicants"],
+      "column_info": [
+        {
+          "table_name": "Applicants",
+          "column_name": "job_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Applicants",
+          "column_name": "app_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applicants",
+          "column_name": "app_email",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) applicant add koro: Job ID 1, Name 'Rina', Email 'rina@x.com'.",
+    "nl_query_english_normalized": "Add a new applicant: Job ID 1, Name 'Rina', Email 'rina@x.com'.",
+    "sql_query_gold": "INSERT INTO Applicants (job_id, app_name, app_email) VALUES (1, 'Rina', 'rina@x.com');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "applicant",
+        "add",
+        "koro",
+        "Job",
+        "ID",
+        "Name",
+        "Email"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "job_id": ["Applicants.job_id"],
+      "app_name": ["Applicants.app_name"],
+      "app_email": ["Applicants.app_email"],
+      "table_mentions": ["Applicants"]
+    },
+    "sql_paraphrases": [
+      "Insert new applicant Rina.",
+      "Notun applicant Rina add koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Applicants.job_id", "type": "NUMBER" },
+      { "text": "Rina", "column": "Applicants.app_name", "type": "STRING" },
+      {
+        "text": "rina@x.com",
+        "column": "Applicants.app_email",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_028_DML",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Jobs"],
+      "column_info": [
+        {
+          "table_name": "Jobs",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Jobs", "column_name": "status", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Job ID 1-er status update kore 'Closed' koro.",
+    "nl_query_english_normalized": "Update the status of Job ID 1 to 'Closed'.",
+    "sql_query_gold": "UPDATE Jobs SET status = 'Closed' WHERE job_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Job",
+        "ID",
+        "er",
+        "status",
+        "update",
+        "kore",
+        "Closed",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "status": ["Jobs.status"],
+      "job_id": ["Jobs.job_id"],
+      "table_mentions": ["Jobs"]
+    },
+    "sql_paraphrases": [
+      "Set job 1's status to Closed.",
+      "Job 1 er status Closed koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Jobs.job_id", "type": "NUMBER" },
+      { "text": "Closed", "column": "Jobs.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_029_DML",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Companies"],
+      "column_info": [
+        {
+          "table_name": "Companies",
+          "column_name": "comp_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Companies",
+          "column_name": "hq_location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Company ID 1-er HQ location update kore 'Gulshan' koro.",
+    "nl_query_english_normalized": "Update the HQ location of Company ID 1 to 'Gulshan'.",
+    "sql_query_gold": "UPDATE Companies SET hq_location = 'Gulshan' WHERE comp_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Company",
+        "ID",
+        "er",
+        "HQ",
+        "location",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "hq_location": ["Companies.hq_location"],
+      "comp_id": ["Companies.comp_id"],
+      "table_mentions": ["Companies"]
+    },
+    "sql_paraphrases": [
+      "Set company 1's HQ to Gulshan.",
+      "Company 1 er HQ Gulshan koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Companies.comp_id", "type": "NUMBER" },
+      { "text": "Gulshan", "column": "Companies.hq_location", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_030_DML",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Applicants"],
+      "column_info": [
+        {
+          "table_name": "Applicants",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applicants",
+          "column_name": "app_email",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Applicant ID 1-er email update kore 'rina@new.com' koro.",
+    "nl_query_english_normalized": "Update the email of Applicant ID 1 to 'rina@new.com'.",
+    "sql_query_gold": "UPDATE Applicants SET app_email = 'rina@new.com' WHERE app_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Applicant",
+        "ID",
+        "er",
+        "email",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "app_email": ["Applicants.app_email"],
+      "app_id": ["Applicants.app_id"],
+      "table_mentions": ["Applicants"]
+    },
+    "sql_paraphrases": [
+      "Set applicant 1's email to rina@new.com.",
+      "Applicant 1 er email rina@new.com koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Applicants.app_id", "type": "NUMBER" },
+      {
+        "text": "rina@new.com",
+        "column": "Applicants.app_email",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_031_DML",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Applicants"],
+      "column_info": [
+        {
+          "table_name": "Applicants",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Applicant ID 10 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete applicant ID 10 (Test).",
+    "sql_query_gold": "DELETE FROM Applicants WHERE app_id = 10;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Applicant", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "app_id": ["Applicants.app_id"],
+      "table_mentions": ["Applicants"]
+    },
+    "sql_paraphrases": ["Remove applicant 10.", "Applicant 10 delete koro."],
+    "value_spans": [
+      { "text": "10", "column": "Applicants.app_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_032_DML",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Jobs"],
+      "column_info": [
+        {
+          "table_name": "Jobs",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Job ID 100 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete job ID 100 (Test).",
+    "sql_query_gold": "DELETE FROM Jobs WHERE job_id = 100;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Job", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "job_id": ["Jobs.job_id"],
+      "table_mentions": ["Jobs"]
+    },
+    "sql_paraphrases": ["Remove job 100.", "Job 100 delete koro."],
+    "value_spans": [
+      { "text": "100", "column": "Jobs.job_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_033_DML",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Companies"],
+      "column_info": [
+        {
+          "table_name": "Companies",
+          "column_name": "comp_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Company ID 50 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete company ID 50 (Test).",
+    "sql_query_gold": "DELETE FROM Companies WHERE comp_id = 50;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Company", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "comp_id": ["Companies.comp_id"],
+      "table_mentions": ["Companies"]
+    },
+    "sql_paraphrases": ["Remove company 50.", "Company 50 delete koro."],
+    "value_spans": [
+      { "text": "50", "column": "Companies.comp_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_034_DML",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Jobs"],
+      "column_info": [
+        {
+          "table_name": "Jobs",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Jobs", "column_name": "status", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) 'Expired' job delete koro.",
+    "nl_query_english_normalized": "Delete all 'Expired' jobs.",
+    "sql_query_gold": "DELETE FROM Jobs WHERE status = 'Expired';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Shob", "Expired", "job", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "status": ["Jobs.status"],
+      "table_mentions": ["Jobs"]
+    },
+    "sql_paraphrases": [
+      "Remove all expired jobs.",
+      "Shob Expired job delete koro."
+    ],
+    "value_spans": [
+      { "text": "Expired", "column": "Jobs.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_035",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Jobs", "Applicants"],
+      "column_info": [
+        {
+          "table_name": "Jobs",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "job_title",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applicants",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applicants",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Applicants.job_id", "Jobs.job_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) job-e kotojon (how many) apply korche?",
+    "nl_query_english_normalized": "How many applicants applied for each job?",
+    "sql_query_gold": "SELECT T1.job_title, count(T2.app_id) FROM Jobs AS T1 JOIN Applicants AS T2 ON T1.job_id = T2.job_id GROUP BY T1.job_title;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Prottek", "job-e", "kotojon", "apply", "korche"],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "job_title": ["Jobs.job_title"],
+      "app_id": ["Applicants.app_id"],
+      "table_mentions": ["Jobs", "Applicants"]
+    },
+    "sql_paraphrases": [
+      "Count applicants per job.",
+      "Kon job e koyjon apply korse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_036",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Companies", "Jobs"],
+      "column_info": [
+        {
+          "table_name": "Companies",
+          "column_name": "comp_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Companies",
+          "column_name": "comp_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "comp_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Jobs.comp_id", "Companies.comp_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) company koto (how many) job post korche?",
+    "nl_query_english_normalized": "How many jobs did each company post?",
+    "sql_query_gold": "SELECT T1.comp_name, count(T2.job_id) FROM Companies AS T1 JOIN Jobs AS T2 ON T1.comp_id = T2.comp_id GROUP BY T1.comp_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "company",
+        "koto",
+        "job",
+        "post",
+        "korche"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "comp_name": ["Companies.comp_name"],
+      "job_id": ["Jobs.job_id"],
+      "table_mentions": ["Companies", "Jobs"]
+    },
+    "sql_paraphrases": [
+      "Count jobs per company.",
+      "Kon company koyta job post korse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_037",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Companies", "Jobs"],
+      "column_info": [
+        {
+          "table_name": "Companies",
+          "column_name": "comp_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Companies",
+          "column_name": "comp_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "comp_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Jobs.comp_id", "Companies.comp_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) company shobcheye beshi (most) job post korche?",
+    "nl_query_english_normalized": "Which company posted the most jobs?",
+    "sql_query_gold": "SELECT T1.comp_name FROM Companies AS T1 JOIN Jobs AS T2 ON T1.comp_id = T2.comp_id GROUP BY T1.comp_name ORDER BY count(T2.job_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "company",
+        "shobcheye",
+        "beshi",
+        "job",
+        "post",
+        "korche"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "comp_name": ["Companies.comp_name"],
+      "job_id": ["Jobs.job_id"],
+      "table_mentions": ["Companies", "Jobs"]
+    },
+    "sql_paraphrases": [
+      "Find the company with the most job postings.",
+      "Kon company shobcheye beshi job post korse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_038",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Jobs", "Applicants"],
+      "column_info": [
+        {
+          "table_name": "Jobs",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "job_title",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applicants",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applicants",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Applicants.job_id", "Jobs.job_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) job-e shobcheye beshi (most) application porche?",
+    "nl_query_english_normalized": "Which job received the most applications?",
+    "sql_query_gold": "SELECT T1.job_title FROM Jobs AS T1 JOIN Applicants AS T2 ON T1.job_id = T2.job_id GROUP BY T1.job_title ORDER BY count(T2.app_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "job-e",
+        "shobcheye",
+        "beshi",
+        "application",
+        "porche"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "job_title": ["Jobs.job_title"],
+      "app_id": ["Applicants.app_id"],
+      "table_mentions": ["Jobs", "Applicants"]
+    },
+    "sql_paraphrases": [
+      "Find the job with the most applicants.",
+      "Kon job e shobcheye beshi application porse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_039_nested",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Companies", "Jobs"],
+      "column_info": [
+        {
+          "table_name": "Companies",
+          "column_name": "comp_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Companies",
+          "column_name": "comp_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "comp_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Jobs.comp_id", "Companies.comp_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) company-r naam (name) dekhao jara (who) kono (any) job post koreni (haven't posted).",
+    "nl_query_english_normalized": "Show names of companies that have not posted any jobs.",
+    "sql_query_gold": "SELECT comp_name FROM Companies WHERE comp_id NOT IN (SELECT DISTINCT comp_id FROM Jobs);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "company-r",
+        "naam",
+        "dekhao",
+        "jara",
+        "kono",
+        "job",
+        "post",
+        "koreni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "comp_name": ["Companies.comp_name"],
+      "comp_id": ["Companies.comp_id", "Jobs.comp_id"],
+      "table_mentions": ["Companies", "Jobs"]
+    },
+    "sql_paraphrases": [
+      "Find companies with no job postings.",
+      "Kon company kono job post koreni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_040_nested",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Jobs", "Applicants"],
+      "column_info": [
+        {
+          "table_name": "Jobs",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "job_title",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applicants",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applicants",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Applicants.job_id", "Jobs.job_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) job-er title dekhao jate (that) kono (any) application poreni (received).",
+    "nl_query_english_normalized": "Show titles of jobs that have not received any applications.",
+    "sql_query_gold": "SELECT job_title FROM Jobs WHERE job_id NOT IN (SELECT DISTINCT job_id FROM Applicants);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "job-er",
+        "title",
+        "dekhao",
+        "jate",
+        "kono",
+        "application",
+        "poreni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "job_title": ["Jobs.job_title"],
+      "job_id": ["Jobs.job_id", "Applicants.job_id"],
+      "table_mentions": ["Jobs", "Applicants"]
+    },
+    "sql_paraphrases": [
+      "Find jobs with no applicants.",
+      "Kon job e kono application poreni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_041",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Applicants"],
+      "column_info": [
+        {
+          "table_name": "Applicants",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applicants",
+          "column_name": "app_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applicants",
+          "column_name": "app_email",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Applicant 'Rahim'-er email ki?",
+    "nl_query_english_normalized": "What is applicant 'Rahim'-s email?",
+    "sql_query_gold": "SELECT app_email FROM Applicants WHERE app_name = 'Rahim';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Applicant", "er", "email", "ki"],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "app_email": ["Applicants.app_email"],
+      "app_name": ["Applicants.app_name"],
+      "table_mentions": ["Applicants"]
+    },
+    "sql_paraphrases": ["Find Rahim's email.", "Rahim er email ki?"],
+    "value_spans": [
+      { "text": "Rahim", "column": "Applicants.app_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_042",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Applicants"],
+      "column_info": [
+        {
+          "table_name": "Applicants",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applicants",
+          "column_name": "app_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applicants",
+          "column_name": "app_email",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kotojon (how many) applicant-er email '@gmail.com' diye shesh (ends with) hoy?",
+    "nl_query_english_normalized": "How many applicants' emails end with '@gmail.com'?",
+    "sql_query_gold": "SELECT count(app_id) FROM Applicants WHERE app_email LIKE '%@gmail.com';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kotojon",
+        "applicant-er",
+        "email",
+        "diye",
+        "shesh",
+        "hoy"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "app_id": ["Applicants.app_id"],
+      "app_email": ["Applicants.app_email"],
+      "table_mentions": ["Applicants"]
+    },
+    "sql_paraphrases": [
+      "Count applicants with gmail accounts.",
+      "Koyjon applicant er email @gmail.com?"
+    ],
+    "value_spans": [
+      {
+        "text": "@gmail.com",
+        "column": "Applicants.app_email",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_043",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Companies"],
+      "column_info": [
+        {
+          "table_name": "Companies",
+          "column_name": "comp_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Companies",
+          "column_name": "hq_location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Total koto (how many) different HQ location ache?",
+    "nl_query_english_normalized": "How many different HQ locations are there in total?",
+    "sql_query_gold": "SELECT count(DISTINCT hq_location) FROM Companies;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Total",
+        "koto",
+        "different",
+        "HQ",
+        "location",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_DISTINCT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "hq_location": ["Companies.hq_location"],
+      "table_mentions": ["Companies"]
+    },
+    "sql_paraphrases": [
+      "Count of unique HQ locations.",
+      "Koto gula alada HQ location ache?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_044",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Companies"],
+      "column_info": [
+        {
+          "table_name": "Companies",
+          "column_name": "comp_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Companies",
+          "column_name": "hq_location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) location-e koto (how many) company-r HQ ache?",
+    "nl_query_english_normalized": "How many company HQs are in each location?",
+    "sql_query_gold": "SELECT hq_location, count(comp_id) FROM Companies GROUP BY hq_location;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "location-e",
+        "koto",
+        "company-r",
+        "HQ",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "hq_location": ["Companies.hq_location"],
+      "comp_id": ["Companies.comp_id"],
+      "table_mentions": ["Companies"]
+    },
+    "sql_paraphrases": [
+      "Count company HQs per location.",
+      "Kon location e koyta companyr HQ?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_045",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Companies"],
+      "column_info": [
+        {
+          "table_name": "Companies",
+          "column_name": "comp_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Companies",
+          "column_name": "comp_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Companies",
+          "column_name": "hq_location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob (those) location dekhao jekhane (where) 1-tar beshi (more than 1) company-r HQ ache.",
+    "nl_query_english_normalized": "Show locations where more than 1 company HQ is located.",
+    "sql_query_gold": "SELECT hq_location FROM Companies GROUP BY hq_location HAVING count(comp_id) > 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "location",
+        "dekhao",
+        "jekhane",
+        "tar",
+        "beshi",
+        "company-r",
+        "HQ",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY_HAVING",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "hq_location": ["Companies.hq_location"],
+      "comp_id": ["Companies.comp_id"],
+      "table_mentions": ["Companies"]
+    },
+    "sql_paraphrases": [
+      "Find locations with more than 1 company HQ.",
+      "Kon location e 1 tar beshi companyr HQ?"
+    ],
+    "value_spans": [{ "text": "1", "column": "HAVING_COUNT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_046",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Applicants"],
+      "column_info": [
+        {
+          "table_name": "Applicants",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applicants",
+          "column_name": "app_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) applicant-der naam (name) alphabetical order-e (alphabetically) dekhao.",
+    "nl_query_english_normalized": "Show all applicant names in alphabetical order.",
+    "sql_query_gold": "SELECT app_name FROM Applicants ORDER BY app_name ASC;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "applicant-der",
+        "naam",
+        "alphabetical",
+        "order-e",
+        "dekhao"
+      ],
+      "intent": "SELECT_ORDERBY",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "app_name": ["Applicants.app_name"],
+      "table_mentions": ["Applicants"]
+    },
+    "sql_paraphrases": [
+      "List all applicants sorted by name.",
+      "Applicant der naam sort kore dekhao."
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_047",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Jobs"],
+      "column_info": [
+        {
+          "table_name": "Jobs",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "job_title",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto (how many) job-er title-e 'Manager' kotha-ta (word) ache?",
+    "nl_query_english_normalized": "How many job titles contain the word 'Manager'?",
+    "sql_query_gold": "SELECT count(job_id) FROM Jobs WHERE job_title LIKE '%Manager%';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Koto",
+        "job-er",
+        "title-e",
+        "Manager",
+        "kotha-ta",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "job_id": ["Jobs.job_id"],
+      "job_title": ["Jobs.job_title"],
+      "table_mentions": ["Jobs"]
+    },
+    "sql_paraphrases": [
+      "Count jobs with 'Manager' in the title.",
+      "Koyta job title e 'Manager' ache?"
+    ],
+    "value_spans": [
+      { "text": "Manager", "column": "Jobs.job_title", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_048",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Jobs"],
+      "column_info": [
+        {
+          "table_name": "Jobs",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "job_title",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Total koto (how many) job post kora hoise?",
+    "nl_query_english_normalized": "How many jobs have been posted in total?",
+    "sql_query_gold": "SELECT count(job_id) FROM Jobs;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Total", "koto", "job", "post", "kora", "hoise"],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "job_id": ["Jobs.job_id"],
+      "table_mentions": ["Jobs"]
+    },
+    "sql_paraphrases": ["Count all jobs.", "Total koyta job post kora hoise?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_049",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Applicants"],
+      "column_info": [
+        {
+          "table_name": "Applicants",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applicants",
+          "column_name": "app_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Total kotojon (how many) applicant apply korche?",
+    "nl_query_english_normalized": "How many applicants have applied in total?",
+    "sql_query_gold": "SELECT count(app_id) FROM Applicants;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Total",
+        "kotojon",
+        "applicant",
+        "apply",
+        "korche"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "app_id": ["Applicants.app_id"],
+      "table_mentions": ["Applicants"]
+    },
+    "sql_paraphrases": ["Count all applicants.", "Total koyjon apply korse?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "job_portal_db",
+    "query_id": "job_050_DML_nested",
+    "db_schema": {
+      "db_name": "Job Portal",
+      "table_names": ["Applicants", "Jobs"],
+      "column_info": [
+        {
+          "table_name": "Applicants",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applicants",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Jobs",
+          "column_name": "job_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Jobs", "column_name": "status", "data_type": "TEXT" }
+      ],
+      "foreign_keys": [["Applicants.job_id", "Jobs.job_id"]]
+    },
+    "nl_query_code_mixed": "Shob (all) 'Closed' job-er applicant-der delete koro.",
+    "nl_query_english_normalized": "Delete all applicants for 'Closed' jobs.",
+    "sql_query_gold": "DELETE FROM Applicants WHERE job_id IN (SELECT job_id FROM Jobs WHERE status = 'Closed');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "Closed",
+        "job-er",
+        "applicant-der",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "job_id": ["Applicants.job_id", "Jobs.job_id"],
+      "status": ["Jobs.status"],
+      "table_mentions": ["Applicants", "Jobs"]
+    },
+    "sql_paraphrases": [
+      "Remove applicants for closed jobs.",
+      "Closed job er shob applicant delete koro."
+    ],
+    "value_spans": [
+      { "text": "Closed", "column": "Jobs.status", "type": "STRING" }
+    ]
+  }
+]

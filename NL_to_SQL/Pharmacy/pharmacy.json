@@ -1,0 +1,1684 @@
+[
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_001",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": [
+        "Medicines",
+        "Suppliers",
+        "Customers",
+        "Sales",
+        "SaleDetails"
+      ],
+      "column_info": [
+        {
+          "table_name": "Medicines",
+          "column_name": "medicine_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Medicines",
+          "column_name": "trade_name",
+          "data_type": "TEXT",
+          "meaning": "Brand name, e.g., Napa"
+        },
+        {
+          "table_name": "Medicines",
+          "column_name": "generic_name",
+          "data_type": "TEXT",
+          "meaning": "e.g., Paracetamol"
+        },
+        {
+          "table_name": "Medicines",
+          "column_name": "price_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Napa Extra' oushod-tar (medicine) daam (price) koto?",
+    "nl_query_english_normalized": "What is the price of the 'Napa Extra' medicine?",
+    "sql_query_gold": "SELECT price_taka FROM Medicines WHERE trade_name = 'Napa Extra';",
+    "linguistic_annotations": {
+      "code_switched_words": ["oushod-tar", "daam", "koto"],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "price_taka": ["Medicines.price_taka"],
+      "trade_name": ["Medicines.trade_name"],
+      "table_mentions": ["Medicines"]
+    },
+    "sql_paraphrases": [
+      "Find the price of Napa Extra.",
+      "Napa Extra er daam koto?"
+    ],
+    "value_spans": [
+      {
+        "text": "Napa Extra",
+        "column": "Medicines.trade_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_002",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["Medicines"],
+      "column_info": [
+        {
+          "table_name": "Medicines",
+          "column_name": "medicine_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Medicines",
+          "column_name": "trade_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Medicines",
+          "column_name": "manufacturer",
+          "data_type": "TEXT",
+          "meaning": "e.g., Square, Beximco"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Square'-company-r shob (all) oushod-er (medicine) naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the names of all medicines from 'Square' company.",
+    "sql_query_gold": "SELECT trade_name FROM Medicines WHERE manufacturer = 'Square';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "company-r",
+        "shob",
+        "oushod-er",
+        "naam",
+        "dekhao"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "trade_name": ["Medicines.trade_name"],
+      "manufacturer": ["Medicines.manufacturer"],
+      "table_mentions": ["Medicines"]
+    },
+    "sql_paraphrases": [
+      "Find all medicines by Square.",
+      "Square er shob oushod er naam ki?"
+    ],
+    "value_spans": [
+      { "text": "Square", "column": "Medicines.manufacturer", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_003",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["Medicines"],
+      "column_info": [
+        {
+          "table_name": "Medicines",
+          "column_name": "medicine_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Medicines",
+          "column_name": "stock_quantity",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto (how many) oushod-er (medicine) stock 50-tar kom (less than 50)?",
+    "nl_query_english_normalized": "How many medicines have a stock of less than 50?",
+    "sql_query_gold": "SELECT count(medicine_id) FROM Medicines WHERE stock_quantity < 50;",
+    "linguistic_annotations": {
+      "code_switched_words": ["koto", "oushod-er", "stock", "tar", "kom"],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "medicine_id": ["Medicines.medicine_id"],
+      "stock_quantity": ["Medicines.stock_quantity"],
+      "table_mentions": ["Medicines"]
+    },
+    "sql_paraphrases": [
+      "Count medicines with stock under 50.",
+      "Koyta oushod er stock 50 er kom?"
+    ],
+    "value_spans": [
+      { "text": "50", "column": "Medicines.stock_quantity", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_004",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["Sales"],
+      "column_info": [
+        {
+          "table_name": "Sales",
+          "column_name": "sale_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "total_amount_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye beshi (highest) sale-er amount koto chilo?",
+    "nl_query_english_normalized": "What was the amount of the highest sale?",
+    "sql_query_gold": "SELECT max(total_amount_taka) FROM Sales;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "shobcheye",
+        "beshi",
+        "sale-er",
+        "amount",
+        "koto",
+        "chilo"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "total_amount_taka": ["Sales.total_amount_taka"],
+      "table_mentions": ["Sales"]
+    },
+    "sql_paraphrases": [
+      "Find the maximum sale amount.",
+      "Shobcheye boro sale koto takar?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_005",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["Customers", "Sales"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "customer_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "customer_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "sale_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "customer_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "total_amount_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": [["Sales.customer_id", "Customers.customer_id"]]
+    },
+    "nl_query_code_mixed": "Customer 'Ali Ahmed' total koto (how much) takar (taka) oushod (medicine) kineche (bought)?",
+    "nl_query_english_normalized": "How much taka worth of medicine did customer 'Ali Ahmed' buy in total?",
+    "sql_query_gold": "SELECT sum(T1.total_amount_taka) FROM Sales AS T1 JOIN Customers AS T2 ON T1.customer_id = T2.customer_id WHERE T2.customer_name = 'Ali Ahmed';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Customer",
+        "total",
+        "koto",
+        "takar",
+        "oushod",
+        "kineche"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "total_amount_taka": ["Sales.total_amount_taka"],
+      "customer_name": ["Customers.customer_name"],
+      "table_mentions": ["Customers", "Sales"]
+    },
+    "sql_paraphrases": [
+      "Total sales for customer Ali Ahmed.",
+      "Ali Ahmed mot koto takar oushod kinse?"
+    ],
+    "value_spans": [
+      {
+        "text": "Ali Ahmed",
+        "column": "Customers.customer_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_006_DML",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["Medicines"],
+      "column_info": [
+        {
+          "table_name": "Medicines",
+          "column_name": "trade_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Medicines",
+          "column_name": "generic_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Medicines",
+          "column_name": "manufacturer",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Medicines",
+          "column_name": "price_taka",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Medicines",
+          "column_name": "stock_quantity",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) oushod (medicine) add koro: 'Monas 10', Generic 'Montelukast', Manufacturer 'Incepta', Price 15, Stock 100.",
+    "nl_query_english_normalized": "Add a new medicine: 'Monas 10', Generic 'Montelukast', Manufacturer 'Incepta', Price 15, Stock 100.",
+    "sql_query_gold": "INSERT INTO Medicines (trade_name, generic_name, manufacturer, price_taka, stock_quantity) VALUES ('Monas 10', 'Montelukast', 'Incepta', 15, 100);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "oushod",
+        "add",
+        "koro",
+        "Generic",
+        "Manufacturer",
+        "Price",
+        "Stock"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "trade_name": ["Medicines.trade_name"],
+      "generic_name": ["Medicines.generic_name"],
+      "manufacturer": ["Medicines.manufacturer"],
+      "price_taka": ["Medicines.price_taka"],
+      "stock_quantity": ["Medicines.stock_quantity"],
+      "table_mentions": ["Medicines"]
+    },
+    "sql_paraphrases": [
+      "Insert new medicine Monas 10.",
+      "Notun oushod Monas 10 add koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Monas 10",
+        "column": "Medicines.trade_name",
+        "type": "STRING"
+      },
+      {
+        "text": "Montelukast",
+        "column": "Medicines.generic_name",
+        "type": "STRING"
+      },
+      {
+        "text": "Incepta",
+        "column": "Medicines.manufacturer",
+        "type": "STRING"
+      },
+      { "text": "15", "column": "Medicines.price_taka", "type": "NUMBER" },
+      { "text": "100", "column": "Medicines.stock_quantity", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_007_DML",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["Customers"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "customer_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "phone",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "city",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) customer 'Rina Begum' (Phone '019...') (City 'Dhaka') add koro.",
+    "nl_query_english_normalized": "Add a new customer 'Rina Begum' (Phone '019...') (City 'Dhaka').",
+    "sql_query_gold": "INSERT INTO Customers (customer_name, phone, city) VALUES ('Rina Begum', '01911111111', 'Dhaka');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "customer",
+        "Rina",
+        "Begum",
+        "Phone",
+        "City",
+        "Dhaka",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "customer_name": ["Customers.customer_name"],
+      "phone": ["Customers.phone"],
+      "city": ["Customers.city"],
+      "table_mentions": ["Customers"]
+    },
+    "sql_paraphrases": [
+      "Insert new customer Rina Begum.",
+      "Notun customer Rina Begum add koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Rina Begum",
+        "column": "Customers.customer_name",
+        "type": "STRING"
+      },
+      { "text": "019...", "column": "Customers.phone", "type": "STRING" },
+      { "text": "Dhaka", "column": "Customers.city", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_008_DML",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["Suppliers"],
+      "column_info": [
+        {
+          "table_name": "Suppliers",
+          "column_name": "supplier_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Suppliers",
+          "column_name": "phone",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Suppliers",
+          "column_name": "city",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) supplier 'Oushodhori' (Phone '015...', City 'Rajshahi') add koro.",
+    "nl_query_english_normalized": "Add a new supplier 'Oushodhori' (Phone '015...', City 'Rajshahi').",
+    "sql_query_gold": "INSERT INTO Suppliers (supplier_name, phone, city) VALUES ('Oushodhori', '01511111111', 'Rajshahi');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "supplier",
+        "Oushodhori",
+        "Phone",
+        "City",
+        "Rajshahi",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "supplier_name": ["Suppliers.supplier_name"],
+      "phone": ["Suppliers.phone"],
+      "city": ["Suppliers.city"],
+      "table_mentions": ["Suppliers"]
+    },
+    "sql_paraphrases": [
+      "Insert new supplier Oushodhori.",
+      "Notun supplier Oushodhori add koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Oushodhori",
+        "column": "Suppliers.supplier_name",
+        "type": "STRING"
+      },
+      { "text": "015...", "column": "Suppliers.phone", "type": "STRING" },
+      { "text": "Rajshahi", "column": "Suppliers.city", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_009_DML",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["Sales"],
+      "column_info": [
+        {
+          "table_name": "Sales",
+          "column_name": "customer_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "sale_date",
+          "data_type": "DATE"
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "total_amount_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) sale add koro: Customer ID 1, Date '2025-10-25', Total 300 Taka.",
+    "nl_query_english_normalized": "Add a new sale: Customer ID 1, Date '2025-10-25', Total 300 Taka.",
+    "sql_query_gold": "INSERT INTO Sales (customer_id, sale_date, total_amount_taka) VALUES (1, '2025-10-25', 300);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "sale",
+        "add",
+        "koro",
+        "Customer",
+        "ID",
+        "Date",
+        "Total",
+        "Taka"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "customer_id": ["Sales.customer_id"],
+      "sale_date": ["Sales.sale_date"],
+      "total_amount_taka": ["Sales.total_amount_taka"],
+      "table_mentions": ["Sales"]
+    },
+    "sql_paraphrases": [
+      "Insert new sale for customer 1.",
+      "Notun sale add koro customer 1 er jonno."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Sales.customer_id", "type": "NUMBER" },
+      { "text": "2025-10-25", "column": "Sales.sale_date", "type": "STRING" },
+      { "text": "300", "column": "Sales.total_amount_taka", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_010_DML",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["SaleDetails"],
+      "column_info": [
+        {
+          "table_name": "SaleDetails",
+          "column_name": "sale_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "SaleDetails",
+          "column_name": "medicine_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "SaleDetails",
+          "column_name": "quantity",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "SaleDetails",
+          "column_name": "price_per_unit",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) sale detail add koro: Sale ID 1, Medicine ID 1, Quantity 10, Price 3 Taka.",
+    "nl_query_english_normalized": "Add a new sale detail: Sale ID 1, Medicine ID 1, Quantity 10, Price 3 Taka.",
+    "sql_query_gold": "INSERT INTO SaleDetails (sale_id, medicine_id, quantity, price_per_unit) VALUES (1, 1, 10, 3);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "sale",
+        "detail",
+        "add",
+        "koro",
+        "Sale",
+        "ID",
+        "Medicine",
+        "ID",
+        "Quantity",
+        "Price",
+        "Taka"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "sale_id": ["SaleDetails.sale_id"],
+      "medicine_id": ["SaleDetails.medicine_id"],
+      "quantity": ["SaleDetails.quantity"],
+      "price_per_unit": ["SaleDetails.price_per_unit"],
+      "table_mentions": ["SaleDetails"]
+    },
+    "sql_paraphrases": [
+      "Insert new sale detail for sale 1.",
+      "Notun sale detail add koro sale 1 er jonno."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "SaleDetails.sale_id", "type": "NUMBER" },
+      { "text": "1", "column": "SaleDetails.medicine_id", "type": "NUMBER" },
+      { "text": "10", "column": "SaleDetails.quantity", "type": "NUMBER" },
+      { "text": "3", "column": "SaleDetails.price_per_unit", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_011_DML",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["Medicines"],
+      "column_info": [
+        {
+          "table_name": "Medicines",
+          "column_name": "trade_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Medicines",
+          "column_name": "stock_quantity",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Napa Extra'-r stock update kore 500 koro.",
+    "nl_query_english_normalized": "Update the stock of 'Napa Extra' to 500.",
+    "sql_query_gold": "UPDATE Medicines SET stock_quantity = 500 WHERE trade_name = 'Napa Extra';",
+    "linguistic_annotations": {
+      "code_switched_words": ["r", "stock", "update", "kore", "koro"],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "stock_quantity": ["Medicines.stock_quantity"],
+      "trade_name": ["Medicines.trade_name"],
+      "table_mentions": ["Medicines"]
+    },
+    "sql_paraphrases": [
+      "Set Napa Extra stock to 500.",
+      "Napa Extra er stock 500 koro."
+    ],
+    "value_spans": [
+      { "text": "500", "column": "Medicines.stock_quantity", "type": "NUMBER" },
+      {
+        "text": "Napa Extra",
+        "column": "Medicines.trade_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_012_DML",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["Medicines"],
+      "column_info": [
+        {
+          "table_name": "Medicines",
+          "column_name": "trade_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Medicines",
+          "column_name": "price_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Seclo 20'-r daam (price) update kore 8 taka koro.",
+    "nl_query_english_normalized": "Update the price of 'Seclo 20' to 8 taka.",
+    "sql_query_gold": "UPDATE Medicines SET price_taka = 8 WHERE trade_name = 'Seclo 20';",
+    "linguistic_annotations": {
+      "code_switched_words": ["r", "daam", "update", "kore", "taka", "koro"],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "price_taka": ["Medicines.price_taka"],
+      "trade_name": ["Medicines.trade_name"],
+      "table_mentions": ["Medicines"]
+    },
+    "sql_paraphrases": [
+      "Set Seclo 20 price to 8.",
+      "Seclo 20 er daam 8 taka koro."
+    ],
+    "value_spans": [
+      { "text": "8", "column": "Medicines.price_taka", "type": "NUMBER" },
+      { "text": "Seclo 20", "column": "Medicines.trade_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_013_DML",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["Customers"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "customer_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "phone",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Customer ID 1-er phone number update kore '017...890' koro.",
+    "nl_query_english_normalized": "Update the phone number of Customer ID 1 to '017...890'.",
+    "sql_query_gold": "UPDATE Customers SET phone = '01711111890' WHERE customer_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Customer",
+        "ID",
+        "er",
+        "phone",
+        "number",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "phone": ["Customers.phone"],
+      "customer_id": ["Customers.customer_id"],
+      "table_mentions": ["Customers"]
+    },
+    "sql_paraphrases": [
+      "Set customer 1's phone to 017...890.",
+      "Customer 1 er phone 017...890 koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Customers.customer_id", "type": "NUMBER" },
+      { "text": "017...890", "column": "Customers.phone", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_014_DML",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["Medicines"],
+      "column_info": [
+        {
+          "table_name": "Medicines",
+          "column_name": "medicine_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Medicine ID 100 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete medicine ID 100 (Test).",
+    "sql_query_gold": "DELETE FROM Medicines WHERE medicine_id = 100;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Medicine", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "medicine_id": ["Medicines.medicine_id"],
+      "table_mentions": ["Medicines"]
+    },
+    "sql_paraphrases": ["Remove medicine 100.", "Medicine 100 delete koro."],
+    "value_spans": [
+      { "text": "100", "column": "Medicines.medicine_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_015_DML",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["Customers"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "customer_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Customer ID 50 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete customer ID 50 (Test).",
+    "sql_query_gold": "DELETE FROM Customers WHERE customer_id = 50;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Customer", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "customer_id": ["Customers.customer_id"],
+      "table_mentions": ["Customers"]
+    },
+    "sql_paraphrases": ["Remove customer 50.", "Customer 50 delete koro."],
+    "value_spans": [
+      { "text": "50", "column": "Customers.customer_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_016_DML",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["Sales"],
+      "column_info": [
+        {
+          "table_name": "Sales",
+          "column_name": "sale_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Sale ID 200 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete sale ID 200 (Test).",
+    "sql_query_gold": "DELETE FROM Sales WHERE sale_id = 200;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Sale", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "sale_id": ["Sales.sale_id"],
+      "table_mentions": ["Sales"]
+    },
+    "sql_paraphrases": ["Remove sale 200.", "Sale 200 delete koro."],
+    "value_spans": [
+      { "text": "200", "column": "Sales.sale_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_017_DML_nested",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["SaleDetails", "Medicines"],
+      "column_info": [
+        {
+          "table_name": "SaleDetails",
+          "column_name": "sale_detail_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SaleDetails",
+          "column_name": "medicine_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Medicines",
+          "column_name": "medicine_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Medicines",
+          "column_name": "trade_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["SaleDetails.medicine_id", "Medicines.medicine_id"]]
+    },
+    "nl_query_code_mixed": "'Napa Extra'-r shob (all) sale record delete koro.",
+    "nl_query_english_normalized": "Delete all sale records for 'Napa Extra'.",
+    "sql_query_gold": "DELETE FROM SaleDetails WHERE medicine_id = (SELECT medicine_id FROM Medicines WHERE trade_name = 'Napa Extra');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Napa",
+        "Extra",
+        "r",
+        "shob",
+        "sale",
+        "record",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "medicine_id": ["SaleDetails.medicine_id", "Medicines.medicine_id"],
+      "trade_name": ["Medicines.trade_name"],
+      "table_mentions": ["SaleDetails", "Medicines"]
+    },
+    "sql_paraphrases": [
+      "Remove all sales of Napa Extra.",
+      "Napa Extra er shob sale delete koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Napa Extra",
+        "column": "Medicines.trade_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_018_DML_nested",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["Sales", "Customers"],
+      "column_info": [
+        {
+          "table_name": "Sales",
+          "column_name": "sale_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "customer_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "customer_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "customer_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Sales.customer_id", "Customers.customer_id"]]
+    },
+    "nl_query_code_mixed": "Customer 'Ali Ahmed'-er shob (all) sale record delete koro.",
+    "nl_query_english_normalized": "Delete all sale records for customer 'Ali Ahmed'.",
+    "sql_query_gold": "DELETE FROM Sales WHERE customer_id = (SELECT customer_id FROM Customers WHERE customer_name = 'Ali Ahmed');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Customer",
+        "Ali",
+        "Ahmed",
+        "er",
+        "shob",
+        "sale",
+        "record",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "customer_id": ["Sales.customer_id", "Customers.customer_id"],
+      "customer_name": ["Customers.customer_name"],
+      "table_mentions": ["Sales", "Customers"]
+    },
+    "sql_paraphrases": [
+      "Remove all sales from Ali Ahmed.",
+      "Ali Ahmed er shob sale delete koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Ali Ahmed",
+        "column": "Customers.customer_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_019_nested",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["Medicines", "SaleDetails"],
+      "column_info": [
+        {
+          "table_name": "Medicines",
+          "column_name": "medicine_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Medicines",
+          "column_name": "trade_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "SaleDetails",
+          "column_name": "sale_detail_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SaleDetails",
+          "column_name": "medicine_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["SaleDetails.medicine_id", "Medicines.medicine_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) oushod-er (medicine) naam (name) dekhao ja (which) kokhono (never) sell hoyni (been sold).",
+    "nl_query_english_normalized": "Show names of medicines that have never been sold.",
+    "sql_query_gold": "SELECT trade_name FROM Medicines WHERE medicine_id NOT IN (SELECT DISTINCT medicine_id FROM SaleDetails);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "oushod-er",
+        "naam",
+        "dekhao",
+        "ja",
+        "kokhono",
+        "sell",
+        "hoyni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "trade_name": ["Medicines.trade_name"],
+      "medicine_id": ["Medicines.medicine_id", "SaleDetails.medicine_id"],
+      "table_mentions": ["Medicines", "SaleDetails"]
+    },
+    "sql_paraphrases": [
+      "Find medicines that were never sold.",
+      "Kon oushod kokhono bikri hoyni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_020_nested",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["Customers", "Sales"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "customer_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "customer_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "sale_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "customer_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Sales.customer_id", "Customers.customer_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) customer-er naam (name) dekhao jara (who) kokhono (never) oushod (medicine) kineni (bought).",
+    "nl_query_english_normalized": "Show names of customers who have never bought medicine.",
+    "sql_query_gold": "SELECT customer_name FROM Customers WHERE customer_id NOT IN (SELECT DISTINCT customer_id FROM Sales);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "customer-er",
+        "naam",
+        "dekhao",
+        "jara",
+        "kokhono",
+        "oushod",
+        "kineni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "customer_name": ["Customers.customer_name"],
+      "customer_id": ["Customers.customer_id", "Sales.customer_id"],
+      "table_mentions": ["Customers", "Sales"]
+    },
+    "sql_paraphrases": [
+      "Find customers with no sales.",
+      "Kon customer kokhono oushod kineni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_021",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["Medicines"],
+      "column_info": [
+        {
+          "table_name": "Medicines",
+          "column_name": "medicine_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Medicines",
+          "column_name": "manufacturer",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) manufacturer-er koto (how many) dhoroner (types of) oushod (medicine) ache?",
+    "nl_query_english_normalized": "How many types of medicines does each manufacturer have?",
+    "sql_query_gold": "SELECT manufacturer, count(medicine_id) FROM Medicines GROUP BY manufacturer;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "manufacturer-er",
+        "koto",
+        "dhoroner",
+        "oushod",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "manufacturer": ["Medicines.manufacturer"],
+      "medicine_id": ["Medicines.medicine_id"],
+      "table_mentions": ["Medicines"]
+    },
+    "sql_paraphrases": [
+      "Count medicines per manufacturer.",
+      "Kon companyr koyta oushod ache?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_022",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["Sales"],
+      "column_info": [
+        {
+          "table_name": "Sales",
+          "column_name": "sale_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "sale_date",
+          "data_type": "DATE"
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "total_amount_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) din-er (day) total koto (how much) sale hoyeche?",
+    "nl_query_english_normalized": "How much total sale happened each day?",
+    "sql_query_gold": "SELECT sale_date, sum(total_amount_taka) FROM Sales GROUP BY sale_date;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "din-er",
+        "total",
+        "koto",
+        "sale",
+        "hoyeche"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "sale_date": ["Sales.sale_date"],
+      "total_amount_taka": ["Sales.total_amount_taka"],
+      "table_mentions": ["Sales"]
+    },
+    "sql_paraphrases": [
+      "Total sales amount per day.",
+      "Protidin koto takar sale hoy?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_023",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["Medicines"],
+      "column_info": [
+        {
+          "table_name": "Medicines",
+          "column_name": "medicine_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Medicines",
+          "column_name": "trade_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Medicines",
+          "column_name": "price_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye daami (most expensive) 5-ta (5) oushod-er (medicine) naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the names of the 5 most expensive medicines.",
+    "sql_query_gold": "SELECT trade_name FROM Medicines ORDER BY price_taka DESC LIMIT 5;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "daami",
+        "ta",
+        "oushod-er",
+        "naam",
+        "dekhao"
+      ],
+      "intent": "SELECT_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "trade_name": ["Medicines.trade_name"],
+      "price_taka": ["Medicines.price_taka"],
+      "table_mentions": ["Medicines"]
+    },
+    "sql_paraphrases": [
+      "Top 5 most expensive medicines.",
+      "Shobcheye daami 5ta oushod ki?"
+    ],
+    "value_spans": [{ "text": "5", "column": "LIMIT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_024",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["Customers", "Sales"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "customer_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "customer_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "sale_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "customer_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "total_amount_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": [["Sales.customer_id", "Customers.customer_id"]]
+    },
+    "nl_query_code_mixed": "Shobcheye beshi (most) taka khoroch (spent) korche kon (which) 3-jon (3) customer?",
+    "nl_query_english_normalized": "Which 3 customers spent the most money?",
+    "sql_query_gold": "SELECT T1.customer_name FROM Customers AS T1 JOIN Sales AS T2 ON T1.customer_id = T2.customer_id GROUP BY T1.customer_name ORDER BY sum(T2.total_amount_taka) DESC LIMIT 3;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "beshi",
+        "taka",
+        "khoroch",
+        "korche",
+        "kon",
+        "jon",
+        "customer"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "customer_name": ["Customers.customer_name"],
+      "total_amount_taka": ["Sales.total_amount_taka"],
+      "table_mentions": ["Customers", "Sales"]
+    },
+    "sql_paraphrases": [
+      "Top 3 customers by total spending.",
+      "Kon 3 customer shobcheye beshi khoroch korse?"
+    ],
+    "value_spans": [{ "text": "3", "column": "LIMIT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_025",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["Medicines", "SaleDetails"],
+      "column_info": [
+        {
+          "table_name": "Medicines",
+          "column_name": "medicine_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Medicines",
+          "column_name": "trade_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "SaleDetails",
+          "column_name": "sale_detail_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "SaleDetails",
+          "column_name": "medicine_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "SaleDetails",
+          "column_name": "quantity",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": [["SaleDetails.medicine_id", "Medicines.medicine_id"]]
+    },
+    "nl_query_code_mixed": "Shobcheye beshi (most) sell hoyeche kon (which) oushod-ta (medicine)?",
+    "nl_query_english_normalized": "Which medicine was sold the most?",
+    "sql_query_gold": "SELECT T1.trade_name FROM Medicines AS T1 JOIN SaleDetails AS T2 ON T1.medicine_id = T2.medicine_id GROUP BY T1.trade_name ORDER BY sum(T2.quantity) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "beshi",
+        "sell",
+        "hoyeche",
+        "kon",
+        "oushod-ta"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "trade_name": ["Medicines.trade_name"],
+      "quantity": ["SaleDetails.quantity"],
+      "table_mentions": ["Medicines", "SaleDetails"]
+    },
+    "sql_paraphrases": [
+      "Find the best-selling medicine by quantity.",
+      "Kon oushod shobcheye beshi bikri hoise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_026",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["Medicines"],
+      "column_info": [
+        {
+          "table_name": "Medicines",
+          "column_name": "medicine_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Medicines",
+          "column_name": "trade_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob (those) oushod-er (medicine) naam (name) dekhao jetar (which) naam-e 'Syrup' kotha-ta (word) ache.",
+    "nl_query_english_normalized": "Show names of medicines that have the word 'Syrup' in their name.",
+    "sql_query_gold": "SELECT trade_name FROM Medicines WHERE trade_name LIKE '%Syrup%';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "oushod-er",
+        "naam",
+        "dekhao",
+        "jetar",
+        "naam-e",
+        "Syrup",
+        "kotha-ta",
+        "ache"
+      ],
+      "intent": "SELECT_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "trade_name": ["Medicines.trade_name"],
+      "table_mentions": ["Medicines"]
+    },
+    "sql_paraphrases": [
+      "Find all medicines that are syrups.",
+      "Kon oushod er naam e 'Syrup' ache?"
+    ],
+    "value_spans": [
+      { "text": "Syrup", "column": "Medicines.trade_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_027",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["Sales"],
+      "column_info": [
+        {
+          "table_name": "Sales",
+          "column_name": "sale_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Sales",
+          "column_name": "total_amount_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob (those) sale dekhao jar (which) amount 500 theke (from) 1000 takar moddhe (between).",
+    "nl_query_english_normalized": "Show sales whose amount is between 500 and 1000 taka.",
+    "sql_query_gold": "SELECT sale_id FROM Sales WHERE total_amount_taka BETWEEN 500 AND 1000;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "sale",
+        "dekhao",
+        "jar",
+        "amount",
+        "theke",
+        "takar",
+        "moddhe"
+      ],
+      "intent": "SELECT_FILTER_BETWEEN",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "sale_id": ["Sales.sale_id"],
+      "total_amount_taka": ["Sales.total_amount_taka"],
+      "table_mentions": ["Sales"]
+    },
+    "sql_paraphrases": [
+      "Find sales between 500 and 1000.",
+      "Kon sale 500 theke 1000 takar moddhe?"
+    ],
+    "value_spans": [
+      { "text": "500", "column": "Sales.total_amount_taka", "type": "NUMBER" },
+      { "text": "1000", "column": "Sales.total_amount_taka", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_028_DML",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["Medicines"],
+      "column_info": [
+        {
+          "table_name": "Medicines",
+          "column_name": "medicine_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Medicines",
+          "column_name": "manufacturer",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Medicines",
+          "column_name": "price_taka",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Incepta'-r shob (all) oushod-er (medicine) daam (price) 5% barie (increase) dao.",
+    "nl_query_english_normalized": "Increase the price of all 'Incepta' medicines by 5%.",
+    "sql_query_gold": "UPDATE Medicines SET price_taka = price_taka * 1.05 WHERE manufacturer = 'Incepta';",
+    "linguistic_annotations": {
+      "code_switched_words": ["r", "shob", "oushod-er", "daam", "barie", "dao"],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "price_taka": ["Medicines.price_taka"],
+      "manufacturer": ["Medicines.manufacturer"],
+      "table_mentions": ["Medicines"]
+    },
+    "sql_paraphrases": [
+      "Increase Incepta medicine prices by 5%.",
+      "Incepta r shob oushod er daam 5% barao."
+    ],
+    "value_spans": [
+      { "text": "5%", "column": "Medicines.price_taka", "type": "PERCENTAGE" },
+      {
+        "text": "Incepta",
+        "column": "Medicines.manufacturer",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_029",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["Medicines"],
+      "column_info": [
+        {
+          "table_name": "Medicines",
+          "column_name": "medicine_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Medicines",
+          "column_name": "generic_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) generic group-e koto (how many) oushod (medicine) ache?",
+    "nl_query_english_normalized": "How many medicines are in each generic group?",
+    "sql_query_gold": "SELECT generic_name, count(medicine_id) FROM Medicines GROUP BY generic_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "generic",
+        "group-e",
+        "koto",
+        "oushod",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "generic_name": ["Medicines.generic_name"],
+      "medicine_id": ["Medicines.medicine_id"],
+      "table_mentions": ["Medicines"]
+    },
+    "sql_paraphrases": [
+      "Count medicines per generic name.",
+      "Kon generic er koyta oushod ache?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "pharmacy_db",
+    "query_id": "pharma_030",
+    "db_schema": {
+      "db_name": "Pharmacy Management",
+      "table_names": ["Medicines", "Suppliers", "MedicineSuppliers"],
+      "column_info": [
+        {
+          "table_name": "Medicines",
+          "column_name": "medicine_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Medicines",
+          "column_name": "trade_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Suppliers",
+          "column_name": "supplier_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Suppliers",
+          "column_name": "supplier_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "MedicineSuppliers",
+          "column_name": "medicine_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "MedicineSuppliers",
+          "column_name": "supplier_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [
+        ["MedicineSuppliers.medicine_id", "Medicines.medicine_id"],
+        ["MedicineSuppliers.supplier_id", "Suppliers.supplier_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Supplier 'Lazz Pharma' kon kon (which) oushod (medicine) supply dey?",
+    "nl_query_english_normalized": "Which medicines does supplier 'Lazz Pharma' supply?",
+    "sql_query_gold": "SELECT T1.trade_name FROM Medicines AS T1 JOIN MedicineSuppliers AS T2 ON T1.medicine_id = T2.medicine_id JOIN Suppliers AS T3 ON T2.supplier_id = T3.supplier_id WHERE T3.supplier_name = 'Lazz Pharma';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Supplier",
+        "Lazz",
+        "Pharma",
+        "kon",
+        "kon",
+        "oushod",
+        "supply",
+        "dey"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "trade_name": ["Medicines.trade_name"],
+      "supplier_name": ["Suppliers.supplier_name"],
+      "table_mentions": ["Medicines", "Suppliers", "MedicineSuppliers"]
+    },
+    "sql_paraphrases": [
+      "Find medicines supplied by Lazz Pharma.",
+      "Lazz Pharma kon oushod gulo dey?"
+    ],
+    "value_spans": [
+      {
+        "text": "Lazz Pharma",
+        "column": "Suppliers.supplier_name",
+        "type": "STRING"
+      }
+    ]
+  }
+]

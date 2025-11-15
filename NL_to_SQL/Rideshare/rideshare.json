@@ -1,0 +1,2575 @@
+[
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_001",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Drivers", "Riders", "Trips"],
+      "column_info": [
+        {
+          "table_name": "Drivers",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "d_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "d_rating",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Trips.driver_id", "Drivers.driver_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob driver-der naam (name) dekhao jara (who) total 10-tar beshi (more than 10) trip complete korse.",
+    "nl_query_english_normalized": "Show the names of drivers who have completed more than 10 trips in total.",
+    "sql_query_gold": "SELECT T1.d_name FROM Drivers AS T1 JOIN Trips AS T2 ON T1.driver_id = T2.driver_id GROUP BY T1.d_name HAVING count(T2.trip_id) > 10;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "driver-der",
+        "naam",
+        "dekhao",
+        "jara",
+        "total",
+        "10-tar",
+        "beshi",
+        "korse"
+      ],
+      "intent": "SELECT_JOIN_GROUPBY_HAVING",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "d_name": ["Drivers.d_name"],
+      "trip_id": ["Trips.trip_id"],
+      "table_mentions": ["Drivers", "Trips"]
+    },
+    "sql_paraphrases": [
+      "Find drivers with over 10 trips.",
+      "Kon driver 10 tar beshi ride dise?"
+    ],
+    "value_spans": [
+      { "text": "10", "column": "HAVING_COUNT", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_002",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Riders", "Trips"],
+      "column_info": [
+        {
+          "table_name": "Riders",
+          "column_name": "rider_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Riders",
+          "column_name": "r_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "rider_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        { "table_name": "Trips", "column_name": "fare", "data_type": "REAL" }
+      ],
+      "foreign_keys": [["Trips.rider_id", "Riders.rider_id"]]
+    },
+    "nl_query_code_mixed": "Rider 'Rina' total koto taka (how much money) khoroch (spent) korse?",
+    "nl_query_english_normalized": "How much money did rider 'Rina' spend in total?",
+    "sql_query_gold": "SELECT sum(T1.fare) FROM Trips AS T1 JOIN Riders AS T2 ON T1.rider_id = T2.rider_id WHERE T2.r_name = 'Rina';",
+    "linguistic_annotations": {
+      "code_switched_words": ["total", "koto", "taka", "khoroch", "korse"],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "fare": ["Trips.fare"],
+      "r_name": ["Riders.r_name"],
+      "table_mentions": ["Trips", "Riders"]
+    },
+    "sql_paraphrases": [
+      "Total fare paid by Rina.",
+      "Rina-r total ride khoroch koto?"
+    ],
+    "value_spans": [
+      { "text": "Rina", "column": "Riders.r_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_003",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Drivers"],
+      "column_info": [
+        {
+          "table_name": "Drivers",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "d_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "d_rating",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) driver-der average rating koto?",
+    "nl_query_english_normalized": "What is the average rating of all drivers?",
+    "sql_query_gold": "SELECT avg(d_rating) FROM Drivers;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "driver-der",
+        "average",
+        "rating",
+        "koto"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "d_rating": ["Drivers.d_rating"],
+      "table_mentions": ["Drivers"]
+    },
+    "sql_paraphrases": [
+      "Average driver rating.",
+      "Shob driver er gor rating koto?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_004",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Drivers"],
+      "column_info": [
+        {
+          "table_name": "Drivers",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "d_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "d_rating",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob driver-der naam (name) dekhao jader (whose) rating 4.5-er beshi (more than 4.5).",
+    "nl_query_english_normalized": "Show names of drivers whose rating is more than 4.5.",
+    "sql_query_gold": "SELECT d_name FROM Drivers WHERE d_rating > 4.5;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "driver-der",
+        "naam",
+        "dekhao",
+        "jader",
+        "rating",
+        "er",
+        "beshi"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "d_name": ["Drivers.d_name"],
+      "d_rating": ["Drivers.d_rating"],
+      "table_mentions": ["Drivers"]
+    },
+    "sql_paraphrases": [
+      "Find drivers with rating over 4.5.",
+      "Kon driver er rating 4.5 er opor?"
+    ],
+    "value_spans": [
+      { "text": "4.5", "column": "Drivers.d_rating", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_005",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Drivers", "Riders", "Trips"],
+      "column_info": [
+        {
+          "table_name": "Drivers",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "d_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Riders",
+          "column_name": "rider_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Riders",
+          "column_name": "r_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "rider_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "start_loc",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [
+        ["Trips.driver_id", "Drivers.driver_id"],
+        ["Trips.rider_id", "Riders.rider_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Rider 'Karim'-ke (rider) kon (which) driver 'Mirpur' theke (from) pick korse (picked up)?",
+    "nl_query_english_normalized": "Which driver picked up rider 'Karim' from 'Mirpur'?",
+    "sql_query_gold": "SELECT T1.d_name FROM Drivers AS T1 JOIN Trips AS T2 ON T1.driver_id = T2.driver_id JOIN Riders AS T3 ON T2.rider_id = T3.rider_id WHERE T3.r_name = 'Karim' AND T2.start_loc = 'Mirpur';",
+    "linguistic_annotations": {
+      "code_switched_words": ["ke", "kon", "driver", "theke", "pick", "korse"],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "d_name": ["Drivers.d_name"],
+      "r_name": ["Riders.r_name"],
+      "start_loc": ["Trips.start_loc"],
+      "table_mentions": ["Drivers", "Trips", "Riders"]
+    },
+    "sql_paraphrases": [
+      "Find driver for Karim's trip from Mirpur.",
+      "Karim ke Mirpur theke kon driver nilo?"
+    ],
+    "value_spans": [
+      { "text": "Karim", "column": "Riders.r_name", "type": "STRING" },
+      { "text": "Mirpur", "column": "Trips.start_loc", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_006",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Trips"],
+      "column_info": [
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Trips", "column_name": "fare", "data_type": "REAL" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye beshi (highest) fare koto (how much) chilo?",
+    "nl_query_english_normalized": "What was the highest fare?",
+    "sql_query_gold": "SELECT max(fare) FROM Trips;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Shobcheye", "beshi", "fare", "koto", "chilo"],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "fare": ["Trips.fare"],
+      "table_mentions": ["Trips"]
+    },
+    "sql_paraphrases": ["Find the maximum trip fare.", "Highest fare koto?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_007",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Riders", "Trips"],
+      "column_info": [
+        {
+          "table_name": "Riders",
+          "column_name": "rider_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Riders",
+          "column_name": "r_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "rider_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Trips.rider_id", "Riders.rider_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) rider shobcheye beshi (most) trip nise (took)?",
+    "nl_query_english_normalized": "Which rider took the most trips?",
+    "sql_query_gold": "SELECT T1.r_name FROM Riders AS T1 JOIN Trips AS T2 ON T1.rider_id = T2.rider_id GROUP BY T1.r_name ORDER BY count(T2.trip_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "rider",
+        "shobcheye",
+        "beshi",
+        "trip",
+        "nise"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "r_name": ["Riders.r_name"],
+      "trip_id": ["Trips.trip_id"],
+      "table_mentions": ["Riders", "Trips"]
+    },
+    "sql_paraphrases": [
+      "Find the rider with the most trips.",
+      "Ke shobcheye beshi ride nise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_008_nested",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Drivers", "Trips"],
+      "column_info": [
+        {
+          "table_name": "Drivers",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "d_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Trips.driver_id", "Drivers.driver_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) driver-ra ekhono (yet) kono (any) trip dey nai (haven't given)?",
+    "nl_query_english_normalized": "Which drivers haven't given any trips yet?",
+    "sql_query_gold": "SELECT d_name FROM Drivers WHERE driver_id NOT IN (SELECT DISTINCT driver_id FROM Trips);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "driver-ra",
+        "ekhono",
+        "kono",
+        "trip",
+        "dey",
+        "nai"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "d_name": ["Drivers.d_name"],
+      "driver_id": ["Drivers.driver_id", "Trips.driver_id"],
+      "table_mentions": ["Drivers", "Trips"]
+    },
+    "sql_paraphrases": [
+      "Find drivers with no trips.",
+      "Kon driver ekhono kono ride dey nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_009_nested",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Riders", "Trips"],
+      "column_info": [
+        {
+          "table_name": "Riders",
+          "column_name": "rider_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Riders",
+          "column_name": "r_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "rider_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Trips.rider_id", "Riders.rider_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) rider ekhono (yet) kono (any) ride ney nai (haven't taken)?",
+    "nl_query_english_normalized": "Which riders haven't taken any rides yet?",
+    "sql_query_gold": "SELECT r_name FROM Riders WHERE rider_id NOT IN (SELECT DISTINCT rider_id FROM Trips);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "rider",
+        "ekhono",
+        "kono",
+        "ride",
+        "ney",
+        "nai"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "r_name": ["Riders.r_name"],
+      "rider_id": ["Riders.rider_id", "Trips.rider_id"],
+      "table_mentions": ["Riders", "Trips"]
+    },
+    "sql_paraphrases": [
+      "Find riders with no trips.",
+      "Kon rider ekhono ride ney nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_010_DML",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Drivers"],
+      "column_info": [
+        {
+          "table_name": "Drivers",
+          "column_name": "d_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "d_rating",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "vehicle_plate",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) driver 'Salam' (rating 4.2, plate 'DHA-GA-123') add koro.",
+    "nl_query_english_normalized": "Add a new driver 'Salam' (rating 4.2, plate 'DHA-GA-123').",
+    "sql_query_gold": "INSERT INTO Drivers (d_name, d_rating, vehicle_plate) VALUES ('Salam', 4.2, 'DHA-GA-123');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "driver",
+        "rating",
+        "plate",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "d_name": ["Drivers.d_name"],
+      "d_rating": ["Drivers.d_rating"],
+      "vehicle_plate": ["Drivers.vehicle_plate"],
+      "table_mentions": ["Drivers"]
+    },
+    "sql_paraphrases": [
+      "Insert new driver Salam.",
+      "Notun driver Salam add koro."
+    ],
+    "value_spans": [
+      { "text": "Salam", "column": "Drivers.d_name", "type": "STRING" },
+      { "text": "4.2", "column": "Drivers.d_rating", "type": "NUMBER" },
+      {
+        "text": "DHA-GA-123",
+        "column": "Drivers.vehicle_plate",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_011_DML",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Riders"],
+      "column_info": [
+        {
+          "table_name": "Riders",
+          "column_name": "r_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Riders",
+          "column_name": "r_phone",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) rider 'Mina' (phone '019...456') add koro.",
+    "nl_query_english_normalized": "Add a new rider 'Mina' (phone '019...456').",
+    "sql_query_gold": "INSERT INTO Riders (r_name, r_phone) VALUES ('Mina', '01911111456');",
+    "linguistic_annotations": {
+      "code_switched_words": ["Ekti", "notun", "rider", "phone", "add", "koro"],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "r_name": ["Riders.r_name"],
+      "r_phone": ["Riders.r_phone"],
+      "table_mentions": ["Riders"]
+    },
+    "sql_paraphrases": ["Insert new rider Mina.", "Notun rider Mina add koro."],
+    "value_spans": [
+      { "text": "Mina", "column": "Riders.r_name", "type": "STRING" },
+      { "text": "019...456", "column": "Riders.r_phone", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_012_DML",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Trips"],
+      "column_info": [
+        {
+          "table_name": "Trips",
+          "column_name": "driver_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "rider_id",
+          "data_type": "INT"
+        },
+        { "table_name": "Trips", "column_name": "fare", "data_type": "REAL" },
+        {
+          "table_name": "Trips",
+          "column_name": "start_loc",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Trips", "column_name": "end_loc", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) trip add koro: Driver ID 1, Rider ID 2, Fare 150 taka, from 'Gulshan' to 'Banani'.",
+    "nl_query_english_normalized": "Add a new trip: Driver ID 1, Rider ID 2, Fare 150, from 'Gulshan' to 'Banani'.",
+    "sql_query_gold": "INSERT INTO Trips (driver_id, rider_id, fare, start_loc, end_loc, trip_date) VALUES (1, 2, 150, 'Gulshan', 'Banani', '2025-10-24');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "trip",
+        "add",
+        "koro",
+        "Driver",
+        "ID",
+        "Rider",
+        "ID",
+        "Fare",
+        "taka",
+        "from",
+        "to"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "driver_id": ["Trips.driver_id"],
+      "rider_id": ["Trips.rider_id"],
+      "fare": ["Trips.fare"],
+      "start_loc": ["Trips.start_loc"],
+      "end_loc": ["Trips.end_loc"],
+      "trip_date": ["Trips.trip_date"],
+      "table_mentions": ["Trips"]
+    },
+    "sql_paraphrases": [
+      "Insert a new trip record.",
+      "Notun trip add koro (D1, R2)."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Trips.driver_id", "type": "NUMBER" },
+      { "text": "2", "column": "Trips.rider_id", "type": "NUMBER" },
+      { "text": "150", "column": "Trips.fare", "type": "NUMBER" },
+      { "text": "Gulshan", "column": "Trips.start_loc", "type": "STRING" },
+      { "text": "Banani", "column": "Trips.end_loc", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_013_DML",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Drivers"],
+      "column_info": [
+        {
+          "table_name": "Drivers",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "d_rating",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Driver ID 2-er rating update kore 4.8 koro.",
+    "nl_query_english_normalized": "Update the rating of Driver ID 2 to 4.8.",
+    "sql_query_gold": "UPDATE Drivers SET d_rating = 4.8 WHERE driver_id = 2;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Driver",
+        "ID",
+        "er",
+        "rating",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "d_rating": ["Drivers.d_rating"],
+      "driver_id": ["Drivers.driver_id"],
+      "table_mentions": ["Drivers"]
+    },
+    "sql_paraphrases": [
+      "Set driver 2's rating to 4.8.",
+      "Driver 2 er rating 4.8 koro."
+    ],
+    "value_spans": [
+      { "text": "2", "column": "Drivers.driver_id", "type": "NUMBER" },
+      { "text": "4.8", "column": "Drivers.d_rating", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_014_DML",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Riders"],
+      "column_info": [
+        {
+          "table_name": "Riders",
+          "column_name": "rider_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Riders",
+          "column_name": "r_phone",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Rider ID 3-er phone change kore '015...789' koro.",
+    "nl_query_english_normalized": "Change the phone of Rider ID 3 to '015...789'.",
+    "sql_query_gold": "UPDATE Riders SET r_phone = '01511111789' WHERE rider_id = 3;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Rider",
+        "ID",
+        "er",
+        "phone",
+        "change",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "r_phone": ["Riders.r_phone"],
+      "rider_id": ["Riders.rider_id"],
+      "table_mentions": ["Riders"]
+    },
+    "sql_paraphrases": [
+      "Update rider 3's phone.",
+      "Rider 3 er phone update koro."
+    ],
+    "value_spans": [
+      { "text": "3", "column": "Riders.rider_id", "type": "NUMBER" },
+      { "text": "015...789", "column": "Riders.r_phone", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_015_DML",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Trips"],
+      "column_info": [
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Trips", "column_name": "fare", "data_type": "REAL" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Trip ID 1001-er fare 10 taka barie (increase) dao.",
+    "nl_query_english_normalized": "Increase the fare of Trip ID 1001 by 10.",
+    "sql_query_gold": "UPDATE Trips SET fare = fare + 10 WHERE trip_id = 1001;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Trip",
+        "ID",
+        "er",
+        "fare",
+        "taka",
+        "barie",
+        "dao"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "fare": ["Trips.fare"],
+      "trip_id": ["Trips.trip_id"],
+      "table_mentions": ["Trips"]
+    },
+    "sql_paraphrases": [
+      "Add 10 to trip 1001's fare.",
+      "Trip 1001 er fare 10 barao."
+    ],
+    "value_spans": [
+      { "text": "1001", "column": "Trips.trip_id", "type": "NUMBER" },
+      { "text": "10", "column": "Trips.fare", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_016_DML",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Trips"],
+      "column_info": [
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Trip ID 1005 (Test Trip) delete koro.",
+    "nl_query_english_normalized": "Delete trip ID 1005 (Test Trip).",
+    "sql_query_gold": "DELETE FROM Trips WHERE trip_id = 1005;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Trip", "ID", "Test", "Trip", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "trip_id": ["Trips.trip_id"],
+      "table_mentions": ["Trips"]
+    },
+    "sql_paraphrases": ["Remove trip 1005.", "Trip 1005 delete koro."],
+    "value_spans": [
+      { "text": "1005", "column": "Trips.trip_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_017_DML",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Drivers"],
+      "column_info": [
+        {
+          "table_name": "Drivers",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Driver ID 8 (Test Driver) delete koro.",
+    "nl_query_english_normalized": "Delete driver ID 8 (Test Driver).",
+    "sql_query_gold": "DELETE FROM Drivers WHERE driver_id = 8;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Driver",
+        "ID",
+        "Test",
+        "Driver",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "driver_id": ["Drivers.driver_id"],
+      "table_mentions": ["Drivers"]
+    },
+    "sql_paraphrases": ["Remove driver 8.", "Driver 8 delete koro."],
+    "value_spans": [
+      { "text": "8", "column": "Drivers.driver_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_018_DML",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Riders"],
+      "column_info": [
+        {
+          "table_name": "Riders",
+          "column_name": "rider_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Rider ID 9 (Test Rider) delete koro.",
+    "nl_query_english_normalized": "Delete rider ID 9 (Test Rider).",
+    "sql_query_gold": "DELETE FROM Riders WHERE rider_id = 9;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Rider", "ID", "Test", "Rider", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "rider_id": ["Riders.rider_id"],
+      "table_mentions": ["Riders"]
+    },
+    "sql_paraphrases": ["Remove rider 9.", "Rider 9 delete koro."],
+    "value_spans": [
+      { "text": "9", "column": "Riders.rider_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_019_DML_nested",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Drivers", "Trips"],
+      "column_info": [
+        {
+          "table_name": "Drivers",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "d_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Trips.driver_id", "Drivers.driver_id"]]
+    },
+    "nl_query_code_mixed": "Driver 'Babul'-er shob (all) trip delete koro.",
+    "nl_query_english_normalized": "Delete all trips for driver 'Babul'.",
+    "sql_query_gold": "DELETE FROM Trips WHERE driver_id = (SELECT driver_id FROM Drivers WHERE d_name = 'Babul');",
+    "linguistic_annotations": {
+      "code_switched_words": ["Driver", "er", "shob", "trip", "delete", "koro"],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "driver_id": ["Trips.driver_id", "Drivers.driver_id"],
+      "d_name": ["Drivers.d_name"],
+      "table_mentions": ["Trips", "Drivers"]
+    },
+    "sql_paraphrases": [
+      "Remove all trips by Babul.",
+      "Babul er shob trip delete koro."
+    ],
+    "value_spans": [
+      { "text": "Babul", "column": "Drivers.d_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_020_DML_nested",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Riders", "Trips"],
+      "column_info": [
+        {
+          "table_name": "Riders",
+          "column_name": "rider_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Riders",
+          "column_name": "r_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "rider_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Trips.rider_id", "Riders.rider_id"]]
+    },
+    "nl_query_code_mixed": "Rider 'Rina'-r shob (all) trip delete koro.",
+    "nl_query_english_normalized": "Delete all trips for rider 'Rina'.",
+    "sql_query_gold": "DELETE FROM Trips WHERE rider_id = (SELECT rider_id FROM Riders WHERE r_name = 'Rina');",
+    "linguistic_annotations": {
+      "code_switched_words": ["Rider", "r", "shob", "trip", "delete", "koro"],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "rider_id": ["Trips.rider_id", "Riders.rider_id"],
+      "r_name": ["Riders.r_name"],
+      "table_mentions": ["Trips", "Riders"]
+    },
+    "sql_paraphrases": [
+      "Remove all trips by Rina.",
+      "Rina r shob trip delete koro."
+    ],
+    "value_spans": [
+      { "text": "Rina", "column": "Riders.r_name", "type": "STRING" }
+    ]
+  },
+
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_021",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Drivers", "Riders", "Trips"],
+      "column_info": [
+        {
+          "table_name": "Drivers",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "d_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "d_rating",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Riders",
+          "column_name": "rider_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Riders", "column_name": "r_name", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) driver-der naam (name) ar tader (their) rating dekhao.",
+    "nl_query_english_normalized": "Show all driver names and their ratings.",
+    "sql_query_gold": "SELECT d_name, d_rating FROM Drivers;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "driver-der",
+        "naam",
+        "ar",
+        "tader",
+        "rating",
+        "dekhao"
+      ],
+      "intent": "SELECT",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "d_name": ["Drivers.d_name"],
+      "d_rating": ["Drivers.d_rating"],
+      "table_mentions": ["Drivers"]
+    },
+    "sql_paraphrases": [
+      "List all drivers and their ratings.",
+      "Shob driver er naam ar rating list koro."
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_022",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Drivers"],
+      "column_info": [
+        {
+          "table_name": "Drivers",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "d_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "d_rating",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kon (which) driver-er rating 4.5-er beshi (more than)?",
+    "nl_query_english_normalized": "Which drivers have a rating of more than 4.5?",
+    "sql_query_gold": "SELECT d_name FROM Drivers WHERE d_rating > 4.5;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Kon", "driver-er", "rating", "er", "beshi"],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "d_name": ["Drivers.d_name"],
+      "d_rating": ["Drivers.d_rating"],
+      "table_mentions": ["Drivers"]
+    },
+    "sql_paraphrases": [
+      "Find drivers with rating over 4.5.",
+      "Kon driver er rating 4.5 er opore?"
+    ],
+    "value_spans": [
+      { "text": "4.5", "column": "Drivers.d_rating", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_023",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Riders"],
+      "column_info": [
+        {
+          "table_name": "Riders",
+          "column_name": "rider_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Riders",
+          "column_name": "r_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Riders",
+          "column_name": "r_phone",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Rider 'Karim'-er phone number koto?",
+    "nl_query_english_normalized": "What is the phone number of rider 'Karim'?",
+    "sql_query_gold": "SELECT r_phone FROM Riders WHERE r_name = 'Karim';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Rider", "er", "phone", "number", "koto"],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "r_phone": ["Riders.r_phone"],
+      "r_name": ["Riders.r_name"],
+      "table_mentions": ["Riders"]
+    },
+    "sql_paraphrases": [
+      "Find Karim's phone number.",
+      "Karim er phone number ki?"
+    ],
+    "value_spans": [
+      { "text": "Karim", "column": "Riders.r_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_024",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Trips"],
+      "column_info": [
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "start_loc",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Trips", "column_name": "end_loc", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto (how many) trip 'Mirpur' theke (from) shuru (started) hoise?",
+    "nl_query_english_normalized": "How many trips started from 'Mirpur'?",
+    "sql_query_gold": "SELECT count(trip_id) FROM Trips WHERE start_loc = 'Mirpur';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Koto", "trip", "theke", "shuru", "hoise"],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "trip_id": ["Trips.trip_id"],
+      "start_loc": ["Trips.start_loc"],
+      "table_mentions": ["Trips"]
+    },
+    "sql_paraphrases": [
+      "Count trips starting from Mirpur.",
+      "Koyta trip Mirpur theke shuru hoise?"
+    ],
+    "value_spans": [
+      { "text": "Mirpur", "column": "Trips.start_loc", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_025",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Drivers", "Trips"],
+      "column_info": [
+        {
+          "table_name": "Drivers",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "d_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        { "table_name": "Trips", "column_name": "fare", "data_type": "REAL" }
+      ],
+      "foreign_keys": [["Trips.driver_id", "Drivers.driver_id"]]
+    },
+    "nl_query_code_mixed": "Driver 'Rahim'-er total income (ay) koto taka?",
+    "nl_query_english_normalized": "What is the total income (fare) of driver 'Rahim'?",
+    "sql_query_gold": "SELECT sum(T1.fare) FROM Trips AS T1 JOIN Drivers AS T2 ON T1.driver_id = T2.driver_id WHERE T2.d_name = 'Rahim';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Driver",
+        "er",
+        "total",
+        "income",
+        "ay",
+        "koto",
+        "taka"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "fare": ["Trips.fare"],
+      "d_name": ["Drivers.d_name"],
+      "table_mentions": ["Trips", "Drivers"]
+    },
+    "sql_paraphrases": [
+      "Total fare earned by driver Rahim.",
+      "Driver Rahim total koto taka ay korse?"
+    ],
+    "value_spans": [
+      { "text": "Rahim", "column": "Drivers.d_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_026_DML",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Drivers"],
+      "column_info": [
+        {
+          "table_name": "Drivers",
+          "column_name": "d_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "d_rating",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "vehicle_plate",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) driver add koro: Name 'Kamal', Rating 4.0, Plate 'DH-123'.",
+    "nl_query_english_normalized": "Add a new driver: Name 'Kamal', Rating 4.0, Plate 'DH-123'.",
+    "sql_query_gold": "INSERT INTO Drivers (d_name, d_rating, vehicle_plate) VALUES ('Kamal', 4.0, 'DH-123');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "driver",
+        "add",
+        "koro",
+        "Name",
+        "Rating",
+        "Plate"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "d_name": ["Drivers.d_name"],
+      "d_rating": ["Drivers.d_rating"],
+      "vehicle_plate": ["Drivers.vehicle_plate"],
+      "table_mentions": ["Drivers"]
+    },
+    "sql_paraphrases": [
+      "Insert new driver Kamal.",
+      "Notun driver Kamal add koro."
+    ],
+    "value_spans": [
+      { "text": "Kamal", "column": "Drivers.d_name", "type": "STRING" },
+      { "text": "4.0", "column": "Drivers.d_rating", "type": "NUMBER" },
+      { "text": "DH-123", "column": "Drivers.vehicle_plate", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_027_DML",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Riders"],
+      "column_info": [
+        {
+          "table_name": "Riders",
+          "column_name": "r_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Riders",
+          "column_name": "r_phone",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) rider 'Salma' (Phone '018...123') add koro.",
+    "nl_query_english_normalized": "Add a new rider 'Salma' (Phone '018...123').",
+    "sql_query_gold": "INSERT INTO Riders (r_name, r_phone) VALUES ('Salma', '01811111123');",
+    "linguistic_annotations": {
+      "code_switched_words": ["Ekti", "notun", "rider", "Phone", "add", "koro"],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "r_name": ["Riders.r_name"],
+      "r_phone": ["Riders.r_phone"],
+      "table_mentions": ["Riders"]
+    },
+    "sql_paraphrases": [
+      "Insert new rider Salma.",
+      "Notun rider Salma add koro."
+    ],
+    "value_spans": [
+      { "text": "Salma", "column": "Riders.r_name", "type": "STRING" },
+      { "text": "018...123", "column": "Riders.r_phone", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_028_DML",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Trips"],
+      "column_info": [
+        {
+          "table_name": "Trips",
+          "column_name": "driver_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "rider_id",
+          "data_type": "INT"
+        },
+        { "table_name": "Trips", "column_name": "fare", "data_type": "REAL" },
+        {
+          "table_name": "Trips",
+          "column_name": "start_loc",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Trips", "column_name": "end_loc", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) trip record koro: Driver 1, Rider 2, Fare 150 taka, Start 'Gulshan', End 'Banani'.",
+    "nl_query_english_normalized": "Record a new trip: Driver 1, Rider 2, Fare 150 taka, Start 'Gulshan', End 'Banani'.",
+    "sql_query_gold": "INSERT INTO Trips (driver_id, rider_id, fare, start_loc, end_loc) VALUES (1, 2, 150, 'Gulshan', 'Banani');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "trip",
+        "record",
+        "koro",
+        "Driver",
+        "Rider",
+        "Fare",
+        "taka",
+        "Start",
+        "End"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "driver_id": ["Trips.driver_id"],
+      "rider_id": ["Trips.rider_id"],
+      "fare": ["Trips.fare"],
+      "start_loc": ["Trips.start_loc"],
+      "end_loc": ["Trips.end_loc"],
+      "table_mentions": ["Trips"]
+    },
+    "sql_paraphrases": [
+      "Insert new trip from Gulshan to Banani.",
+      "Notun trip Gulshan theke Banani add koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Trips.driver_id", "type": "NUMBER" },
+      { "text": "2", "column": "Trips.rider_id", "type": "NUMBER" },
+      { "text": "150", "column": "Trips.fare", "type": "NUMBER" },
+      { "text": "Gulshan", "column": "Trips.start_loc", "type": "STRING" },
+      { "text": "Banani", "column": "Trips.end_loc", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_029_DML",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Drivers"],
+      "column_info": [
+        {
+          "table_name": "Drivers",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "d_rating",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Driver ID 1-er rating update kore 4.8 koro.",
+    "nl_query_english_normalized": "Update the rating of Driver ID 1 to 4.8.",
+    "sql_query_gold": "UPDATE Drivers SET d_rating = 4.8 WHERE driver_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Driver",
+        "ID",
+        "er",
+        "rating",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "d_rating": ["Drivers.d_rating"],
+      "driver_id": ["Drivers.driver_id"],
+      "table_mentions": ["Drivers"]
+    },
+    "sql_paraphrases": [
+      "Set driver 1's rating to 4.8.",
+      "Driver 1 er rating 4.8 koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Drivers.driver_id", "type": "NUMBER" },
+      { "text": "4.8", "column": "Drivers.d_rating", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_030_DML",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Riders"],
+      "column_info": [
+        {
+          "table_name": "Riders",
+          "column_name": "rider_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Riders",
+          "column_name": "r_phone",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Rider ID 1-er phone update kore '019...456' koro.",
+    "nl_query_english_normalized": "Update the phone of Rider ID 1 to '019...456'.",
+    "sql_query_gold": "UPDATE Riders SET r_phone = '01911111456' WHERE rider_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Rider",
+        "ID",
+        "er",
+        "phone",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "r_phone": ["Riders.r_phone"],
+      "rider_id": ["Riders.rider_id"],
+      "table_mentions": ["Riders"]
+    },
+    "sql_paraphrases": [
+      "Set rider 1's phone to 019...456.",
+      "Rider 1 er phone 019...456 koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Riders.rider_id", "type": "NUMBER" },
+      { "text": "019...456", "column": "Riders.r_phone", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_031_DML",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Trips"],
+      "column_info": [
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Trips", "column_name": "fare", "data_type": "REAL" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Trip ID 10-er fare update kore 200 taka koro.",
+    "nl_query_english_normalized": "Update the fare of Trip ID 10 to 200 taka.",
+    "sql_query_gold": "UPDATE Trips SET fare = 200 WHERE trip_id = 10;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Trip",
+        "ID",
+        "er",
+        "fare",
+        "update",
+        "kore",
+        "taka",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "fare": ["Trips.fare"],
+      "trip_id": ["Trips.trip_id"],
+      "table_mentions": ["Trips"]
+    },
+    "sql_paraphrases": [
+      "Set trip 10's fare to 200.",
+      "Trip 10 er fare 200 koro."
+    ],
+    "value_spans": [
+      { "text": "10", "column": "Trips.trip_id", "type": "NUMBER" },
+      { "text": "200", "column": "Trips.fare", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_032_DML",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Drivers"],
+      "column_info": [
+        {
+          "table_name": "Drivers",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Driver ID 10 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete driver ID 10 (Test).",
+    "sql_query_gold": "DELETE FROM Drivers WHERE driver_id = 10;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Driver", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "driver_id": ["Drivers.driver_id"],
+      "table_mentions": ["Drivers"]
+    },
+    "sql_paraphrases": ["Remove driver 10.", "Driver 10 delete koro."],
+    "value_spans": [
+      { "text": "10", "column": "Drivers.driver_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_033_DML",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Riders"],
+      "column_info": [
+        {
+          "table_name": "Riders",
+          "column_name": "rider_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Rider ID 20 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete rider ID 20 (Test).",
+    "sql_query_gold": "DELETE FROM Riders WHERE rider_id = 20;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Rider", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "rider_id": ["Riders.rider_id"],
+      "table_mentions": ["Riders"]
+    },
+    "sql_paraphrases": ["Remove rider 20.", "Rider 20 delete koro."],
+    "value_spans": [
+      { "text": "20", "column": "Riders.rider_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_034_DML",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Trips"],
+      "column_info": [
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Trip ID 100 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete trip ID 100 (Test).",
+    "sql_query_gold": "DELETE FROM Trips WHERE trip_id = 100;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Trip", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "trip_id": ["Trips.trip_id"],
+      "table_mentions": ["Trips"]
+    },
+    "sql_paraphrases": ["Remove trip 100.", "Trip 100 delete koro."],
+    "value_spans": [
+      { "text": "100", "column": "Trips.trip_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_035",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Drivers", "Trips"],
+      "column_info": [
+        {
+          "table_name": "Drivers",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "d_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Trips.driver_id", "Drivers.driver_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) driver koto (how many) trip complete korche?",
+    "nl_query_english_normalized": "How many trips did each driver complete?",
+    "sql_query_gold": "SELECT T1.d_name, count(T2.trip_id) FROM Drivers AS T1 JOIN Trips AS T2 ON T1.driver_id = T2.driver_id GROUP BY T1.d_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "driver",
+        "koto",
+        "trip",
+        "complete",
+        "korche"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "d_name": ["Drivers.d_name"],
+      "trip_id": ["Trips.trip_id"],
+      "table_mentions": ["Drivers", "Trips"]
+    },
+    "sql_paraphrases": [
+      "Count trips per driver.",
+      "Kon driver koyta trip dise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_036",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Riders", "Trips"],
+      "column_info": [
+        {
+          "table_name": "Riders",
+          "column_name": "rider_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Riders",
+          "column_name": "r_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "rider_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Trips.rider_id", "Riders.rider_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) rider koto (how many) trip nise?",
+    "nl_query_english_normalized": "How many trips did each rider take?",
+    "sql_query_gold": "SELECT T1.r_name, count(T2.trip_id) FROM Riders AS T1 JOIN Trips AS T2 ON T1.rider_id = T2.rider_id GROUP BY T1.r_name;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Prottek", "rider", "koto", "trip", "nise"],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "r_name": ["Riders.r_name"],
+      "trip_id": ["Trips.trip_id"],
+      "table_mentions": ["Riders", "Trips"]
+    },
+    "sql_paraphrases": ["Count trips per rider.", "Kon rider koyta trip nise?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_037",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Drivers", "Trips"],
+      "column_info": [
+        {
+          "table_name": "Drivers",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "d_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        { "table_name": "Trips", "column_name": "fare", "data_type": "REAL" }
+      ],
+      "foreign_keys": [["Trips.driver_id", "Drivers.driver_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) driver-er average fare koto?",
+    "nl_query_english_normalized": "What is the average fare for each driver?",
+    "sql_query_gold": "SELECT T1.d_name, avg(T2.fare) FROM Drivers AS T1 JOIN Trips AS T2 ON T1.driver_id = T2.driver_id GROUP BY T1.d_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "driver-er",
+        "average",
+        "fare",
+        "koto"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "d_name": ["Drivers.d_name"],
+      "fare": ["Trips.fare"],
+      "table_mentions": ["Drivers", "Trips"]
+    },
+    "sql_paraphrases": [
+      "Average fare per driver.",
+      "Kon driver er gor fare koto?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_038",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Riders", "Trips"],
+      "column_info": [
+        {
+          "table_name": "Riders",
+          "column_name": "rider_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Riders",
+          "column_name": "r_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "rider_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        { "table_name": "Trips", "column_name": "fare", "data_type": "REAL" }
+      ],
+      "foreign_keys": [["Trips.rider_id", "Riders.rider_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) rider-er total khoroch (expense) koto?",
+    "nl_query_english_normalized": "What is the total expense (fare) for each rider?",
+    "sql_query_gold": "SELECT T1.r_name, sum(T2.fare) FROM Riders AS T1 JOIN Trips AS T2 ON T1.rider_id = T2.rider_id GROUP BY T1.r_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "rider-er",
+        "total",
+        "khoroch",
+        "expense",
+        "koto"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "r_name": ["Riders.r_name"],
+      "fare": ["Trips.fare"],
+      "table_mentions": ["Riders", "Trips"]
+    },
+    "sql_paraphrases": [
+      "Total fare paid per rider.",
+      "Kon rider total koto khoroch korse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_039",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Drivers", "Trips"],
+      "column_info": [
+        {
+          "table_name": "Drivers",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "d_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Trips.driver_id", "Drivers.driver_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) driver shobcheye beshi (most) trip nise?",
+    "nl_query_english_normalized": "Which driver took the most trips?",
+    "sql_query_gold": "SELECT T1.d_name FROM Drivers AS T1 JOIN Trips AS T2 ON T1.driver_id = T2.driver_id GROUP BY T1.d_name ORDER BY count(T2.trip_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "driver",
+        "shobcheye",
+        "beshi",
+        "trip",
+        "nise"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "d_name": ["Drivers.d_name"],
+      "trip_id": ["Trips.trip_id"],
+      "table_mentions": ["Drivers", "Trips"]
+    },
+    "sql_paraphrases": [
+      "Find the driver with the most trips.",
+      "Kon driver shobcheye beshi trip korse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_040",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Riders", "Trips"],
+      "column_info": [
+        {
+          "table_name": "Riders",
+          "column_name": "rider_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Riders",
+          "column_name": "r_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "rider_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Trips.rider_id", "Riders.rider_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) rider shobcheye kom (least) trip nise?",
+    "nl_query_english_normalized": "Which rider took the least trips?",
+    "sql_query_gold": "SELECT T1.r_name FROM Riders AS T1 JOIN Trips AS T2 ON T1.rider_id = T2.rider_id GROUP BY T1.r_name ORDER BY count(T2.trip_id) ASC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "rider",
+        "shobcheye",
+        "kom",
+        "trip",
+        "nise"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "r_name": ["Riders.r_name"],
+      "trip_id": ["Trips.trip_id"],
+      "table_mentions": ["Riders", "Trips"]
+    },
+    "sql_paraphrases": [
+      "Find the rider with the fewest trips.",
+      "Kon rider shobcheye kom trip nise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_041",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Trips"],
+      "column_info": [
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Trips", "column_name": "fare", "data_type": "REAL" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Average trip fare koto?",
+    "nl_query_english_normalized": "What is the average trip fare?",
+    "sql_query_gold": "SELECT avg(fare) FROM Trips;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Average", "trip", "fare", "koto"],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "fare": ["Trips.fare"],
+      "table_mentions": ["Trips"]
+    },
+    "sql_paraphrases": ["Average fare of all trips.", "Gor trip fare koto?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_042",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Trips"],
+      "column_info": [
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Trips", "column_name": "fare", "data_type": "REAL" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) trip milie (combined) total koto (how much) taka (taka) income hoise?",
+    "nl_query_english_normalized": "How much taka was earned in total from all trips combined?",
+    "sql_query_gold": "SELECT sum(fare) FROM Trips;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "trip",
+        "milie",
+        "total",
+        "koto",
+        "taka",
+        "income",
+        "hoise"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "fare": ["Trips.fare"],
+      "table_mentions": ["Trips"]
+    },
+    "sql_paraphrases": [
+      "Total fare of all trips.",
+      "Shob trip milaye total koto taka ay?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_043_nested",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Drivers", "Trips"],
+      "column_info": [
+        {
+          "table_name": "Drivers",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "d_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Trips.driver_id", "Drivers.driver_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) driver-der naam (name) dekhao jara (who) ekhono (yet) kono (any) trip dey nai (given).",
+    "nl_query_english_normalized": "Show names of drivers who have not given any trips yet.",
+    "sql_query_gold": "SELECT d_name FROM Drivers WHERE driver_id NOT IN (SELECT DISTINCT driver_id FROM Trips);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "driver-der",
+        "naam",
+        "dekhao",
+        "jara",
+        "ekhono",
+        "kono",
+        "trip",
+        "dey",
+        "nai"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "d_name": ["Drivers.d_name"],
+      "driver_id": ["Drivers.driver_id", "Trips.driver_id"],
+      "table_mentions": ["Drivers", "Trips"]
+    },
+    "sql_paraphrases": [
+      "Find drivers with no trips.",
+      "Kon driver ekhono kono trip dey nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_044_nested",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Riders", "Trips"],
+      "column_info": [
+        {
+          "table_name": "Riders",
+          "column_name": "rider_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Riders",
+          "column_name": "r_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "rider_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Trips.rider_id", "Riders.rider_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) rider-der naam (name) dekhao jara (who) ekhono (yet) kono (any) trip ney nai (taken).",
+    "nl_query_english_normalized": "Show names of riders who have not taken any trips yet.",
+    "sql_query_gold": "SELECT r_name FROM Riders WHERE rider_id NOT IN (SELECT DISTINCT rider_id FROM Trips);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "rider-der",
+        "naam",
+        "dekhao",
+        "jara",
+        "ekhono",
+        "kono",
+        "trip",
+        "ney",
+        "nai"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "r_name": ["Riders.r_name"],
+      "rider_id": ["Riders.rider_id", "Trips.rider_id"],
+      "table_mentions": ["Riders", "Trips"]
+    },
+    "sql_paraphrases": [
+      "Find riders with no trips.",
+      "Kon rider ekhono kono trip ney nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_045",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Drivers"],
+      "column_info": [
+        {
+          "table_name": "Drivers",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "d_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "d_rating",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye kom (least) rating-er 3-ta (3) driver-er naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the names of the 3 drivers with the least rating.",
+    "sql_query_gold": "SELECT d_name FROM Drivers ORDER BY d_rating ASC LIMIT 3;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "kom",
+        "rating-er",
+        "ta",
+        "driver-er",
+        "naam",
+        "dekhao"
+      ],
+      "intent": "SELECT_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "d_name": ["Drivers.d_name"],
+      "d_rating": ["Drivers.d_rating"],
+      "table_mentions": ["Drivers"]
+    },
+    "sql_paraphrases": [
+      "Top 3 lowest rated drivers.",
+      "Shobcheye kom rating kon 3 jon driver er?"
+    ],
+    "value_spans": [{ "text": "3", "column": "LIMIT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_046",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Riders"],
+      "column_info": [
+        {
+          "table_name": "Riders",
+          "column_name": "rider_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Riders", "column_name": "r_name", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kotojon (how many) rider-er naam (name) 'S' diye shuru (starts with)?",
+    "nl_query_english_normalized": "How many riders' names start with 'S'?",
+    "sql_query_gold": "SELECT count(rider_id) FROM Riders WHERE r_name LIKE 'S%';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Kotojon", "rider-er", "naam", "diye", "shuru"],
+      "intent": "SELECT_AGGREGATE_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "rider_id": ["Riders.rider_id"],
+      "r_name": ["Riders.r_name"],
+      "table_mentions": ["Riders"]
+    },
+    "sql_paraphrases": [
+      "Count riders with names starting with S.",
+      "Koyjon rider er naam 'S' diye shuru?"
+    ],
+    "value_spans": [
+      { "text": "S", "column": "Riders.r_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_047",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Trips"],
+      "column_info": [
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "start_loc",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto (how many) different start location ache?",
+    "nl_query_english_normalized": "How many different start locations are there?",
+    "sql_query_gold": "SELECT count(DISTINCT start_loc) FROM Trips;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Koto", "different", "start", "location", "ache"],
+      "intent": "SELECT_AGGREGATE_DISTINCT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "start_loc": ["Trips.start_loc"],
+      "table_mentions": ["Trips"]
+    },
+    "sql_paraphrases": [
+      "Count of unique start locations.",
+      "Koto gula alada start location ache?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_048",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Trips"],
+      "column_info": [
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "start_loc",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) start location theke (from) koto (how many) trip hoise?",
+    "nl_query_english_normalized": "How many trips were made from each start location?",
+    "sql_query_gold": "SELECT start_loc, count(trip_id) FROM Trips GROUP BY start_loc;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "start",
+        "location",
+        "theke",
+        "koto",
+        "trip",
+        "hoise"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "start_loc": ["Trips.start_loc"],
+      "trip_id": ["Trips.trip_id"],
+      "table_mentions": ["Trips"]
+    },
+    "sql_paraphrases": [
+      "Count trips per start location.",
+      "Kon start location theke koyta trip hoise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_049",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Trips"],
+      "column_info": [
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "start_loc",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kon (which) start location theke (from) shobcheye beshi (most) trip hoise?",
+    "nl_query_english_normalized": "Which start location had the most trips?",
+    "sql_query_gold": "SELECT start_loc FROM Trips GROUP BY start_loc ORDER BY count(trip_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "start",
+        "location",
+        "theke",
+        "shobcheye",
+        "beshi",
+        "trip",
+        "hoise"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "start_loc": ["Trips.start_loc"],
+      "trip_id": ["Trips.trip_id"],
+      "table_mentions": ["Trips"]
+    },
+    "sql_paraphrases": [
+      "Find the most popular start location.",
+      "Kon start location theke shobcheye beshi trip hoise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "rideshare_db",
+    "query_id": "ride_050_DML_nested",
+    "db_schema": {
+      "db_name": "Ride-Sharing Service",
+      "table_names": ["Trips", "Drivers"],
+      "column_info": [
+        {
+          "table_name": "Trips",
+          "column_name": "trip_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trips",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "driver_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Drivers",
+          "column_name": "d_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Trips.driver_id", "Drivers.driver_id"]]
+    },
+    "nl_query_code_mixed": "Driver 'Test Driver'-er shob (all) trip delete koro.",
+    "nl_query_english_normalized": "Delete all trips for driver 'Test Driver'.",
+    "sql_query_gold": "DELETE FROM Trips WHERE driver_id = (SELECT driver_id FROM Drivers WHERE d_name = 'Test Driver');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Driver",
+        "Test",
+        "Driver",
+        "er",
+        "shob",
+        "trip",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "driver_id": ["Trips.driver_id", "Drivers.driver_id"],
+      "d_name": ["Drivers.d_name"],
+      "table_mentions": ["Trips", "Drivers"]
+    },
+    "sql_paraphrases": [
+      "Remove all trips for Test Driver.",
+      "Test Driver er shob trip delete koro."
+    ],
+    "value_spans": [
+      { "text": "Test Driver", "column": "Drivers.d_name", "type": "STRING" }
+    ]
+  }
+]

@@ -1,0 +1,2764 @@
+[
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_001",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Customers", "Products", "Orders", "OrderDetails"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_city",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "price",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "order_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "order_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "quantity",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": [
+        ["Orders.cust_id", "Customers.cust_id"],
+        ["OrderDetails.order_id", "Orders.order_id"],
+        ["OrderDetails.prod_id", "Products.prod_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Dhaka-r customer-der total koto taka-r order ache, sheta (that) ber (calculate) koro.",
+    "nl_query_english_normalized": "Calculate the total order amount from customers in Dhaka.",
+    "sql_query_gold": "SELECT sum(T3.quantity * T4.price) FROM Customers AS T1 JOIN Orders AS T2 ON T1.cust_id = T2.cust_id JOIN OrderDetails AS T3 ON T2.order_id = T3.order_id JOIN Products AS T4 ON T3.prod_id = T4.prod_id WHERE T1.c_city = 'Dhaka';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "customer-der",
+        "total",
+        "taka-r",
+        "sheta",
+        "ber",
+        "koro"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "quantity": ["OrderDetails.quantity"],
+      "price": ["Products.price"],
+      "c_city": ["Customers.c_city"],
+      "table_mentions": ["Customers", "Orders", "OrderDetails", "Products"]
+    },
+    "sql_paraphrases": [
+      "Total sales from Dhaka.",
+      "Dhaka theke total koto sell hoise?"
+    ],
+    "value_spans": [
+      { "text": "Dhaka", "column": "Customers.c_city", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_002",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye daami (most expensive) 5-ta product-er naam (name) ar daam (price) dekhao.",
+    "nl_query_english_normalized": "Show the name and price of the 5 most expensive products.",
+    "sql_query_gold": "SELECT p_name ,  price FROM Products ORDER BY price DESC LIMIT 5;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "daami",
+        "5-ta",
+        "product-er",
+        "naam",
+        "ar",
+        "daam",
+        "dekhao"
+      ],
+      "intent": "SELECT_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Products.p_name"],
+      "price": ["Products.price"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Top 5 most expensive products.",
+      "Shobcheye beshi daam kon 5ta product er?"
+    ],
+    "value_spans": [{ "text": "5", "column": "LIMIT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_003_nested",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Customers", "Orders"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_city",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "order_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Orders.cust_id", "Customers.cust_id"]]
+    },
+    "nl_query_code_mixed": "'Rajshahi' city-r shob customer-der naam (name) dekhao jara (who) kono (any) order koreni (hasn't placed).",
+    "nl_query_english_normalized": "Show names of all customers from 'Rajshahi' city who have not placed any orders.",
+    "sql_query_gold": "SELECT c_name FROM Customers WHERE c_city = 'Rajshahi' AND cust_id NOT IN (SELECT DISTINCT cust_id FROM Orders);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "city-r",
+        "shob",
+        "customer-der",
+        "naam",
+        "dekhao",
+        "jara",
+        "kono",
+        "koreni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Customers.c_name"],
+      "c_city": ["Customers.c_city"],
+      "cust_id": ["Customers.cust_id", "Orders.cust_id"],
+      "table_mentions": ["Customers", "Orders"]
+    },
+    "sql_paraphrases": [
+      "Find customers in Rajshahi with no orders.",
+      "Rajshahi-r kon customer kokhono order koreni?"
+    ],
+    "value_spans": [
+      { "text": "Rajshahi", "column": "Customers.c_city", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_004",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "price",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "category",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Electronics' category-r shob product-er average daam (price) koto?",
+    "nl_query_english_normalized": "What is the average price of all products in the 'Electronics' category?",
+    "sql_query_gold": "SELECT avg(price) FROM Products WHERE category = 'Electronics';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "category-r",
+        "shob",
+        "product-er",
+        "average",
+        "daam",
+        "koto"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "price": ["Products.price"],
+      "category": ["Products.category"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Average price of electronics.",
+      "Electronics jinisher gor daam koto?"
+    ],
+    "value_spans": [
+      { "text": "Electronics", "column": "Products.category", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_005",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Customers", "Orders"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "order_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Orders.cust_id", "Customers.cust_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) customer shobcheye beshi (most) order korse (placed)?",
+    "nl_query_english_normalized": "Which customer placed the most orders?",
+    "sql_query_gold": "SELECT T1.c_name FROM Customers AS T1 JOIN Orders AS T2 ON T1.cust_id = T2.cust_id GROUP BY T1.c_name ORDER BY count(T2.order_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "customer",
+        "shobcheye",
+        "beshi",
+        "order",
+        "korse"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Customers.c_name"],
+      "order_id": ["Orders.order_id"],
+      "table_mentions": ["Customers", "Orders"]
+    },
+    "sql_paraphrases": [
+      "Find the customer with the most orders.",
+      "Ke shobcheye beshi order korse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_006",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Products", "OrderDetails"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "detail_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "quantity",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": [["OrderDetails.prod_id", "Products.prod_id"]]
+    },
+    "nl_query_code_mixed": "'Laptop' product-ta (product) total koto (how many) quantity sell hoise (was sold)?",
+    "nl_query_english_normalized": "What is the total quantity sold for the 'Laptop' product?",
+    "sql_query_gold": "SELECT sum(T1.quantity) FROM OrderDetails AS T1 JOIN Products AS T2 ON T1.prod_id = T2.prod_id WHERE T2.p_name = 'Laptop';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "product-ta",
+        "total",
+        "koto",
+        "quantity",
+        "sell",
+        "hoise"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "quantity": ["OrderDetails.quantity"],
+      "p_name": ["Products.p_name"],
+      "table_mentions": ["OrderDetails", "Products"]
+    },
+    "sql_paraphrases": ["Total laptops sold.", "Koyta laptop sell hoise?"],
+    "value_spans": [
+      { "text": "Laptop", "column": "Products.p_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_007",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Customers"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_city",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) city-te koto jon (how many) kore (each) customer ache?",
+    "nl_query_english_normalized": "How many customers are in each city?",
+    "sql_query_gold": "SELECT c_city, count(cust_id) FROM Customers GROUP BY c_city;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "city-te",
+        "koto",
+        "jon",
+        "kore",
+        "customer",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "c_city": ["Customers.c_city"],
+      "cust_id": ["Customers.cust_id"],
+      "table_mentions": ["Customers"]
+    },
+    "sql_paraphrases": [
+      "Count customers per city.",
+      "Kon shohore koto customer?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_008_nested",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Products", "OrderDetails"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "detail_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["OrderDetails.prod_id", "Products.prod_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) product-gula (products) ekhono (yet) sell hoy nai (haven't been sold)?",
+    "nl_query_english_normalized": "Which products haven't been sold yet?",
+    "sql_query_gold": "SELECT p_name FROM Products WHERE prod_id NOT IN (SELECT DISTINCT prod_id FROM OrderDetails);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "product-gula",
+        "ekhono",
+        "sell",
+        "hoy",
+        "nai"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Products.p_name"],
+      "prod_id": ["Products.prod_id", "OrderDetails.prod_id"],
+      "table_mentions": ["Products", "OrderDetails"]
+    },
+    "sql_paraphrases": [
+      "Find unsold products.",
+      "Kon product ekhono sell hoyni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_009_DML",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Customers"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_city",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_phone",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) customer 'Babul Ahmed' (city 'Dhaka') add koro.",
+    "nl_query_english_normalized": "Add a new customer 'Babul Ahmed' (city 'Dhaka').",
+    "sql_query_gold": "INSERT INTO Customers (c_name, c_city, c_phone) VALUES ('Babul Ahmed', 'Dhaka', '01711111999');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "customer",
+        "city",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Customers.c_name"],
+      "c_city": ["Customers.c_city"],
+      "c_phone": ["Customers.c_phone"],
+      "table_mentions": ["Customers"]
+    },
+    "sql_paraphrases": [
+      "Insert new customer Babul Ahmed.",
+      "Notun customer Babul Ahmed add koro."
+    ],
+    "value_spans": [
+      { "text": "Babul Ahmed", "column": "Customers.c_name", "type": "STRING" },
+      { "text": "Dhaka", "column": "Customers.c_city", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_010_DML",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "price",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "category",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) product 'T-Shirt' (price 500 taka, category 'Apparel') add koro.",
+    "nl_query_english_normalized": "Add a new product 'T-Shirt' (price 500, category 'Apparel').",
+    "sql_query_gold": "INSERT INTO Products (p_name, price, category) VALUES ('T-Shirt', 500, 'Apparel');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "product",
+        "price",
+        "taka",
+        "category",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Products.p_name"],
+      "price": ["Products.price"],
+      "category": ["Products.category"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Insert new product T-Shirt.",
+      "Notun product T-Shirt add koro."
+    ],
+    "value_spans": [
+      { "text": "T-Shirt", "column": "Products.p_name", "type": "STRING" },
+      { "text": "500", "column": "Products.price", "type": "NUMBER" },
+      { "text": "Apparel", "column": "Products.category", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_011_DML",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Orders"],
+      "column_info": [
+        {
+          "table_name": "Orders",
+          "column_name": "cust_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "order_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Customer ID 1-er jonno (for) ekti notun (new) order add koro.",
+    "nl_query_english_normalized": "Add a new order for Customer ID 1.",
+    "sql_query_gold": "INSERT INTO Orders (cust_id, order_date) VALUES (1, '2025-10-24');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Customer",
+        "ID",
+        "er",
+        "jonno",
+        "ekti",
+        "notun",
+        "order",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "cust_id": ["Orders.cust_id"],
+      "order_date": ["Orders.order_date"],
+      "table_mentions": ["Orders"]
+    },
+    "sql_paraphrases": [
+      "Insert new order for customer 1.",
+      "Customer 1 er jonno notun order add koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Orders.cust_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_012_DML",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["OrderDetails"],
+      "column_info": [
+        {
+          "table_name": "OrderDetails",
+          "column_name": "order_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "prod_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "quantity",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Order ID 1001-e Product ID 1 2-ta (2 units) add koro.",
+    "nl_query_english_normalized": "Add 2 units of Product ID 1 to Order ID 1001.",
+    "sql_query_gold": "INSERT INTO OrderDetails (order_id, prod_id, quantity) VALUES (1001, 1, 2);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Order",
+        "ID",
+        "e",
+        "Product",
+        "ID",
+        "ta",
+        "units",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "order_id": ["OrderDetails.order_id"],
+      "prod_id": ["OrderDetails.prod_id"],
+      "quantity": ["OrderDetails.quantity"],
+      "table_mentions": ["OrderDetails"]
+    },
+    "sql_paraphrases": [
+      "Insert 2 units of product 1 into order 1001.",
+      "Order 1001 e Product 1, 2ta add koro."
+    ],
+    "value_spans": [
+      { "text": "1001", "column": "OrderDetails.order_id", "type": "NUMBER" },
+      { "text": "1", "column": "OrderDetails.prod_id", "type": "NUMBER" },
+      { "text": "2", "column": "OrderDetails.quantity", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_013_DML",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Customers"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_city",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Customer ID 2-er city update kore 'Chattogram' koro.",
+    "nl_query_english_normalized": "Update the city of Customer ID 2 to 'Chattogram'.",
+    "sql_query_gold": "UPDATE Customers SET c_city = 'Chattogram' WHERE cust_id = 2;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Customer",
+        "ID",
+        "er",
+        "city",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "c_city": ["Customers.c_city"],
+      "cust_id": ["Customers.cust_id"],
+      "table_mentions": ["Customers"]
+    },
+    "sql_paraphrases": [
+      "Set customer 2's city to Chattogram.",
+      "Customer 2 er city Chattogram koro."
+    ],
+    "value_spans": [
+      { "text": "2", "column": "Customers.cust_id", "type": "NUMBER" },
+      { "text": "Chattogram", "column": "Customers.c_city", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_014_DML",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Product ID 3-er price 10 taka barie (increase) dao.",
+    "nl_query_english_normalized": "Increase the price of Product ID 3 by 10.",
+    "sql_query_gold": "UPDATE Products SET price = price + 10 WHERE prod_id = 3;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Product",
+        "ID",
+        "er",
+        "price",
+        "taka",
+        "barie",
+        "dao"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "price": ["Products.price"],
+      "prod_id": ["Products.prod_id"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Add 10 to product 3's price.",
+      "Product 3 er daam 10 taka barao."
+    ],
+    "value_spans": [
+      { "text": "3", "column": "Products.prod_id", "type": "NUMBER" },
+      { "text": "10", "column": "Products.price", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_015_DML",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["OrderDetails"],
+      "column_info": [
+        {
+          "table_name": "OrderDetails",
+          "column_name": "detail_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "quantity",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Order Detail ID 5001-er quantity update kore 3 koro.",
+    "nl_query_english_normalized": "Update the quantity of Order Detail ID 5001 to 3.",
+    "sql_query_gold": "UPDATE OrderDetails SET quantity = 3 WHERE detail_id = 5001;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Order",
+        "Detail",
+        "ID",
+        "er",
+        "quantity",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "quantity": ["OrderDetails.quantity"],
+      "detail_id": ["OrderDetails.detail_id"],
+      "table_mentions": ["OrderDetails"]
+    },
+    "sql_paraphrases": [
+      "Set order detail 5001's quantity to 3.",
+      "Order detail 5001 er quantity 3 koro."
+    ],
+    "value_spans": [
+      { "text": "5001", "column": "OrderDetails.detail_id", "type": "NUMBER" },
+      { "text": "3", "column": "OrderDetails.quantity", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_016_DML",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Orders"],
+      "column_info": [
+        {
+          "table_name": "Orders",
+          "column_name": "order_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Order ID 1004 (Test Order) delete koro.",
+    "nl_query_english_normalized": "Delete order ID 1004 (Test Order).",
+    "sql_query_gold": "DELETE FROM Orders WHERE order_id = 1004;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Order", "ID", "Test", "Order", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "order_id": ["Orders.order_id"],
+      "table_mentions": ["Orders"]
+    },
+    "sql_paraphrases": ["Remove order 1004.", "Order 1004 delete koro."],
+    "value_spans": [
+      { "text": "1004", "column": "Orders.order_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_017_DML",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Product ID 9 (Test Product) delete koro.",
+    "nl_query_english_normalized": "Delete product ID 9 (Test Product).",
+    "sql_query_gold": "DELETE FROM Products WHERE prod_id = 9;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Product",
+        "ID",
+        "Test",
+        "Product",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "prod_id": ["Products.prod_id"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": ["Remove product 9.", "Product 9 delete koro."],
+    "value_spans": [
+      { "text": "9", "column": "Products.prod_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_018_DML",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Customers"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Customer ID 8 (Test Customer) delete koro.",
+    "nl_query_english_normalized": "Delete customer ID 8 (Test Customer).",
+    "sql_query_gold": "DELETE FROM Customers WHERE cust_id = 8;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Customer",
+        "ID",
+        "Test",
+        "Customer",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "cust_id": ["Customers.cust_id"],
+      "table_mentions": ["Customers"]
+    },
+    "sql_paraphrases": ["Remove customer 8.", "Customer 8 delete koro."],
+    "value_spans": [
+      { "text": "8", "column": "Customers.cust_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_019_DML_nested",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Customers", "OrderDetails", "Orders"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "detail_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "order_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "order_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [
+        ["OrderDetails.order_id", "Orders.order_id"],
+        ["Orders.cust_id", "Customers.cust_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Customer 'Rahim'-er shob (all) order detail delete koro.",
+    "nl_query_english_normalized": "Delete all order details for customer 'Rahim'.",
+    "sql_query_gold": "DELETE FROM OrderDetails WHERE order_id IN (SELECT order_id FROM Orders WHERE cust_id = (SELECT cust_id FROM Customers WHERE c_name = 'Rahim'));",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Customer",
+        "er",
+        "shob",
+        "order",
+        "detail",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Hard (DML)"
+    },
+    "schema_linking_gold": {
+      "order_id": ["OrderDetails.order_id", "Orders.order_id"],
+      "cust_id": ["Orders.cust_id", "Customers.cust_id"],
+      "c_name": ["Customers.c_name"],
+      "table_mentions": ["OrderDetails", "Orders", "Customers"]
+    },
+    "sql_paraphrases": [
+      "Remove all order details for Rahim.",
+      "Rahim er shob order detail delete koro."
+    ],
+    "value_spans": [
+      { "text": "Rahim", "column": "Customers.c_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_020_DML_nested",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Customers", "Orders"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "order_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Orders.cust_id", "Customers.cust_id"]]
+    },
+    "nl_query_code_mixed": "Customer 'Rahim'-er shob (all) order delete koro.",
+    "nl_query_english_normalized": "Delete all orders for customer 'Rahim'.",
+    "sql_query_gold": "DELETE FROM Orders WHERE cust_id = (SELECT cust_id FROM Customers WHERE c_name = 'Rahim');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Customer",
+        "er",
+        "shob",
+        "order",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "cust_id": ["Orders.cust_id", "Customers.cust_id"],
+      "c_name": ["Customers.c_name"],
+      "table_mentions": ["Orders", "Customers"]
+    },
+    "sql_paraphrases": [
+      "Remove all orders for Rahim.",
+      "Rahim er shob order delete koro."
+    ],
+    "value_spans": [
+      { "text": "Rahim", "column": "Customers.c_name", "type": "STRING" }
+    ]
+  },
+
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_021",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) product-er naam (name) ar daam (price) dekhao.",
+    "nl_query_english_normalized": "Show the name and price of all products.",
+    "sql_query_gold": "SELECT p_name, price FROM Products;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "product-er",
+        "naam",
+        "ar",
+        "daam",
+        "dekhao"
+      ],
+      "intent": "SELECT",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Products.p_name"],
+      "price": ["Products.price"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "List all products and their prices.",
+      "Shob product er naam ar daam list koro."
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_022",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Customers"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_city",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Dhaka' city-r shob (all) customer-er naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the names of all customers from 'Dhaka' city.",
+    "sql_query_gold": "SELECT c_name FROM Customers WHERE c_city = 'Dhaka';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "city-r",
+        "shob",
+        "customer-er",
+        "naam",
+        "dekhao"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Customers.c_name"],
+      "c_city": ["Customers.c_city"],
+      "table_mentions": ["Customers"]
+    },
+    "sql_paraphrases": [
+      "Find customers from Dhaka.",
+      "Dhaka r customer der naam ki?"
+    ],
+    "value_spans": [
+      { "text": "Dhaka", "column": "Customers.c_city", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_023",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) product-er average daam (price) koto?",
+    "nl_query_english_normalized": "What is the average price of all products?",
+    "sql_query_gold": "SELECT avg(price) FROM Products;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Shob", "product-er", "average", "daam", "koto"],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "price": ["Products.price"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": ["Average product price.", "Product er gor daam koto?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_024",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "category",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Electronics' category-r shobcheye daami (most expensive) product-er daam (price) koto?",
+    "nl_query_english_normalized": "What is the price of the most expensive product in the 'Electronics' category?",
+    "sql_query_gold": "SELECT max(price) FROM Products WHERE category = 'Electronics';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "category-r",
+        "shobcheye",
+        "daami",
+        "product-er",
+        "daam",
+        "koto"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "price": ["Products.price"],
+      "category": ["Products.category"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Max price of electronics products.",
+      "Electronics e shobcheye daami product er daam?"
+    ],
+    "value_spans": [
+      { "text": "Electronics", "column": "Products.category", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_025",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Customers", "Orders"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "order_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "order_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": [["Orders.cust_id", "Customers.cust_id"]]
+    },
+    "nl_query_code_mixed": "Customer 'Jabir' kon (which) tarikh-e (on date) order korchilo (placed)?",
+    "nl_query_english_normalized": "On which dates did customer 'Jabir' place orders?",
+    "sql_query_gold": "SELECT T1.order_date FROM Orders AS T1 JOIN Customers AS T2 ON T1.cust_id = T2.cust_id WHERE T2.c_name = 'Jabir';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Customer",
+        "kon",
+        "tarikh-e",
+        "order",
+        "korchilo"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "order_date": ["Orders.order_date"],
+      "c_name": ["Customers.c_name"],
+      "table_mentions": ["Orders", "Customers"]
+    },
+    "sql_paraphrases": [
+      "Find order dates for customer Jabir.",
+      "Jabir kon kon tarikh e order korse?"
+    ],
+    "value_spans": [
+      { "text": "Jabir", "column": "Customers.c_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_026",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye shosta (cheapest) 3-ta (3) product-er naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the names of the 3 cheapest products.",
+    "sql_query_gold": "SELECT p_name FROM Products ORDER BY price ASC LIMIT 3;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "shosta",
+        "ta",
+        "product-er",
+        "naam",
+        "dekhao"
+      ],
+      "intent": "SELECT_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Products.p_name"],
+      "price": ["Products.price"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Top 3 cheapest products.",
+      "Shobcheye kom daami 3ta product."
+    ],
+    "value_spans": [{ "text": "3", "column": "LIMIT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_027",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Customers", "Orders"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "order_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Orders.cust_id", "Customers.cust_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) customer koto (how many) order korse?",
+    "nl_query_english_normalized": "How many orders did each customer place?",
+    "sql_query_gold": "SELECT T1.c_name, count(T2.order_id) FROM Customers AS T1 JOIN Orders AS T2 ON T1.cust_id = T2.cust_id GROUP BY T1.c_name;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Prottek", "customer", "koto", "order", "korse"],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Customers.c_name"],
+      "order_id": ["Orders.order_id"],
+      "table_mentions": ["Customers", "Orders"]
+    },
+    "sql_paraphrases": [
+      "Count orders per customer.",
+      "Kon customer koyta order korse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_028",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Customers", "Orders"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "order_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Orders.cust_id", "Customers.cust_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) customer-der naam (name) dekhao jara (who) 2-tar beshi (more than 2) order korse.",
+    "nl_query_english_normalized": "Show names of customers who placed more than 2 orders.",
+    "sql_query_gold": "SELECT T1.c_name FROM Customers AS T1 JOIN Orders AS T2 ON T1.cust_id = T2.cust_id GROUP BY T1.c_name HAVING count(T2.order_id) > 2;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "customer-der",
+        "naam",
+        "dekhao",
+        "jara",
+        "tar",
+        "beshi",
+        "order",
+        "korse"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_HAVING",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Customers.c_name"],
+      "order_id": ["Orders.order_id"],
+      "table_mentions": ["Customers", "Orders"]
+    },
+    "sql_paraphrases": [
+      "Find customers with more than 2 orders.",
+      "Kon customer 2 tar beshi order korse?"
+    ],
+    "value_spans": [{ "text": "2", "column": "HAVING_COUNT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_029_nested",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob (those) product-er naam (name) dekhao jader (whose) daam (price) average daam-er cheye (than average price) beshi (more).",
+    "nl_query_english_normalized": "Show names of products whose price is more than the average price.",
+    "sql_query_gold": "SELECT p_name FROM Products WHERE price > (SELECT avg(price) FROM Products);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "product-er",
+        "naam",
+        "dekhao",
+        "jader",
+        "daam",
+        "average",
+        "daam-er",
+        "cheye",
+        "beshi"
+      ],
+      "intent": "SELECT_FILTER_NESTED_AGGREGATE",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Products.p_name"],
+      "price": ["Products.price"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Find products with above-average price.",
+      "Average daam er cheye beshi daami product konta?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_030_nested",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Customers", "Orders"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "order_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Orders.cust_id", "Customers.cust_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) customer-er naam (name) dekhao jara (who) kokhono (never) order koreni (placed).",
+    "nl_query_english_normalized": "Show names of customers who have never placed an order.",
+    "sql_query_gold": "SELECT c_name FROM Customers WHERE cust_id NOT IN (SELECT DISTINCT cust_id FROM Orders);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "customer-er",
+        "naam",
+        "dekhao",
+        "jara",
+        "kokhono",
+        "order",
+        "koreni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Customers.c_name"],
+      "cust_id": ["Customers.cust_id", "Orders.cust_id"],
+      "table_mentions": ["Customers", "Orders"]
+    },
+    "sql_paraphrases": [
+      "Find customers with no orders.",
+      "Kon customer kokhono order koreni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_031_DML",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Customers"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_city",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_phone",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) customer 'Rina' (City 'Rajshahi', Phone '017...123') add koro.",
+    "nl_query_english_normalized": "Add a new customer 'Rina' (City 'Rajshahi', Phone '017...123').",
+    "sql_query_gold": "INSERT INTO Customers (c_name, c_city, c_phone) VALUES ('Rina', 'Rajshahi', '01711111123');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "customer",
+        "City",
+        "Rajshahi",
+        "Phone",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Customers.c_name"],
+      "c_city": ["Customers.c_city"],
+      "c_phone": ["Customers.c_phone"],
+      "table_mentions": ["Customers"]
+    },
+    "sql_paraphrases": [
+      "Insert new customer Rina.",
+      "Notun customer Rina add koro."
+    ],
+    "value_spans": [
+      { "text": "Rina", "column": "Customers.c_name", "type": "STRING" },
+      { "text": "Rajshahi", "column": "Customers.c_city", "type": "STRING" },
+      { "text": "017...123", "column": "Customers.c_phone", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_032_DML",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "price",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "category",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) product 'Laptop' (Price 55000, Category 'Electronics') add koro.",
+    "nl_query_english_normalized": "Add a new product 'Laptop' (Price 55000, Category 'Electronics').",
+    "sql_query_gold": "INSERT INTO Products (p_name, price, category) VALUES ('Laptop', 55000, 'Electronics');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "product",
+        "Price",
+        "Category",
+        "Electronics",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Products.p_name"],
+      "price": ["Products.price"],
+      "category": ["Products.category"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Insert new product Laptop.",
+      "Notun product Laptop add koro."
+    ],
+    "value_spans": [
+      { "text": "Laptop", "column": "Products.p_name", "type": "STRING" },
+      { "text": "55000", "column": "Products.price", "type": "NUMBER" },
+      { "text": "Electronics", "column": "Products.category", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_033_DML",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Orders"],
+      "column_info": [
+        {
+          "table_name": "Orders",
+          "column_name": "cust_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "order_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Customer ID 1 er jonno (for) '2025-10-20' tarikh-e (on date) ekti order add koro.",
+    "nl_query_english_normalized": "Add an order for Customer ID 1 on date '2025-10-20'.",
+    "sql_query_gold": "INSERT INTO Orders (cust_id, order_date) VALUES (1, '2025-10-20');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Customer",
+        "ID",
+        "er",
+        "jonno",
+        "tarikh-e",
+        "ekti",
+        "order",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "cust_id": ["Orders.cust_id"],
+      "order_date": ["Orders.order_date"],
+      "table_mentions": ["Orders"]
+    },
+    "sql_paraphrases": [
+      "Insert new order for customer 1.",
+      "Customer 1 er jonno notun order add koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Orders.cust_id", "type": "NUMBER" },
+      { "text": "2025-10-20", "column": "Orders.order_date", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_034_DML",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["OrderDetails"],
+      "column_info": [
+        {
+          "table_name": "OrderDetails",
+          "column_name": "order_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "prod_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "quantity",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Order ID 1 e Product ID 2 (Quantity 3) add koro.",
+    "nl_query_english_normalized": "Add Product ID 2 (Quantity 3) to Order ID 1.",
+    "sql_query_gold": "INSERT INTO OrderDetails (order_id, prod_id, quantity) VALUES (1, 2, 3);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Order",
+        "ID",
+        "e",
+        "Product",
+        "ID",
+        "Quantity",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "order_id": ["OrderDetails.order_id"],
+      "prod_id": ["OrderDetails.prod_id"],
+      "quantity": ["OrderDetails.quantity"],
+      "table_mentions": ["OrderDetails"]
+    },
+    "sql_paraphrases": [
+      "Insert order detail for order 1.",
+      "Order 1 e product 2 add koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "OrderDetails.order_id", "type": "NUMBER" },
+      { "text": "2", "column": "OrderDetails.prod_id", "type": "NUMBER" },
+      { "text": "3", "column": "OrderDetails.quantity", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_035_DML",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Product ID 1-er daam (price) 10 taka barie (increase) dao.",
+    "nl_query_english_normalized": "Increase the price of Product ID 1 by 10 taka.",
+    "sql_query_gold": "UPDATE Products SET price = price + 10 WHERE prod_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Product",
+        "ID",
+        "er",
+        "daam",
+        "taka",
+        "barie",
+        "dao"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "price": ["Products.price"],
+      "prod_id": ["Products.prod_id"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Add 10 to product 1's price.",
+      "Product 1 er daam 10 taka barao."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Products.prod_id", "type": "NUMBER" },
+      { "text": "10", "column": "Products.price", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_036_DML",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Customers"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_city",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Customer ID 2-er city update kore 'Sylhet' koro.",
+    "nl_query_english_normalized": "Update the city of Customer ID 2 to 'Sylhet'.",
+    "sql_query_gold": "UPDATE Customers SET c_city = 'Sylhet' WHERE cust_id = 2;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Customer",
+        "ID",
+        "er",
+        "city",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "c_city": ["Customers.c_city"],
+      "cust_id": ["Customers.cust_id"],
+      "table_mentions": ["Customers"]
+    },
+    "sql_paraphrases": [
+      "Set customer 2's city to Sylhet.",
+      "Customer 2 er city Sylhet koro."
+    ],
+    "value_spans": [
+      { "text": "2", "column": "Customers.cust_id", "type": "NUMBER" },
+      { "text": "Sylhet", "column": "Customers.c_city", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_037_DML",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Orders"],
+      "column_info": [
+        {
+          "table_name": "Orders",
+          "column_name": "order_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Order ID 10 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete order ID 10 (Test).",
+    "sql_query_gold": "DELETE FROM Orders WHERE order_id = 10;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Order", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "order_id": ["Orders.order_id"],
+      "table_mentions": ["Orders"]
+    },
+    "sql_paraphrases": ["Remove order 10.", "Order 10 delete koro."],
+    "value_spans": [
+      { "text": "10", "column": "Orders.order_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_038_DML",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Customers"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Customer ID 5 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete customer ID 5 (Test).",
+    "sql_query_gold": "DELETE FROM Customers WHERE cust_id = 5;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Customer", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "cust_id": ["Customers.cust_id"],
+      "table_mentions": ["Customers"]
+    },
+    "sql_paraphrases": ["Remove customer 5.", "Customer 5 delete koro."],
+    "value_spans": [
+      { "text": "5", "column": "Customers.cust_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_039",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kotojon (how many) product-er naam-e (in name) 'Shirt' ache?",
+    "nl_query_english_normalized": "How many products have 'Shirt' in their name?",
+    "sql_query_gold": "SELECT count(prod_id) FROM Products WHERE p_name LIKE '%Shirt%';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kotojon",
+        "product-er",
+        "naam-e",
+        "Shirt",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "prod_id": ["Products.prod_id"],
+      "p_name": ["Products.p_name"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Count products with 'Shirt' in the name.",
+      "Koyta product er naame 'Shirt' ache?"
+    ],
+    "value_spans": [
+      { "text": "Shirt", "column": "Products.p_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_040",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Customers"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_city",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Dhaka' ba (or) 'Chattogram' city-r shob (all) customer-er naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the names of all customers from 'Dhaka' or 'Chattogram' city.",
+    "sql_query_gold": "SELECT c_name FROM Customers WHERE c_city = 'Dhaka' OR c_city = 'Chattogram';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "ba",
+        "city-r",
+        "shob",
+        "customer-er",
+        "naam",
+        "dekhao"
+      ],
+      "intent": "SELECT_FILTER_OR",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Customers.c_name"],
+      "c_city": ["Customers.c_city"],
+      "table_mentions": ["Customers"]
+    },
+    "sql_paraphrases": [
+      "Find customers from Dhaka or Chattogram.",
+      "Dhaka ba Chattogram er customer der naam."
+    ],
+    "value_spans": [
+      { "text": "Dhaka", "column": "Customers.c_city", "type": "STRING" },
+      { "text": "Chattogram", "column": "Customers.c_city", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_041",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Products", "OrderDetails"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "detail_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "quantity",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": [["OrderDetails.prod_id", "Products.prod_id"]]
+    },
+    "nl_query_code_mixed": "'Laptop' product-ta (product) total koto (how many) quantity sell hoise (was sold)?",
+    "nl_query_english_normalized": "What is the total quantity of 'Laptop' product sold?",
+    "sql_query_gold": "SELECT sum(T1.quantity) FROM OrderDetails AS T1 JOIN Products AS T2 ON T1.prod_id = T2.prod_id WHERE T2.p_name = 'Laptop';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "product-ta",
+        "total",
+        "koto",
+        "quantity",
+        "sell",
+        "hoise"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "quantity": ["OrderDetails.quantity"],
+      "p_name": ["Products.p_name"],
+      "table_mentions": ["OrderDetails", "Products"]
+    },
+    "sql_paraphrases": [
+      "Total quantity sold for Laptops.",
+      "Koyta Laptop sell hoise?"
+    ],
+    "value_spans": [
+      { "text": "Laptop", "column": "Products.p_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_042",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "category",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) category-te koto (how many) product ache?",
+    "nl_query_english_normalized": "How many products are in each category?",
+    "sql_query_gold": "SELECT category, count(prod_id) FROM Products GROUP BY category;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "category-te",
+        "koto",
+        "product",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "category": ["Products.category"],
+      "prod_id": ["Products.prod_id"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Count products per category.",
+      "Kon category te koyta product?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_043_DML",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Laptop'-er daam (price) 500 taka komie (decrease) dao.",
+    "nl_query_english_normalized": "Decrease the price of 'Laptop' by 500 taka.",
+    "sql_query_gold": "UPDATE Products SET price = price - 500 WHERE p_name = 'Laptop';",
+    "linguistic_annotations": {
+      "code_switched_words": ["er", "daam", "taka", "komie", "dao"],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "price": ["Products.price"],
+      "p_name": ["Products.p_name"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Reduce Laptop price by 500.",
+      "Laptop er daam 500 komao."
+    ],
+    "value_spans": [
+      { "text": "Laptop", "column": "Products.p_name", "type": "STRING" },
+      { "text": "500", "column": "Products.price", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_044_DML",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Product ID 100 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete product ID 100 (Test).",
+    "sql_query_gold": "DELETE FROM Products WHERE prod_id = 100;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Product", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "prod_id": ["Products.prod_id"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": ["Remove product 100.", "Product 100 delete koro."],
+    "value_spans": [
+      { "text": "100", "column": "Products.prod_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_045",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Products", "OrderDetails"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "detail_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "quantity",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": [["OrderDetails.prod_id", "Products.prod_id"]]
+    },
+    "nl_query_code_mixed": "Shobcheye beshi (most) sell hoise kon (which) 5-ta (5) product?",
+    "nl_query_english_normalized": "Which are the 5 most sold products?",
+    "sql_query_gold": "SELECT T1.p_name FROM Products AS T1 JOIN OrderDetails AS T2 ON T1.prod_id = T2.prod_id GROUP BY T1.p_name ORDER BY sum(T2.quantity) DESC LIMIT 5;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "beshi",
+        "sell",
+        "hoise",
+        "kon",
+        "ta",
+        "product"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Products.p_name"],
+      "quantity": ["OrderDetails.quantity"],
+      "table_mentions": ["Products", "OrderDetails"]
+    },
+    "sql_paraphrases": [
+      "Find the top 5 best-selling products.",
+      "Top 5 selling product konta?"
+    ],
+    "value_spans": [{ "text": "5", "column": "LIMIT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_046_nested",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Customers", "Orders", "OrderDetails", "Products"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "order_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "detail_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "order_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "OrderDetails",
+          "column_name": "quantity",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": [
+        ["Orders.cust_id", "Customers.cust_id"],
+        ["OrderDetails.order_id", "Orders.order_id"],
+        ["OrderDetails.prod_id", "Products.prod_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Oi shob (those) customer-er naam (name) dekhao jara (who) average order value-r cheye (than) beshi (more) order korse.",
+    "nl_query_english_normalized": "Show names of customers who have an order value greater than the average order value.",
+    "sql_query_gold": "SELECT T1.c_name FROM Customers AS T1 JOIN Orders AS T2 ON T1.cust_id = T2.cust_id JOIN OrderDetails AS T3 ON T2.order_id = T3.order_id JOIN Products AS T4 ON T3.prod_id = T4.prod_id GROUP BY T1.c_name HAVING sum(T3.quantity * T4.price) > (SELECT avg(T3.quantity * T4.price) FROM OrderDetails AS T3 JOIN Products AS T4 ON T3.prod_id = T4.prod_id);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "customer-er",
+        "naam",
+        "dekhao",
+        "jara",
+        "average",
+        "order",
+        "value-r",
+        "cheye",
+        "beshi",
+        "order",
+        "korse"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_HAVING_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Customers.c_name"],
+      "quantity": ["OrderDetails.quantity"],
+      "price": ["Products.price"],
+      "table_mentions": ["Customers", "Orders", "OrderDetails", "Products"]
+    },
+    "sql_paraphrases": [
+      "Find customers with above-average order value.",
+      "Kon customer average er cheye beshi order korse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_047",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Customers", "Orders"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "order_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Orders",
+          "column_name": "order_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": [["Orders.cust_id", "Customers.cust_id"]]
+    },
+    "nl_query_code_mixed": "Shobcheye recent (most recent) 5-ta (5) order kon (which) customer korse?",
+    "nl_query_english_normalized": "Which customers placed the 5 most recent orders?",
+    "sql_query_gold": "SELECT T1.c_name FROM Customers AS T1 JOIN Orders AS T2 ON T1.cust_id = T2.cust_id ORDER BY T2.order_date DESC LIMIT 5;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "recent",
+        "ta",
+        "order",
+        "kon",
+        "customer",
+        "korse"
+      ],
+      "intent": "SELECT_JOIN_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Customers.c_name"],
+      "order_date": ["Orders.order_date"],
+      "table_mentions": ["Customers", "Orders"]
+    },
+    "sql_paraphrases": [
+      "Find customers for the 5 most recent orders.",
+      "Shesh 5 ta order kon customer korse?"
+    ],
+    "value_spans": [{ "text": "5", "column": "LIMIT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_048",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Products"],
+      "column_info": [
+        {
+          "table_name": "Products",
+          "column_name": "prod_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Products",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "category",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Products",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob (those) 'Electronics' product dekhao jader (whose) daam (price) 10000 er beshi (more than) kintu (but) 50000 er kom (less than).",
+    "nl_query_english_normalized": "Show 'Electronics' products whose price is more than 10000 but less than 50000.",
+    "sql_query_gold": "SELECT p_name FROM Products WHERE category = 'Electronics' AND price > 10000 AND price < 50000;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "product",
+        "dekhao",
+        "jader",
+        "daam",
+        "er",
+        "beshi",
+        "kintu",
+        "er",
+        "kom"
+      ],
+      "intent": "SELECT_FILTER_BETWEEN",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Products.p_name"],
+      "category": ["Products.category"],
+      "price": ["Products.price"],
+      "table_mentions": ["Products"]
+    },
+    "sql_paraphrases": [
+      "Find Electronics products between 10k and 50k price.",
+      "Electronics product 10000 theke 50000 er moddhe."
+    ],
+    "value_spans": [
+      {
+        "text": "Electronics",
+        "column": "Products.category",
+        "type": "STRING"
+      },
+      { "text": "10000", "column": "Products.price", "type": "NUMBER" },
+      { "text": "50000", "column": "Products.price", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_049_DML",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Customers"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "c_phone",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Customer 'Rina'-r phone number update kore '018...999' koro.",
+    "nl_query_english_normalized": "Update the phone number of customer 'Rina' to '018...999'.",
+    "sql_query_gold": "UPDATE Customers SET c_phone = '01811111999' WHERE c_name = 'Rina';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Customer",
+        "r",
+        "phone",
+        "number",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "c_phone": ["Customers.c_phone"],
+      "c_name": ["Customers.c_name"],
+      "table_mentions": ["Customers"]
+    },
+    "sql_paraphrases": [
+      "Set Rina's phone to 018...999.",
+      "Rina-r phone 018...999 koro."
+    ],
+    "value_spans": [
+      { "text": "Rina", "column": "Customers.c_name", "type": "STRING" },
+      { "text": "018...999", "column": "Customers.c_phone", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "ecommerce_db",
+    "query_id": "ecom_050_DML",
+    "db_schema": {
+      "db_name": "E-Commerce Store",
+      "table_names": ["Customers"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "c_city",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) 'Khulna' city-r customer-der (customers) delete koro.",
+    "nl_query_english_normalized": "Delete all customers from 'Khulna' city.",
+    "sql_query_gold": "DELETE FROM Customers WHERE c_city = 'Khulna';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "city-r",
+        "customer-der",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "c_city": ["Customers.c_city"],
+      "table_mentions": ["Customers"]
+    },
+    "sql_paraphrases": [
+      "Remove all customers from Khulna.",
+      "Khulna r shob customer delete koro."
+    ],
+    "value_spans": [
+      { "text": "Khulna", "column": "Customers.c_city", "type": "STRING" }
+    ]
+  }
+]

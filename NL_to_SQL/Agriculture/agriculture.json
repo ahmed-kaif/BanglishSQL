@@ -1,0 +1,1713 @@
+[
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_001",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Farmers", "Crops", "Plots", "Cultivations"],
+      "column_info": [
+        {
+          "table_name": "Farmers",
+          "column_name": "farmer_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Farmers",
+          "column_name": "farmer_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Farmers",
+          "column_name": "village",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Crops",
+          "column_name": "crop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Crops",
+          "column_name": "crop_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Crops",
+          "column_name": "crop_season",
+          "data_type": "TEXT",
+          "meaning": "e.g., Rabi, Kharif"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Bogura' gram-er (village) shob (all) chashi-der (farmers) naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the names of all farmers from 'Bogura' village.",
+    "sql_query_gold": "SELECT farmer_name FROM Farmers WHERE village = 'Bogura';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "gram-er",
+        "shob",
+        "chashi-der",
+        "naam",
+        "dekhao"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "farmer_name": ["Farmers.farmer_name"],
+      "village": ["Farmers.village"],
+      "table_mentions": ["Farmers"]
+    },
+    "sql_paraphrases": [
+      "Find farmers in Bogura village.",
+      "Bogura gram-e kon kon chashi ache?"
+    ],
+    "value_spans": [
+      { "text": "Bogura", "column": "Farmers.village", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_002",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Crops"],
+      "column_info": [
+        {
+          "table_name": "Crops",
+          "column_name": "crop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Crops",
+          "column_name": "crop_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Crops",
+          "column_name": "crop_season",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto (how many) 'Rabi' season-er foshol (crop) ache?",
+    "nl_query_english_normalized": "How many 'Rabi' season crops are there?",
+    "sql_query_gold": "SELECT count(crop_id) FROM Crops WHERE crop_season = 'Rabi';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Koto", "season-er", "foshol", "ache"],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "crop_id": ["Crops.crop_id"],
+      "crop_season": ["Crops.crop_season"],
+      "table_mentions": ["Crops"]
+    },
+    "sql_paraphrases": ["Count Rabi season crops.", "Koyta Rabi foshol ache?"],
+    "value_spans": [
+      { "text": "Rabi", "column": "Crops.crop_season", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_003",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Farmers", "Plots"],
+      "column_info": [
+        {
+          "table_name": "Farmers",
+          "column_name": "farmer_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Farmers",
+          "column_name": "farmer_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Plots",
+          "column_name": "plot_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Plots",
+          "column_name": "farmer_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Plots",
+          "column_name": "area_bigha",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": [["Plots.farmer_id", "Farmers.farmer_id"]]
+    },
+    "nl_query_code_mixed": "Chashi (farmer) 'Abdul Hasan' er total koto (how much) bigha jomi (land) ache?",
+    "nl_query_english_normalized": "How many bighas of land does farmer 'Abdul Hasan' have in total?",
+    "sql_query_gold": "SELECT sum(T1.area_bigha) FROM Plots AS T1 JOIN Farmers AS T2 ON T1.farmer_id = T2.farmer_id WHERE T2.farmer_name = 'Abdul Hasan';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Chashi",
+        "er",
+        "total",
+        "koto",
+        "bigha",
+        "jomi",
+        "ache"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "area_bigha": ["Plots.area_bigha"],
+      "farmer_name": ["Farmers.farmer_name"],
+      "table_mentions": ["Farmers", "Plots"]
+    },
+    "sql_paraphrases": [
+      "Calculate total land area for Abdul Hasan.",
+      "Abdul Hasan er mot koto bigha jomi?"
+    ],
+    "value_spans": [
+      {
+        "text": "Abdul Hasan",
+        "column": "Farmers.farmer_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_004",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Farmers", "Plots", "Cultivations", "Crops"],
+      "column_info": [
+        {
+          "table_name": "Farmers",
+          "column_name": "farmer_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Farmers",
+          "column_name": "farmer_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Plots",
+          "column_name": "plot_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Plots",
+          "column_name": "farmer_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Cultivations",
+          "column_name": "cultivation_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Cultivations",
+          "column_name": "plot_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Cultivations",
+          "column_name": "crop_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Crops",
+          "column_name": "crop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Crops",
+          "column_name": "crop_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [
+        ["Plots.farmer_id", "Farmers.farmer_id"],
+        ["Cultivations.plot_id", "Plots.plot_id"],
+        ["Cultivations.crop_id", "Crops.crop_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Dhan' (Rice) kon kon (which) chashi (farmer) chaash (cultivate) korche?",
+    "nl_query_english_normalized": "Which farmers have cultivated 'Dhan' (Rice)?",
+    "sql_query_gold": "SELECT T1.farmer_name FROM Farmers AS T1 JOIN Plots AS T2 ON T1.farmer_id = T2.farmer_id JOIN Cultivations AS T3 ON T2.plot_id = T3.plot_id JOIN Crops AS T4 ON T3.crop_id = T4.crop_id WHERE T4.crop_name = 'Dhan';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Dhan",
+        "kon",
+        "kon",
+        "chashi",
+        "chaash",
+        "korche"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "farmer_name": ["Farmers.farmer_name"],
+      "crop_name": ["Crops.crop_name"],
+      "table_mentions": ["Farmers", "Plots", "Cultivations", "Crops"]
+    },
+    "sql_paraphrases": [
+      "Find farmers who grow rice.",
+      "Kon chashi ra dhan chaash korse?"
+    ],
+    "value_spans": [
+      { "text": "Dhan", "column": "Crops.crop_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_005",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Crops", "Cultivations"],
+      "column_info": [
+        {
+          "table_name": "Crops",
+          "column_name": "crop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Crops",
+          "column_name": "crop_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Cultivations",
+          "column_name": "cultivation_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Cultivations",
+          "column_name": "crop_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Cultivations",
+          "column_name": "yield_kg",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": [["Cultivations.crop_id", "Crops.crop_id"]]
+    },
+    "nl_query_code_mixed": "'Alu' (Potato) foshol-er average folon (yield) koto?",
+    "nl_query_english_normalized": "What is the average yield for the 'Alu' (Potato) crop?",
+    "sql_query_gold": "SELECT avg(T1.yield_kg) FROM Cultivations AS T1 JOIN Crops AS T2 ON T1.crop_id = T2.crop_id WHERE T2.crop_name = 'Alu';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Alu", "foshol-er", "average", "folon", "koto"],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "yield_kg": ["Cultivations.yield_kg"],
+      "crop_name": ["Crops.crop_name"],
+      "table_mentions": ["Cultivations", "Crops"]
+    },
+    "sql_paraphrases": [
+      "Average yield for potato.",
+      "Alu fosholer gor folon koto?"
+    ],
+    "value_spans": [
+      { "text": "Alu", "column": "Crops.crop_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_006_DML",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Farmers"],
+      "column_info": [
+        {
+          "table_name": "Farmers",
+          "column_name": "farmer_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Farmers",
+          "column_name": "village",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Farmers", "column_name": "phone", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) chashi (farmer) 'Jamal Mia' (Village 'Pabna', Phone '017...') add koro.",
+    "nl_query_english_normalized": "Add a new farmer 'Jamal Mia' (Village 'Pabna', Phone '017...').",
+    "sql_query_gold": "INSERT INTO Farmers (farmer_name, village, phone) VALUES ('Jamal Mia', 'Pabna', '01711111111');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "chashi",
+        "Jamal",
+        "Mia",
+        "Village",
+        "Pabna",
+        "Phone",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "farmer_name": ["Farmers.farmer_name"],
+      "village": ["Farmers.village"],
+      "phone": ["Farmers.phone"],
+      "table_mentions": ["Farmers"]
+    },
+    "sql_paraphrases": [
+      "Insert new farmer Jamal Mia.",
+      "Notun chashi Jamal Mia add koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Jamal Mia",
+        "column": "Farmers.farmer_name",
+        "type": "STRING"
+      },
+      { "text": "Pabna", "column": "Farmers.village", "type": "STRING" },
+      { "text": "017...", "column": "Farmers.phone", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_007_DML",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Crops"],
+      "column_info": [
+        {
+          "table_name": "Crops",
+          "column_name": "crop_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Crops",
+          "column_name": "crop_season",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) foshol (crop) 'Bhutta' (Maize), Season 'Rabi' add koro.",
+    "nl_query_english_normalized": "Add a new crop 'Bhutta' (Maize), Season 'Rabi'.",
+    "sql_query_gold": "INSERT INTO Crops (crop_name, crop_season) VALUES ('Bhutta', 'Rabi');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "foshol",
+        "Bhutta",
+        "Maize",
+        "Season",
+        "Rabi",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "crop_name": ["Crops.crop_name"],
+      "crop_season": ["Crops.crop_season"],
+      "table_mentions": ["Crops"]
+    },
+    "sql_paraphrases": [
+      "Insert new crop Bhutta.",
+      "Notun foshol Bhutta add koro."
+    ],
+    "value_spans": [
+      { "text": "Bhutta", "column": "Crops.crop_name", "type": "STRING" },
+      { "text": "Rabi", "column": "Crops.crop_season", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_008_DML",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Plots"],
+      "column_info": [
+        {
+          "table_name": "Plots",
+          "column_name": "farmer_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Plots",
+          "column_name": "location",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Plots",
+          "column_name": "area_bigha",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) plot add koro: Farmer ID 1, Location 'Uttor Para', Area 5 bigha.",
+    "nl_query_english_normalized": "Add a new plot: Farmer ID 1, Location 'Uttor Para', Area 5 bigha.",
+    "sql_query_gold": "INSERT INTO Plots (farmer_id, location, area_bigha) VALUES (1, 'Uttor Para', 5);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "plot",
+        "add",
+        "koro",
+        "Farmer",
+        "ID",
+        "Location",
+        "Uttor",
+        "Para",
+        "Area",
+        "bigha"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "farmer_id": ["Plots.farmer_id"],
+      "location": ["Plots.location"],
+      "area_bigha": ["Plots.area_bigha"],
+      "table_mentions": ["Plots"]
+    },
+    "sql_paraphrases": [
+      "Insert new plot for farmer 1.",
+      "Farmer 1 er jonno notun plot add koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Plots.farmer_id", "type": "NUMBER" },
+      { "text": "Uttor Para", "column": "Plots.location", "type": "STRING" },
+      { "text": "5", "column": "Plots.area_bigha", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_009_DML",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Cultivations"],
+      "column_info": [
+        {
+          "table_name": "Cultivations",
+          "column_name": "plot_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Cultivations",
+          "column_name": "crop_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Cultivations",
+          "column_name": "cultivation_year",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Cultivations",
+          "column_name": "yield_kg",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) cultivation record koro: Plot ID 1, Crop ID 1, Year 2024, Yield 1200 kg.",
+    "nl_query_english_normalized": "Record a new cultivation: Plot ID 1, Crop ID 1, Year 2024, Yield 1200 kg.",
+    "sql_query_gold": "INSERT INTO Cultivations (plot_id, crop_id, cultivation_year, yield_kg) VALUES (1, 1, 2024, 1200);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "cultivation",
+        "record",
+        "koro",
+        "Plot",
+        "ID",
+        "Crop",
+        "ID",
+        "Year",
+        "Yield",
+        "kg"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "plot_id": ["Cultivations.plot_id"],
+      "crop_id": ["Cultivations.crop_id"],
+      "cultivation_year": ["Cultivations.cultivation_year"],
+      "yield_kg": ["Cultivations.yield_kg"],
+      "table_mentions": ["Cultivations"]
+    },
+    "sql_paraphrases": [
+      "Insert new cultivation for plot 1.",
+      "Notun cultivation record koro plot 1 er jonno."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Cultivations.plot_id", "type": "NUMBER" },
+      { "text": "1", "column": "Cultivations.crop_id", "type": "NUMBER" },
+      {
+        "text": "2024",
+        "column": "Cultivations.cultivation_year",
+        "type": "NUMBER"
+      },
+      { "text": "1200", "column": "Cultivations.yield_kg", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_010_DML",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Farmers"],
+      "column_info": [
+        {
+          "table_name": "Farmers",
+          "column_name": "farmer_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Farmers", "column_name": "phone", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Farmer ID 1-er phone number update kore '017...890' koro.",
+    "nl_query_english_normalized": "Update the phone number of Farmer ID 1 to '017...890'.",
+    "sql_query_gold": "UPDATE Farmers SET phone = '01711111890' WHERE farmer_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Farmer",
+        "ID",
+        "er",
+        "phone",
+        "number",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "phone": ["Farmers.phone"],
+      "farmer_id": ["Farmers.farmer_id"],
+      "table_mentions": ["Farmers"]
+    },
+    "sql_paraphrases": [
+      "Set farmer 1's phone to 017...890.",
+      "Farmer 1 er phone 017...890 koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Farmers.farmer_id", "type": "NUMBER" },
+      { "text": "017...890", "column": "Farmers.phone", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_011_DML",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Plots"],
+      "column_info": [
+        {
+          "table_name": "Plots",
+          "column_name": "plot_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Plots",
+          "column_name": "area_bigha",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Plot ID 2-er area update kore 7.5 bigha koro.",
+    "nl_query_english_normalized": "Update the area of Plot ID 2 to 7.5 bigha.",
+    "sql_query_gold": "UPDATE Plots SET area_bigha = 7.5 WHERE plot_id = 2;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Plot",
+        "ID",
+        "er",
+        "area",
+        "update",
+        "kore",
+        "bigha",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "area_bigha": ["Plots.area_bigha"],
+      "plot_id": ["Plots.plot_id"],
+      "table_mentions": ["Plots"]
+    },
+    "sql_paraphrases": [
+      "Set plot 2's area to 7.5.",
+      "Plot 2 er area 7.5 bigha koro."
+    ],
+    "value_spans": [
+      { "text": "2", "column": "Plots.plot_id", "type": "NUMBER" },
+      { "text": "7.5", "column": "Plots.area_bigha", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_012_DML",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Cultivations"],
+      "column_info": [
+        {
+          "table_name": "Cultivations",
+          "column_name": "cultivation_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Cultivations",
+          "column_name": "yield_kg",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Cultivation ID 1-er yield update kore 1300 kg koro.",
+    "nl_query_english_normalized": "Update the yield of Cultivation ID 1 to 1300 kg.",
+    "sql_query_gold": "UPDATE Cultivations SET yield_kg = 1300 WHERE cultivation_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Cultivation",
+        "ID",
+        "er",
+        "yield",
+        "update",
+        "kore",
+        "kg",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "yield_kg": ["Cultivations.yield_kg"],
+      "cultivation_id": ["Cultivations.cultivation_id"],
+      "table_mentions": ["Cultivations"]
+    },
+    "sql_paraphrases": [
+      "Set cultivation 1's yield to 1300.",
+      "Cultivation 1 er yield 1300 kg koro."
+    ],
+    "value_spans": [
+      {
+        "text": "1",
+        "column": "Cultivations.cultivation_id",
+        "type": "NUMBER"
+      },
+      { "text": "1300", "column": "Cultivations.yield_kg", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_013_DML",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Farmers"],
+      "column_info": [
+        {
+          "table_name": "Farmers",
+          "column_name": "farmer_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Farmer ID 10 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete farmer ID 10 (Test).",
+    "sql_query_gold": "DELETE FROM Farmers WHERE farmer_id = 10;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Farmer", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "farmer_id": ["Farmers.farmer_id"],
+      "table_mentions": ["Farmers"]
+    },
+    "sql_paraphrases": ["Remove farmer 10.", "Farmer 10 delete koro."],
+    "value_spans": [
+      { "text": "10", "column": "Farmers.farmer_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_014_DML",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Crops"],
+      "column_info": [
+        {
+          "table_name": "Crops",
+          "column_name": "crop_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Crop ID 20 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete crop ID 20 (Test).",
+    "sql_query_gold": "DELETE FROM Crops WHERE crop_id = 20;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Crop", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "crop_id": ["Crops.crop_id"],
+      "table_mentions": ["Crops"]
+    },
+    "sql_paraphrases": ["Remove crop 20.", "Crop 20 delete koro."],
+    "value_spans": [
+      { "text": "20", "column": "Crops.crop_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_015_DML",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Cultivations"],
+      "column_info": [
+        {
+          "table_name": "Cultivations",
+          "column_name": "cultivation_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Cultivation ID 100 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete cultivation ID 100 (Test).",
+    "sql_query_gold": "DELETE FROM Cultivations WHERE cultivation_id = 100;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Cultivation", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "cultivation_id": ["Cultivations.cultivation_id"],
+      "table_mentions": ["Cultivations"]
+    },
+    "sql_paraphrases": [
+      "Remove cultivation 100.",
+      "Cultivation 100 delete koro."
+    ],
+    "value_spans": [
+      {
+        "text": "100",
+        "column": "Cultivations.cultivation_id",
+        "type": "NUMBER"
+      }
+    ]
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_016",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Farmers"],
+      "column_info": [
+        {
+          "table_name": "Farmers",
+          "column_name": "farmer_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Farmers",
+          "column_name": "village",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) gram-e (village) kotojon (how many) chashi (farmer) ache?",
+    "nl_query_english_normalized": "How many farmers are in each village?",
+    "sql_query_gold": "SELECT village, count(farmer_id) FROM Farmers GROUP BY village;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Prottek", "gram-e", "kotojon", "chashi", "ache"],
+      "intent": "SELECT_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "village": ["Farmers.village"],
+      "farmer_id": ["Farmers.farmer_id"],
+      "table_mentions": ["Farmers"]
+    },
+    "sql_paraphrases": [
+      "Count farmers per village.",
+      "Kon gram e koyjon chashi?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_017",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Crops", "Cultivations"],
+      "column_info": [
+        {
+          "table_name": "Crops",
+          "column_name": "crop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Crops",
+          "column_name": "crop_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Cultivations",
+          "column_name": "cultivation_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Cultivations",
+          "column_name": "crop_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Cultivations",
+          "column_name": "yield_kg",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": [["Cultivations.crop_id", "Crops.crop_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) foshol-er (crop) total folon (yield) koto?",
+    "nl_query_english_normalized": "What is the total yield for each crop?",
+    "sql_query_gold": "SELECT T1.crop_name, sum(T2.yield_kg) FROM Crops AS T1 JOIN Cultivations AS T2 ON T1.crop_id = T2.crop_id GROUP BY T1.crop_name;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Prottek", "foshol-er", "total", "folon", "koto"],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "crop_name": ["Crops.crop_name"],
+      "yield_kg": ["Cultivations.yield_kg"],
+      "table_mentions": ["Crops", "Cultivations"]
+    },
+    "sql_paraphrases": [
+      "Total yield per crop.",
+      "Kon fosholer mot folon koto?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_018",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Cultivations"],
+      "column_info": [
+        {
+          "table_name": "Cultivations",
+          "column_name": "cultivation_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Cultivations",
+          "column_name": "cultivation_year",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Cultivations",
+          "column_name": "yield_kg",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kon (which) bochor (year) shobcheye beshi (most) folon (yield) hoyechilo?",
+    "nl_query_english_normalized": "Which year had the most yield?",
+    "sql_query_gold": "SELECT cultivation_year FROM Cultivations GROUP BY cultivation_year ORDER BY sum(yield_kg) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "bochor",
+        "shobcheye",
+        "beshi",
+        "folon",
+        "hoyechilo"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "cultivation_year": ["Cultivations.cultivation_year"],
+      "yield_kg": ["Cultivations.yield_kg"],
+      "table_mentions": ["Cultivations"]
+    },
+    "sql_paraphrases": [
+      "Find the year with the highest total yield.",
+      "Kon bochor shobcheye beshi folon hoise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_019",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Farmers", "Plots"],
+      "column_info": [
+        {
+          "table_name": "Farmers",
+          "column_name": "farmer_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Farmers",
+          "column_name": "farmer_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Plots",
+          "column_name": "plot_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Plots",
+          "column_name": "farmer_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Plots",
+          "column_name": "area_bigha",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": [["Plots.farmer_id", "Farmers.farmer_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) chashi (farmer) shobcheye beshi (most) jomi (land) ache?",
+    "nl_query_english_normalized": "Which farmer has the most land?",
+    "sql_query_gold": "SELECT T1.farmer_name FROM Farmers AS T1 JOIN Plots AS T2 ON T1.farmer_id = T2.farmer_id GROUP BY T1.farmer_name ORDER BY sum(T2.area_bigha) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "chashi",
+        "shobcheye",
+        "beshi",
+        "jomi",
+        "ache"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "farmer_name": ["Farmers.farmer_name"],
+      "area_bigha": ["Plots.area_bigha"],
+      "table_mentions": ["Farmers", "Plots"]
+    },
+    "sql_paraphrases": [
+      "Find the farmer with the most land area.",
+      "Kon chashir shobcheye beshi jomi?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_020_nested",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Farmers", "Plots"],
+      "column_info": [
+        {
+          "table_name": "Farmers",
+          "column_name": "farmer_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Farmers",
+          "column_name": "farmer_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Plots",
+          "column_name": "plot_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Plots",
+          "column_name": "farmer_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Plots.farmer_id", "Farmers.farmer_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) chashi-der (farmer) naam (name) dekhao jader (who) kono (any) plot nai (no plots).",
+    "nl_query_english_normalized": "Show names of farmers who have no plots.",
+    "sql_query_gold": "SELECT farmer_name FROM Farmers WHERE farmer_id NOT IN (SELECT DISTINCT farmer_id FROM Plots);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "chashi-der",
+        "naam",
+        "dekhao",
+        "jader",
+        "kono",
+        "plot",
+        "nai"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "farmer_name": ["Farmers.farmer_name"],
+      "farmer_id": ["Farmers.farmer_id", "Plots.farmer_id"],
+      "table_mentions": ["Farmers", "Plots"]
+    },
+    "sql_paraphrases": [
+      "Find farmers with no plots.",
+      "Kon chashir kono plot nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_021_nested",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Crops", "Cultivations"],
+      "column_info": [
+        {
+          "table_name": "Crops",
+          "column_name": "crop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Crops",
+          "column_name": "crop_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Cultivations",
+          "column_name": "cultivation_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Cultivations",
+          "column_name": "crop_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Cultivations.crop_id", "Crops.crop_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) foshol-er (crop) naam (name) dekhao ja (which) kokhono (never) chaash (cultivate) kora hoyni (been).",
+    "nl_query_english_normalized": "Show names of crops that have never been cultivated.",
+    "sql_query_gold": "SELECT crop_name FROM Crops WHERE crop_id NOT IN (SELECT DISTINCT crop_id FROM Cultivations);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "foshol-er",
+        "naam",
+        "dekhao",
+        "ja",
+        "kokhono",
+        "chaash",
+        "kora",
+        "hoyni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "crop_name": ["Crops.crop_name"],
+      "crop_id": ["Crops.crop_id", "Cultivations.crop_id"],
+      "table_mentions": ["Crops", "Cultivations"]
+    },
+    "sql_paraphrases": [
+      "Find crops that were never cultivated.",
+      "Kon foshol kokhono chaash hoyni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_022_nested",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Plots", "Cultivations"],
+      "column_info": [
+        {
+          "table_name": "Plots",
+          "column_name": "plot_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Plots",
+          "column_name": "location",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Cultivations",
+          "column_name": "cultivation_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Cultivations",
+          "column_name": "plot_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Cultivations.plot_id", "Plots.plot_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) plot-er location dekhao jekhane (where) kokhono (never) chaash (cultivate) kora hoyni (been).",
+    "nl_query_english_normalized": "Show locations of plots that have never been cultivated.",
+    "sql_query_gold": "SELECT location FROM Plots WHERE plot_id NOT IN (SELECT DISTINCT plot_id FROM Cultivations);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "plot-er",
+        "location",
+        "dekhao",
+        "jekhane",
+        "kokhono",
+        "chaash",
+        "kora",
+        "hoyni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "location": ["Plots.location"],
+      "plot_id": ["Plots.plot_id", "Cultivations.plot_id"],
+      "table_mentions": ["Plots", "Cultivations"]
+    },
+    "sql_paraphrases": [
+      "Find plots that were never cultivated.",
+      "Kon plot e kokhono chaash hoyni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_023",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Plots"],
+      "column_info": [
+        {
+          "table_name": "Plots",
+          "column_name": "plot_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Plots",
+          "column_name": "area_bigha",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye boro (largest) plot-er area koto?",
+    "nl_query_english_normalized": "What is the area of the largest plot?",
+    "sql_query_gold": "SELECT max(area_bigha) FROM Plots;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Shobcheye", "boro", "plot-er", "area", "koto"],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "area_bigha": ["Plots.area_bigha"],
+      "table_mentions": ["Plots"]
+    },
+    "sql_paraphrases": [
+      "Find the maximum plot area.",
+      "Shobcheye boro plot er area koto?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_024",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Plots"],
+      "column_info": [
+        {
+          "table_name": "Plots",
+          "column_name": "plot_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Plots",
+          "column_name": "area_bigha",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) plot-er average area koto?",
+    "nl_query_english_normalized": "What is the average area of all plots?",
+    "sql_query_gold": "SELECT avg(area_bigha) FROM Plots;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Shob", "plot-er", "average", "area", "koto"],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "area_bigha": ["Plots.area_bigha"],
+      "table_mentions": ["Plots"]
+    },
+    "sql_paraphrases": ["Average plot area.", "Plot gulor gor area koto?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_025",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Fertilizers"],
+      "column_info": [
+        {
+          "table_name": "Fertilizers",
+          "column_name": "fert_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Fertilizers",
+          "column_name": "fert_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Database-e koto (how many) dhoroner (types of) shaar (fertilizer) ache?",
+    "nl_query_english_normalized": "How many types of fertilizers are in the database?",
+    "sql_query_gold": "SELECT count(fert_id) FROM Fertilizers;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Database-e",
+        "koto",
+        "dhoroner",
+        "shaar",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "fert_id": ["Fertilizers.fert_id"],
+      "table_mentions": ["Fertilizers"]
+    },
+    "sql_paraphrases": ["Count all fertilizers.", "Koy dhoroner shaar ache?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_026_DML",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Fertilizers"],
+      "column_info": [
+        {
+          "table_name": "Fertilizers",
+          "column_name": "fert_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Fertilizers",
+          "column_name": "fert_type",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) shaar (fertilizer) 'Potash' (Type 'K') add koro.",
+    "nl_query_english_normalized": "Add a new fertilizer 'Potash' (Type 'K').",
+    "sql_query_gold": "INSERT INTO Fertilizers (fert_name, fert_type) VALUES ('Potash', 'K');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "shaar",
+        "Potash",
+        "Type",
+        "K",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "fert_name": ["Fertilizers.fert_name"],
+      "fert_type": ["Fertilizers.fert_type"],
+      "table_mentions": ["Fertilizers"]
+    },
+    "sql_paraphrases": [
+      "Insert new fertilizer Potash.",
+      "Notun shaar Potash add koro."
+    ],
+    "value_spans": [
+      { "text": "Potash", "column": "Fertilizers.fert_name", "type": "STRING" },
+      { "text": "K", "column": "Fertilizers.fert_type", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_027_DML",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["FertilizerUsage"],
+      "column_info": [
+        {
+          "table_name": "FertilizerUsage",
+          "column_name": "cultivation_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "FertilizerUsage",
+          "column_name": "fert_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "FertilizerUsage",
+          "column_name": "amount_kg",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) usage record koro: Cultivation ID 1, Fertilizer ID 1, Amount 50 kg.",
+    "nl_query_english_normalized": "Record a new usage: Cultivation ID 1, Fertilizer ID 1, Amount 50 kg.",
+    "sql_query_gold": "INSERT INTO FertilizerUsage (cultivation_id, fert_id, amount_kg) VALUES (1, 1, 50);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "usage",
+        "record",
+        "koro",
+        "Cultivation",
+        "ID",
+        "Fertilizer",
+        "ID",
+        "Amount",
+        "kg"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "cultivation_id": ["FertilizerUsage.cultivation_id"],
+      "fert_id": ["FertilizerUsage.fert_id"],
+      "amount_kg": ["FertilizerUsage.amount_kg"],
+      "table_mentions": ["FertilizerUsage"]
+    },
+    "sql_paraphrases": [
+      "Insert new fertilizer usage for cultivation 1.",
+      "Notun shaar usage record koro cultivation 1 er jonno."
+    ],
+    "value_spans": [
+      {
+        "text": "1",
+        "column": "FertilizerUsage.cultivation_id",
+        "type": "NUMBER"
+      },
+      { "text": "1", "column": "FertilizerUsage.fert_id", "type": "NUMBER" },
+      { "text": "50", "column": "FertilizerUsage.amount_kg", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_028",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": [
+        "Crops",
+        "Cultivations",
+        "FertilizerUsage",
+        "Fertilizers"
+      ],
+      "column_info": [
+        {
+          "table_name": "Crops",
+          "column_name": "crop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Crops",
+          "column_name": "crop_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Cultivations",
+          "column_name": "cultivation_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Cultivations",
+          "column_name": "crop_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "FertilizerUsage",
+          "column_name": "usage_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "FertilizerUsage",
+          "column_name": "cultivation_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "FertilizerUsage",
+          "column_name": "fert_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Fertilizers",
+          "column_name": "fert_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Fertilizers",
+          "column_name": "fert_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [
+        ["Cultivations.crop_id", "Crops.crop_id"],
+        ["FertilizerUsage.cultivation_id", "Cultivations.cultivation_id"],
+        ["FertilizerUsage.fert_id", "Fertilizers.fert_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Dhan' (Rice) chaash-e (cultivation) kon (which) shaar (fertilizer) shobcheye beshi (most) use kora hoy?",
+    "nl_query_english_normalized": "Which fertilizer is used the most in 'Dhan' (Rice) cultivation?",
+    "sql_query_gold": "SELECT T1.fert_name FROM Fertilizers AS T1 JOIN FertilizerUsage AS T2 ON T1.fert_id = T2.fert_id JOIN Cultivations AS T3 ON T2.cultivation_id = T3.cultivation_id JOIN Crops AS T4 ON T3.crop_id = T4.crop_id WHERE T4.crop_name = 'Dhan' GROUP BY T1.fert_name ORDER BY sum(T2.amount_kg) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Dhan",
+        "chaash-e",
+        "kon",
+        "shaar",
+        "shobcheye",
+        "beshi",
+        "use",
+        "kora",
+        "hoy"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "fert_name": ["Fertilizers.fert_name"],
+      "amount_kg": ["FertilizerUsage.amount_kg"],
+      "crop_name": ["Crops.crop_name"],
+      "table_mentions": [
+        "Fertilizers",
+        "FertilizerUsage",
+        "Cultivations",
+        "Crops"
+      ]
+    },
+    "sql_paraphrases": [
+      "Find the most used fertilizer for rice.",
+      "Dhan chaashe kon shaar beshi lage?"
+    ],
+    "value_spans": [
+      { "text": "Dhan", "column": "Crops.crop_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_029_DML_nested",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Cultivations", "Crops"],
+      "column_info": [
+        {
+          "table_name": "Cultivations",
+          "column_name": "cultivation_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Cultivations",
+          "column_name": "crop_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Crops",
+          "column_name": "crop_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Crops",
+          "column_name": "crop_season",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Cultivations.crop_id", "Crops.crop_id"]]
+    },
+    "nl_query_code_mixed": "Shob (all) 'Kharif' season-er foshol-er (crop) cultivation record delete koro.",
+    "nl_query_english_normalized": "Delete all cultivation records for 'Kharif' season crops.",
+    "sql_query_gold": "DELETE FROM Cultivations WHERE crop_id IN (SELECT crop_id FROM Crops WHERE crop_season = 'Kharif');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "Kharif",
+        "season-er",
+        "foshol-er",
+        "cultivation",
+        "record",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "crop_id": ["Cultivations.crop_id", "Crops.crop_id"],
+      "crop_season": ["Crops.crop_season"],
+      "table_mentions": ["Cultivations", "Crops"]
+    },
+    "sql_paraphrases": [
+      "Remove all Kharif crop cultivations.",
+      "Shob Kharif fosholer cultivation record delete koro."
+    ],
+    "value_spans": [
+      { "text": "Kharif", "column": "Crops.crop_season", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "agriculture_db",
+    "query_id": "agri_030",
+    "db_schema": {
+      "db_name": "Agriculture Database",
+      "table_names": ["Farmers", "Plots"],
+      "column_info": [
+        {
+          "table_name": "Farmers",
+          "column_name": "farmer_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Farmers",
+          "column_name": "farmer_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Plots",
+          "column_name": "plot_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Plots",
+          "column_name": "farmer_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Plots.farmer_id", "Farmers.farmer_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) chashi (farmer) shobcheye beshi (most) plot-er malik (owner)?",
+    "nl_query_english_normalized": "Which farmer owns the most plots?",
+    "sql_query_gold": "SELECT T1.farmer_name FROM Farmers AS T1 JOIN Plots AS T2 ON T1.farmer_id = T2.farmer_id GROUP BY T1.farmer_name ORDER BY count(T2.plot_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "chashi",
+        "shobcheye",
+        "beshi",
+        "plot-er",
+        "malik"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "farmer_name": ["Farmers.farmer_name"],
+      "plot_id": ["Plots.plot_id"],
+      "table_mentions": ["Farmers", "Plots"]
+    },
+    "sql_paraphrases": [
+      "Find the farmer with the most plots.",
+      "Kon chashir shobcheye beshi plot ache?"
+    ],
+    "value_spans": []
+  }
+]

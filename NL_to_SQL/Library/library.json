@@ -1,0 +1,2460 @@
+[
+  {
+    "db_id": "library_db",
+    "query_id": "lib_001",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Books", "Members", "Loans"],
+      "column_info": [
+        {
+          "table_name": "Books",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Books", "column_name": "title", "data_type": "TEXT" },
+        { "table_name": "Books", "column_name": "author", "data_type": "TEXT" },
+        { "table_name": "Books", "column_name": "status", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Humayun Ahmed'-er shob (all) boi-gular (books) title dekhao.",
+    "nl_query_english_normalized": "Show the titles of all books by 'Humayun Ahmed'.",
+    "sql_query_gold": "SELECT title FROM Books WHERE author = 'Humayun Ahmed';",
+    "linguistic_annotations": {
+      "code_switched_words": ["er", "shob", "boi-gular", "title", "dekhao"],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "title": ["Books.title"],
+      "author": ["Books.author"],
+      "table_mentions": ["Books"]
+    },
+    "sql_paraphrases": [
+      "Find books by Humayun Ahmed.",
+      "Humayun Ahmed er boi ki ki ache?"
+    ],
+    "value_spans": [
+      { "text": "Humayun Ahmed", "column": "Books.author", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_002",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Books"],
+      "column_info": [
+        {
+          "table_name": "Books",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Books", "column_name": "status", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto gula (how many) boi (book) 'Available' ache (is)?",
+    "nl_query_english_normalized": "How many books are 'Available'?",
+    "sql_query_gold": "SELECT count(*) FROM Books WHERE status = 'Available';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Koto", "gula", "boi", "Available", "ache"],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "book_id": ["Books.book_id"],
+      "status": ["Books.status"],
+      "table_mentions": ["Books"]
+    },
+    "sql_paraphrases": ["Count available books.", "Koyta boi available?"],
+    "value_spans": [
+      { "text": "Available", "column": "Books.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_003",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Members"],
+      "column_info": [
+        {
+          "table_name": "Members",
+          "column_name": "member_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Members",
+          "column_name": "m_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Members",
+          "column_name": "join_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) member-der naam (name) dekhao, jara (who) 2024-e join korse (joined).",
+    "nl_query_english_normalized": "Show the names of all members who joined in 2024.",
+    "sql_query_gold": "SELECT m_name FROM Members WHERE strftime('%Y', join_date) = '2024';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "member-der",
+        "naam",
+        "dekhao",
+        "jara",
+        "e",
+        "join",
+        "korse"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "m_name": ["Members.m_name"],
+      "join_date": ["Members.join_date"],
+      "table_mentions": ["Members"]
+    },
+    "sql_paraphrases": [
+      "Find members who joined in 2024.",
+      "2024 saale join korse kon member-ra?"
+    ],
+    "value_spans": [
+      { "text": "2024", "column": "Members.join_date", "type": "DATE_YEAR" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_004",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Books", "Members", "Loans"],
+      "column_info": [
+        {
+          "table_name": "Books",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Books", "column_name": "title", "data_type": "TEXT" },
+        {
+          "table_name": "Members",
+          "column_name": "member_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Members",
+          "column_name": "m_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "loan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "member_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [
+        ["Loans.book_id", "Books.book_id"],
+        ["Loans.member_id", "Members.member_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Member 'Rahim'-e kon (which) boi-gula (books) dhar (loaned) nise (took)?",
+    "nl_query_english_normalized": "Which books did member 'Rahim' loan?",
+    "sql_query_gold": "SELECT T1.title FROM Books AS T1 JOIN Loans AS T2 ON T1.book_id = T2.book_id JOIN Members AS T3 ON T2.member_id = T3.member_id WHERE T3.m_name = 'Rahim';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Member", "e", "kon", "boi-gula", "dhar", "nise"],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "title": ["Books.title"],
+      "m_name": ["Members.m_name"],
+      "table_mentions": ["Books", "Loans", "Members"]
+    },
+    "sql_paraphrases": [
+      "Find books loaned by Rahim.",
+      "Rahim kon boi dhar nise?"
+    ],
+    "value_spans": [
+      { "text": "Rahim", "column": "Members.m_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_005",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Books", "Members", "Loans"],
+      "column_info": [
+        {
+          "table_name": "Books",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Books", "column_name": "title", "data_type": "TEXT" },
+        { "table_name": "Books", "column_name": "status", "data_type": "TEXT" },
+        {
+          "table_name": "Members",
+          "column_name": "member_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "loan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "member_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [
+        ["Loans.book_id", "Books.book_id"],
+        ["Loans.member_id", "Members.member_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Kon (which) boi-ta (book) ekhon (now) 'Loaned' ache?",
+    "nl_query_english_normalized": "Which book is currently 'Loaned'?",
+    "sql_query_gold": "SELECT title FROM Books WHERE status = 'Loaned';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Kon", "boi-ta", "ekhon", "Loaned", "ache"],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "title": ["Books.title"],
+      "status": ["Books.status"],
+      "table_mentions": ["Books"]
+    },
+    "sql_paraphrases": ["Find loaned books.", "Kon boita dhar deya hoise?"],
+    "value_spans": [
+      { "text": "Loaned", "column": "Books.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_006",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Members", "Loans"],
+      "column_info": [
+        {
+          "table_name": "Members",
+          "column_name": "member_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Members",
+          "column_name": "m_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "loan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "member_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Loans.member_id", "Members.member_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) member shobcheye beshi (most) boi (books) dhar (loaned) nise (took)?",
+    "nl_query_english_normalized": "Which member loaned the most books?",
+    "sql_query_gold": "SELECT T1.m_name FROM Members AS T1 JOIN Loans AS T2 ON T1.member_id = T2.member_id GROUP BY T1.m_name ORDER BY count(T2.loan_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "member",
+        "shobcheye",
+        "beshi",
+        "boi",
+        "dhar",
+        "nise"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "m_name": ["Members.m_name"],
+      "loan_id": ["Loans.loan_id"],
+      "table_mentions": ["Members", "Loans"]
+    },
+    "sql_paraphrases": [
+      "Find member with the most loans.",
+      "Ke shobcheye beshi boi nise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_007_nested",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Books", "Loans"],
+      "column_info": [
+        {
+          "table_name": "Books",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Books", "column_name": "title", "data_type": "TEXT" },
+        {
+          "table_name": "Loans",
+          "column_name": "loan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Loans.book_id", "Books.book_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) boi-gula (books) kokhono (never) dhar (loaned) deya (given) hoyni (hasn't)?",
+    "nl_query_english_normalized": "Which books have never been loaned?",
+    "sql_query_gold": "SELECT title FROM Books WHERE book_id NOT IN (SELECT DISTINCT book_id FROM Loans);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "boi-gula",
+        "kokhono",
+        "dhar",
+        "deya",
+        "hoyni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "title": ["Books.title"],
+      "book_id": ["Books.book_id", "Loans.book_id"],
+      "table_mentions": ["Books", "Loans"]
+    },
+    "sql_paraphrases": [
+      "Find books that were never checked out.",
+      "Kon boi keu kokhono dhar ney nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_008_nested",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Members", "Loans"],
+      "column_info": [
+        {
+          "table_name": "Members",
+          "column_name": "member_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Members",
+          "column_name": "m_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "loan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "member_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Loans.member_id", "Members.member_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) member-ra ekhono (yet) kono (any) boi (book) dhar (loan) neyni (haven't taken)?",
+    "nl_query_english_normalized": "Which members haven't loaned any books yet?",
+    "sql_query_gold": "SELECT m_name FROM Members WHERE member_id NOT IN (SELECT DISTINCT member_id FROM Loans);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "member-ra",
+        "ekhono",
+        "kono",
+        "boi",
+        "dhar",
+        "neyni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "m_name": ["Members.m_name"],
+      "member_id": ["Members.member_id", "Loans.member_id"],
+      "table_mentions": ["Members", "Loans"]
+    },
+    "sql_paraphrases": [
+      "Find members who never loaned a book.",
+      "Kon member ekhono boi dhar ney nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_009_DML",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Books"],
+      "column_info": [
+        { "table_name": "Books", "column_name": "title", "data_type": "TEXT" },
+        { "table_name": "Books", "column_name": "author", "data_type": "TEXT" },
+        { "table_name": "Books", "column_name": "isbn", "data_type": "TEXT" },
+        { "table_name": "Books", "column_name": "status", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) boi 'Gitanjali' (author 'Rabindranath', status 'Available') add koro.",
+    "nl_query_english_normalized": "Add a new book 'Gitanjali' (author 'Rabindranath', status 'Available').",
+    "sql_query_gold": "INSERT INTO Books (title, author, isbn, status) VALUES ('Gitanjali', 'Rabindranath Tagore', '9780141183665', 'Available');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "boi",
+        "author",
+        "status",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "title": ["Books.title"],
+      "author": ["Books.author"],
+      "isbn": ["Books.isbn"],
+      "status": ["Books.status"],
+      "table_mentions": ["Books"]
+    },
+    "sql_paraphrases": [
+      "Insert new book Gitanjali.",
+      "Notun boi Gitanjali add koro."
+    ],
+    "value_spans": [
+      { "text": "Gitanjali", "column": "Books.title", "type": "STRING" },
+      { "text": "Rabindranath", "column": "Books.author", "type": "STRING" },
+      { "text": "Available", "column": "Books.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_010_DML",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Members"],
+      "column_info": [
+        {
+          "table_name": "Members",
+          "column_name": "m_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Members",
+          "column_name": "m_email",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Members",
+          "column_name": "join_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Notun (new) member 'Karim' (email 'karim@ruet.ac.bd') add koro.",
+    "nl_query_english_normalized": "Add new member 'Karim' (email 'karim@ruet.ac.bd').",
+    "sql_query_gold": "INSERT INTO Members (m_name, m_email, join_date) VALUES ('Karim', 'karim@ruet.ac.bd', '2025-10-24');",
+    "linguistic_annotations": {
+      "code_switched_words": ["Notun", "member", "email", "add", "koro"],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "m_name": ["Members.m_name"],
+      "m_email": ["Members.m_email"],
+      "join_date": ["Members.join_date"],
+      "table_mentions": ["Members"]
+    },
+    "sql_paraphrases": [
+      "Insert new member Karim.",
+      "Karim ke notun member hishebe add koro."
+    ],
+    "value_spans": [
+      { "text": "Karim", "column": "Members.m_name", "type": "STRING" },
+      {
+        "text": "karim@ruet.ac.bd",
+        "column": "Members.m_email",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_011_DML",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Loans"],
+      "column_info": [
+        { "table_name": "Loans", "column_name": "book_id", "data_type": "INT" },
+        {
+          "table_name": "Loans",
+          "column_name": "member_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "loan_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Member ID 1 ekhon (now) Book ID 101 dhar (loan) nilo (took). Ekti notun (new) loan record koro.",
+    "nl_query_english_normalized": "Member ID 1 just loaned Book ID 101. Make a new loan record.",
+    "sql_query_gold": "INSERT INTO Loans (book_id, member_id, loan_date) VALUES (101, 1, '2025-10-24');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Member",
+        "ID",
+        "ekhon",
+        "Book",
+        "ID",
+        "dhar",
+        "nilo",
+        "Ekti",
+        "notun",
+        "loan",
+        "record",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "book_id": ["Loans.book_id"],
+      "member_id": ["Loans.member_id"],
+      "loan_date": ["Loans.loan_date"],
+      "table_mentions": ["Loans"]
+    },
+    "sql_paraphrases": [
+      "Insert new loan for member 1, book 101.",
+      "Member 1 book 101 nise, record koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Loans.member_id", "type": "NUMBER" },
+      { "text": "101", "column": "Loans.book_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_012_DML",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Books"],
+      "column_info": [
+        {
+          "table_name": "Books",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Books", "column_name": "status", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Book ID 101-er status change kore 'Loaned' koro.",
+    "nl_query_english_normalized": "Change the status of Book ID 101 to 'Loaned'.",
+    "sql_query_gold": "UPDATE Books SET status = 'Loaned' WHERE book_id = 101;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Book",
+        "ID",
+        "er",
+        "status",
+        "change",
+        "kore",
+        "Loaned",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "status": ["Books.status"],
+      "book_id": ["Books.book_id"],
+      "table_mentions": ["Books"]
+    },
+    "sql_paraphrases": [
+      "Update book 101 status to Loaned.",
+      "Book 101 ke Loaned mark koro."
+    ],
+    "value_spans": [
+      { "text": "101", "column": "Books.book_id", "type": "NUMBER" },
+      { "text": "Loaned", "column": "Books.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_013_DML",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Loans"],
+      "column_info": [
+        {
+          "table_name": "Loans",
+          "column_name": "loan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "return_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Loan ID 501-er boi-ta (book) ekhon (now) ferot (returned) deya hoise. Return date update koro.",
+    "nl_query_english_normalized": "The book for loan ID 501 has been returned now. Update the return date.",
+    "sql_query_gold": "UPDATE Loans SET return_date = '2025-10-24' WHERE loan_id = 501;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Loan",
+        "ID",
+        "er",
+        "boi-ta",
+        "ekhon",
+        "ferot",
+        "deya",
+        "hoise",
+        "Return",
+        "date",
+        "update",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "return_date": ["Loans.return_date"],
+      "loan_id": ["Loans.loan_id"],
+      "table_mentions": ["Loans"]
+    },
+    "sql_paraphrases": [
+      "Set return date for loan 501.",
+      "Loan 501 er return date update koro."
+    ],
+    "value_spans": [
+      { "text": "501", "column": "Loans.loan_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_014_DML",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Members"],
+      "column_info": [
+        {
+          "table_name": "Members",
+          "column_name": "member_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Members",
+          "column_name": "m_email",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Member ID 2-er email update kore 'rahima@new.com' koro.",
+    "nl_query_english_normalized": "Update member ID 2's email to 'rahima@new.com'.",
+    "sql_query_gold": "UPDATE Members SET m_email = 'rahima@new.com' WHERE member_id = 2;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Member",
+        "ID",
+        "er",
+        "email",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "m_email": ["Members.m_email"],
+      "member_id": ["Members.member_id"],
+      "table_mentions": ["Members"]
+    },
+    "sql_paraphrases": [
+      "Change email for member 2.",
+      "Member 2 er email update koro."
+    ],
+    "value_spans": [
+      { "text": "2", "column": "Members.member_id", "type": "NUMBER" },
+      {
+        "text": "rahima@new.com",
+        "column": "Members.m_email",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_015_DML",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Books"],
+      "column_info": [
+        {
+          "table_name": "Books",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Book ID 110 (Test Book) delete kore dao.",
+    "nl_query_english_normalized": "Delete book ID 110 (Test Book).",
+    "sql_query_gold": "DELETE FROM Books WHERE book_id = 110;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Book",
+        "ID",
+        "Test",
+        "Book",
+        "delete",
+        "kore",
+        "dao"
+      ],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "book_id": ["Books.book_id"],
+      "table_mentions": ["Books"]
+    },
+    "sql_paraphrases": ["Remove book 110.", "Book 110 delete koro."],
+    "value_spans": [
+      { "text": "110", "column": "Books.book_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_016_DML",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Members"],
+      "column_info": [
+        {
+          "table_name": "Members",
+          "column_name": "member_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Member ID 6-ke (member) delete koro.",
+    "nl_query_english_normalized": "Delete member ID 6.",
+    "sql_query_gold": "DELETE FROM Members WHERE member_id = 6;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Member", "ID", "ke", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "member_id": ["Members.member_id"],
+      "table_mentions": ["Members"]
+    },
+    "sql_paraphrases": ["Remove member 6.", "Member 6 ke delete koro."],
+    "value_spans": [
+      { "text": "6", "column": "Members.member_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_017_DML",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Loans"],
+      "column_info": [
+        {
+          "table_name": "Loans",
+          "column_name": "loan_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Loan ID 504-ta (the) delete koro.",
+    "nl_query_english_normalized": "Delete loan ID 504.",
+    "sql_query_gold": "DELETE FROM Loans WHERE loan_id = 504;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Loan", "ID", "ta", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "loan_id": ["Loans.loan_id"],
+      "table_mentions": ["Loans"]
+    },
+    "sql_paraphrases": ["Remove loan 504.", "Loan 504 delete koro."],
+    "value_spans": [
+      { "text": "504", "column": "Loans.loan_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_018",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Books"],
+      "column_info": [
+        {
+          "table_name": "Books",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Books", "column_name": "author", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) author-er koto gula (how many) kore (each) boi (book) ache?",
+    "nl_query_english_normalized": "How many books does each author have?",
+    "sql_query_gold": "SELECT author, count(*) FROM Books GROUP BY author;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "author-er",
+        "koto",
+        "gula",
+        "kore",
+        "boi",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "author": ["Books.author"],
+      "book_id": ["Books.book_id"],
+      "table_mentions": ["Books"]
+    },
+    "sql_paraphrases": ["Count books per author.", "Kon author er koyta boi?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_019",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Books"],
+      "column_info": [
+        {
+          "table_name": "Books",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Books", "column_name": "author", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kon (which) author-er shobcheye beshi (most) boi (books) ache?",
+    "nl_query_english_normalized": "Which author has the most books?",
+    "sql_query_gold": "SELECT author FROM Books GROUP BY author ORDER BY count(*) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "author-er",
+        "shobcheye",
+        "beshi",
+        "boi",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "author": ["Books.author"],
+      "book_id": ["Books.book_id"],
+      "table_mentions": ["Books"]
+    },
+    "sql_paraphrases": [
+      "Find author with the most books.",
+      "Kar boi shobcheye beshi?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_020",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Loans"],
+      "column_info": [
+        {
+          "table_name": "Loans",
+          "column_name": "loan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "return_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto gula (how many) boi (book) ekhono (still) ferot (returned) deya hoyni (hasn't been)?",
+    "nl_query_english_normalized": "How many books haven't been returned yet?",
+    "sql_query_gold": "SELECT count(*) FROM Loans WHERE return_date IS NULL;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Koto",
+        "gula",
+        "boi",
+        "ekhono",
+        "ferot",
+        "deya",
+        "hoyni"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "loan_id": ["Loans.loan_id"],
+      "return_date": ["Loans.return_date"],
+      "table_mentions": ["Loans"]
+    },
+    "sql_paraphrases": [
+      "Count outstanding loans.",
+      "Koyta boi ekhono ferot asheni?"
+    ],
+    "value_spans": []
+  },
+
+  {
+    "db_id": "library_db",
+    "query_id": "lib_021",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Books", "Members", "Loans"],
+      "column_info": [
+        {
+          "table_name": "Books",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Books", "column_name": "title", "data_type": "TEXT" },
+        { "table_name": "Books", "column_name": "author", "data_type": "TEXT" },
+        { "table_name": "Books", "column_name": "status", "data_type": "TEXT" },
+        {
+          "table_name": "Members",
+          "column_name": "member_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Members",
+          "column_name": "m_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) boi (books) ar tader (their) lekhok-der (authors) naam (name) dekhao.",
+    "nl_query_english_normalized": "Show all books and their authors' names.",
+    "sql_query_gold": "SELECT title, author FROM Books;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "boi",
+        "ar",
+        "tader",
+        "lekhok-der",
+        "naam",
+        "dekhao"
+      ],
+      "intent": "SELECT",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "title": ["Books.title"],
+      "author": ["Books.author"],
+      "table_mentions": ["Books"]
+    },
+    "sql_paraphrases": [
+      "List all book titles and authors.",
+      "Shob boi ar lekhok er naam list koro."
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_022",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Members"],
+      "column_info": [
+        {
+          "table_name": "Members",
+          "column_name": "member_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Members",
+          "column_name": "m_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Members",
+          "column_name": "m_email",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Rahim'-er email address ki?",
+    "nl_query_english_normalized": "What is the email address of 'Rahim'?",
+    "sql_query_gold": "SELECT m_email FROM Members WHERE m_name = 'Rahim';",
+    "linguistic_annotations": {
+      "code_switched_words": ["er", "email", "address", "ki"],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "m_email": ["Members.m_email"],
+      "m_name": ["Members.m_name"],
+      "table_mentions": ["Members"]
+    },
+    "sql_paraphrases": ["Find Rahim's email.", "Rahim er email ki?"],
+    "value_spans": [
+      { "text": "Rahim", "column": "Members.m_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_023",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Books"],
+      "column_info": [
+        {
+          "table_name": "Books",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Books", "column_name": "status", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto (how many) boi (books) ekhon (now) 'Available' ache?",
+    "nl_query_english_normalized": "How many books are 'Available' now?",
+    "sql_query_gold": "SELECT count(book_id) FROM Books WHERE status = 'Available';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Koto", "boi", "ekhon", "Available", "ache"],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "book_id": ["Books.book_id"],
+      "status": ["Books.status"],
+      "table_mentions": ["Books"]
+    },
+    "sql_paraphrases": [
+      "Count all available books.",
+      "Koyta boi available ache?"
+    ],
+    "value_spans": [
+      { "text": "Available", "column": "Books.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_024",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Books", "Members", "Loans"],
+      "column_info": [
+        {
+          "table_name": "Books",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Books", "column_name": "title", "data_type": "TEXT" },
+        {
+          "table_name": "Members",
+          "column_name": "member_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Members",
+          "column_name": "m_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "loan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "member_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [
+        ["Loans.book_id", "Books.book_id"],
+        ["Loans.member_id", "Members.member_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Member 'Karim' kon (which) boi-gulo (books) dhar (loaned) nise?",
+    "nl_query_english_normalized": "Which books has member 'Karim' loaned?",
+    "sql_query_gold": "SELECT T1.title FROM Books AS T1 JOIN Loans AS T2 ON T1.book_id = T2.book_id JOIN Members AS T3 ON T2.member_id = T3.member_id WHERE T3.m_name = 'Karim';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Member", "kon", "boi-gulo", "dhar", "nise"],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "title": ["Books.title"],
+      "m_name": ["Members.m_name"],
+      "table_mentions": ["Books", "Loans", "Members"]
+    },
+    "sql_paraphrases": [
+      "Find books loaned by Karim.",
+      "Karim kon kon boi nise?"
+    ],
+    "value_spans": [
+      { "text": "Karim", "column": "Members.m_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_025_DML",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Books"],
+      "column_info": [
+        { "table_name": "Books", "column_name": "title", "data_type": "TEXT" },
+        { "table_name": "Books", "column_name": "author", "data_type": "TEXT" },
+        { "table_name": "Books", "column_name": "isbn", "data_type": "TEXT" },
+        { "table_name": "Books", "column_name": "status", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) boi (book) add koro: Title 'Deyal', Author 'Humayun Ahmed', Status 'Available'.",
+    "nl_query_english_normalized": "Add a new book: Title 'Deyal', Author 'Humayun Ahmed', Status 'Available'.",
+    "sql_query_gold": "INSERT INTO Books (title, author, status) VALUES ('Deyal', 'Humayun Ahmed', 'Available');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "boi",
+        "add",
+        "koro",
+        "Title",
+        "Author",
+        "Status",
+        "Available"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "title": ["Books.title"],
+      "author": ["Books.author"],
+      "status": ["Books.status"],
+      "table_mentions": ["Books"]
+    },
+    "sql_paraphrases": ["Insert new book Deyal.", "Notun boi Deyal add koro."],
+    "value_spans": [
+      { "text": "Deyal", "column": "Books.title", "type": "STRING" },
+      { "text": "Humayun Ahmed", "column": "Books.author", "type": "STRING" },
+      { "text": "Available", "column": "Books.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_026_DML",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Members"],
+      "column_info": [
+        {
+          "table_name": "Members",
+          "column_name": "m_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Members",
+          "column_name": "m_email",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) member 'Lina' (Email 'lina@x.com') add koro.",
+    "nl_query_english_normalized": "Add a new member 'Lina' (Email 'lina@x.com').",
+    "sql_query_gold": "INSERT INTO Members (m_name, m_email) VALUES ('Lina', 'lina@x.com');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "member",
+        "Email",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "m_name": ["Members.m_name"],
+      "m_email": ["Members.m_email"],
+      "table_mentions": ["Members"]
+    },
+    "sql_paraphrases": [
+      "Insert new member Lina.",
+      "Notun member Lina add koro."
+    ],
+    "value_spans": [
+      { "text": "Lina", "column": "Members.m_name", "type": "STRING" },
+      { "text": "lina@x.com", "column": "Members.m_email", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_027_DML",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Loans"],
+      "column_info": [
+        { "table_name": "Loans", "column_name": "book_id", "data_type": "INT" },
+        {
+          "table_name": "Loans",
+          "column_name": "member_id",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) loan record koro: Book ID 1, Member ID 2.",
+    "nl_query_english_normalized": "Record a new loan: Book ID 1, Member ID 2.",
+    "sql_query_gold": "INSERT INTO Loans (book_id, member_id) VALUES (1, 2);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "loan",
+        "record",
+        "koro",
+        "Book",
+        "ID",
+        "Member",
+        "ID"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "book_id": ["Loans.book_id"],
+      "member_id": ["Loans.member_id"],
+      "table_mentions": ["Loans"]
+    },
+    "sql_paraphrases": [
+      "Insert new loan for book 1, member 2.",
+      "Notun loan record koro book 1, member 2."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Loans.book_id", "type": "NUMBER" },
+      { "text": "2", "column": "Loans.member_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_028_DML",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Books"],
+      "column_info": [
+        {
+          "table_name": "Books",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Books", "column_name": "status", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Book ID 5-er status change kore 'Loaned' koro.",
+    "nl_query_english_normalized": "Change the status of Book ID 5 to 'Loaned'.",
+    "sql_query_gold": "UPDATE Books SET status = 'Loaned' WHERE book_id = 5;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Book",
+        "ID",
+        "er",
+        "status",
+        "change",
+        "kore",
+        "Loaned",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "status": ["Books.status"],
+      "book_id": ["Books.book_id"],
+      "table_mentions": ["Books"]
+    },
+    "sql_paraphrases": [
+      "Set book 5's status to Loaned.",
+      "Book 5 er status Loaned koro."
+    ],
+    "value_spans": [
+      { "text": "5", "column": "Books.book_id", "type": "NUMBER" },
+      { "text": "Loaned", "column": "Books.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_029_DML",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Members"],
+      "column_info": [
+        {
+          "table_name": "Members",
+          "column_name": "member_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Members",
+          "column_name": "m_email",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Member ID 1-er email update kore 'rahim@new.com' koro.",
+    "nl_query_english_normalized": "Update the email of Member ID 1 to 'rahim@new.com'.",
+    "sql_query_gold": "UPDATE Members SET m_email = 'rahim@new.com' WHERE member_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Member",
+        "ID",
+        "er",
+        "email",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "m_email": ["Members.m_email"],
+      "member_id": ["Members.member_id"],
+      "table_mentions": ["Members"]
+    },
+    "sql_paraphrases": [
+      "Set member 1's email to rahim@new.com.",
+      "Member 1 er email rahim@new.com koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Members.member_id", "type": "NUMBER" },
+      { "text": "rahim@new.com", "column": "Members.m_email", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_030_DML",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Loans"],
+      "column_info": [
+        {
+          "table_name": "Loans",
+          "column_name": "loan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "return_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Loan ID 10-er return_date '2025-11-01' hishebe (as) update koro.",
+    "nl_query_english_normalized": "Update the return_date of Loan ID 10 as '2025-11-01'.",
+    "sql_query_gold": "UPDATE Loans SET return_date = '2025-11-01' WHERE loan_id = 10;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Loan",
+        "ID",
+        "er",
+        "return_date",
+        "hishebe",
+        "update",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "return_date": ["Loans.return_date"],
+      "loan_id": ["Loans.loan_id"],
+      "table_mentions": ["Loans"]
+    },
+    "sql_paraphrases": [
+      "Set loan 10's return date.",
+      "Loan 10 er return date update koro."
+    ],
+    "value_spans": [
+      { "text": "10", "column": "Loans.loan_id", "type": "NUMBER" },
+      { "text": "2025-11-01", "column": "Loans.return_date", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_031_DML",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Members"],
+      "column_info": [
+        {
+          "table_name": "Members",
+          "column_name": "member_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Member ID 5 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete member ID 5 (Test).",
+    "sql_query_gold": "DELETE FROM Members WHERE member_id = 5;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Member", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "member_id": ["Members.member_id"],
+      "table_mentions": ["Members"]
+    },
+    "sql_paraphrases": ["Remove member 5.", "Member 5 delete koro."],
+    "value_spans": [
+      { "text": "5", "column": "Members.member_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_032_DML",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Books"],
+      "column_info": [
+        {
+          "table_name": "Books",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Book ID 10 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete book ID 10 (Test).",
+    "sql_query_gold": "DELETE FROM Books WHERE book_id = 10;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Book", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "book_id": ["Books.book_id"],
+      "table_mentions": ["Books"]
+    },
+    "sql_paraphrases": ["Remove book 10.", "Book 10 delete koro."],
+    "value_spans": [
+      { "text": "10", "column": "Books.book_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_033_DML",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Loans"],
+      "column_info": [
+        {
+          "table_name": "Loans",
+          "column_name": "loan_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Loan ID 100 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete loan ID 100 (Test).",
+    "sql_query_gold": "DELETE FROM Loans WHERE loan_id = 100;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Loan", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "loan_id": ["Loans.loan_id"],
+      "table_mentions": ["Loans"]
+    },
+    "sql_paraphrases": ["Remove loan 100.", "Loan 100 delete koro."],
+    "value_spans": [
+      { "text": "100", "column": "Loans.loan_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_034",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Books", "Loans"],
+      "column_info": [
+        {
+          "table_name": "Books",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Books", "column_name": "title", "data_type": "TEXT" },
+        {
+          "table_name": "Loans",
+          "column_name": "loan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Loans.book_id", "Books.book_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) boi-ta (book) shobcheye beshi (most) dhar (loaned) newa hoise?",
+    "nl_query_english_normalized": "Which book was loaned the most?",
+    "sql_query_gold": "SELECT T1.title FROM Books AS T1 JOIN Loans AS T2 ON T1.book_id = T2.book_id GROUP BY T1.title ORDER BY count(T2.loan_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "boi-ta",
+        "shobcheye",
+        "beshi",
+        "dhar",
+        "newa",
+        "hoise"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "title": ["Books.title"],
+      "loan_id": ["Loans.loan_id"],
+      "table_mentions": ["Books", "Loans"]
+    },
+    "sql_paraphrases": [
+      "Find the most borrowed book.",
+      "Kon boi shobcheye beshi dhar newa hoise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_035",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Members", "Loans"],
+      "column_info": [
+        {
+          "table_name": "Members",
+          "column_name": "member_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Members",
+          "column_name": "m_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "loan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "member_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Loans.member_id", "Members.member_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) member shobcheye beshi (most) boi (books) dhar (loaned) nise?",
+    "nl_query_english_normalized": "Which member loaned the most books?",
+    "sql_query_gold": "SELECT T1.m_name FROM Members AS T1 JOIN Loans AS T2 ON T1.member_id = T2.member_id GROUP BY T1.m_name ORDER BY count(T2.loan_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "member",
+        "shobcheye",
+        "beshi",
+        "boi",
+        "dhar",
+        "nise"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "m_name": ["Members.m_name"],
+      "loan_id": ["Loans.loan_id"],
+      "table_mentions": ["Members", "Loans"]
+    },
+    "sql_paraphrases": [
+      "Find the member with the most loans.",
+      "Kon member shobcheye beshi boi nise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_036_nested",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Members", "Loans"],
+      "column_info": [
+        {
+          "table_name": "Members",
+          "column_name": "member_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Members",
+          "column_name": "m_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "loan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "member_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Loans.member_id", "Members.member_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) member-der naam (name) dekhao jara (who) ekhono (yet) kono (any) boi (book) dhar (loan) koreni (taken).",
+    "nl_query_english_normalized": "Show names of members who have not loaned any books yet.",
+    "sql_query_gold": "SELECT m_name FROM Members WHERE member_id NOT IN (SELECT DISTINCT member_id FROM Loans);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "member-der",
+        "naam",
+        "dekhao",
+        "jara",
+        "ekhono",
+        "kono",
+        "boi",
+        "dhar",
+        "koreni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "m_name": ["Members.m_name"],
+      "member_id": ["Members.member_id", "Loans.member_id"],
+      "table_mentions": ["Members", "Loans"]
+    },
+    "sql_paraphrases": [
+      "Find members with no loans.",
+      "Kon member ekhono boi dhar koreni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_037_nested",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Books", "Loans"],
+      "column_info": [
+        {
+          "table_name": "Books",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Books", "column_name": "title", "data_type": "TEXT" },
+        {
+          "table_name": "Loans",
+          "column_name": "loan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Loans.book_id", "Books.book_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) boi-er (book) title dekhao ja (which) kokhono (never) dhar (loan) kora hoyni (been).",
+    "nl_query_english_normalized": "Show titles of books that have never been loaned.",
+    "sql_query_gold": "SELECT title FROM Books WHERE book_id NOT IN (SELECT DISTINCT book_id FROM Loans);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "boi-er",
+        "title",
+        "dekhao",
+        "ja",
+        "kokhono",
+        "dhar",
+        "kora",
+        "hoyni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "title": ["Books.title"],
+      "book_id": ["Books.book_id", "Loans.book_id"],
+      "table_mentions": ["Books", "Loans"]
+    },
+    "sql_paraphrases": [
+      "Find books that were never loaned.",
+      "Kon boi kokhono dhar newa hoyni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_038",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Members"],
+      "column_info": [
+        {
+          "table_name": "Members",
+          "column_name": "member_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Members",
+          "column_name": "m_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kotojon (how many) member-er naam (name) 'Khan' diye shesh (ends with) hoy?",
+    "nl_query_english_normalized": "How many members' names end with 'Khan'?",
+    "sql_query_gold": "SELECT count(member_id) FROM Members WHERE m_name LIKE '%Khan';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kotojon",
+        "member-er",
+        "naam",
+        "Khan",
+        "diye",
+        "shesh",
+        "hoy"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "member_id": ["Members.member_id"],
+      "m_name": ["Members.m_name"],
+      "table_mentions": ["Members"]
+    },
+    "sql_paraphrases": [
+      "Count members with names ending in Khan.",
+      "Koyjon member er naam 'Khan' diye shesh?"
+    ],
+    "value_spans": [
+      { "text": "Khan", "column": "Members.m_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_039",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Books"],
+      "column_info": [
+        {
+          "table_name": "Books",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Books", "column_name": "author", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) lekhok-er (author) koto (how many) boi (books) ache?",
+    "nl_query_english_normalized": "How many books does each author have?",
+    "sql_query_gold": "SELECT author, count(book_id) FROM Books GROUP BY author;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Prottek", "lekhok-er", "koto", "boi", "ache"],
+      "intent": "SELECT_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "author": ["Books.author"],
+      "book_id": ["Books.book_id"],
+      "table_mentions": ["Books"]
+    },
+    "sql_paraphrases": ["Count books per author.", "Kon lekhok er koyta boi?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_040",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Books"],
+      "column_info": [
+        {
+          "table_name": "Books",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Books", "column_name": "title", "data_type": "TEXT" },
+        { "table_name": "Books", "column_name": "author", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob (those) lekhok-der (author) naam (name) dekhao jara (who) 5-tar beshi (more than 5) boi (book) likhche (written).",
+    "nl_query_english_normalized": "Show names of authors who have written more than 5 books.",
+    "sql_query_gold": "SELECT author FROM Books GROUP BY author HAVING count(book_id) > 5;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "lekhok-der",
+        "naam",
+        "dekhao",
+        "jara",
+        "tar",
+        "beshi",
+        "boi",
+        "likhche"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY_HAVING",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "author": ["Books.author"],
+      "book_id": ["Books.book_id"],
+      "table_mentions": ["Books"]
+    },
+    "sql_paraphrases": [
+      "Find authors with more than 5 books.",
+      "Kon lekhok 5 tar beshi boi likhche?"
+    ],
+    "value_spans": [{ "text": "5", "column": "HAVING_COUNT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_041",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Members"],
+      "column_info": [
+        {
+          "table_name": "Members",
+          "column_name": "member_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Members",
+          "column_name": "m_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Members",
+          "column_name": "join_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye purono (oldest) 5-jon (5) member-er naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the names of the 5 oldest members.",
+    "sql_query_gold": "SELECT m_name FROM Members ORDER BY join_date ASC LIMIT 5;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "purono",
+        "jon",
+        "member-er",
+        "naam",
+        "dekhao"
+      ],
+      "intent": "SELECT_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "m_name": ["Members.m_name"],
+      "join_date": ["Members.join_date"],
+      "table_mentions": ["Members"]
+    },
+    "sql_paraphrases": [
+      "Find the first 5 members to join.",
+      "Shobcheye purono 5 jon member kara?"
+    ],
+    "value_spans": [{ "text": "5", "column": "LIMIT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_042",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Loans"],
+      "column_info": [
+        {
+          "table_name": "Loans",
+          "column_name": "loan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Loans", "column_name": "book_id", "data_type": "INT" },
+        {
+          "table_name": "Loans",
+          "column_name": "return_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob (those) boi-er (book) ID dekhao ja (which) ekhono (yet) ferot (return) dewa hoyni (been).",
+    "nl_query_english_normalized": "Show book IDs that have not been returned yet.",
+    "sql_query_gold": "SELECT book_id FROM Loans WHERE return_date IS NULL;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "boi-er",
+        "ID",
+        "dekhao",
+        "ja",
+        "ekhono",
+        "ferot",
+        "dewa",
+        "hoyni"
+      ],
+      "intent": "SELECT_FILTER_NULL",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "book_id": ["Loans.book_id"],
+      "return_date": ["Loans.return_date"],
+      "table_mentions": ["Loans"]
+    },
+    "sql_paraphrases": [
+      "Find outstanding loans (not returned).",
+      "Kon boi gulo ekhono ferot dewa hoyni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_043_DML_nested",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Loans", "Members"],
+      "column_info": [
+        {
+          "table_name": "Loans",
+          "column_name": "loan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "member_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Members",
+          "column_name": "member_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Members",
+          "column_name": "m_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Loans.member_id", "Members.member_id"]]
+    },
+    "nl_query_code_mixed": "Member 'Rahim'-er shob (all) loan record delete koro.",
+    "nl_query_english_normalized": "Delete all loan records for member 'Rahim'.",
+    "sql_query_gold": "DELETE FROM Loans WHERE member_id = (SELECT member_id FROM Members WHERE m_name = 'Rahim');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Member",
+        "Rahim",
+        "er",
+        "shob",
+        "loan",
+        "record",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "member_id": ["Loans.member_id", "Members.member_id"],
+      "m_name": ["Members.m_name"],
+      "table_mentions": ["Loans", "Members"]
+    },
+    "sql_paraphrases": [
+      "Remove all of Rahim's loans.",
+      "Rahim er shob loan delete koro."
+    ],
+    "value_spans": [
+      { "text": "Rahim", "column": "Members.m_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_044_DML_nested",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Loans", "Books"],
+      "column_info": [
+        {
+          "table_name": "Loans",
+          "column_name": "loan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Books",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Books", "column_name": "title", "data_type": "TEXT" }
+      ],
+      "foreign_keys": [["Loans.book_id", "Books.book_id"]]
+    },
+    "nl_query_code_mixed": "'Deyal' boi-er (book) shob (all) loan record delete koro.",
+    "nl_query_english_normalized": "Delete all loan records for the book 'Deyal'.",
+    "sql_query_gold": "DELETE FROM Loans WHERE book_id = (SELECT book_id FROM Books WHERE title = 'Deyal');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Deyal",
+        "boi-er",
+        "shob",
+        "loan",
+        "record",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "book_id": ["Loans.book_id", "Books.book_id"],
+      "title": ["Books.title"],
+      "table_mentions": ["Loans", "Books"]
+    },
+    "sql_paraphrases": [
+      "Remove all loans for 'Deyal'.",
+      "Deyal boi er shob loan delete koro."
+    ],
+    "value_spans": [
+      { "text": "Deyal", "column": "Books.title", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_045",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Members"],
+      "column_info": [
+        {
+          "table_name": "Members",
+          "column_name": "member_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Members",
+          "column_name": "m_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Members",
+          "column_name": "join_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kon (which) member '2024' saal-e (in year) join korche?",
+    "nl_query_english_normalized": "Which members joined in the year '2024'?",
+    "sql_query_gold": "SELECT m_name FROM Members WHERE strftime('%Y', join_date) = '2024';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Kon", "member", "saal-e", "join", "korche"],
+      "intent": "SELECT_FILTER_DATE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "m_name": ["Members.m_name"],
+      "join_date": ["Members.join_date"],
+      "table_mentions": ["Members"]
+    },
+    "sql_paraphrases": [
+      "Find members who joined in 2024.",
+      "2024 saale kon member join korse?"
+    ],
+    "value_spans": [
+      { "text": "2024", "column": "Members.join_date", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_046",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Loans"],
+      "column_info": [
+        {
+          "table_name": "Loans",
+          "column_name": "loan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "member_id",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Total koto (how many) unique member boi (book) dhar (loan) nise?",
+    "nl_query_english_normalized": "How many unique members have loaned a book?",
+    "sql_query_gold": "SELECT count(DISTINCT member_id) FROM Loans;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Total",
+        "koto",
+        "unique",
+        "member",
+        "boi",
+        "dhar",
+        "nise"
+      ],
+      "intent": "SELECT_AGGREGATE_DISTINCT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "member_id": ["Loans.member_id"],
+      "table_mentions": ["Loans"]
+    },
+    "sql_paraphrases": [
+      "Count of unique members who borrowed.",
+      "Koto jon alada member boi nise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_047",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Books"],
+      "column_info": [
+        {
+          "table_name": "Books",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Books", "column_name": "author", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kotojon (how many) unique lekhok (author) ache?",
+    "nl_query_english_normalized": "How many unique authors are there?",
+    "sql_query_gold": "SELECT count(DISTINCT author) FROM Books;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Kotojon", "unique", "lekhok", "ache"],
+      "intent": "SELECT_AGGREGATE_DISTINCT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "author": ["Books.author"],
+      "table_mentions": ["Books"]
+    },
+    "sql_paraphrases": [
+      "Count of unique authors.",
+      "Koto jon alada lekhok ache?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_048",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Books"],
+      "column_info": [
+        {
+          "table_name": "Books",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Books", "column_name": "title", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob (those) boi-er (book) title dekhao jetar (which) title-e 'Golpo' (Story) ache.",
+    "nl_query_english_normalized": "Show titles of books that have 'Golpo' (Story) in their title.",
+    "sql_query_gold": "SELECT title FROM Books WHERE title LIKE '%Golpo%';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "boi-er",
+        "title",
+        "dekhao",
+        "jetar",
+        "title-e",
+        "Golpo",
+        "ache"
+      ],
+      "intent": "SELECT_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "title": ["Books.title"],
+      "table_mentions": ["Books"]
+    },
+    "sql_paraphrases": [
+      "Find books with 'Golpo' in the title.",
+      "Kon boi er title e 'Golpo' ache?"
+    ],
+    "value_spans": [
+      { "text": "Golpo", "column": "Books.title", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_049_DML",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Books"],
+      "column_info": [
+        {
+          "table_name": "Books",
+          "column_name": "book_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Books", "column_name": "author", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Test Author'-er shob (all) boi (books) delete koro.",
+    "nl_query_english_normalized": "Delete all books by 'Test Author'.",
+    "sql_query_gold": "DELETE FROM Books WHERE author = 'Test Author';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Test",
+        "Author",
+        "er",
+        "shob",
+        "boi",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "author": ["Books.author"],
+      "table_mentions": ["Books"]
+    },
+    "sql_paraphrases": [
+      "Remove all books from Test Author.",
+      "Test Author er shob boi delete koro."
+    ],
+    "value_spans": [
+      { "text": "Test Author", "column": "Books.author", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "library_db",
+    "query_id": "lib_050_DML",
+    "db_schema": {
+      "db_name": "Public Library",
+      "table_names": ["Loans"],
+      "column_info": [
+        {
+          "table_name": "Loans",
+          "column_name": "loan_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Loans",
+          "column_name": "return_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) ferot (returned) dewa loan (loans) delete koro (jader return_date ache).",
+    "nl_query_english_normalized": "Delete all returned loans (those that have a return_date).",
+    "sql_query_gold": "DELETE FROM Loans WHERE return_date IS NOT NULL;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "ferot",
+        "dewa",
+        "loan",
+        "delete",
+        "koro",
+        "jader",
+        "return_date",
+        "ache"
+      ],
+      "intent": "DELETE_FILTER_NULL",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "return_date": ["Loans.return_date"],
+      "table_mentions": ["Loans"]
+    },
+    "sql_paraphrases": [
+      "Remove all returned loans.",
+      "Shob loan ja ferot dewa hoise delete koro."
+    ],
+    "value_spans": []
+  }
+]

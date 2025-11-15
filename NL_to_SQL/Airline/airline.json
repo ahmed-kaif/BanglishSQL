@@ -1,0 +1,1776 @@
+[
+  {
+    "db_id": "airline_db",
+    "query_id": "air_001",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": [
+        "Airlines",
+        "Airports",
+        "Flights",
+        "Schedules",
+        "Passengers",
+        "Bookings"
+      ],
+      "column_info": [
+        {
+          "table_name": "Airlines",
+          "column_name": "airline_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Airlines",
+          "column_name": "airline_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Biman Bangladesh'-er shob (all) flight dekhao.",
+    "nl_query_english_normalized": "Show all flights for 'Biman Bangladesh'.",
+    "sql_query_gold": "SELECT T1.flight_number FROM Flights AS T1 JOIN Airlines AS T2 ON T1.airline_id = T2.airline_id WHERE T2.airline_name = 'Biman Bangladesh';",
+    "linguistic_annotations": {
+      "code_switched_words": ["er", "shob", "flight", "dekhao"],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "flight_number": ["Flights.flight_number"],
+      "airline_name": ["Airlines.airline_name"],
+      "table_mentions": ["Airlines", "Flights"]
+    },
+    "sql_paraphrases": [
+      "Find all Biman Bangladesh flights.",
+      "Biman Bangladesh er shob flight er list dao."
+    ],
+    "value_spans": [
+      {
+        "text": "Biman Bangladesh",
+        "column": "Airlines.airline_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_002",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Airports"],
+      "column_info": [
+        {
+          "table_name": "Airports",
+          "column_name": "airport_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Airports",
+          "column_name": "airport_name",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Airports", "column_name": "city", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Dhaka' shohor-e (city) koto (how many) airport ache?",
+    "nl_query_english_normalized": "How many airports are in 'Dhaka' city?",
+    "sql_query_gold": "SELECT count(airport_id) FROM Airports WHERE city = 'Dhaka';",
+    "linguistic_annotations": {
+      "code_switched_words": ["shohor-e", "koto", "airport", "ache"],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "airport_id": ["Airports.airport_id"],
+      "city": ["Airports.city"],
+      "table_mentions": ["Airports"]
+    },
+    "sql_paraphrases": [
+      "Count airports in Dhaka.",
+      "Dhaka shohore koyta airport?"
+    ],
+    "value_spans": [
+      { "text": "Dhaka", "column": "Airports.city", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_003",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Flights", "Airports", "Schedules"],
+      "column_info": [
+        {
+          "table_name": "Flights",
+          "column_name": "flight_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Flights",
+          "column_name": "flight_number",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Flights",
+          "column_name": "origin_airport_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Airports",
+          "column_name": "airport_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Airports",
+          "column_name": "airport_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "schedule_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "flight_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "departure_time",
+          "data_type": "DATETIME"
+        }
+      ],
+      "foreign_keys": [
+        ["Flights.origin_airport_id", "Airports.airport_id"],
+        ["Schedules.flight_id", "Flights.flight_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Shahjalal International Airport' theke (from) 'US-Bangla' (airline) kokhon (when) chare (departs)?",
+    "nl_query_english_normalized": "When does 'US-Bangla' (airline) depart from 'Shahjalal International Airport'?",
+    "sql_query_gold": "SELECT T1.departure_time FROM Schedules AS T1 JOIN Flights AS T2 ON T1.flight_id = T2.flight_id JOIN Airports AS T3 ON T2.origin_airport_id = T3.airport_id JOIN Airlines AS T4 ON T2.airline_id = T4.airline_id WHERE T3.airport_name = 'Shahjalal International Airport' AND T4.airline_name = 'US-Bangla';",
+    "linguistic_annotations": {
+      "code_switched_words": ["theke", "kokhon", "chare"],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "departure_time": ["Schedules.departure_time"],
+      "airport_name": ["Airports.airport_name"],
+      "airline_name": ["Airlines.airline_name"],
+      "table_mentions": ["Airlines", "Airports", "Flights", "Schedules"]
+    },
+    "sql_paraphrases": [
+      "Find US-Bangla departure times from Shahjalal Airport.",
+      "Shahjalal Airport theke US-Bangla kokhon chare?"
+    ],
+    "value_spans": [
+      {
+        "text": "Shahjalal International Airport",
+        "column": "Airports.airport_name",
+        "type": "STRING"
+      },
+      {
+        "text": "US-Bangla",
+        "column": "Airlines.airline_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_004",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Passengers", "Bookings", "Schedules", "Flights"],
+      "column_info": [
+        {
+          "table_name": "Passengers",
+          "column_name": "passenger_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Passengers",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "passenger_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "schedule_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "schedule_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "flight_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Flights",
+          "column_name": "flight_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Flights",
+          "column_name": "flight_number",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [
+        ["Bookings.passenger_id", "Passengers.passenger_id"],
+        ["Bookings.schedule_id", "Schedules.schedule_id"],
+        ["Schedules.flight_id", "Flights.flight_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Passenger 'Rezaul Karim' kon (which) flight-e travel korche?",
+    "nl_query_english_normalized": "Which flight did passenger 'Rezaul Karim' travel on?",
+    "sql_query_gold": "SELECT T1.flight_number FROM Flights AS T1 JOIN Schedules AS T2 ON T1.flight_id = T2.flight_id JOIN Bookings AS T3 ON T2.schedule_id = T3.schedule_id JOIN Passengers AS T4 ON T3.passenger_id = T4.passenger_id WHERE T4.p_name = 'Rezaul Karim';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Passenger",
+        "kon",
+        "flight-e",
+        "travel",
+        "korche"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "flight_number": ["Flights.flight_number"],
+      "p_name": ["Passengers.p_name"],
+      "table_mentions": ["Passengers", "Bookings", "Schedules", "Flights"]
+    },
+    "sql_paraphrases": [
+      "Find the flight Rezaul Karim traveled on.",
+      "Rezaul Karim kon flight e geche?"
+    ],
+    "value_spans": [
+      {
+        "text": "Rezaul Karim",
+        "column": "Passengers.p_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_005",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Bookings"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Bookings", "column_name": "fare", "data_type": "REAL" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye daami (most expensive) ticket-er fare koto?",
+    "nl_query_english_normalized": "What is the fare of the most expensive ticket?",
+    "sql_query_gold": "SELECT max(fare) FROM Bookings;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "daami",
+        "ticket-er",
+        "fare",
+        "koto"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "fare": ["Bookings.fare"],
+      "table_mentions": ["Bookings"]
+    },
+    "sql_paraphrases": [
+      "Find the maximum ticket fare.",
+      "Shobcheye beshi daam er ticket koto?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_006_DML",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Airlines"],
+      "column_info": [
+        {
+          "table_name": "Airlines",
+          "column_name": "airline_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Airlines",
+          "column_name": "country",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) airline 'Air Astra' (Country 'Bangladesh') add koro.",
+    "nl_query_english_normalized": "Add a new airline 'Air Astra' (Country 'Bangladesh').",
+    "sql_query_gold": "INSERT INTO Airlines (airline_name, country) VALUES ('Air Astra', 'Bangladesh');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "airline",
+        "Air",
+        "Astra",
+        "Country",
+        "Bangladesh",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "airline_name": ["Airlines.airline_name"],
+      "country": ["Airlines.country"],
+      "table_mentions": ["Airlines"]
+    },
+    "sql_paraphrases": [
+      "Insert new airline Air Astra.",
+      "Notun airline Air Astra add koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Air Astra",
+        "column": "Airlines.airline_name",
+        "type": "STRING"
+      },
+      { "text": "Bangladesh", "column": "Airlines.country", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_007_DML",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Airports"],
+      "column_info": [
+        {
+          "table_name": "Airports",
+          "column_name": "airport_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Airports",
+          "column_name": "city",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Airports",
+          "column_name": "country",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) airport 'Sylhet Osmani Airport' (City 'Sylhet', Country 'Bangladesh') add koro.",
+    "nl_query_english_normalized": "Add a new airport 'Sylhet Osmani Airport' (City 'Sylhet', Country 'Bangladesh').",
+    "sql_query_gold": "INSERT INTO Airports (airport_name, city, country) VALUES ('Sylhet Osmani Airport', 'Sylhet', 'Bangladesh');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "airport",
+        "Sylhet",
+        "Osmani",
+        "Airport",
+        "City",
+        "Country",
+        "Bangladesh",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "airport_name": ["Airports.airport_name"],
+      "city": ["Airports.city"],
+      "country": ["Airports.country"],
+      "table_mentions": ["Airports"]
+    },
+    "sql_paraphrases": [
+      "Insert new airport Sylhet Osmani.",
+      "Notun airport Sylhet Osmani add koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Sylhet Osmani Airport",
+        "column": "Airports.airport_name",
+        "type": "STRING"
+      },
+      { "text": "Sylhet", "column": "Airports.city", "type": "STRING" },
+      { "text": "Bangladesh", "column": "Airports.country", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_008_DML",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Passengers"],
+      "column_info": [
+        {
+          "table_name": "Passengers",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Passengers",
+          "column_name": "passport_no",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Passengers",
+          "column_name": "phone",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) passenger 'Salma Hayek' (Passport 'A123', Phone '019...') add koro.",
+    "nl_query_english_normalized": "Add a new passenger 'Salma Hayek' (Passport 'A123', Phone '019...').",
+    "sql_query_gold": "INSERT INTO Passengers (p_name, passport_no, phone) VALUES ('Salma Hayek', 'A123', '01911111111');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "passenger",
+        "Salma",
+        "Hayek",
+        "Passport",
+        "Phone",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Passengers.p_name"],
+      "passport_no": ["Passengers.passport_no"],
+      "phone": ["Passengers.phone"],
+      "table_mentions": ["Passengers"]
+    },
+    "sql_paraphrases": [
+      "Insert new passenger Salma Hayek.",
+      "Notun passenger Salma Hayek add koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Salma Hayek",
+        "column": "Passengers.p_name",
+        "type": "STRING"
+      },
+      { "text": "A123", "column": "Passengers.passport_no", "type": "STRING" },
+      { "text": "019...", "column": "Passengers.phone", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_009_DML",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Flights"],
+      "column_info": [
+        {
+          "table_name": "Flights",
+          "column_name": "flight_number",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Flights",
+          "column_name": "airline_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Flights",
+          "column_name": "origin_airport_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Flights",
+          "column_name": "destination_airport_id",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) flight add koro: Number 'BG501', Airline ID 1, Origin 1, Destination 2.",
+    "nl_query_english_normalized": "Add a new flight: Number 'BG501', Airline ID 1, Origin 1, Destination 2.",
+    "sql_query_gold": "INSERT INTO Flights (flight_number, airline_id, origin_airport_id, destination_airport_id) VALUES ('BG501', 1, 1, 2);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "flight",
+        "add",
+        "koro",
+        "Number",
+        "Airline",
+        "ID",
+        "Origin",
+        "Destination"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "flight_number": ["Flights.flight_number"],
+      "airline_id": ["Flights.airline_id"],
+      "origin_airport_id": ["Flights.origin_airport_id"],
+      "destination_airport_id": ["Flights.destination_airport_id"],
+      "table_mentions": ["Flights"]
+    },
+    "sql_paraphrases": [
+      "Insert new flight BG501.",
+      "Notun flight BG501 add koro."
+    ],
+    "value_spans": [
+      { "text": "BG501", "column": "Flights.flight_number", "type": "STRING" },
+      { "text": "1", "column": "Flights.airline_id", "type": "NUMBER" },
+      { "text": "1", "column": "Flights.origin_airport_id", "type": "NUMBER" },
+      {
+        "text": "2",
+        "column": "Flights.destination_airport_id",
+        "type": "NUMBER"
+      }
+    ]
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_010_DML",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Schedules"],
+      "column_info": [
+        {
+          "table_name": "Schedules",
+          "column_name": "flight_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "departure_time",
+          "data_type": "DATETIME"
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "arrival_time",
+          "data_type": "DATETIME"
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "aircraft_type",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "status",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) schedule add koro: Flight ID 1, Departure '2025-12-01 09:00', Arrival '2025-12-01 10:00', Aircraft 'Boeing 737', Status 'On-Time'.",
+    "nl_query_english_normalized": "Add a new schedule: Flight ID 1, Departure '2025-12-01 09:00', Arrival '2025-12-01 10:00', Aircraft 'Boeing 737', Status 'On-Time'.",
+    "sql_query_gold": "INSERT INTO Schedules (flight_id, departure_time, arrival_time, aircraft_type, status) VALUES (1, '2025-12-01 09:00:00', '2025-12-01 10:00:00', 'Boeing 737', 'On-Time');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "schedule",
+        "add",
+        "koro",
+        "Flight",
+        "ID",
+        "Departure",
+        "Arrival",
+        "Aircraft",
+        "Boeing",
+        "Status",
+        "On-Time"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "flight_id": ["Schedules.flight_id"],
+      "departure_time": ["Schedules.departure_time"],
+      "arrival_time": ["Schedules.arrival_time"],
+      "aircraft_type": ["Schedules.aircraft_type"],
+      "status": ["Schedules.status"],
+      "table_mentions": ["Schedules"]
+    },
+    "sql_paraphrases": [
+      "Insert new schedule for flight 1.",
+      "Notun schedule add koro flight 1 er jonno."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Schedules.flight_id", "type": "NUMBER" },
+      {
+        "text": "2025-12-01 09:00",
+        "column": "Schedules.departure_time",
+        "type": "STRING"
+      },
+      {
+        "text": "2025-12-01 10:00",
+        "column": "Schedules.arrival_time",
+        "type": "STRING"
+      },
+      {
+        "text": "Boeing 737",
+        "column": "Schedules.aircraft_type",
+        "type": "STRING"
+      },
+      { "text": "On-Time", "column": "Schedules.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_011_DML",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Bookings"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "passenger_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "schedule_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "seat_no",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "fare",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_status",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) booking koro: Passenger ID 1, Schedule ID 1, Seat 'A1', Fare 3500 taka, Status 'Confirmed'.",
+    "nl_query_english_normalized": "Make a new booking: Passenger ID 1, Schedule ID 1, Seat 'A1', Fare 3500 taka, Status 'Confirmed'.",
+    "sql_query_gold": "INSERT INTO Bookings (passenger_id, schedule_id, seat_no, fare, booking_status) VALUES (1, 1, 'A1', 3500, 'Confirmed');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "booking",
+        "koro",
+        "Passenger",
+        "ID",
+        "Schedule",
+        "ID",
+        "Seat",
+        "Fare",
+        "taka",
+        "Status",
+        "Confirmed"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "passenger_id": ["Bookings.passenger_id"],
+      "schedule_id": ["Bookings.schedule_id"],
+      "seat_no": ["Bookings.seat_no"],
+      "fare": ["Bookings.fare"],
+      "booking_status": ["Bookings.booking_status"],
+      "table_mentions": ["Bookings"]
+    },
+    "sql_paraphrases": [
+      "Insert new booking for passenger 1.",
+      "Notun booking koro passenger 1 er jonno."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Bookings.passenger_id", "type": "NUMBER" },
+      { "text": "1", "column": "Bookings.schedule_id", "type": "NUMBER" },
+      { "text": "A1", "column": "Bookings.seat_no", "type": "STRING" },
+      { "text": "3500", "column": "Bookings.fare", "type": "NUMBER" },
+      {
+        "text": "Confirmed",
+        "column": "Bookings.booking_status",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_012_DML",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Schedules"],
+      "column_info": [
+        {
+          "table_name": "Schedules",
+          "column_name": "schedule_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "status",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Schedule ID 1-er status update kore 'Delayed' koro.",
+    "nl_query_english_normalized": "Update the status of Schedule ID 1 to 'Delayed'.",
+    "sql_query_gold": "UPDATE Schedules SET status = 'Delayed' WHERE schedule_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Schedule",
+        "ID",
+        "er",
+        "status",
+        "update",
+        "kore",
+        "Delayed",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "status": ["Schedules.status"],
+      "schedule_id": ["Schedules.schedule_id"],
+      "table_mentions": ["Schedules"]
+    },
+    "sql_paraphrases": [
+      "Set schedule 1's status to Delayed.",
+      "Schedule 1 er status Delayed koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Schedules.schedule_id", "type": "NUMBER" },
+      { "text": "Delayed", "column": "Schedules.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_013_DML",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Bookings"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_status",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Booking ID 1-er status 'Cancelled' kore update koro.",
+    "nl_query_english_normalized": "Update the status of Booking ID 1 to 'Cancelled'.",
+    "sql_query_gold": "UPDATE Bookings SET booking_status = 'Cancelled' WHERE booking_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Booking",
+        "ID",
+        "er",
+        "status",
+        "Cancelled",
+        "kore",
+        "update",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "booking_status": ["Bookings.booking_status"],
+      "booking_id": ["Bookings.booking_id"],
+      "table_mentions": ["Bookings"]
+    },
+    "sql_paraphrases": [
+      "Set booking 1's status to Cancelled.",
+      "Booking 1 er status Cancelled koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Bookings.booking_id", "type": "NUMBER" },
+      {
+        "text": "Cancelled",
+        "column": "Bookings.booking_status",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_014_DML",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Passengers"],
+      "column_info": [
+        {
+          "table_name": "Passengers",
+          "column_name": "passenger_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Passengers",
+          "column_name": "phone",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Passenger ID 1-er phone number update kore '019...890' koro.",
+    "nl_query_english_normalized": "Update the phone number of Passenger ID 1 to '019...890'.",
+    "sql_query_gold": "UPDATE Passengers SET phone = '01911111890' WHERE passenger_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Passenger",
+        "ID",
+        "er",
+        "phone",
+        "number",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "phone": ["Passengers.phone"],
+      "passenger_id": ["Passengers.passenger_id"],
+      "table_mentions": ["Passengers"]
+    },
+    "sql_paraphrases": [
+      "Set passenger 1's phone to 019...890.",
+      "Passenger 1 er phone 019...890 koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Passengers.passenger_id", "type": "NUMBER" },
+      { "text": "019...890", "column": "Passengers.phone", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_015_DML",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Passengers"],
+      "column_info": [
+        {
+          "table_name": "Passengers",
+          "column_name": "passenger_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Passenger ID 10 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete passenger ID 10 (Test).",
+    "sql_query_gold": "DELETE FROM Passengers WHERE passenger_id = 10;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Passenger", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "passenger_id": ["Passengers.passenger_id"],
+      "table_mentions": ["Passengers"]
+    },
+    "sql_paraphrases": ["Remove passenger 10.", "Passenger 10 delete koro."],
+    "value_spans": [
+      { "text": "10", "column": "Passengers.passenger_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_016_DML",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Flights"],
+      "column_info": [
+        {
+          "table_name": "Flights",
+          "column_name": "flight_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Flight ID 20 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete flight ID 20 (Test).",
+    "sql_query_gold": "DELETE FROM Flights WHERE flight_id = 20;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Flight", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "flight_id": ["Flights.flight_id"],
+      "table_mentions": ["Flights"]
+    },
+    "sql_paraphrases": ["Remove flight 20.", "Flight 20 delete koro."],
+    "value_spans": [
+      { "text": "20", "column": "Flights.flight_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_017_DML",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Bookings"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Booking ID 100 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete booking ID 100 (Test).",
+    "sql_query_gold": "DELETE FROM Bookings WHERE booking_id = 100;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Booking", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "booking_id": ["Bookings.booking_id"],
+      "table_mentions": ["Bookings"]
+    },
+    "sql_paraphrases": ["Remove booking 100.", "Booking 100 delete koro."],
+    "value_spans": [
+      { "text": "100", "column": "Bookings.booking_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_018",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Airlines", "Flights"],
+      "column_info": [
+        {
+          "table_name": "Airlines",
+          "column_name": "airline_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Airlines",
+          "column_name": "airline_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Flights",
+          "column_name": "flight_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Flights",
+          "column_name": "airline_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Flights.airline_id", "Airlines.airline_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) airline-er koto (how many) flight ache?",
+    "nl_query_english_normalized": "How many flights does each airline have?",
+    "sql_query_gold": "SELECT T1.airline_name, count(T2.flight_id) FROM Airlines AS T1 JOIN Flights AS T2 ON T1.airline_id = T2.airline_id GROUP BY T1.airline_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "airline-er",
+        "koto",
+        "flight",
+        "ache"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "airline_name": ["Airlines.airline_name"],
+      "flight_id": ["Flights.flight_id"],
+      "table_mentions": ["Airlines", "Flights"]
+    },
+    "sql_paraphrases": [
+      "Count flights per airline.",
+      "Kon airline er koyta flight?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_019",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Passengers", "Bookings"],
+      "column_info": [
+        {
+          "table_name": "Passengers",
+          "column_name": "passenger_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Passengers",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "passenger_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        { "table_name": "Bookings", "column_name": "fare", "data_type": "REAL" }
+      ],
+      "foreign_keys": [["Bookings.passenger_id", "Passengers.passenger_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) passenger total koto (how much) taka-r ticket kineche?",
+    "nl_query_english_normalized": "How much taka worth of tickets has each passenger bought in total?",
+    "sql_query_gold": "SELECT T1.p_name, sum(T2.fare) FROM Passengers AS T1 JOIN Bookings AS T2 ON T1.passenger_id = T2.passenger_id GROUP BY T1.p_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "passenger",
+        "total",
+        "koto",
+        "taka-r",
+        "ticket",
+        "kineche"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Passengers.p_name"],
+      "fare": ["Bookings.fare"],
+      "table_mentions": ["Passengers", "Bookings"]
+    },
+    "sql_paraphrases": [
+      "Total fare spent per passenger.",
+      "Kon passenger mot koto takar ticket kineche?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_020",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Schedules"],
+      "column_info": [
+        {
+          "table_name": "Schedules",
+          "column_name": "schedule_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "aircraft_type",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) aircraft type diye (with) koto (how many) flight schedule kora hoyeche?",
+    "nl_query_english_normalized": "How many flights have been scheduled with each aircraft type?",
+    "sql_query_gold": "SELECT aircraft_type, count(schedule_id) FROM Schedules GROUP BY aircraft_type;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "aircraft",
+        "type",
+        "diye",
+        "koto",
+        "flight",
+        "schedule",
+        "kora",
+        "hoyeche"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "aircraft_type": ["Schedules.aircraft_type"],
+      "schedule_id": ["Schedules.schedule_id"],
+      "table_mentions": ["Schedules"]
+    },
+    "sql_paraphrases": [
+      "Count schedules per aircraft type.",
+      "Kon aircraft type er koyta schedule?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_021_nested",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Passengers", "Bookings"],
+      "column_info": [
+        {
+          "table_name": "Passengers",
+          "column_name": "passenger_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Passengers",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "passenger_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Bookings.passenger_id", "Passengers.passenger_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) passenger-der naam (name) dekhao jara (who) kokhono (never) flight book koreni (booked).",
+    "nl_query_english_normalized": "Show names of passengers who have never booked a flight.",
+    "sql_query_gold": "SELECT p_name FROM Passengers WHERE passenger_id NOT IN (SELECT DISTINCT passenger_id FROM Bookings);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "passenger-der",
+        "naam",
+        "dekhao",
+        "jara",
+        "kokhono",
+        "flight",
+        "book",
+        "koreni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Passengers.p_name"],
+      "passenger_id": ["Passengers.passenger_id", "Bookings.passenger_id"],
+      "table_mentions": ["Passengers", "Bookings"]
+    },
+    "sql_paraphrases": [
+      "Find passengers with no bookings.",
+      "Kon passenger kokhono booking koreni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_022_nested",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Airlines", "Flights"],
+      "column_info": [
+        {
+          "table_name": "Airlines",
+          "column_name": "airline_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Airlines",
+          "column_name": "airline_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Flights",
+          "column_name": "flight_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Flights",
+          "column_name": "airline_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Flights.airline_id", "Airlines.airline_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) airline-er naam (name) dekhao jar (which) kono (any) flight nai (no flights).",
+    "nl_query_english_normalized": "Show names of airlines that have no flights.",
+    "sql_query_gold": "SELECT airline_name FROM Airlines WHERE airline_id NOT IN (SELECT DISTINCT airline_id FROM Flights);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "airline-er",
+        "naam",
+        "dekhao",
+        "jar",
+        "kono",
+        "flight",
+        "nai"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "airline_name": ["Airlines.airline_name"],
+      "airline_id": ["Airlines.airline_id", "Flights.airline_id"],
+      "table_mentions": ["Airlines", "Flights"]
+    },
+    "sql_paraphrases": [
+      "Find airlines with no flights.",
+      "Kon airline er kono flight nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_023_nested",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Flights", "Schedules"],
+      "column_info": [
+        {
+          "table_name": "Flights",
+          "column_name": "flight_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Flights",
+          "column_name": "flight_number",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "schedule_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "flight_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Schedules.flight_id", "Flights.flight_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) flight-er number dekhao jar (which) kono (any) schedule nai (no schedule).",
+    "nl_query_english_normalized": "Show numbers of flights that have no schedule.",
+    "sql_query_gold": "SELECT flight_number FROM Flights WHERE flight_id NOT IN (SELECT DISTINCT flight_id FROM Schedules);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "flight-er",
+        "number",
+        "dekhao",
+        "jar",
+        "kono",
+        "schedule",
+        "nai"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "flight_number": ["Flights.flight_number"],
+      "flight_id": ["Flights.flight_id", "Schedules.flight_id"],
+      "table_mentions": ["Flights", "Schedules"]
+    },
+    "sql_paraphrases": [
+      "Find flights with no schedule.",
+      "Kon flight er kono schedule nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_024",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Bookings"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Bookings", "column_name": "fare", "data_type": "REAL" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Total koto (how much) takar (taka) booking 'Confirmed' hoyeche?",
+    "nl_query_english_normalized": "How much taka worth of bookings have been 'Confirmed'?",
+    "sql_query_gold": "SELECT sum(fare) FROM Bookings WHERE booking_status = 'Confirmed';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Total",
+        "koto",
+        "takar",
+        "booking",
+        "Confirmed",
+        "hoyeche"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "fare": ["Bookings.fare"],
+      "booking_status": ["Bookings.booking_status"],
+      "table_mentions": ["Bookings"]
+    },
+    "sql_paraphrases": [
+      "Total revenue from confirmed bookings.",
+      "Mot koto takar booking confirm hoise?"
+    ],
+    "value_spans": [
+      {
+        "text": "Confirmed",
+        "column": "Bookings.booking_status",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_025",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Bookings"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_status",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto (how many) booking 'Cancelled' hoyeche?",
+    "nl_query_english_normalized": "How many bookings have been 'Cancelled'?",
+    "sql_query_gold": "SELECT count(booking_id) FROM Bookings WHERE booking_status = 'Cancelled';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Koto", "booking", "Cancelled", "hoyeche"],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "booking_id": ["Bookings.booking_id"],
+      "booking_status": ["Bookings.booking_status"],
+      "table_mentions": ["Bookings"]
+    },
+    "sql_paraphrases": [
+      "Count all cancelled bookings.",
+      "Koyta booking cancel hoise?"
+    ],
+    "value_spans": [
+      {
+        "text": "Cancelled",
+        "column": "Bookings.booking_status",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_026",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Schedules"],
+      "column_info": [
+        {
+          "table_name": "Schedules",
+          "column_name": "schedule_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "status",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto (how many) flight 'Delayed' hoyeche?",
+    "nl_query_english_normalized": "How many flights have been 'Delayed'?",
+    "sql_query_gold": "SELECT count(schedule_id) FROM Schedules WHERE status = 'Delayed';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Koto", "flight", "Delayed", "hoyeche"],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "schedule_id": ["Schedules.schedule_id"],
+      "status": ["Schedules.status"],
+      "table_mentions": ["Schedules"]
+    },
+    "sql_paraphrases": [
+      "Count all delayed flights.",
+      "Koyta flight delay hoise?"
+    ],
+    "value_spans": [
+      { "text": "Delayed", "column": "Schedules.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_027",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Flights", "Airports"],
+      "column_info": [
+        {
+          "table_name": "Flights",
+          "column_name": "flight_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Flights",
+          "column_name": "flight_number",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Flights",
+          "column_name": "origin_airport_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Flights",
+          "column_name": "destination_airport_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Airports",
+          "column_name": "airport_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Airports", "column_name": "city", "data_type": "TEXT" }
+      ],
+      "foreign_keys": [
+        ["Flights.origin_airport_id", "Airports.airport_id"],
+        ["Flights.destination_airport_id", "Airports.airport_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Dhaka' theke (from) 'Cox's Bazar' porjonto (to) shob (all) flight-er number dekhao.",
+    "nl_query_english_normalized": "Show flight numbers of all flights from 'Dhaka' to 'Cox's Bazar'.",
+    "sql_query_gold": "SELECT T1.flight_number FROM Flights AS T1 JOIN Airports AS T2 ON T1.origin_airport_id = T2.airport_id JOIN Airports AS T3 ON T1.destination_airport_id = T3.airport_id WHERE T2.city = 'Dhaka' AND T3.city = 'Cox's Bazar';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "theke",
+        "porjonto",
+        "shob",
+        "flight-er",
+        "number",
+        "dekhao"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "flight_number": ["Flights.flight_number"],
+      "city": ["Airports.city"],
+      "table_mentions": ["Flights", "Airports"]
+    },
+    "sql_paraphrases": [
+      "Find flights from Dhaka to Cox's Bazar.",
+      "Dhaka theke Cox's Bazar kon kon flight jay?"
+    ],
+    "value_spans": [
+      { "text": "Dhaka", "column": "Airports.city", "type": "STRING" },
+      { "text": "Cox's Bazar", "column": "Airports.city", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_028",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Passengers"],
+      "column_info": [
+        {
+          "table_name": "Passengers",
+          "column_name": "passenger_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Passengers",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kotojon (how many) passenger-er naam (name) 'Haque' diye shesh (ends with) hoy?",
+    "nl_query_english_normalized": "How many passengers' names end with 'Haque'?",
+    "sql_query_gold": "SELECT count(passenger_id) FROM Passengers WHERE p_name LIKE '%Haque';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kotojon",
+        "passenger-er",
+        "naam",
+        "Haque",
+        "diye",
+        "shesh",
+        "hoy"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "passenger_id": ["Passengers.passenger_id"],
+      "p_name": ["Passengers.p_name"],
+      "table_mentions": ["Passengers"]
+    },
+    "sql_paraphrases": [
+      "Count passengers with names ending in Haque.",
+      "Koyjon passenger er naam 'Haque' diye shesh?"
+    ],
+    "value_spans": [
+      { "text": "Haque", "column": "Passengers.p_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_029",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Schedules", "Flights", "Airlines"],
+      "column_info": [
+        {
+          "table_name": "Schedules",
+          "column_name": "schedule_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "flight_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Flights",
+          "column_name": "flight_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Flights",
+          "column_name": "airline_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Airlines",
+          "column_name": "airline_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Airlines",
+          "column_name": "airline_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [
+        ["Schedules.flight_id", "Flights.flight_id"],
+        ["Flights.airline_id", "Airlines.airline_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Biman Bangladesh'-er koto (how many) flight ekhon (now) 'On-Time' ache?",
+    "nl_query_english_normalized": "How many 'Biman Bangladesh' flights are 'On-Time' now?",
+    "sql_query_gold": "SELECT count(T1.schedule_id) FROM Schedules AS T1 JOIN Flights AS T2 ON T1.flight_id = T2.flight_id JOIN Airlines AS T3 ON T2.airline_id = T3.airline_id WHERE T3.airline_name = 'Biman Bangladesh' AND T1.status = 'On-Time';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "er",
+        "koto",
+        "flight",
+        "ekhon",
+        "On-Time",
+        "ache"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "schedule_id": ["Schedules.schedule_id"],
+      "airline_name": ["Airlines.airline_name"],
+      "status": ["Schedules.status"],
+      "table_mentions": ["Airlines", "Flights", "Schedules"]
+    },
+    "sql_paraphrases": [
+      "Count on-time flights for Biman Bangladesh.",
+      "Biman Bangladesh er koyta flight on-time ache?"
+    ],
+    "value_spans": [
+      {
+        "text": "Biman Bangladesh",
+        "column": "Airlines.airline_name",
+        "type": "STRING"
+      },
+      { "text": "On-Time", "column": "Schedules.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "airline_db",
+    "query_id": "air_030_DML_nested",
+    "db_schema": {
+      "db_name": "Airline Management System",
+      "table_names": ["Bookings", "Passengers"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "passenger_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Passengers",
+          "column_name": "passenger_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Passengers",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Bookings.passenger_id", "Passengers.passenger_id"]]
+    },
+    "nl_query_code_mixed": "Passenger 'Salma Hayek'-er shob (all) 'Cancelled' booking delete koro.",
+    "nl_query_english_normalized": "Delete all 'Cancelled' bookings for passenger 'Salma Hayek'.",
+    "sql_query_gold": "DELETE FROM Bookings WHERE booking_status = 'Cancelled' AND passenger_id = (SELECT passenger_id FROM Passengers WHERE p_name = 'Salma Hayek');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Passenger",
+        "Salma",
+        "Hayek",
+        "er",
+        "shob",
+        "Cancelled",
+        "booking",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "booking_status": ["Bookings.booking_status"],
+      "passenger_id": ["Bookings.passenger_id", "Passengers.passenger_id"],
+      "p_name": ["Passengers.p_name"],
+      "table_mentions": ["Bookings", "Passengers"]
+    },
+    "sql_paraphrases": [
+      "Remove cancelled bookings for Salma Hayek.",
+      "Salma Hayek er shob cancel kora booking delete koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Cancelled",
+        "column": "Bookings.booking_status",
+        "type": "STRING"
+      },
+      { "text": "Salma Hayek", "column": "Passengers.p_name", "type": "STRING" }
+    ]
+  }
+]

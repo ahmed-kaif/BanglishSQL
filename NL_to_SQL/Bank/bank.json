@@ -1,0 +1,2679 @@
+[
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_001",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["BankCustomers", "Accounts", "Transactions"],
+      "column_info": [
+        {
+          "table_name": "BankCustomers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "BankCustomers",
+          "column_name": "name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "BankCustomers",
+          "column_name": "address",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "balance",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": [["Accounts.cust_id", "BankCustomers.cust_id"]]
+    },
+    "nl_query_code_mixed": "Customer 'Abul Mia'-r account balance koto?",
+    "nl_query_english_normalized": "What is the account balance of customer 'Abul Mia'?",
+    "sql_query_gold": "SELECT T2.balance FROM BankCustomers AS T1 JOIN Accounts AS T2 ON T1.cust_id = T2.cust_id WHERE T1.name = 'Abul Mia';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Customer", "r", "account", "balance", "koto"],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "balance": ["Accounts.balance"],
+      "name": ["BankCustomers.name"],
+      "table_mentions": ["BankCustomers", "Accounts"]
+    },
+    "sql_paraphrases": [
+      "Find Abul Mia's balance.",
+      "Abul Mia-r account e koto taka?"
+    ],
+    "value_spans": [
+      { "text": "Abul Mia", "column": "BankCustomers.name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_002",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Accounts"],
+      "column_info": [
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "balance",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kon (which) account-e 5,00,000 taka-r beshi (more than) balance ache?",
+    "nl_query_english_normalized": "Which accounts have a balance of more than 5,00,000 taka?",
+    "sql_query_gold": "SELECT acc_no FROM Accounts WHERE balance > 500000;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "account-e",
+        "taka-r",
+        "beshi",
+        "balance",
+        "ache"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "acc_no": ["Accounts.acc_no"],
+      "balance": ["Accounts.balance"],
+      "table_mentions": ["Accounts"]
+    },
+    "sql_paraphrases": [
+      "Find accounts with over 500k balance.",
+      "5 lakh takar beshi kon account e ache?"
+    ],
+    "value_spans": [
+      { "text": "5,00,000", "column": "Accounts.balance", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_003",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["BankCustomers"],
+      "column_info": [
+        {
+          "table_name": "BankCustomers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "BankCustomers",
+          "column_name": "name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "BankCustomers",
+          "column_name": "address",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Mirpur' elakar (area) shob (all) customer-der naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the names of all customers from the 'Mirpur' area.",
+    "sql_query_gold": "SELECT name FROM BankCustomers WHERE address LIKE '%Mirpur%';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "elakar",
+        "shob",
+        "customer-der",
+        "naam",
+        "dekhao"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "name": ["BankCustomers.name"],
+      "address": ["BankCustomers.address"],
+      "table_mentions": ["BankCustomers"]
+    },
+    "sql_paraphrases": [
+      "Find customers in Mirpur.",
+      "Mirpur e thake kon customer-ra?"
+    ],
+    "value_spans": [
+      { "text": "Mirpur", "column": "BankCustomers.address", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_004",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Accounts"],
+      "column_info": [
+        {
+          "table_name": "Accounts",
+          "column_name": "balance",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob account-er total balance koto?",
+    "nl_query_english_normalized": "What is the total balance of all accounts?",
+    "sql_query_gold": "SELECT sum(balance) FROM Accounts;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Shob", "account-er", "total", "balance", "koto"],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "balance": ["Accounts.balance"],
+      "table_mentions": ["Accounts"]
+    },
+    "sql_paraphrases": [
+      "Sum of all account balances.",
+      "Shob account milaye total koto taka?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_005",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Accounts"],
+      "column_info": [
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_type",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto gula (how many) 'Savings' account ache?",
+    "nl_query_english_normalized": "How many 'Savings' accounts are there?",
+    "sql_query_gold": "SELECT count(*) FROM Accounts WHERE acc_type = 'Savings';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Koto", "gula", "Savings", "account", "ache"],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "acc_no": ["Accounts.acc_no"],
+      "acc_type": ["Accounts.acc_type"],
+      "table_mentions": ["Accounts"]
+    },
+    "sql_paraphrases": [
+      "Count of Savings accounts.",
+      "Koyta Savings account ache?"
+    ],
+    "value_spans": [
+      { "text": "Savings", "column": "Accounts.acc_type", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_006",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["BankCustomers", "Accounts"],
+      "column_info": [
+        {
+          "table_name": "BankCustomers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "BankCustomers",
+          "column_name": "name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "balance",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": [["Accounts.cust_id", "BankCustomers.cust_id"]]
+    },
+    "nl_query_code_mixed": "Shobcheye beshi (highest) balance kon (which) customer-er ache?",
+    "nl_query_english_normalized": "Which customer has the highest balance?",
+    "sql_query_gold": "SELECT T1.name FROM BankCustomers AS T1 JOIN Accounts AS T2 ON T1.cust_id = T2.cust_id ORDER BY T2.balance DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "beshi",
+        "balance",
+        "kon",
+        "customer-er",
+        "ache"
+      ],
+      "intent": "SELECT_JOIN_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "name": ["BankCustomers.name"],
+      "balance": ["Accounts.balance"],
+      "table_mentions": ["BankCustomers", "Accounts"]
+    },
+    "sql_paraphrases": [
+      "Find customer with max balance.",
+      "Kar account e shobcheye beshi taka?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_007",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["BankCustomers", "Accounts"],
+      "column_info": [
+        {
+          "table_name": "BankCustomers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "BankCustomers",
+          "column_name": "name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_type",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Accounts.cust_id", "BankCustomers.cust_id"]]
+    },
+    "nl_query_code_mixed": "'Current' account ache kon kon (which) customer-er?",
+    "nl_query_english_normalized": "Which customers have a 'Current' account?",
+    "sql_query_gold": "SELECT T1.name FROM BankCustomers AS T1 JOIN Accounts AS T2 ON T1.cust_id = T2.cust_id WHERE T2.acc_type = 'Current';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Current",
+        "account",
+        "ache",
+        "kon",
+        "kon",
+        "customer-er"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "name": ["BankCustomers.name"],
+      "acc_type": ["Accounts.acc_type"],
+      "table_mentions": ["BankCustomers", "Accounts"]
+    },
+    "sql_paraphrases": [
+      "Find customers with Current accounts.",
+      "Kader Current account ache?"
+    ],
+    "value_spans": [
+      { "text": "Current", "column": "Accounts.acc_type", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_008",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Transactions"],
+      "column_info": [
+        {
+          "table_name": "Transactions",
+          "column_name": "trans_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Transactions",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Transactions",
+          "column_name": "amount",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Account '10001'-e total koto taka (how much money) deposit hoise (was deposited)?",
+    "nl_query_english_normalized": "How much money was deposited in total to account '10001'?",
+    "sql_query_gold": "SELECT sum(amount) FROM Transactions WHERE acc_no = '10001' AND trans_type = 'Deposit';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Account",
+        "e",
+        "total",
+        "koto",
+        "taka",
+        "deposit",
+        "hoise"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "amount": ["Transactions.amount"],
+      "acc_no": ["Transactions.acc_no"],
+      "trans_type": ["Transactions.trans_type"],
+      "table_mentions": ["Transactions"]
+    },
+    "sql_paraphrases": [
+      "Total deposits for account 10001.",
+      "10001 account e koto deposit hoise?"
+    ],
+    "value_spans": [
+      { "text": "10001", "column": "Transactions.acc_no", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_009",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["BankCustomers", "Accounts", "Transactions"],
+      "column_info": [
+        {
+          "table_name": "BankCustomers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "BankCustomers",
+          "column_name": "name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Transactions",
+          "column_name": "trans_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Transactions",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Transactions",
+          "column_name": "amount",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": [
+        ["Accounts.cust_id", "BankCustomers.cust_id"],
+        ["Transactions.acc_no", "Accounts.acc_no"]
+      ]
+    },
+    "nl_query_code_mixed": "Customer 'Rahima'-r shob (all) transaction-er total amount koto?",
+    "nl_query_english_normalized": "What is the total transaction amount for customer 'Rahima'?",
+    "sql_query_gold": "SELECT sum(T3.amount) FROM BankCustomers AS T1 JOIN Accounts AS T2 ON T1.cust_id = T2.cust_id JOIN Transactions AS T3 ON T2.acc_no = T3.acc_no WHERE T1.name = 'Rahima';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Customer",
+        "r",
+        "shob",
+        "transaction-er",
+        "total",
+        "amount",
+        "koto"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "amount": ["Transactions.amount"],
+      "name": ["BankCustomers.name"],
+      "table_mentions": ["BankCustomers", "Accounts", "Transactions"]
+    },
+    "sql_paraphrases": [
+      "Total transaction sum for Rahima.",
+      "Rahima-r total transaction koto?"
+    ],
+    "value_spans": [
+      { "text": "Rahima", "column": "BankCustomers.name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_010",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Accounts"],
+      "column_info": [
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "balance",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye kom (lowest) balance koto?",
+    "nl_query_english_normalized": "What is the lowest balance?",
+    "sql_query_gold": "SELECT min(balance) FROM Accounts;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Shobcheye", "kom", "balance", "koto"],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "balance": ["Accounts.balance"],
+      "table_mentions": ["Accounts"]
+    },
+    "sql_paraphrases": [
+      "Find the minimum balance.",
+      "Shobcheye kom balance koto?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_011_nested",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["BankCustomers", "Accounts"],
+      "column_info": [
+        {
+          "table_name": "BankCustomers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "BankCustomers",
+          "column_name": "name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Accounts.cust_id", "BankCustomers.cust_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) customer-der ekhono (yet) kono (any) account khola (opened) hoyni (hasn't)?",
+    "nl_query_english_normalized": "Which customers haven't opened any accounts yet?",
+    "sql_query_gold": "SELECT name FROM BankCustomers WHERE cust_id NOT IN (SELECT DISTINCT cust_id FROM Accounts);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "customer-der",
+        "ekhono",
+        "kono",
+        "account",
+        "khola",
+        "hoyni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "name": ["BankCustomers.name"],
+      "cust_id": ["BankCustomers.cust_id", "Accounts.cust_id"],
+      "table_mentions": ["BankCustomers", "Accounts"]
+    },
+    "sql_paraphrases": [
+      "Find customers with no accounts.",
+      "Kon customer er account nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_012_nested",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Accounts", "Transactions"],
+      "column_info": [
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Transactions",
+          "column_name": "trans_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Transactions",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Transactions.acc_no", "Accounts.acc_no"]]
+    },
+    "nl_query_code_mixed": "Kon (which) account-gulay ekhono (yet) kono (any) transaction hoyni (hasn't happened)?",
+    "nl_query_english_normalized": "Which accounts haven't had any transactions yet?",
+    "sql_query_gold": "SELECT acc_no FROM Accounts WHERE acc_no NOT IN (SELECT DISTINCT acc_no FROM Transactions);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "account-gulay",
+        "ekhono",
+        "kono",
+        "transaction",
+        "hoyni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "acc_no": ["Accounts.acc_no", "Transactions.acc_no"],
+      "table_mentions": ["Accounts", "Transactions"]
+    },
+    "sql_paraphrases": [
+      "Find accounts with no transactions.",
+      "Kon account e transaction hoyni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_013_DML",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["BankCustomers"],
+      "column_info": [
+        {
+          "table_name": "BankCustomers",
+          "column_name": "name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "BankCustomers",
+          "column_name": "address",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "BankCustomers",
+          "column_name": "nid_no",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) customer 'Laila Begum' (address 'Dhanmondi', NID '1995...') add koro.",
+    "nl_query_english_normalized": "Add a new customer 'Laila Begum' (address 'Dhanmondi', NID '1995...').",
+    "sql_query_gold": "INSERT INTO BankCustomers (name, address, nid_no) VALUES ('Laila Begum', 'Dhanmondi, Dhaka', '1995123456789');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "customer",
+        "address",
+        "NID",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "name": ["BankCustomers.name"],
+      "address": ["BankCustomers.address"],
+      "nid_no": ["BankCustomers.nid_no"],
+      "table_mentions": ["BankCustomers"]
+    },
+    "sql_paraphrases": [
+      "Insert new customer Laila Begum.",
+      "Notun customer Laila Begum add koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Laila Begum",
+        "column": "BankCustomers.name",
+        "type": "STRING"
+      },
+      {
+        "text": "Dhanmondi",
+        "column": "BankCustomers.address",
+        "type": "STRING"
+      },
+      { "text": "1995...", "column": "BankCustomers.nid_no", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_014_DML",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Accounts"],
+      "column_info": [
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "cust_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_type",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "balance",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Customer ID 101-er jonno (for) ekti notun (new) 'Savings' account (balance 5000) khulo (open).",
+    "nl_query_english_normalized": "Open a new 'Savings' account for customer ID 101 with a 5000 balance.",
+    "sql_query_gold": "INSERT INTO Accounts (acc_no, cust_id, acc_type, balance) VALUES ('10009', 101, 'Savings', 5000);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Customer",
+        "ID",
+        "er",
+        "jonno",
+        "ekti",
+        "notun",
+        "Savings",
+        "account",
+        "balance",
+        "khulo"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "acc_no": ["Accounts.acc_no"],
+      "cust_id": ["Accounts.cust_id"],
+      "acc_type": ["Accounts.acc_type"],
+      "balance": ["Accounts.balance"],
+      "table_mentions": ["Accounts"]
+    },
+    "sql_paraphrases": [
+      "Insert new savings account for cust 101.",
+      "Cust 101 er notun savings account kholo."
+    ],
+    "value_spans": [
+      { "text": "101", "column": "Accounts.cust_id", "type": "NUMBER" },
+      { "text": "Savings", "column": "Accounts.acc_type", "type": "STRING" },
+      { "text": "5000", "column": "Accounts.balance", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_015_DML",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Transactions"],
+      "column_info": [
+        {
+          "table_name": "Transactions",
+          "column_name": "acc_no",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Transactions",
+          "column_name": "amount",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Transactions",
+          "column_name": "trans_type",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Account '10001'-e 10000 taka 'Deposit' koro.",
+    "nl_query_english_normalized": "'Deposit' 10000 taka to account '10001'.",
+    "sql_query_gold": "INSERT INTO Transactions (acc_no, amount, trans_type, trans_date) VALUES ('10001', 10000, 'Deposit', '2025-10-24');",
+    "linguistic_annotations": {
+      "code_switched_words": ["Account", "e", "taka", "Deposit", "koro"],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "acc_no": ["Transactions.acc_no"],
+      "amount": ["Transactions.amount"],
+      "trans_type": ["Transactions.trans_type"],
+      "trans_date": ["Transactions.trans_date"],
+      "table_mentions": ["Transactions"]
+    },
+    "sql_paraphrases": [
+      "Insert 10000 deposit for account 10001.",
+      "10001 account e 10000 taka joma koro."
+    ],
+    "value_spans": [
+      { "text": "10001", "column": "Transactions.acc_no", "type": "STRING" },
+      { "text": "10000", "column": "Transactions.amount", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_016_DML",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["BankCustomers"],
+      "column_info": [
+        {
+          "table_name": "BankCustomers",
+          "column_name": "name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "BankCustomers",
+          "column_name": "address",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Customer 'Abul Mia'-r address change kore 'Gulshan, Dhaka' koro.",
+    "nl_query_english_normalized": "Change customer 'Abul Mia''s address to 'Gulshan, Dhaka'.",
+    "sql_query_gold": "UPDATE BankCustomers SET address = 'Gulshan, Dhaka' WHERE name = 'Abul Mia';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Customer",
+        "r",
+        "address",
+        "change",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "address": ["BankCustomers.address"],
+      "name": ["BankCustomers.name"],
+      "table_mentions": ["BankCustomers"]
+    },
+    "sql_paraphrases": [
+      "Update Abul Mia's address.",
+      "Abul Mia-r address Gulshan koro."
+    ],
+    "value_spans": [
+      { "text": "Abul Mia", "column": "BankCustomers.name", "type": "STRING" },
+      {
+        "text": "Gulshan, Dhaka",
+        "column": "BankCustomers.address",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_017_DML",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Accounts"],
+      "column_info": [
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "balance",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Account '10002'-e 5000 taka add koro (add).",
+    "nl_query_english_normalized": "Add 5000 taka to account '10002'.",
+    "sql_query_gold": "UPDATE Accounts SET balance = balance + 5000 WHERE acc_no = '10002';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Account", "e", "taka", "add", "koro"],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "balance": ["Accounts.balance"],
+      "acc_no": ["Accounts.acc_no"],
+      "table_mentions": ["Accounts"]
+    },
+    "sql_paraphrases": [
+      "Increase balance of account 10002 by 5000.",
+      "10002 account e 5000 taka joma koro."
+    ],
+    "value_spans": [
+      { "text": "10002", "column": "Accounts.acc_no", "type": "STRING" },
+      { "text": "5000", "column": "Accounts.balance", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_018_DML",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Accounts"],
+      "column_info": [
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "balance",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Account '10003' theke (from) 2000 taka tolo (withdraw).",
+    "nl_query_english_normalized": "Withdraw 2000 taka from account '10003'.",
+    "sql_query_gold": "UPDATE Accounts SET balance = balance - 2000 WHERE acc_no = '10003';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Account", "theke", "taka", "tolo"],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "balance": ["Accounts.balance"],
+      "acc_no": ["Accounts.acc_no"],
+      "table_mentions": ["Accounts"]
+    },
+    "sql_paraphrases": [
+      "Decrease balance of account 10003 by 2000.",
+      "10003 account theke 2000 taka komao."
+    ],
+    "value_spans": [
+      { "text": "10003", "column": "Accounts.acc_no", "type": "STRING" },
+      { "text": "2000", "column": "Accounts.balance", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_019_DML",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Accounts"],
+      "column_info": [
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Account '10008' (Test Account) delete kore dao.",
+    "nl_query_english_normalized": "Delete account '10008' (Test Account).",
+    "sql_query_gold": "DELETE FROM Accounts WHERE acc_no = '10008';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Account",
+        "Test",
+        "Account",
+        "delete",
+        "kore",
+        "dao"
+      ],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "acc_no": ["Accounts.acc_no"],
+      "table_mentions": ["Accounts"]
+    },
+    "sql_paraphrases": [
+      "Remove account 10008.",
+      "10008 number account ta baad dao."
+    ],
+    "value_spans": [
+      { "text": "10008", "column": "Accounts.acc_no", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_020_DML",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["BankCustomers"],
+      "column_info": [
+        {
+          "table_name": "BankCustomers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Customer ID 107-ke (user) delete koro.",
+    "nl_query_english_normalized": "Delete customer ID 107.",
+    "sql_query_gold": "DELETE FROM BankCustomers WHERE cust_id = 107;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Customer", "ID", "ke", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "cust_id": ["BankCustomers.cust_id"],
+      "table_mentions": ["BankCustomers"]
+    },
+    "sql_paraphrases": [
+      "Remove customer 107.",
+      "107 number customer ke delete koro."
+    ],
+    "value_spans": [
+      { "text": "107", "column": "BankCustomers.cust_id", "type": "NUMBER" }
+    ]
+  },
+
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_021",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["BankCustomers", "Accounts"],
+      "column_info": [
+        {
+          "table_name": "BankCustomers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "BankCustomers",
+          "column_name": "name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "balance",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": [["Accounts.cust_id", "BankCustomers.cust_id"]]
+    },
+    "nl_query_code_mixed": "Shob (all) customer-der naam (name) ar tader (their) account balance dekhao.",
+    "nl_query_english_normalized": "Show the name and account balance for all customers.",
+    "sql_query_gold": "SELECT T1.name, T2.balance FROM BankCustomers AS T1 JOIN Accounts AS T2 ON T1.cust_id = T2.cust_id;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "customer-der",
+        "naam",
+        "ar",
+        "tader",
+        "account",
+        "balance",
+        "dekhao"
+      ],
+      "intent": "SELECT_JOIN",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "name": ["BankCustomers.name"],
+      "balance": ["Accounts.balance"],
+      "table_mentions": ["BankCustomers", "Accounts"]
+    },
+    "sql_paraphrases": [
+      "List all customers and their balances.",
+      "Shob customer er naam ar balance koto?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_022",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Accounts"],
+      "column_info": [
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "balance",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kon (which) account-e 1,00,000 taka-r beshi (more than) balance ache?",
+    "nl_query_english_normalized": "Which accounts have a balance of more than 100,000 taka?",
+    "sql_query_gold": "SELECT acc_no FROM Accounts WHERE balance > 100000;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "account-e",
+        "taka-r",
+        "beshi",
+        "balance",
+        "ache"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "acc_no": ["Accounts.acc_no"],
+      "balance": ["Accounts.balance"],
+      "table_mentions": ["Accounts"]
+    },
+    "sql_paraphrases": [
+      "Find accounts with balance over 100k.",
+      "1 lakh takar beshi balance kon account e?"
+    ],
+    "value_spans": [
+      { "text": "1,00,000", "column": "Accounts.balance", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_023",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["BankCustomers"],
+      "column_info": [
+        {
+          "table_name": "BankCustomers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "BankCustomers",
+          "column_name": "address",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kotojon (how many) customer 'Dhaka'-te thake (live in)?",
+    "nl_query_english_normalized": "How many customers live in 'Dhaka'?",
+    "sql_query_gold": "SELECT count(cust_id) FROM BankCustomers WHERE address LIKE '%Dhaka%';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Kotojon", "customer", "te", "thake"],
+      "intent": "SELECT_AGGREGATE_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "cust_id": ["BankCustomers.cust_id"],
+      "address": ["BankCustomers.address"],
+      "table_mentions": ["BankCustomers"]
+    },
+    "sql_paraphrases": [
+      "Count customers in Dhaka.",
+      "Koyjon customer Dhaka te thake?"
+    ],
+    "value_spans": [
+      { "text": "Dhaka", "column": "BankCustomers.address", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_024",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Accounts"],
+      "column_info": [
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_type",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "balance",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) 'Savings' account-er average balance koto?",
+    "nl_query_english_normalized": "What is the average balance of all 'Savings' accounts?",
+    "sql_query_gold": "SELECT avg(balance) FROM Accounts WHERE acc_type = 'Savings';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "account-er",
+        "average",
+        "balance",
+        "koto"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "balance": ["Accounts.balance"],
+      "acc_type": ["Accounts.acc_type"],
+      "table_mentions": ["Accounts"]
+    },
+    "sql_paraphrases": [
+      "Average balance of Savings accounts.",
+      "Savings account er gor balance koto?"
+    ],
+    "value_spans": [
+      { "text": "Savings", "column": "Accounts.acc_type", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_025",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["BankCustomers", "Accounts"],
+      "column_info": [
+        {
+          "table_name": "BankCustomers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "BankCustomers",
+          "column_name": "name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_type",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Accounts.cust_id", "BankCustomers.cust_id"]]
+    },
+    "nl_query_code_mixed": "Customer 'Abul Khan'-er (of) account number ar type ki (what)?",
+    "nl_query_english_normalized": "What is the account number and type for customer 'Abul Khan'?",
+    "sql_query_gold": "SELECT T1.acc_no, T1.acc_type FROM Accounts AS T1 JOIN BankCustomers AS T2 ON T1.cust_id = T2.cust_id WHERE T2.name = 'Abul Khan';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Customer",
+        "er",
+        "account",
+        "number",
+        "ar",
+        "type",
+        "ki"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "acc_no": ["Accounts.acc_no"],
+      "acc_type": ["Accounts.acc_type"],
+      "name": ["BankCustomers.name"],
+      "table_mentions": ["Accounts", "BankCustomers"]
+    },
+    "sql_paraphrases": [
+      "Find Abul Khan's account number and type.",
+      "Abul Khan er account number ar type ki?"
+    ],
+    "value_spans": [
+      { "text": "Abul Khan", "column": "BankCustomers.name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_026_DML",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["BankCustomers"],
+      "column_info": [
+        {
+          "table_name": "BankCustomers",
+          "column_name": "name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "BankCustomers",
+          "column_name": "address",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "BankCustomers",
+          "column_name": "nid_no",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) customer add koro: Name 'Rahima', Address 'Mirpur', NID '123...456'.",
+    "nl_query_english_normalized": "Add a new customer: Name 'Rahima', Address 'Mirpur', NID '123...456'.",
+    "sql_query_gold": "INSERT INTO BankCustomers (name, address, nid_no) VALUES ('Rahima', 'Mirpur', '1234567890');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "customer",
+        "add",
+        "koro",
+        "Name",
+        "Address",
+        "NID"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "name": ["BankCustomers.name"],
+      "address": ["BankCustomers.address"],
+      "nid_no": ["BankCustomers.nid_no"],
+      "table_mentions": ["BankCustomers"]
+    },
+    "sql_paraphrases": [
+      "Insert new customer Rahima.",
+      "Notun customer Rahima add koro."
+    ],
+    "value_spans": [
+      { "text": "Rahima", "column": "BankCustomers.name", "type": "STRING" },
+      { "text": "Mirpur", "column": "BankCustomers.address", "type": "STRING" },
+      {
+        "text": "123...456",
+        "column": "BankCustomers.nid_no",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_027_DML",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Accounts"],
+      "column_info": [
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "cust_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_type",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "balance",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) account add koro: Acc No '111-222', Cust ID 1, Type 'Current', Balance 5000.",
+    "nl_query_english_normalized": "Add a new account: Acc No '111-222', Cust ID 1, Type 'Current', Balance 5000.",
+    "sql_query_gold": "INSERT INTO Accounts (acc_no, cust_id, acc_type, balance) VALUES ('111-222', 1, 'Current', 5000);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "account",
+        "add",
+        "koro",
+        "Acc",
+        "No",
+        "Cust",
+        "ID",
+        "Type",
+        "Current",
+        "Balance"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "acc_no": ["Accounts.acc_no"],
+      "cust_id": ["Accounts.cust_id"],
+      "acc_type": ["Accounts.acc_type"],
+      "balance": ["Accounts.balance"],
+      "table_mentions": ["Accounts"]
+    },
+    "sql_paraphrases": [
+      "Insert new account 111-222.",
+      "Notun account 111-222 add koro."
+    ],
+    "value_spans": [
+      { "text": "111-222", "column": "Accounts.acc_no", "type": "STRING" },
+      { "text": "1", "column": "Accounts.cust_id", "type": "NUMBER" },
+      { "text": "Current", "column": "Accounts.acc_type", "type": "STRING" },
+      { "text": "5000", "column": "Accounts.balance", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_028_DML",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Transactions"],
+      "column_info": [
+        {
+          "table_name": "Transactions",
+          "column_name": "acc_no",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Transactions",
+          "column_name": "amount",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Transactions",
+          "column_name": "trans_type",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) transaction add koro: Acc No '111-222', Amount 1000, Type 'Deposit'.",
+    "nl_query_english_normalized": "Add a new transaction: Acc No '111-222', Amount 1000, Type 'Deposit'.",
+    "sql_query_gold": "INSERT INTO Transactions (acc_no, amount, trans_type) VALUES ('111-222', 1000, 'Deposit');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "transaction",
+        "add",
+        "koro",
+        "Acc",
+        "No",
+        "Amount",
+        "Type",
+        "Deposit"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "acc_no": ["Transactions.acc_no"],
+      "amount": ["Transactions.amount"],
+      "trans_type": ["Transactions.trans_type"],
+      "table_mentions": ["Transactions"]
+    },
+    "sql_paraphrases": [
+      "Insert new deposit transaction.",
+      "Notun transaction 111-222 add koro."
+    ],
+    "value_spans": [
+      { "text": "111-222", "column": "Transactions.acc_no", "type": "STRING" },
+      { "text": "1000", "column": "Transactions.amount", "type": "NUMBER" },
+      {
+        "text": "Deposit",
+        "column": "Transactions.trans_type",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_029_DML",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["BankCustomers"],
+      "column_info": [
+        {
+          "table_name": "BankCustomers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "BankCustomers",
+          "column_name": "address",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Customer ID 1-er address update kore 'Banani' koro.",
+    "nl_query_english_normalized": "Update the address of Customer ID 1 to 'Banani'.",
+    "sql_query_gold": "UPDATE BankCustomers SET address = 'Banani' WHERE cust_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Customer",
+        "ID",
+        "er",
+        "address",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "address": ["BankCustomers.address"],
+      "cust_id": ["BankCustomers.cust_id"],
+      "table_mentions": ["BankCustomers"]
+    },
+    "sql_paraphrases": [
+      "Set customer 1's address to Banani.",
+      "Customer 1 er address Banani koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "BankCustomers.cust_id", "type": "NUMBER" },
+      { "text": "Banani", "column": "BankCustomers.address", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_030_DML",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Accounts"],
+      "column_info": [
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "balance",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Account '111-222'-er balance update kore 6000 koro.",
+    "nl_query_english_normalized": "Update the balance of Account '111-222' to 6000.",
+    "sql_query_gold": "UPDATE Accounts SET balance = 6000 WHERE acc_no = '111-222';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Account",
+        "er",
+        "balance",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "balance": ["Accounts.balance"],
+      "acc_no": ["Accounts.acc_no"],
+      "table_mentions": ["Accounts"]
+    },
+    "sql_paraphrases": [
+      "Set account 111-222 balance to 6000.",
+      "Account 111-222 er balance 6000 koro."
+    ],
+    "value_spans": [
+      { "text": "111-222", "column": "Accounts.acc_no", "type": "STRING" },
+      { "text": "6000", "column": "Accounts.balance", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_031_DML",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Accounts"],
+      "column_info": [
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Account '999-999' (Test) delete koro.",
+    "nl_query_english_normalized": "Delete account '999-999' (Test).",
+    "sql_query_gold": "DELETE FROM Accounts WHERE acc_no = '999-999';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Account", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "acc_no": ["Accounts.acc_no"],
+      "table_mentions": ["Accounts"]
+    },
+    "sql_paraphrases": [
+      "Remove account 999-999.",
+      "Account 999-999 delete koro."
+    ],
+    "value_spans": [
+      { "text": "999-999", "column": "Accounts.acc_no", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_032_DML",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["BankCustomers"],
+      "column_info": [
+        {
+          "table_name": "BankCustomers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Customer ID 10 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete customer ID 10 (Test).",
+    "sql_query_gold": "DELETE FROM BankCustomers WHERE cust_id = 10;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Customer", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "cust_id": ["BankCustomers.cust_id"],
+      "table_mentions": ["BankCustomers"]
+    },
+    "sql_paraphrases": ["Remove customer 10.", "Customer 10 delete koro."],
+    "value_spans": [
+      { "text": "10", "column": "BankCustomers.cust_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_033_DML",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Transactions"],
+      "column_info": [
+        {
+          "table_name": "Transactions",
+          "column_name": "trans_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Transaction ID 1000 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete transaction ID 1000 (Test).",
+    "sql_query_gold": "DELETE FROM Transactions WHERE trans_id = 1000;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Transaction", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "trans_id": ["Transactions.trans_id"],
+      "table_mentions": ["Transactions"]
+    },
+    "sql_paraphrases": [
+      "Remove transaction 1000.",
+      "Transaction 1000 delete koro."
+    ],
+    "value_spans": [
+      { "text": "1000", "column": "Transactions.trans_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_034_DML",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Transactions"],
+      "column_info": [
+        {
+          "table_name": "Transactions",
+          "column_name": "trans_type",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) 'Test' type-er transaction delete koro.",
+    "nl_query_english_normalized": "Delete all transactions of type 'Test'.",
+    "sql_query_gold": "DELETE FROM Transactions WHERE trans_type = 'Test';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "Test",
+        "type-er",
+        "transaction",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "trans_type": ["Transactions.trans_type"],
+      "table_mentions": ["Transactions"]
+    },
+    "sql_paraphrases": [
+      "Remove all Test transactions.",
+      "Shob Test transaction delete koro."
+    ],
+    "value_spans": [
+      { "text": "Test", "column": "Transactions.trans_type", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_035",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Accounts", "Transactions"],
+      "column_info": [
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Transactions",
+          "column_name": "trans_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Transactions",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Transactions.acc_no", "Accounts.acc_no"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) account-e koto (how many) transaction hoise?",
+    "nl_query_english_normalized": "How many transactions happened in each account?",
+    "sql_query_gold": "SELECT T1.acc_no, count(T2.trans_id) FROM Accounts AS T1 JOIN Transactions AS T2 ON T1.acc_no = T2.acc_no GROUP BY T1.acc_no;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "account-e",
+        "koto",
+        "transaction",
+        "hoise"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "acc_no": ["Accounts.acc_no", "Transactions.acc_no"],
+      "trans_id": ["Transactions.trans_id"],
+      "table_mentions": ["Accounts", "Transactions"]
+    },
+    "sql_paraphrases": [
+      "Count transactions per account.",
+      "Kon account e koyta transaction hoise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_036",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["BankCustomers", "Accounts"],
+      "column_info": [
+        {
+          "table_name": "BankCustomers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "BankCustomers",
+          "column_name": "name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Accounts.cust_id", "BankCustomers.cust_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) customer-er shobcheye beshi (most) account ache?",
+    "nl_query_english_normalized": "Which customer has the most accounts?",
+    "sql_query_gold": "SELECT T1.name FROM BankCustomers AS T1 JOIN Accounts AS T2 ON T1.cust_id = T2.cust_id GROUP BY T1.name ORDER BY count(T2.acc_no) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "customer-er",
+        "shobcheye",
+        "beshi",
+        "account",
+        "ache"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "name": ["BankCustomers.name"],
+      "acc_no": ["Accounts.acc_no"],
+      "table_mentions": ["BankCustomers", "Accounts"]
+    },
+    "sql_paraphrases": [
+      "Find the customer with the most accounts.",
+      "Kon customer er shobcheye beshi account?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_037",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Accounts", "Transactions"],
+      "column_info": [
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Transactions",
+          "column_name": "trans_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Transactions",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Transactions",
+          "column_name": "amount",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Transactions",
+          "column_name": "trans_type",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Transactions.acc_no", "Accounts.acc_no"]]
+    },
+    "nl_query_code_mixed": "Account '111-222'-te total koto (how much) taka (taka) 'Deposit' kora hoise?",
+    "nl_query_english_normalized": "How much taka was 'Deposited' in total to account '111-222'?",
+    "sql_query_gold": "SELECT sum(amount) FROM Transactions WHERE acc_no = '111-222' AND trans_type = 'Deposit';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Account",
+        "te",
+        "total",
+        "koto",
+        "taka",
+        "Deposit",
+        "kora",
+        "hoise"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "amount": ["Transactions.amount"],
+      "acc_no": ["Transactions.acc_no"],
+      "trans_type": ["Transactions.trans_type"],
+      "table_mentions": ["Transactions"]
+    },
+    "sql_paraphrases": [
+      "Total deposit amount for account 111-222.",
+      "Account 111-222 te total koto deposit hoise?"
+    ],
+    "value_spans": [
+      { "text": "111-222", "column": "Transactions.acc_no", "type": "STRING" },
+      {
+        "text": "Deposit",
+        "column": "Transactions.trans_type",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_038",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["BankCustomers", "Accounts", "Transactions"],
+      "column_info": [
+        {
+          "table_name": "BankCustomers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "BankCustomers",
+          "column_name": "name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Transactions",
+          "column_name": "trans_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Transactions",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Transactions",
+          "column_name": "amount",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": [
+        ["Accounts.cust_id", "BankCustomers.cust_id"],
+        ["Transactions.acc_no", "Accounts.acc_no"]
+      ]
+    },
+    "nl_query_code_mixed": "Customer 'Rahim'-er total transaction amount koto?",
+    "nl_query_english_normalized": "What is the total transaction amount for customer 'Rahim'?",
+    "sql_query_gold": "SELECT sum(T1.amount) FROM Transactions AS T1 JOIN Accounts AS T2 ON T1.acc_no = T2.acc_no JOIN BankCustomers AS T3 ON T2.cust_id = T3.cust_id WHERE T3.name = 'Rahim';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Customer",
+        "er",
+        "total",
+        "transaction",
+        "amount",
+        "koto"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "amount": ["Transactions.amount"],
+      "name": ["BankCustomers.name"],
+      "table_mentions": ["Transactions", "Accounts", "BankCustomers"]
+    },
+    "sql_paraphrases": [
+      "Total transaction amount for Rahim.",
+      "Rahim er total koto takar transaction hoise?"
+    ],
+    "value_spans": [
+      { "text": "Rahim", "column": "BankCustomers.name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_039",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Accounts"],
+      "column_info": [
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "balance",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye kom (least) balance-er 3-ta (3) account dekhao.",
+    "nl_query_english_normalized": "Show the 3 accounts with the least balance.",
+    "sql_query_gold": "SELECT acc_no FROM Accounts ORDER BY balance ASC LIMIT 3;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "kom",
+        "balance-er",
+        "ta",
+        "account",
+        "dekhao"
+      ],
+      "intent": "SELECT_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "acc_no": ["Accounts.acc_no"],
+      "balance": ["Accounts.balance"],
+      "table_mentions": ["Accounts"]
+    },
+    "sql_paraphrases": [
+      "Top 3 lowest balance accounts.",
+      "Shobcheye kom balance kon 3ta account e?"
+    ],
+    "value_spans": [{ "text": "3", "column": "LIMIT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_040",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Accounts"],
+      "column_info": [
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "balance",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Bank-e shob (all) account milie (combined) total koto (how much) taka (taka) ache?",
+    "nl_query_english_normalized": "How much taka is there in total in all accounts combined in the bank?",
+    "sql_query_gold": "SELECT sum(balance) FROM Accounts;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Bank-e",
+        "shob",
+        "account",
+        "milie",
+        "total",
+        "koto",
+        "taka",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "balance": ["Accounts.balance"],
+      "table_mentions": ["Accounts"]
+    },
+    "sql_paraphrases": [
+      "Total balance of all accounts.",
+      "Bank e shob account milaye total koto taka?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_041_nested",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["BankCustomers", "Accounts"],
+      "column_info": [
+        {
+          "table_name": "BankCustomers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "BankCustomers",
+          "column_name": "name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Accounts.cust_id", "BankCustomers.cust_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) customer-der naam (name) dekhao jader (who) kono (any) account nai (don't have).",
+    "nl_query_english_normalized": "Show names of customers who don't have any account.",
+    "sql_query_gold": "SELECT name FROM BankCustomers WHERE cust_id NOT IN (SELECT DISTINCT cust_id FROM Accounts);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "customer-der",
+        "naam",
+        "dekhao",
+        "jader",
+        "kono",
+        "account",
+        "nai"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "name": ["BankCustomers.name"],
+      "cust_id": ["BankCustomers.cust_id", "Accounts.cust_id"],
+      "table_mentions": ["BankCustomers", "Accounts"]
+    },
+    "sql_paraphrases": [
+      "Find customers with no accounts.",
+      "Kon customer er kono account nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_042_nested",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Accounts", "Transactions"],
+      "column_info": [
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Transactions",
+          "column_name": "trans_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Transactions",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Transactions.acc_no", "Accounts.acc_no"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) account-er number dekhao jate (that) kono (any) transaction hoyni (happened).",
+    "nl_query_english_normalized": "Show account numbers that have not had any transactions.",
+    "sql_query_gold": "SELECT acc_no FROM Accounts WHERE acc_no NOT IN (SELECT DISTINCT acc_no FROM Transactions);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "account-er",
+        "number",
+        "dekhao",
+        "jate",
+        "kono",
+        "transaction",
+        "hoyni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "acc_no": ["Accounts.acc_no", "Transactions.acc_no"],
+      "table_mentions": ["Accounts", "Transactions"]
+    },
+    "sql_paraphrases": [
+      "Find accounts with no transactions.",
+      "Kon account e kono transaction hoyni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_043",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Transactions"],
+      "column_info": [
+        {
+          "table_name": "Transactions",
+          "column_name": "trans_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Transactions",
+          "column_name": "amount",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Transactions",
+          "column_name": "trans_type",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto (how many) 'Withdrawal' transaction hoise?",
+    "nl_query_english_normalized": "How many 'Withdrawal' transactions happened?",
+    "sql_query_gold": "SELECT count(trans_id) FROM Transactions WHERE trans_type = 'Withdrawal';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Koto", "Withdrawal", "transaction", "hoise"],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "trans_id": ["Transactions.trans_id"],
+      "trans_type": ["Transactions.trans_type"],
+      "table_mentions": ["Transactions"]
+    },
+    "sql_paraphrases": [
+      "Count all withdrawal transactions.",
+      "Koyta withdrawal transaction hoise?"
+    ],
+    "value_spans": [
+      {
+        "text": "Withdrawal",
+        "column": "Transactions.trans_type",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_044",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Transactions"],
+      "column_info": [
+        {
+          "table_name": "Transactions",
+          "column_name": "trans_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Transactions",
+          "column_name": "amount",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye boro (largest) transaction-er amount koto?",
+    "nl_query_english_normalized": "What is the amount of the largest transaction?",
+    "sql_query_gold": "SELECT max(amount) FROM Transactions;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "boro",
+        "transaction-er",
+        "amount",
+        "koto"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "amount": ["Transactions.amount"],
+      "table_mentions": ["Transactions"]
+    },
+    "sql_paraphrases": [
+      "Max transaction amount.",
+      "Shobcheye boro transaction koto takar?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_045",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["BankCustomers"],
+      "column_info": [
+        {
+          "table_name": "BankCustomers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "BankCustomers",
+          "column_name": "name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kotojon (how many) customer-er naam (name) 'A' diye shuru (starts with)?",
+    "nl_query_english_normalized": "How many customers' names start with 'A'?",
+    "sql_query_gold": "SELECT count(cust_id) FROM BankCustomers WHERE name LIKE 'A%';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kotojon",
+        "customer-er",
+        "naam",
+        "diye",
+        "shuru"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "cust_id": ["BankCustomers.cust_id"],
+      "name": ["BankCustomers.name"],
+      "table_mentions": ["BankCustomers"]
+    },
+    "sql_paraphrases": [
+      "Count customers with names starting with A.",
+      "Koyjon customer er naam 'A' diye shuru?"
+    ],
+    "value_spans": [
+      { "text": "A", "column": "BankCustomers.name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_046",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["BankCustomers"],
+      "column_info": [
+        {
+          "table_name": "BankCustomers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "BankCustomers",
+          "column_name": "name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "BankCustomers",
+          "column_name": "nid_no",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) customer-der naam (name) ar NID number dekhao, naam-er (name) basis-e (based on) sort kore (sorted).",
+    "nl_query_english_normalized": "Show all customer names and NID numbers, sorted by name.",
+    "sql_query_gold": "SELECT name, nid_no FROM BankCustomers ORDER BY name ASC;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "customer-der",
+        "naam",
+        "ar",
+        "NID",
+        "number",
+        "dekhao",
+        "naam-er",
+        "basis-e",
+        "sort",
+        "kore"
+      ],
+      "intent": "SELECT_ORDERBY",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "name": ["BankCustomers.name"],
+      "nid_no": ["BankCustomers.nid_no"],
+      "table_mentions": ["BankCustomers"]
+    },
+    "sql_paraphrases": [
+      "List customers and NIDs, sorted by name.",
+      "Customer der naam ar NID, naam onujayi sort koro."
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_047_DML_nested",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Accounts", "BankCustomers"],
+      "column_info": [
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "BankCustomers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "BankCustomers",
+          "column_name": "name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Accounts.cust_id", "BankCustomers.cust_id"]]
+    },
+    "nl_query_code_mixed": "Customer 'Test Customer'-er shob (all) account delete koro.",
+    "nl_query_english_normalized": "Delete all accounts for customer 'Test Customer'.",
+    "sql_query_gold": "DELETE FROM Accounts WHERE cust_id = (SELECT cust_id FROM BankCustomers WHERE name = 'Test Customer');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Customer",
+        "Test",
+        "Customer",
+        "er",
+        "shob",
+        "account",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "cust_id": ["Accounts.cust_id", "BankCustomers.cust_id"],
+      "name": ["BankCustomers.name"],
+      "table_mentions": ["Accounts", "BankCustomers"]
+    },
+    "sql_paraphrases": [
+      "Remove all accounts of Test Customer.",
+      "Test Customer er shob account delete koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Test Customer",
+        "column": "BankCustomers.name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_048_DML_nested",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Transactions", "Accounts"],
+      "column_info": [
+        {
+          "table_name": "Transactions",
+          "column_name": "trans_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Transactions",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_type",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Transactions.acc_no", "Accounts.acc_no"]]
+    },
+    "nl_query_code_mixed": "Shob (all) 'Savings' account-er transaction delete koro.",
+    "nl_query_english_normalized": "Delete all transactions for 'Savings' accounts.",
+    "sql_query_gold": "DELETE FROM Transactions WHERE acc_no IN (SELECT acc_no FROM Accounts WHERE acc_type = 'Savings');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "Savings",
+        "account-er",
+        "transaction",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "acc_no": ["Transactions.acc_no", "Accounts.acc_no"],
+      "acc_type": ["Accounts.acc_type"],
+      "table_mentions": ["Transactions", "Accounts"]
+    },
+    "sql_paraphrases": [
+      "Remove all transactions from Savings accounts.",
+      "Savings account er shob transaction delete koro."
+    ],
+    "value_spans": [
+      { "text": "Savings", "column": "Accounts.acc_type", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_049_DML",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Accounts"],
+      "column_info": [
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "balance",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) account-er balance 10% barie (increase) dao.",
+    "nl_query_english_normalized": "Increase the balance of all accounts by 10%.",
+    "sql_query_gold": "UPDATE Accounts SET balance = balance * 1.10;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Shob", "account-er", "balance", "barie", "dao"],
+      "intent": "UPDATE",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "balance": ["Accounts.balance"],
+      "table_mentions": ["Accounts"]
+    },
+    "sql_paraphrases": [
+      "Increase all balances by 10%.",
+      "Shob account er balance 10% barao."
+    ],
+    "value_spans": [
+      { "text": "10%", "column": "Accounts.balance", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "bank_db",
+    "query_id": "bank_050",
+    "db_schema": {
+      "db_name": "Bank Accounts",
+      "table_names": ["Accounts"],
+      "column_info": [
+        {
+          "table_name": "Accounts",
+          "column_name": "acc_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Accounts",
+          "column_name": "balance",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kono (any) account-e ki (is there) 10,00,000 taka-r beshi (more than) balance ache?",
+    "nl_query_english_normalized": "Is there any account with a balance of more than 1,000,000 taka?",
+    "sql_query_gold": "SELECT count(acc_no) FROM Accounts WHERE balance > 1000000;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kono",
+        "account-e",
+        "ki",
+        "taka-r",
+        "beshi",
+        "balance",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "acc_no": ["Accounts.acc_no"],
+      "balance": ["Accounts.balance"],
+      "table_mentions": ["Accounts"]
+    },
+    "sql_paraphrases": [
+      "Count accounts with balance over 1M.",
+      "10 lakh takar beshi balance ache ki?"
+    ],
+    "value_spans": [
+      { "text": "10,00,000", "column": "Accounts.balance", "type": "NUMBER" }
+    ]
+  }
+]

@@ -1,0 +1,1741 @@
+[
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_001",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Customers", "Packages", "Agents", "Bookings"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "cust_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "cust_phone",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "pkg_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "pkg_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "destination",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "price",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Agents",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Agents",
+          "column_name": "agent_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "pkg_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [
+        ["Bookings.cust_id", "Customers.cust_id"],
+        ["Bookings.pkg_id", "Packages.pkg_id"],
+        ["Bookings.agent_id", "Agents.agent_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Cox's Bazar' destination-er shob (all) package-er naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the names of all packages for the 'Cox's Bazar' destination.",
+    "sql_query_gold": "SELECT pkg_name FROM Packages WHERE destination = 'Cox''s Bazar';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "destination-er",
+        "shob",
+        "package-er",
+        "naam",
+        "dekhao"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "pkg_name": ["Packages.pkg_name"],
+      "destination": ["Packages.destination"],
+      "table_mentions": ["Packages"]
+    },
+    "sql_paraphrases": [
+      "Find packages for Cox's Bazar.",
+      "Cox's Bazar jaowar package gulo ki ki?"
+    ],
+    "value_spans": [
+      {
+        "text": "Cox's Bazar",
+        "column": "Packages.destination",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_002",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Packages"],
+      "column_info": [
+        {
+          "table_name": "Packages",
+          "column_name": "pkg_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye daami (most expensive) package-er price koto?",
+    "nl_query_english_normalized": "What is the price of the most expensive package?",
+    "sql_query_gold": "SELECT max(price) FROM Packages;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "daami",
+        "package-er",
+        "price",
+        "koto"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "price": ["Packages.price"],
+      "table_mentions": ["Packages"]
+    },
+    "sql_paraphrases": [
+      "Find the maximum package price.",
+      "Shobcheye beshi daami package er price koto?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_003",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Customers", "Bookings", "Packages"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "cust_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "pkg_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "pkg_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "destination",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [
+        ["Bookings.cust_id", "Customers.cust_id"],
+        ["Bookings.pkg_id", "Packages.pkg_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Customer 'Rahman Ali' kon (which) destination-e travel korche?",
+    "nl_query_english_normalized": "Which destination did customer 'Rahman Ali' travel to?",
+    "sql_query_gold": "SELECT T3.destination FROM Customers AS T1 JOIN Bookings AS T2 ON T1.cust_id = T2.cust_id JOIN Packages AS T3 ON T2.pkg_id = T3.pkg_id WHERE T1.cust_name = 'Rahman Ali';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Customer",
+        "kon",
+        "destination-e",
+        "travel",
+        "korche"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "destination": ["Packages.destination"],
+      "cust_name": ["Customers.cust_name"],
+      "table_mentions": ["Customers", "Bookings", "Packages"]
+    },
+    "sql_paraphrases": [
+      "Find travel destination for Rahman Ali.",
+      "Rahman Ali kothay travel korse?"
+    ],
+    "value_spans": [
+      {
+        "text": "Rahman Ali",
+        "column": "Customers.cust_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_004",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Agents", "Bookings"],
+      "column_info": [
+        {
+          "table_name": "Agents",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Agents",
+          "column_name": "agent_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Bookings.agent_id", "Agents.agent_id"]]
+    },
+    "nl_query_code_mixed": "Agent 'Kashem' koto (how many) booking handle korche?",
+    "nl_query_english_normalized": "How many bookings did agent 'Kashem' handle?",
+    "sql_query_gold": "SELECT count(T2.booking_id) FROM Agents AS T1 JOIN Bookings AS T2 ON T1.agent_id = T2.agent_id WHERE T1.agent_name = 'Kashem';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Agent", "koto", "booking", "handle", "korche"],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "booking_id": ["Bookings.booking_id"],
+      "agent_name": ["Agents.agent_name"],
+      "table_mentions": ["Agents", "Bookings"]
+    },
+    "sql_paraphrases": [
+      "Count bookings by agent Kashem.",
+      "Agent Kashem koyta booking korse?"
+    ],
+    "value_spans": [
+      { "text": "Kashem", "column": "Agents.agent_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_005",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Packages"],
+      "column_info": [
+        {
+          "table_name": "Packages",
+          "column_name": "pkg_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Average package price koto?",
+    "nl_query_english_normalized": "What is the average package price?",
+    "sql_query_gold": "SELECT avg(price) FROM Packages;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Average", "package", "price", "koto"],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "price": ["Packages.price"],
+      "table_mentions": ["Packages"]
+    },
+    "sql_paraphrases": [
+      "Average price of all packages.",
+      "Package gulor gor daam koto?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_006_DML",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Customers"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "cust_phone",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) customer 'Laila Ahmed' (Phone '015...') add koro.",
+    "nl_query_english_normalized": "Add a new customer 'Laila Ahmed' (Phone '015...').",
+    "sql_query_gold": "INSERT INTO Customers (cust_name, cust_phone) VALUES ('Laila Ahmed', '01511111111');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "customer",
+        "Laila",
+        "Ahmed",
+        "Phone",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "cust_name": ["Customers.cust_name"],
+      "cust_phone": ["Customers.cust_phone"],
+      "table_mentions": ["Customers"]
+    },
+    "sql_paraphrases": [
+      "Insert new customer Laila Ahmed.",
+      "Notun customer Laila Ahmed add koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Laila Ahmed",
+        "column": "Customers.cust_name",
+        "type": "STRING"
+      },
+      { "text": "015...", "column": "Customers.cust_phone", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_007_DML",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Agents"],
+      "column_info": [
+        {
+          "table_name": "Agents",
+          "column_name": "agent_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Agents",
+          "column_name": "agent_phone",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) agent 'Rina Khan' (Phone '016...') add koro.",
+    "nl_query_english_normalized": "Add a new agent 'Rina Khan' (Phone '016...').",
+    "sql_query_gold": "INSERT INTO Agents (agent_name, agent_phone) VALUES ('Rina Khan', '01611111111');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "agent",
+        "Rina",
+        "Khan",
+        "Phone",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "agent_name": ["Agents.agent_name"],
+      "agent_phone": ["Agents.agent_phone"],
+      "table_mentions": ["Agents"]
+    },
+    "sql_paraphrases": [
+      "Insert new agent Rina Khan.",
+      "Notun agent Rina Khan add koro."
+    ],
+    "value_spans": [
+      { "text": "Rina Khan", "column": "Agents.agent_name", "type": "STRING" },
+      { "text": "016...", "column": "Agents.agent_phone", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_008_DML",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Packages"],
+      "column_info": [
+        {
+          "table_name": "Packages",
+          "column_name": "pkg_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "destination",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "duration_days",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) package add koro: 'Sajek Tour', Destination 'Sajek Valley', Duration 3 days, Price 6000.",
+    "nl_query_english_normalized": "Add a new package: 'Sajek Tour', Destination 'Sajek Valley', Duration 3 days, Price 6000.",
+    "sql_query_gold": "INSERT INTO Packages (pkg_name, destination, duration_days, price) VALUES ('Sajek Tour', 'Sajek Valley', 3, 6000);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "package",
+        "add",
+        "koro",
+        "Sajek",
+        "Tour",
+        "Destination",
+        "Valley",
+        "Duration",
+        "days",
+        "Price"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "pkg_name": ["Packages.pkg_name"],
+      "destination": ["Packages.destination"],
+      "duration_days": ["Packages.duration_days"],
+      "price": ["Packages.price"],
+      "table_mentions": ["Packages"]
+    },
+    "sql_paraphrases": [
+      "Insert new package Sajek Tour.",
+      "Notun package Sajek Tour add koro."
+    ],
+    "value_spans": [
+      { "text": "Sajek Tour", "column": "Packages.pkg_name", "type": "STRING" },
+      {
+        "text": "Sajek Valley",
+        "column": "Packages.destination",
+        "type": "STRING"
+      },
+      { "text": "3", "column": "Packages.duration_days", "type": "NUMBER" },
+      { "text": "6000", "column": "Packages.price", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_009_DML",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Bookings"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "cust_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "pkg_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "travel_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) booking add koro: Customer ID 1, Package ID 2, Travel Date '2025-12-01'.",
+    "nl_query_english_normalized": "Add a new booking: Customer ID 1, Package ID 2, Travel Date '2025-12-01'.",
+    "sql_query_gold": "INSERT INTO Bookings (cust_id, pkg_id, travel_date) VALUES (1, 2, '2025-12-01');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "booking",
+        "add",
+        "koro",
+        "Customer",
+        "ID",
+        "Package",
+        "ID",
+        "Travel",
+        "Date"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "cust_id": ["Bookings.cust_id"],
+      "pkg_id": ["Bookings.pkg_id"],
+      "travel_date": ["Bookings.travel_date"],
+      "table_mentions": ["Bookings"]
+    },
+    "sql_paraphrases": [
+      "Insert new booking for customer 1.",
+      "Notun booking add koro customer 1 er jonno."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Bookings.cust_id", "type": "NUMBER" },
+      { "text": "2", "column": "Bookings.pkg_id", "type": "NUMBER" },
+      {
+        "text": "2025-12-01",
+        "column": "Bookings.travel_date",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_010_DML",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Packages"],
+      "column_info": [
+        {
+          "table_name": "Packages",
+          "column_name": "pkg_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Package ID 1-er price update kore 10000 taka koro.",
+    "nl_query_english_normalized": "Update the price of Package ID 1 to 10000 taka.",
+    "sql_query_gold": "UPDATE Packages SET price = 10000 WHERE pkg_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Package",
+        "ID",
+        "er",
+        "price",
+        "update",
+        "kore",
+        "taka",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "price": ["Packages.price"],
+      "pkg_id": ["Packages.pkg_id"],
+      "table_mentions": ["Packages"]
+    },
+    "sql_paraphrases": [
+      "Set package 1's price to 10000.",
+      "Package 1 er price 10000 koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Packages.pkg_id", "type": "NUMBER" },
+      { "text": "10000", "column": "Packages.price", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_011_DML",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Customers"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "cust_phone",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Customer ID 2-er phone number update kore '017...' koro.",
+    "nl_query_english_normalized": "Update the phone number of Customer ID 2 to '017...'.",
+    "sql_query_gold": "UPDATE Customers SET cust_phone = '01711111112' WHERE cust_id = 2;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Customer",
+        "ID",
+        "er",
+        "phone",
+        "number",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "cust_phone": ["Customers.cust_phone"],
+      "cust_id": ["Customers.cust_id"],
+      "table_mentions": ["Customers"]
+    },
+    "sql_paraphrases": [
+      "Set customer 2's phone to 017...",
+      "Customer 2 er phone 017... koro."
+    ],
+    "value_spans": [
+      { "text": "2", "column": "Customers.cust_id", "type": "NUMBER" },
+      { "text": "017...", "column": "Customers.cust_phone", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_012_DML",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Bookings"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "num_travelers",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Booking ID 1-er jonno (for) num_travelers 3 koro.",
+    "nl_query_english_normalized": "Set num_travelers to 3 for Booking ID 1.",
+    "sql_query_gold": "UPDATE Bookings SET num_travelers = 3 WHERE booking_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Booking",
+        "ID",
+        "er",
+        "jonno",
+        "num_travelers",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "num_travelers": ["Bookings.num_travelers"],
+      "booking_id": ["Bookings.booking_id"],
+      "table_mentions": ["Bookings"]
+    },
+    "sql_paraphrases": [
+      "Update number of travelers for booking 1.",
+      "Booking 1 er jonno 3 jon traveler koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Bookings.booking_id", "type": "NUMBER" },
+      { "text": "3", "column": "Bookings.num_travelers", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_013_DML",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Customers"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Customer ID 10 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete customer ID 10 (Test).",
+    "sql_query_gold": "DELETE FROM Customers WHERE cust_id = 10;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Customer", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "cust_id": ["Customers.cust_id"],
+      "table_mentions": ["Customers"]
+    },
+    "sql_paraphrases": ["Remove customer 10.", "Customer 10 delete koro."],
+    "value_spans": [
+      { "text": "10", "column": "Customers.cust_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_014_DML",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Packages"],
+      "column_info": [
+        {
+          "table_name": "Packages",
+          "column_name": "pkg_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Package ID 20 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete package ID 20 (Test).",
+    "sql_query_gold": "DELETE FROM Packages WHERE pkg_id = 20;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Package", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "pkg_id": ["Packages.pkg_id"],
+      "table_mentions": ["Packages"]
+    },
+    "sql_paraphrases": ["Remove package 20.", "Package 20 delete koro."],
+    "value_spans": [
+      { "text": "20", "column": "Packages.pkg_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_015_DML",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Bookings"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Booking ID 100 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete booking ID 100 (Test).",
+    "sql_query_gold": "DELETE FROM Bookings WHERE booking_id = 100;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Booking", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "booking_id": ["Bookings.booking_id"],
+      "table_mentions": ["Bookings"]
+    },
+    "sql_paraphrases": ["Remove booking 100.", "Booking 100 delete koro."],
+    "value_spans": [
+      { "text": "100", "column": "Bookings.booking_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_016",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Packages"],
+      "column_info": [
+        {
+          "table_name": "Packages",
+          "column_name": "pkg_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "destination",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) destination-e koto (how many) package ache?",
+    "nl_query_english_normalized": "How many packages are there for each destination?",
+    "sql_query_gold": "SELECT destination, count(pkg_id) FROM Packages GROUP BY destination;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "destination-e",
+        "koto",
+        "package",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "destination": ["Packages.destination"],
+      "pkg_id": ["Packages.pkg_id"],
+      "table_mentions": ["Packages"]
+    },
+    "sql_paraphrases": [
+      "Count packages per destination.",
+      "Kon destination e koyta package?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_017",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Bookings", "Customers"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "cust_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Bookings.cust_id", "Customers.cust_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) customer shobcheye beshi (most) booking korche?",
+    "nl_query_english_normalized": "Which customer made the most bookings?",
+    "sql_query_gold": "SELECT T1.cust_name FROM Customers AS T1 JOIN Bookings AS T2 ON T1.cust_id = T2.cust_id GROUP BY T1.cust_name ORDER BY count(T2.booking_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "customer",
+        "shobcheye",
+        "beshi",
+        "booking",
+        "korche"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "cust_name": ["Customers.cust_name"],
+      "booking_id": ["Bookings.booking_id"],
+      "table_mentions": ["Customers", "Bookings"]
+    },
+    "sql_paraphrases": [
+      "Find the customer with the most bookings.",
+      "Kon customer shobcheye beshi booking korse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_018",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Bookings", "Packages"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "pkg_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "pkg_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "pkg_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Bookings.pkg_id", "Packages.pkg_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) package shobcheye beshi (most) book kora hoyeche?",
+    "nl_query_english_normalized": "Which package was booked the most?",
+    "sql_query_gold": "SELECT T1.pkg_name FROM Packages AS T1 JOIN Bookings AS T2 ON T1.pkg_id = T2.pkg_id GROUP BY T1.pkg_name ORDER BY count(T2.booking_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "package",
+        "shobcheye",
+        "beshi",
+        "book",
+        "kora",
+        "hoyeche"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "pkg_name": ["Packages.pkg_name"],
+      "booking_id": ["Bookings.booking_id"],
+      "table_mentions": ["Packages", "Bookings"]
+    },
+    "sql_paraphrases": [
+      "Find the most booked package.",
+      "Kon package shobcheye beshi book hoise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_019_nested",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Customers", "Bookings"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "cust_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Bookings.cust_id", "Customers.cust_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) customer-der naam (name) dekhao jara (who) kokhono (never) booking koreni (booked).",
+    "nl_query_english_normalized": "Show names of customers who have never booked.",
+    "sql_query_gold": "SELECT cust_name FROM Customers WHERE cust_id NOT IN (SELECT DISTINCT cust_id FROM Bookings);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "customer-der",
+        "naam",
+        "dekhao",
+        "jara",
+        "kokhono",
+        "booking",
+        "koreni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "cust_name": ["Customers.cust_name"],
+      "cust_id": ["Customers.cust_id", "Bookings.cust_id"],
+      "table_mentions": ["Customers", "Bookings"]
+    },
+    "sql_paraphrases": [
+      "Find customers with no bookings.",
+      "Kon customer kokhono booking koreni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_020_nested",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Packages", "Bookings"],
+      "column_info": [
+        {
+          "table_name": "Packages",
+          "column_name": "pkg_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "pkg_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "pkg_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Bookings.pkg_id", "Packages.pkg_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) package-er naam (name) dekhao ja (which) kokhono (never) book kora hoyni (booked).",
+    "nl_query_english_normalized": "Show names of packages that have never been booked.",
+    "sql_query_gold": "SELECT pkg_name FROM Packages WHERE pkg_id NOT IN (SELECT DISTINCT pkg_id FROM Bookings);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "package-er",
+        "naam",
+        "dekhao",
+        "ja",
+        "kokhono",
+        "book",
+        "kora",
+        "hoyni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "pkg_name": ["Packages.pkg_name"],
+      "pkg_id": ["Packages.pkg_id", "Bookings.pkg_id"],
+      "table_mentions": ["Packages", "Bookings"]
+    },
+    "sql_paraphrases": [
+      "Find packages that were never booked.",
+      "Kon package kokhono book hoyni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_021_nested",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Agents", "Bookings"],
+      "column_info": [
+        {
+          "table_name": "Agents",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Agents",
+          "column_name": "agent_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Bookings.agent_id", "Agents.agent_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) agent-er naam (name) dekhao jara (who) kono (any) booking koreni (made).",
+    "nl_query_english_normalized": "Show names of agents who have not made any bookings.",
+    "sql_query_gold": "SELECT agent_name FROM Agents WHERE agent_id NOT IN (SELECT DISTINCT agent_id FROM Bookings);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "agent-er",
+        "naam",
+        "dekhao",
+        "jara",
+        "kono",
+        "booking",
+        "koreni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "agent_name": ["Agents.agent_name"],
+      "agent_id": ["Agents.agent_id", "Bookings.agent_id"],
+      "table_mentions": ["Agents", "Bookings"]
+    },
+    "sql_paraphrases": [
+      "Find agents with no bookings.",
+      "Kon agent kokhono booking koreni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_022",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Packages"],
+      "column_info": [
+        {
+          "table_name": "Packages",
+          "column_name": "pkg_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "pkg_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "duration_days",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob (those) package dekhao jar (whose) duration 5 din-er beshi (more than 5 days).",
+    "nl_query_english_normalized": "Show packages whose duration is more than 5 days.",
+    "sql_query_gold": "SELECT pkg_name FROM Packages WHERE duration_days > 5;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "package",
+        "dekhao",
+        "jar",
+        "duration",
+        "din-er",
+        "beshi"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "pkg_name": ["Packages.pkg_name"],
+      "duration_days": ["Packages.duration_days"],
+      "table_mentions": ["Packages"]
+    },
+    "sql_paraphrases": [
+      "Find packages longer than 5 days.",
+      "Kon package 5 diner beshi?"
+    ],
+    "value_spans": [
+      { "text": "5", "column": "Packages.duration_days", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_023",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Packages"],
+      "column_info": [
+        {
+          "table_name": "Packages",
+          "column_name": "pkg_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "pkg_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob (those) package dekhao jar (whose) price 5000 theke (from) 10000 takar moddhe (between).",
+    "nl_query_english_normalized": "Show packages whose price is between 5000 and 10000 taka.",
+    "sql_query_gold": "SELECT pkg_name FROM Packages WHERE price BETWEEN 5000 AND 10000;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "package",
+        "dekhao",
+        "jar",
+        "price",
+        "theke",
+        "takar",
+        "moddhe"
+      ],
+      "intent": "SELECT_FILTER_BETWEEN",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "pkg_name": ["Packages.pkg_name"],
+      "price": ["Packages.price"],
+      "table_mentions": ["Packages"]
+    },
+    "sql_paraphrases": [
+      "Find packages with price 5k to 10k.",
+      "Kon package er daam 5000 theke 10000?"
+    ],
+    "value_spans": [
+      { "text": "5000", "column": "Packages.price", "type": "NUMBER" },
+      { "text": "10000", "column": "Packages.price", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_024",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Bookings"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "travel_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'2025-12' mash-e (in month) koto (how many) booking ache?",
+    "nl_query_english_normalized": "How many bookings are in the month '2025-12'?",
+    "sql_query_gold": "SELECT count(booking_id) FROM Bookings WHERE strftime('%Y-%m', travel_date) = '2025-12';",
+    "linguistic_annotations": {
+      "code_switched_words": ["mash-e", "koto", "booking", "ache"],
+      "intent": "SELECT_AGGREGATE_FILTER_DATE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "booking_id": ["Bookings.booking_id"],
+      "travel_date": ["Bookings.travel_date"],
+      "table_mentions": ["Bookings"]
+    },
+    "sql_paraphrases": [
+      "Count bookings in December 2025.",
+      "2025 December e koyta booking ache?"
+    ],
+    "value_spans": [
+      { "text": "2025-12", "column": "Bookings.travel_date", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_025",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Agents", "Bookings", "Packages"],
+      "column_info": [
+        {
+          "table_name": "Agents",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Agents",
+          "column_name": "agent_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "agent_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "pkg_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "pkg_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": [
+        ["Bookings.agent_id", "Agents.agent_id"],
+        ["Bookings.pkg_id", "Packages.pkg_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Prottek (each) agent total koto (how much) takar (taka) booking korche?",
+    "nl_query_english_normalized": "How much taka worth of bookings did each agent make?",
+    "sql_query_gold": "SELECT T1.agent_name, sum(T3.price) FROM Agents AS T1 JOIN Bookings AS T2 ON T1.agent_id = T2.agent_id JOIN Packages AS T3 ON T2.pkg_id = T3.pkg_id GROUP BY T1.agent_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "agent",
+        "total",
+        "koto",
+        "takar",
+        "booking",
+        "korche"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "agent_name": ["Agents.agent_name"],
+      "price": ["Packages.price"],
+      "table_mentions": ["Agents", "Bookings", "Packages"]
+    },
+    "sql_paraphrases": [
+      "Total booking value per agent.",
+      "Kon agent koto takar booking korse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_026",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Bookings", "Packages"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "pkg_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "num_travelers",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "pkg_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "destination",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Bookings.pkg_id", "Packages.pkg_id"]]
+    },
+    "nl_query_code_mixed": "'Sundarban' destination-e total kotojon (how many) traveler geche (went)?",
+    "nl_query_english_normalized": "How many travelers went to the 'Sundarban' destination in total?",
+    "sql_query_gold": "SELECT sum(T1.num_travelers) FROM Bookings AS T1 JOIN Packages AS T2 ON T1.pkg_id = T2.pkg_id WHERE T2.destination = 'Sundarban';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "destination-e",
+        "total",
+        "kotojon",
+        "traveler",
+        "geche"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "num_travelers": ["Bookings.num_travelers"],
+      "destination": ["Packages.destination"],
+      "table_mentions": ["Bookings", "Packages"]
+    },
+    "sql_paraphrases": [
+      "Total travelers to Sundarban.",
+      "Sundarban e total kotojon geche?"
+    ],
+    "value_spans": [
+      {
+        "text": "Sundarban",
+        "column": "Packages.destination",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_027_DML_nested",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Bookings", "Customers"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "cust_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Bookings.cust_id", "Customers.cust_id"]]
+    },
+    "nl_query_code_mixed": "Customer 'Rahman Ali'-er shob (all) booking delete koro.",
+    "nl_query_english_normalized": "Delete all bookings for customer 'Rahman Ali'.",
+    "sql_query_gold": "DELETE FROM Bookings WHERE cust_id = (SELECT cust_id FROM Customers WHERE cust_name = 'Rahman Ali');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Customer",
+        "er",
+        "shob",
+        "booking",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "cust_id": ["Bookings.cust_id", "Customers.cust_id"],
+      "cust_name": ["Customers.cust_name"],
+      "table_mentions": ["Bookings", "Customers"]
+    },
+    "sql_paraphrases": [
+      "Remove all bookings for Rahman Ali.",
+      "Rahman Ali'r shob booking delete koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Rahman Ali",
+        "column": "Customers.cust_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_028_DML_nested",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Bookings", "Packages"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "pkg_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "pkg_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "destination",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Bookings.pkg_id", "Packages.pkg_id"]]
+    },
+    "nl_query_code_mixed": "'Sajek Valley' destination-er shob (all) booking delete koro.",
+    "nl_query_english_normalized": "Delete all bookings for the 'Sajek Valley' destination.",
+    "sql_query_gold": "DELETE FROM Bookings WHERE pkg_id IN (SELECT pkg_id FROM Packages WHERE destination = 'Sajek Valley');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Sajek",
+        "Valley",
+        "destination-er",
+        "shob",
+        "booking",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "pkg_id": ["Bookings.pkg_id", "Packages.pkg_id"],
+      "destination": ["Packages.destination"],
+      "table_mentions": ["Bookings", "Packages"]
+    },
+    "sql_paraphrases": [
+      "Remove all bookings for Sajek Valley.",
+      "Sajek Valley'r shob booking delete koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Sajek Valley",
+        "column": "Packages.destination",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_029",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Customers"],
+      "column_info": [
+        {
+          "table_name": "Customers",
+          "column_name": "cust_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "cust_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Customers",
+          "column_name": "cust_email",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kotojon (how many) customer-er email address 'gmail.com' diye shesh (ends with) hoy?",
+    "nl_query_english_normalized": "How many customers' email addresses end with 'gmail.com'?",
+    "sql_query_gold": "SELECT count(cust_id) FROM Customers WHERE cust_email LIKE '%@gmail.com';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kotojon",
+        "customer-er",
+        "email",
+        "address",
+        "diye",
+        "shesh",
+        "hoy"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "cust_id": ["Customers.cust_id"],
+      "cust_email": ["Customers.cust_email"],
+      "table_mentions": ["Customers"]
+    },
+    "sql_paraphrases": [
+      "Count customers with gmail accounts.",
+      "Koyjon customer gmail use kore?"
+    ],
+    "value_spans": [
+      {
+        "text": "gmail.com",
+        "column": "Customers.cust_email",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "travel_agency_db",
+    "query_id": "travel_030",
+    "db_schema": {
+      "db_name": "Travel Agency",
+      "table_names": ["Packages"],
+      "column_info": [
+        {
+          "table_name": "Packages",
+          "column_name": "pkg_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "pkg_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Packages",
+          "column_name": "price",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) package-er naam (name) dekhao, price-er basis-e (based on) choto (small) theke (to) boro (big) sajiye (sorted).",
+    "nl_query_english_normalized": "Show all package names, sorted by price from small to big.",
+    "sql_query_gold": "SELECT pkg_name FROM Packages ORDER BY price ASC;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "package-er",
+        "naam",
+        "dekhao",
+        "price-er",
+        "basis-e",
+        "choto",
+        "theke",
+        "boro",
+        "sajiye"
+      ],
+      "intent": "SELECT_ORDERBY",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "pkg_name": ["Packages.pkg_name"],
+      "price": ["Packages.price"],
+      "table_mentions": ["Packages"]
+    },
+    "sql_paraphrases": [
+      "List all package names sorted by price ascending.",
+      "Package gulor naam price onujayi choto theke boro dekhao."
+    ],
+    "value_spans": []
+  }
+]

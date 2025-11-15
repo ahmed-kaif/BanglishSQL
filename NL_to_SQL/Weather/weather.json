@@ -1,0 +1,1695 @@
+[
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_001",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Locations", "Sensors", "Readings"],
+      "column_info": [
+        {
+          "table_name": "Locations",
+          "column_name": "location_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Locations",
+          "column_name": "city_name",
+          "data_type": "TEXT",
+          "meaning": "e.g., Dhaka, Rajshahi"
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "sensor_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "sensor_type",
+          "data_type": "TEXT",
+          "meaning": "e.g., Temperature, Humidity"
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "location_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "reading_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "sensor_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "value",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "timestamp",
+          "data_type": "DATETIME"
+        }
+      ],
+      "foreign_keys": [
+        ["Sensors.location_id", "Locations.location_id"],
+        ["Readings.sensor_id", "Sensors.sensor_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Dhaka' shohor-er (city) shob (all) temperature reading dekhao.",
+    "nl_query_english_normalized": "Show all temperature readings for 'Dhaka' city.",
+    "sql_query_gold": "SELECT T1.value, T1.timestamp FROM Readings AS T1 JOIN Sensors AS T2 ON T1.sensor_id = T2.sensor_id JOIN Locations AS T3 ON T2.location_id = T3.location_id WHERE T3.city_name = 'Dhaka' AND T2.sensor_type = 'Temperature';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "shohor-er",
+        "shob",
+        "temperature",
+        "reading",
+        "dekhao"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "value": ["Readings.value"],
+      "timestamp": ["Readings.timestamp"],
+      "city_name": ["Locations.city_name"],
+      "sensor_type": ["Sensors.sensor_type"],
+      "table_mentions": ["Readings", "Sensors", "Locations"]
+    },
+    "sql_paraphrases": [
+      "Find all temperature readings in Dhaka.",
+      "Dhaka-r tapmatra koto chilo?"
+    ],
+    "value_spans": [
+      { "text": "Dhaka", "column": "Locations.city_name", "type": "STRING" },
+      {
+        "text": "temperature",
+        "column": "Sensors.sensor_type",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_002",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Locations", "Sensors"],
+      "column_info": [
+        {
+          "table_name": "Locations",
+          "column_name": "location_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Locations",
+          "column_name": "city_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "sensor_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "sensor_type",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "location_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Sensors.location_id", "Locations.location_id"]]
+    },
+    "nl_query_code_mixed": "'Rajshahi'-te koto (how many) 'Humidity' sensor ache?",
+    "nl_query_english_normalized": "How many 'Humidity' sensors are in 'Rajshahi'?",
+    "sql_query_gold": "SELECT count(T1.sensor_id) FROM Sensors AS T1 JOIN Locations AS T2 ON T1.location_id = T2.location_id WHERE T1.sensor_type = 'Humidity' AND T2.city_name = 'Rajshahi';",
+    "linguistic_annotations": {
+      "code_switched_words": ["te", "koto", "Humidity", "sensor", "ache"],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "sensor_id": ["Sensors.sensor_id"],
+      "sensor_type": ["Sensors.sensor_type"],
+      "city_name": ["Locations.city_name"],
+      "table_mentions": ["Sensors", "Locations"]
+    },
+    "sql_paraphrases": [
+      "Count humidity sensors in Rajshahi.",
+      "Rajshahi te koyta humidity sensor?"
+    ],
+    "value_spans": [
+      { "text": "Humidity", "column": "Sensors.sensor_type", "type": "STRING" },
+      { "text": "Rajshahi", "column": "Locations.city_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_003",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Readings"],
+      "column_info": [
+        {
+          "table_name": "Readings",
+          "column_name": "reading_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "value",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye beshi (highest) tapmatra (temperature) koto record kora hoise?",
+    "nl_query_english_normalized": "What is the highest temperature recorded?",
+    "sql_query_gold": "SELECT max(T1.value) FROM Readings AS T1 JOIN Sensors AS T2 ON T1.sensor_id = T2.sensor_id WHERE T2.sensor_type = 'Temperature';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "beshi",
+        "tapmatra",
+        "record",
+        "kora",
+        "hoise"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "value": ["Readings.value"],
+      "sensor_type": ["Sensors.sensor_type"],
+      "table_mentions": ["Readings", "Sensors"]
+    },
+    "sql_paraphrases": [
+      "Find the maximum temperature reading.",
+      "Highest temperature koto record hoise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_004",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Sensors"],
+      "column_info": [
+        {
+          "table_name": "Sensors",
+          "column_name": "sensor_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "sensor_type",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) dhoroner (type) koto (how many) sensor ache?",
+    "nl_query_english_normalized": "How many sensors are there of each type?",
+    "sql_query_gold": "SELECT sensor_type, count(sensor_id) FROM Sensors GROUP BY sensor_type;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Prottek", "dhoroner", "koto", "sensor", "ache"],
+      "intent": "SELECT_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "sensor_type": ["Sensors.sensor_type"],
+      "sensor_id": ["Sensors.sensor_id"],
+      "table_mentions": ["Sensors"]
+    },
+    "sql_paraphrases": ["Count sensors per type.", "Kon type er koyta sensor?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_005_DML",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Locations"],
+      "column_info": [
+        {
+          "table_name": "Locations",
+          "column_name": "city_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Locations",
+          "column_name": "latitude",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Locations",
+          "column_name": "longitude",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) location 'Sylhet' (Lat 24.89, Lon 91.87) add koro.",
+    "nl_query_english_normalized": "Add a new location 'Sylhet' (Lat 24.89, Lon 91.87).",
+    "sql_query_gold": "INSERT INTO Locations (city_name, latitude, longitude) VALUES ('Sylhet', 24.89, 91.87);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "location",
+        "Sylhet",
+        "Lat",
+        "Lon",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "city_name": ["Locations.city_name"],
+      "latitude": ["Locations.latitude"],
+      "longitude": ["Locations.longitude"],
+      "table_mentions": ["Locations"]
+    },
+    "sql_paraphrases": [
+      "Insert new location Sylhet.",
+      "Notun location Sylhet add koro."
+    ],
+    "value_spans": [
+      { "text": "Sylhet", "column": "Locations.city_name", "type": "STRING" },
+      { "text": "24.89", "column": "Locations.latitude", "type": "NUMBER" },
+      { "text": "91.87", "column": "Locations.longitude", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_006_DML",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Sensors"],
+      "column_info": [
+        {
+          "table_name": "Sensors",
+          "column_name": "location_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "sensor_type",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) sensor add koro: Location ID 1, Type 'Rain'.",
+    "nl_query_english_normalized": "Add a new sensor: Location ID 1, Type 'Rain'.",
+    "sql_query_gold": "INSERT INTO Sensors (location_id, sensor_type) VALUES (1, 'Rain');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "sensor",
+        "add",
+        "koro",
+        "Location",
+        "ID",
+        "Type",
+        "Rain"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "location_id": ["Sensors.location_id"],
+      "sensor_type": ["Sensors.sensor_type"],
+      "table_mentions": ["Sensors"]
+    },
+    "sql_paraphrases": [
+      "Insert new sensor for location 1.",
+      "Notun sensor add koro location 1 er jonno."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Sensors.location_id", "type": "NUMBER" },
+      { "text": "Rain", "column": "Sensors.sensor_type", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_007_DML",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Readings"],
+      "column_info": [
+        {
+          "table_name": "Readings",
+          "column_name": "sensor_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "value",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "timestamp",
+          "data_type": "DATETIME"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) reading add koro: Sensor ID 1, Value 35.5, Time '2025-10-25 14:00'.",
+    "nl_query_english_normalized": "Add a new reading: Sensor ID 1, Value 35.5, Time '2025-10-25 14:00'.",
+    "sql_query_gold": "INSERT INTO Readings (sensor_id, value, timestamp) VALUES (1, 35.5, '2025-10-25 14:00:00');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "reading",
+        "add",
+        "koro",
+        "Sensor",
+        "ID",
+        "Value",
+        "Time"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "sensor_id": ["Readings.sensor_id"],
+      "value": ["Readings.value"],
+      "timestamp": ["Readings.timestamp"],
+      "table_mentions": ["Readings"]
+    },
+    "sql_paraphrases": [
+      "Insert new reading for sensor 1.",
+      "Notun reading add koro sensor 1 er jonno."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Readings.sensor_id", "type": "NUMBER" },
+      { "text": "35.5", "column": "Readings.value", "type": "NUMBER" },
+      {
+        "text": "2025-10-25 14:00",
+        "column": "Readings.timestamp",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_008_DML",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Readings"],
+      "column_info": [
+        {
+          "table_name": "Readings",
+          "column_name": "reading_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "value",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Reading ID 10-er value update kore 36.0 koro.",
+    "nl_query_english_normalized": "Update the value of Reading ID 10 to 36.0.",
+    "sql_query_gold": "UPDATE Readings SET value = 36.0 WHERE reading_id = 10;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Reading",
+        "ID",
+        "er",
+        "value",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "value": ["Readings.value"],
+      "reading_id": ["Readings.reading_id"],
+      "table_mentions": ["Readings"]
+    },
+    "sql_paraphrases": [
+      "Set reading 10's value to 36.0.",
+      "Reading 10 er value 36.0 koro."
+    ],
+    "value_spans": [
+      { "text": "10", "column": "Readings.reading_id", "type": "NUMBER" },
+      { "text": "36.0", "column": "Readings.value", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_009_DML_nested",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Sensors", "Locations"],
+      "column_info": [
+        {
+          "table_name": "Sensors",
+          "column_name": "sensor_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "location_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Locations",
+          "column_name": "location_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Locations",
+          "column_name": "city_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Sensors.location_id", "Locations.location_id"]]
+    },
+    "nl_query_code_mixed": "'Dhaka' shohor-er (city) shob (all) sensor delete koro.",
+    "nl_query_english_normalized": "Delete all sensors for 'Dhaka' city.",
+    "sql_query_gold": "DELETE FROM Sensors WHERE location_id = (SELECT location_id FROM Locations WHERE city_name = 'Dhaka');",
+    "linguistic_annotations": {
+      "code_switched_words": ["shohor-er", "shob", "sensor", "delete", "koro"],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "location_id": ["Sensors.location_id", "Locations.location_id"],
+      "city_name": ["Locations.city_name"],
+      "table_mentions": ["Sensors", "Locations"]
+    },
+    "sql_paraphrases": [
+      "Remove all sensors in Dhaka.",
+      "Dhaka-r shob sensor delete koro."
+    ],
+    "value_spans": [
+      { "text": "Dhaka", "column": "Locations.city_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_010_DML",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Readings"],
+      "column_info": [
+        {
+          "table_name": "Readings",
+          "column_name": "reading_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "timestamp",
+          "data_type": "DATETIME"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'2024' saal-er (year) purono (old) shob (all) reading delete koro.",
+    "nl_query_english_normalized": "Delete all old readings from the year '2024'.",
+    "sql_query_gold": "DELETE FROM Readings WHERE strftime('%Y', timestamp) = '2024';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "saal-er",
+        "purono",
+        "shob",
+        "reading",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_DATE",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "timestamp": ["Readings.timestamp"],
+      "table_mentions": ["Readings"]
+    },
+    "sql_paraphrases": [
+      "Remove all readings from 2024.",
+      "2024 saal er shob reading delete koro."
+    ],
+    "value_spans": [
+      { "text": "2024", "column": "Readings.timestamp", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_011_DML",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Sensors"],
+      "column_info": [
+        {
+          "table_name": "Sensors",
+          "column_name": "sensor_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Sensor ID 50 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete sensor ID 50 (Test).",
+    "sql_query_gold": "DELETE FROM Sensors WHERE sensor_id = 50;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Sensor", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "sensor_id": ["Sensors.sensor_id"],
+      "table_mentions": ["Sensors"]
+    },
+    "sql_paraphrases": ["Remove sensor 50.", "Sensor 50 delete koro."],
+    "value_spans": [
+      { "text": "50", "column": "Sensors.sensor_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_012_DML",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Locations"],
+      "column_info": [
+        {
+          "table_name": "Locations",
+          "column_name": "location_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Location ID 10 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete location ID 10 (Test).",
+    "sql_query_gold": "DELETE FROM Locations WHERE location_id = 10;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Location", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "location_id": ["Locations.location_id"],
+      "table_mentions": ["Locations"]
+    },
+    "sql_paraphrases": ["Remove location 10.", "Location 10 delete koro."],
+    "value_spans": [
+      { "text": "10", "column": "Locations.location_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_013_DML",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Readings"],
+      "column_info": [
+        {
+          "table_name": "Readings",
+          "column_name": "reading_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Reading ID 100 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete reading ID 100 (Test).",
+    "sql_query_gold": "DELETE FROM Readings WHERE reading_id = 100;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Reading", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "reading_id": ["Readings.reading_id"],
+      "table_mentions": ["Readings"]
+    },
+    "sql_paraphrases": ["Remove reading 100.", "Reading 100 delete koro."],
+    "value_spans": [
+      { "text": "100", "column": "Readings.reading_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_014_nested",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Locations", "Sensors"],
+      "column_info": [
+        {
+          "table_name": "Locations",
+          "column_name": "location_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Locations",
+          "column_name": "city_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "sensor_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "location_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Sensors.location_id", "Locations.location_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) location-er naam (name) dekhao jekhane (where) kono (any) sensor nai (no sensor).",
+    "nl_query_english_normalized": "Show names of locations that have no sensors.",
+    "sql_query_gold": "SELECT city_name FROM Locations WHERE location_id NOT IN (SELECT DISTINCT location_id FROM Sensors);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "location-er",
+        "naam",
+        "dekhao",
+        "jekhane",
+        "kono",
+        "sensor",
+        "nai"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "city_name": ["Locations.city_name"],
+      "location_id": ["Locations.location_id", "Sensors.location_id"],
+      "table_mentions": ["Locations", "Sensors"]
+    },
+    "sql_paraphrases": [
+      "Find locations with no sensors.",
+      "Kon location e kono sensor nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_015_nested",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Sensors", "Readings"],
+      "column_info": [
+        {
+          "table_name": "Sensors",
+          "column_name": "sensor_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "sensor_type",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "reading_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "sensor_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Readings.sensor_id", "Sensors.sensor_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) sensor-er ID dekhao jeta (which) kokhono (never) reading dey (given) ni.",
+    "nl_query_english_normalized": "Show IDs of sensors that have never given a reading.",
+    "sql_query_gold": "SELECT sensor_id FROM Sensors WHERE sensor_id NOT IN (SELECT DISTINCT sensor_id FROM Readings);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "sensor-er",
+        "ID",
+        "dekhao",
+        "jeta",
+        "kokhono",
+        "reading",
+        "dey",
+        "ni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "sensor_id": ["Sensors.sensor_id", "Readings.sensor_id"],
+      "table_mentions": ["Sensors", "Readings"]
+    },
+    "sql_paraphrases": [
+      "Find sensors with no readings.",
+      "Kon sensor kokhono reading dey ni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_016",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Locations", "Sensors"],
+      "column_info": [
+        {
+          "table_name": "Locations",
+          "column_name": "location_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Locations",
+          "column_name": "city_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "sensor_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "location_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Sensors.location_id", "Locations.location_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) location-e koto (how many) sensor ache?",
+    "nl_query_english_normalized": "How many sensors are in each location?",
+    "sql_query_gold": "SELECT T1.city_name, count(T2.sensor_id) FROM Locations AS T1 JOIN Sensors AS T2 ON T1.location_id = T2.location_id GROUP BY T1.city_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "location-e",
+        "koto",
+        "sensor",
+        "ache"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "city_name": ["Locations.city_name"],
+      "sensor_id": ["Sensors.sensor_id"],
+      "table_mentions": ["Locations", "Sensors"]
+    },
+    "sql_paraphrases": [
+      "Count sensors per location.",
+      "Kon location e koyta sensor?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_017",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Sensors", "Readings"],
+      "column_info": [
+        {
+          "table_name": "Sensors",
+          "column_name": "sensor_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "sensor_type",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "reading_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "sensor_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "value",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": [["Readings.sensor_id", "Sensors.sensor_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) sensor type-er average reading koto?",
+    "nl_query_english_normalized": "What is the average reading for each sensor type?",
+    "sql_query_gold": "SELECT T1.sensor_type, avg(T2.value) FROM Sensors AS T1 JOIN Readings AS T2 ON T1.sensor_id = T2.sensor_id GROUP BY T1.sensor_type;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "sensor",
+        "type-er",
+        "average",
+        "reading",
+        "koto"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "sensor_type": ["Sensors.sensor_type"],
+      "value": ["Readings.value"],
+      "table_mentions": ["Sensors", "Readings"]
+    },
+    "sql_paraphrases": [
+      "Average reading value per sensor type.",
+      "Kon sensor type er gor reading koto?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_018",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Locations", "Sensors", "Readings"],
+      "column_info": [
+        {
+          "table_name": "Locations",
+          "column_name": "location_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Locations",
+          "column_name": "city_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "sensor_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "sensor_type",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "location_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "reading_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "sensor_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "value",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": [
+        ["Sensors.location_id", "Locations.location_id"],
+        ["Readings.sensor_id", "Sensors.sensor_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Prottek (each) shohor-er (city) average tapmatra (temperature) koto?",
+    "nl_query_english_normalized": "What is the average temperature for each city?",
+    "sql_query_gold": "SELECT T1.city_name, avg(T2.value) FROM Locations AS T1 JOIN Sensors AS T3 ON T1.location_id = T3.location_id JOIN Readings AS T2 ON T3.sensor_id = T2.sensor_id WHERE T3.sensor_type = 'Temperature' GROUP BY T1.city_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "shohor-er",
+        "average",
+        "tapmatra",
+        "koto"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER_GROUPBY",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "city_name": ["Locations.city_name"],
+      "value": ["Readings.value"],
+      "sensor_type": ["Sensors.sensor_type"],
+      "table_mentions": ["Locations", "Sensors", "Readings"]
+    },
+    "sql_paraphrases": [
+      "Average temperature per city.",
+      "Kon shohor er gor tapmatra koto?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_019_nested",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Locations", "Sensors", "Readings"],
+      "column_info": [
+        {
+          "table_name": "Locations",
+          "column_name": "location_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Locations",
+          "column_name": "city_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "sensor_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "sensor_type",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "location_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "reading_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "sensor_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "value",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": [
+        ["Sensors.location_id", "Locations.location_id"],
+        ["Readings.sensor_id", "Sensors.sensor_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Oi shob (those) location-er naam (name) dekhao jekhane (where) tapmatra (temperature) kokhono (never) 40 degree-er beshi (more than 40) hoyni (been).",
+    "nl_query_english_normalized": "Show names of locations where the temperature has never been more than 40 degrees.",
+    "sql_query_gold": "SELECT city_name FROM Locations WHERE location_id NOT IN (SELECT T1.location_id FROM Sensors AS T1 JOIN Readings AS T2 ON T1.sensor_id = T2.sensor_id WHERE T1.sensor_type = 'Temperature' AND T2.value > 40);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "location-er",
+        "naam",
+        "dekhao",
+        "jekhane",
+        "tapmatra",
+        "kokhono",
+        "degree-er",
+        "beshi",
+        "hoyni"
+      ],
+      "intent": "SELECT_FILTER_NESTED_JOIN",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "city_name": ["Locations.city_name"],
+      "location_id": ["Locations.location_id", "Sensors.location_id"],
+      "sensor_type": ["Sensors.sensor_type"],
+      "value": ["Readings.value"],
+      "table_mentions": ["Locations", "Sensors", "Readings"]
+    },
+    "sql_paraphrases": [
+      "Find locations where temp never exceeded 40.",
+      "Kon location e tapmatra kokhono 40 er beshi hoyni?"
+    ],
+    "value_spans": [
+      { "text": "40", "column": "Readings.value", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_020_nested",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Locations", "Sensors"],
+      "column_info": [
+        {
+          "table_name": "Locations",
+          "column_name": "location_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Locations",
+          "column_name": "city_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "sensor_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "sensor_type",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "location_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Sensors.location_id", "Locations.location_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) location-er naam (name) dekhao jekhane (where) kono (any) 'Rain' sensor nai (no rain sensor).",
+    "nl_query_english_normalized": "Show names of locations that have no 'Rain' sensor.",
+    "sql_query_gold": "SELECT city_name FROM Locations WHERE location_id NOT IN (SELECT location_id FROM Sensors WHERE sensor_type = 'Rain');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "location-er",
+        "naam",
+        "dekhao",
+        "jekhane",
+        "kono",
+        "Rain",
+        "sensor",
+        "nai"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "city_name": ["Locations.city_name"],
+      "location_id": ["Locations.location_id", "Sensors.location_id"],
+      "sensor_type": ["Sensors.sensor_type"],
+      "table_mentions": ["Locations", "Sensors"]
+    },
+    "sql_paraphrases": [
+      "Find locations with no rain sensors.",
+      "Kon location e kono rain sensor nai?"
+    ],
+    "value_spans": [
+      { "text": "Rain", "column": "Sensors.sensor_type", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_021",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Readings"],
+      "column_info": [
+        {
+          "table_name": "Readings",
+          "column_name": "reading_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "timestamp",
+          "data_type": "DATETIME"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye notun (newest) reading-er timestamp ki?",
+    "nl_query_english_normalized": "What is the timestamp of the newest reading?",
+    "sql_query_gold": "SELECT max(timestamp) FROM Readings;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "notun",
+        "reading-er",
+        "timestamp",
+        "ki"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "timestamp": ["Readings.timestamp"],
+      "table_mentions": ["Readings"]
+    },
+    "sql_paraphrases": [
+      "Find the latest reading timestamp.",
+      "Shobcheye notun reading kokhon newa hoise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_022",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Readings"],
+      "column_info": [
+        {
+          "table_name": "Readings",
+          "column_name": "reading_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "timestamp",
+          "data_type": "DATETIME"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye purono (oldest) reading-er timestamp ki?",
+    "nl_query_english_normalized": "What is the timestamp of the oldest reading?",
+    "sql_query_gold": "SELECT min(timestamp) FROM Readings;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "purono",
+        "reading-er",
+        "timestamp",
+        "ki"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "timestamp": ["Readings.timestamp"],
+      "table_mentions": ["Readings"]
+    },
+    "sql_paraphrases": [
+      "Find the earliest reading timestamp.",
+      "Shobcheye purono reading kokhon newa hoise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_023",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Readings"],
+      "column_info": [
+        {
+          "table_name": "Readings",
+          "column_name": "reading_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "value",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "timestamp",
+          "data_type": "DATETIME"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) reading dekhao ja (which) '2025-10-25' tarikh-e (on date) newa hoise.",
+    "nl_query_english_normalized": "Show all readings that were taken on '2025-10-25'.",
+    "sql_query_gold": "SELECT value, timestamp FROM Readings WHERE date(timestamp) = '2025-10-25';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "reading",
+        "dekhao",
+        "ja",
+        "tarikh-e",
+        "newa",
+        "hoise"
+      ],
+      "intent": "SELECT_FILTER_DATE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "value": ["Readings.value"],
+      "timestamp": ["Readings.timestamp"],
+      "table_mentions": ["Readings"]
+    },
+    "sql_paraphrases": [
+      "Find all readings from 2025-10-25.",
+      "2025-10-25 tarikh er shob reading dekhao."
+    ],
+    "value_spans": [
+      { "text": "2025-10-25", "column": "Readings.timestamp", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_024",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Sensors", "Readings"],
+      "column_info": [
+        {
+          "table_name": "Sensors",
+          "column_name": "sensor_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "sensor_type",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "reading_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "sensor_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Readings.sensor_id", "Sensors.sensor_id"]]
+    },
+    "nl_query_code_mixed": "Shob (all) 'Rain' sensor-er koto (how many) reading newa hoise?",
+    "nl_query_english_normalized": "How many readings were taken from all 'Rain' sensors?",
+    "sql_query_gold": "SELECT count(T1.reading_id) FROM Readings AS T1 JOIN Sensors AS T2 ON T1.sensor_id = T2.sensor_id WHERE T2.sensor_type = 'Rain';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "Rain",
+        "sensor-er",
+        "koto",
+        "reading",
+        "newa",
+        "hoise"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "reading_id": ["Readings.reading_id"],
+      "sensor_type": ["Sensors.sensor_type"],
+      "table_mentions": ["Readings", "Sensors"]
+    },
+    "sql_paraphrases": [
+      "Count all readings from rain sensors.",
+      "Rain sensor theke koyta reading newa hoise?"
+    ],
+    "value_spans": [
+      { "text": "Rain", "column": "Sensors.sensor_type", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_025",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Locations"],
+      "column_info": [
+        {
+          "table_name": "Locations",
+          "column_name": "location_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Locations",
+          "column_name": "city_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto (how many) shohor (city) monitor kora hocche?",
+    "nl_query_english_normalized": "How many cities are being monitored?",
+    "sql_query_gold": "SELECT count(location_id) FROM Locations;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Koto", "shohor", "monitor", "kora", "hocche"],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "location_id": ["Locations.location_id"],
+      "table_mentions": ["Locations"]
+    },
+    "sql_paraphrases": [
+      "Count all locations.",
+      "Koyta shohor monitor kora hocche?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_026",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Locations"],
+      "column_info": [
+        {
+          "table_name": "Locations",
+          "column_name": "location_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Locations",
+          "column_name": "city_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob (those) shohor-er (city) naam (name) dekhao jetar (which) naam-e 'R' ache.",
+    "nl_query_english_normalized": "Show names of cities that have 'R' in their name.",
+    "sql_query_gold": "SELECT city_name FROM Locations WHERE city_name LIKE '%R%';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "shohor-er",
+        "naam",
+        "dekhao",
+        "jetar",
+        "naam-e",
+        "ache"
+      ],
+      "intent": "SELECT_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "city_name": ["Locations.city_name"],
+      "table_mentions": ["Locations"]
+    },
+    "sql_paraphrases": [
+      "Find cities with 'R' in the name.",
+      "Kon shohor er naam e 'R' ache?"
+    ],
+    "value_spans": [
+      { "text": "R", "column": "Locations.city_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_027",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Readings"],
+      "column_info": [
+        {
+          "table_name": "Readings",
+          "column_name": "reading_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "value",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto (how many) reading-er value 0 (zero) ache?",
+    "nl_query_english_normalized": "How many readings have a value of 0?",
+    "sql_query_gold": "SELECT count(reading_id) FROM Readings WHERE value = 0;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Koto", "reading-er", "value", "zero", "ache"],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "reading_id": ["Readings.reading_id"],
+      "value": ["Readings.value"],
+      "table_mentions": ["Readings"]
+    },
+    "sql_paraphrases": [
+      "Count readings with value 0.",
+      "Koyta reading er value 0?"
+    ],
+    "value_spans": [
+      { "text": "0", "column": "Readings.value", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_028",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Sensors", "Readings"],
+      "column_info": [
+        {
+          "table_name": "Sensors",
+          "column_name": "sensor_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "reading_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "sensor_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Readings.sensor_id", "Sensors.sensor_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) 3-ta (3) sensor shobcheye beshi (most) reading dise?",
+    "nl_query_english_normalized": "Which 3 sensors gave the most readings?",
+    "sql_query_gold": "SELECT sensor_id FROM Readings GROUP BY sensor_id ORDER BY count(reading_id) DESC LIMIT 3;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "ta",
+        "sensor",
+        "shobcheye",
+        "beshi",
+        "reading",
+        "dise"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "sensor_id": ["Readings.sensor_id"],
+      "reading_id": ["Readings.reading_id"],
+      "table_mentions": ["Readings"]
+    },
+    "sql_paraphrases": [
+      "Find top 3 sensors by reading count.",
+      "Kon 3 ta sensor shobcheye beshi reading dise?"
+    ],
+    "value_spans": [{ "text": "3", "column": "LIMIT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_029",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Readings"],
+      "column_info": [
+        {
+          "table_name": "Readings",
+          "column_name": "reading_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "timestamp",
+          "data_type": "DATETIME"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'October' maash-e (in month) koto (how many) reading newa hoise?",
+    "nl_query_english_normalized": "How many readings were taken in the month of 'October'?",
+    "sql_query_gold": "SELECT count(reading_id) FROM Readings WHERE strftime('%m', timestamp) = '10';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "October",
+        "maash-e",
+        "koto",
+        "reading",
+        "newa",
+        "hoise"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER_DATE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "reading_id": ["Readings.reading_id"],
+      "timestamp": ["Readings.timestamp"],
+      "table_mentions": ["Readings"]
+    },
+    "sql_paraphrases": [
+      "Count readings from October.",
+      "October mashe koyta reading newa hoise?"
+    ],
+    "value_spans": [
+      { "text": "October", "column": "Readings.timestamp", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "weather_monitor_db",
+    "query_id": "wm_030",
+    "db_schema": {
+      "db_name": "Weather Monitoring System",
+      "table_names": ["Locations", "Sensors", "Readings"],
+      "column_info": [
+        {
+          "table_name": "Locations",
+          "column_name": "location_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Locations",
+          "column_name": "city_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "sensor_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "sensor_type",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Sensors",
+          "column_name": "location_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "reading_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "sensor_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Readings",
+          "column_name": "value",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": [
+        ["Sensors.location_id", "Locations.location_id"],
+        ["Readings.sensor_id", "Sensors.sensor_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Dhaka'-r shobcheye kom (lowest) 'Humidity' koto chilo?",
+    "nl_query_english_normalized": "What was the lowest 'Humidity' in 'Dhaka'?",
+    "sql_query_gold": "SELECT min(T1.value) FROM Readings AS T1 JOIN Sensors AS T2 ON T1.sensor_id = T2.sensor_id JOIN Locations AS T3 ON T2.location_id = T3.location_id WHERE T3.city_name = 'Dhaka' AND T2.sensor_type = 'Humidity';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "r",
+        "shobcheye",
+        "kom",
+        "Humidity",
+        "koto",
+        "chilo"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "value": ["Readings.value"],
+      "city_name": ["Locations.city_name"],
+      "sensor_type": ["Sensors.sensor_type"],
+      "table_mentions": ["Readings", "Sensors", "Locations"]
+    },
+    "sql_paraphrases": [
+      "Find the minimum humidity in Dhaka.",
+      "Dhaka-r shobcheye kom humidity koto?"
+    ],
+    "value_spans": [
+      { "text": "Dhaka", "column": "Locations.city_name", "type": "STRING" },
+      { "text": "Humidity", "column": "Sensors.sensor_type", "type": "STRING" }
+    ]
+  }
+]

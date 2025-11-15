@@ -1,0 +1,1699 @@
+[
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_001",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Hotels", "Rooms", "Guests", "Bookings"],
+      "column_info": [
+        {
+          "table_name": "Hotels",
+          "column_name": "hotel_id",
+          "data_type": "INT",
+          "is_pk": true,
+          "meaning": "Unique ID for the hotel."
+        },
+        {
+          "table_name": "Hotels",
+          "column_name": "hotel_name",
+          "data_type": "TEXT",
+          "meaning": "Name of the hotel."
+        },
+        {
+          "table_name": "Hotels",
+          "column_name": "location",
+          "data_type": "TEXT",
+          "meaning": "City or area where the hotel is located (e.g., Rajshahi, Cox's Bazar)."
+        },
+        {
+          "table_name": "Rooms",
+          "column_name": "room_id",
+          "data_type": "INT",
+          "is_pk": true,
+          "meaning": "Unique ID for the room."
+        },
+        {
+          "table_name": "Rooms",
+          "column_name": "hotel_id",
+          "data_type": "INT",
+          "is_pk": false,
+          "meaning": "Foreign key linking to Hotels."
+        },
+        {
+          "table_name": "Rooms",
+          "column_name": "room_type",
+          "data_type": "TEXT",
+          "meaning": "Type of room (e.g., Single, Double, Suite)."
+        },
+        {
+          "table_name": "Rooms",
+          "column_name": "price_per_night",
+          "data_type": "REAL",
+          "meaning": "Cost per night in Taka."
+        },
+        {
+          "table_name": "Rooms",
+          "column_name": "is_available",
+          "data_type": "BOOLEAN",
+          "meaning": "Whether the room is currently available."
+        },
+        {
+          "table_name": "Guests",
+          "column_name": "guest_id",
+          "data_type": "INT",
+          "is_pk": true,
+          "meaning": "Unique ID for the guest."
+        },
+        {
+          "table_name": "Guests",
+          "column_name": "guest_name",
+          "data_type": "TEXT",
+          "meaning": "Guest's full name."
+        },
+        {
+          "table_name": "Guests",
+          "column_name": "guest_phone",
+          "data_type": "TEXT",
+          "meaning": "Guest's phone number."
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true,
+          "meaning": "Unique ID for the booking."
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "guest_id",
+          "data_type": "INT",
+          "is_pk": false,
+          "meaning": "Foreign key linking to Guests."
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "room_id",
+          "data_type": "INT",
+          "is_pk": false,
+          "meaning": "Foreign key linking to Rooms."
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "check_in_date",
+          "data_type": "DATE",
+          "meaning": "Date the guest checks in."
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "check_out_date",
+          "data_type": "DATE",
+          "meaning": "Date the guest checks out."
+        }
+      ],
+      "foreign_keys": [
+        ["Rooms.hotel_id", "Hotels.hotel_id"],
+        ["Bookings.guest_id", "Guests.guest_id"],
+        ["Bookings.room_id", "Rooms.room_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Rajshahi'-te obosthito (located) shob (all) hotel-er naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the names of all hotels located in 'Rajshahi'.",
+    "sql_query_gold": "SELECT hotel_name FROM Hotels WHERE location = 'Rajshahi';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "te",
+        "obosthito",
+        "shob",
+        "hotel-er",
+        "naam",
+        "dekhao"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "hotel_name": ["Hotels.hotel_name"],
+      "location": ["Hotels.location"],
+      "table_mentions": ["Hotels"]
+    },
+    "sql_paraphrases": [
+      "Find hotels in Rajshahi.",
+      "Rajshahi te ki ki hotel ache?"
+    ],
+    "value_spans": [
+      { "text": "Rajshahi", "column": "Hotels.location", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_002",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Rooms"],
+      "column_info": [
+        {
+          "table_name": "Rooms",
+          "column_name": "room_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Rooms",
+          "column_name": "room_type",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Rooms",
+          "column_name": "is_available",
+          "data_type": "BOOLEAN"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto (how many) 'Double' room ekhon (now) available ache?",
+    "nl_query_english_normalized": "How many 'Double' rooms are available now?",
+    "sql_query_gold": "SELECT count(room_id) FROM Rooms WHERE room_type = 'Double' AND is_available = TRUE;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Koto",
+        "Double",
+        "room",
+        "ekhon",
+        "available",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "room_id": ["Rooms.room_id"],
+      "room_type": ["Rooms.room_type"],
+      "is_available": ["Rooms.is_available"],
+      "table_mentions": ["Rooms"]
+    },
+    "sql_paraphrases": [
+      "Count available double rooms.",
+      "Koyta double room khali ache?"
+    ],
+    "value_spans": [
+      { "text": "Double", "column": "Rooms.room_type", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_003",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Guests", "Bookings", "Rooms"],
+      "column_info": [
+        {
+          "table_name": "Guests",
+          "column_name": "guest_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Guests",
+          "column_name": "guest_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "guest_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "room_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Rooms",
+          "column_name": "room_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Rooms",
+          "column_name": "room_type",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [
+        ["Bookings.guest_id", "Guests.guest_id"],
+        ["Bookings.room_id", "Rooms.room_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Guest 'Ali Hasan' kon (which) type-er room book korche?",
+    "nl_query_english_normalized": "Which type of room did guest 'Ali Hasan' book?",
+    "sql_query_gold": "SELECT T3.room_type FROM Guests AS T1 JOIN Bookings AS T2 ON T1.guest_id = T2.guest_id JOIN Rooms AS T3 ON T2.room_id = T3.room_id WHERE T1.guest_name = 'Ali Hasan';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Guest",
+        "kon",
+        "type-er",
+        "room",
+        "book",
+        "korche"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "room_type": ["Rooms.room_type"],
+      "guest_name": ["Guests.guest_name"],
+      "table_mentions": ["Guests", "Bookings", "Rooms"]
+    },
+    "sql_paraphrases": [
+      "Find room type booked by Ali Hasan.",
+      "Ali Hasan kon type er room book korse?"
+    ],
+    "value_spans": [
+      { "text": "Ali Hasan", "column": "Guests.guest_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_004",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Rooms"],
+      "column_info": [
+        {
+          "table_name": "Rooms",
+          "column_name": "room_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Rooms",
+          "column_name": "price_per_night",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye kom (lowest) price-er room-er daam (price) koto?",
+    "nl_query_english_normalized": "What is the price of the lowest-priced room?",
+    "sql_query_gold": "SELECT min(price_per_night) FROM Rooms;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "kom",
+        "price-er",
+        "room-er",
+        "daam",
+        "koto"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "price_per_night": ["Rooms.price_per_night"],
+      "table_mentions": ["Rooms"]
+    },
+    "sql_paraphrases": [
+      "Find the minimum room price.",
+      "Shobcheye kom daami room er price koto?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_005",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Hotels", "Rooms"],
+      "column_info": [
+        {
+          "table_name": "Hotels",
+          "column_name": "hotel_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Hotels",
+          "column_name": "hotel_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Rooms",
+          "column_name": "room_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Rooms",
+          "column_name": "hotel_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Rooms",
+          "column_name": "price_per_night",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": [["Rooms.hotel_id", "Hotels.hotel_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) hotel-er average room price koto?",
+    "nl_query_english_normalized": "What is the average room price for each hotel?",
+    "sql_query_gold": "SELECT T1.hotel_name, avg(T2.price_per_night) FROM Hotels AS T1 JOIN Rooms AS T2 ON T1.hotel_id = T2.hotel_id GROUP BY T1.hotel_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "hotel-er",
+        "average",
+        "room",
+        "price",
+        "koto"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "hotel_name": ["Hotels.hotel_name"],
+      "price_per_night": ["Rooms.price_per_night"],
+      "table_mentions": ["Hotels", "Rooms"]
+    },
+    "sql_paraphrases": [
+      "Average room price per hotel.",
+      "Kon hotel er room er average price koto?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_006_DML",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Hotels"],
+      "column_info": [
+        {
+          "table_name": "Hotels",
+          "column_name": "hotel_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Hotels",
+          "column_name": "location",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) hotel 'Hotel Star' (Location 'Dhaka') add koro.",
+    "nl_query_english_normalized": "Add a new hotel 'Hotel Star' (Location 'Dhaka').",
+    "sql_query_gold": "INSERT INTO Hotels (hotel_name, location) VALUES ('Hotel Star', 'Dhaka');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "hotel",
+        "Hotel",
+        "Star",
+        "Location",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "hotel_name": ["Hotels.hotel_name"],
+      "location": ["Hotels.location"],
+      "table_mentions": ["Hotels"]
+    },
+    "sql_paraphrases": [
+      "Insert new hotel Hotel Star.",
+      "Notun hotel Hotel Star add koro."
+    ],
+    "value_spans": [
+      { "text": "Hotel Star", "column": "Hotels.hotel_name", "type": "STRING" },
+      { "text": "Dhaka", "column": "Hotels.location", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_007_DML",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Guests"],
+      "column_info": [
+        {
+          "table_name": "Guests",
+          "column_name": "guest_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Guests",
+          "column_name": "guest_phone",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) guest 'Mariam Begum' (Phone '018...') add koro.",
+    "nl_query_english_normalized": "Add a new guest 'Mariam Begum' (Phone '018...').",
+    "sql_query_gold": "INSERT INTO Guests (guest_name, guest_phone) VALUES ('Mariam Begum', '01811111111');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "guest",
+        "Mariam",
+        "Begum",
+        "Phone",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "guest_name": ["Guests.guest_name"],
+      "guest_phone": ["Guests.guest_phone"],
+      "table_mentions": ["Guests"]
+    },
+    "sql_paraphrases": [
+      "Insert new guest Mariam Begum.",
+      "Notun guest Mariam Begum add koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Mariam Begum",
+        "column": "Guests.guest_name",
+        "type": "STRING"
+      },
+      { "text": "018...", "column": "Guests.guest_phone", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_008_DML",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Rooms"],
+      "column_info": [
+        {
+          "table_name": "Rooms",
+          "column_name": "hotel_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Rooms",
+          "column_name": "room_type",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Rooms",
+          "column_name": "price_per_night",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) room add koro: Hotel ID 1, Type 'Suite', Price 5000.",
+    "nl_query_english_normalized": "Add a new room: Hotel ID 1, Type 'Suite', Price 5000.",
+    "sql_query_gold": "INSERT INTO Rooms (hotel_id, room_type, price_per_night) VALUES (1, 'Suite', 5000);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "room",
+        "add",
+        "koro",
+        "Hotel",
+        "ID",
+        "Type",
+        "Suite",
+        "Price"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "hotel_id": ["Rooms.hotel_id"],
+      "room_type": ["Rooms.room_type"],
+      "price_per_night": ["Rooms.price_per_night"],
+      "table_mentions": ["Rooms"]
+    },
+    "sql_paraphrases": [
+      "Insert new Suite room for hotel 1.",
+      "Hotel 1 er jonno notun Suite room add koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Rooms.hotel_id", "type": "NUMBER" },
+      { "text": "Suite", "column": "Rooms.room_type", "type": "STRING" },
+      { "text": "5000", "column": "Rooms.price_per_night", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_009_DML",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Bookings"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "guest_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "room_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "check_in_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) booking koro: Guest ID 1, Room ID 2, Check-in '2025-11-10'.",
+    "nl_query_english_normalized": "Make a new booking: Guest ID 1, Room ID 2, Check-in '2025-11-10'.",
+    "sql_query_gold": "INSERT INTO Bookings (guest_id, room_id, check_in_date) VALUES (1, 2, '2025-11-10');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "booking",
+        "koro",
+        "Guest",
+        "ID",
+        "Room",
+        "ID",
+        "Check-in"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "guest_id": ["Bookings.guest_id"],
+      "room_id": ["Bookings.room_id"],
+      "check_in_date": ["Bookings.check_in_date"],
+      "table_mentions": ["Bookings"]
+    },
+    "sql_paraphrases": [
+      "Insert new booking for guest 1.",
+      "Guest 1 er jonno notun booking koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Bookings.guest_id", "type": "NUMBER" },
+      { "text": "2", "column": "Bookings.room_id", "type": "NUMBER" },
+      {
+        "text": "2025-11-10",
+        "column": "Bookings.check_in_date",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_010_DML",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Rooms"],
+      "column_info": [
+        {
+          "table_name": "Rooms",
+          "column_name": "room_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Rooms",
+          "column_name": "price_per_night",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Room ID 1-er price update kore 1500 taka koro.",
+    "nl_query_english_normalized": "Update the price of Room ID 1 to 1500 taka.",
+    "sql_query_gold": "UPDATE Rooms SET price_per_night = 1500 WHERE room_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Room",
+        "ID",
+        "er",
+        "price",
+        "update",
+        "kore",
+        "taka",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "price_per_night": ["Rooms.price_per_night"],
+      "room_id": ["Rooms.room_id"],
+      "table_mentions": ["Rooms"]
+    },
+    "sql_paraphrases": [
+      "Set room 1's price to 1500.",
+      "Room 1 er price 1500 koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Rooms.room_id", "type": "NUMBER" },
+      { "text": "1500", "column": "Rooms.price_per_night", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_011_DML",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Guests"],
+      "column_info": [
+        {
+          "table_name": "Guests",
+          "column_name": "guest_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Guests",
+          "column_name": "guest_phone",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Guest ID 2-er phone number update kore '019...' koro.",
+    "nl_query_english_normalized": "Update the phone number of Guest ID 2 to '019...'.",
+    "sql_query_gold": "UPDATE Guests SET guest_phone = '01911111111' WHERE guest_id = 2;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Guest",
+        "ID",
+        "er",
+        "phone",
+        "number",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "guest_phone": ["Guests.guest_phone"],
+      "guest_id": ["Guests.guest_id"],
+      "table_mentions": ["Guests"]
+    },
+    "sql_paraphrases": [
+      "Set guest 2's phone to 019...",
+      "Guest 2 er phone 019... koro."
+    ],
+    "value_spans": [
+      { "text": "2", "column": "Guests.guest_id", "type": "NUMBER" },
+      { "text": "019...", "column": "Guests.guest_phone", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_012_DML",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Bookings"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "check_out_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Booking ID 1-er check_out_date '2025-11-15' hishebe (as) update koro.",
+    "nl_query_english_normalized": "Update the check_out_date of Booking ID 1 as '2025-11-15'.",
+    "sql_query_gold": "UPDATE Bookings SET check_out_date = '2025-11-15' WHERE booking_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Booking",
+        "ID",
+        "er",
+        "check_out_date",
+        "hishebe",
+        "update",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "check_out_date": ["Bookings.check_out_date"],
+      "booking_id": ["Bookings.booking_id"],
+      "table_mentions": ["Bookings"]
+    },
+    "sql_paraphrases": [
+      "Set booking 1's check out date.",
+      "Booking 1 er check out date update koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Bookings.booking_id", "type": "NUMBER" },
+      {
+        "text": "2025-11-15",
+        "column": "Bookings.check_out_date",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_013_DML",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Rooms"],
+      "column_info": [
+        {
+          "table_name": "Rooms",
+          "column_name": "room_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Room ID 10 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete room ID 10 (Test).",
+    "sql_query_gold": "DELETE FROM Rooms WHERE room_id = 10;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Room", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "room_id": ["Rooms.room_id"],
+      "table_mentions": ["Rooms"]
+    },
+    "sql_paraphrases": ["Remove room 10.", "Room 10 delete koro."],
+    "value_spans": [
+      { "text": "10", "column": "Rooms.room_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_014_DML",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Guests"],
+      "column_info": [
+        {
+          "table_name": "Guests",
+          "column_name": "guest_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Guest ID 5 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete guest ID 5 (Test).",
+    "sql_query_gold": "DELETE FROM Guests WHERE guest_id = 5;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Guest", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "guest_id": ["Guests.guest_id"],
+      "table_mentions": ["Guests"]
+    },
+    "sql_paraphrases": ["Remove guest 5.", "Guest 5 delete koro."],
+    "value_spans": [
+      { "text": "5", "column": "Guests.guest_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_015_DML",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Bookings"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Booking ID 100 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete booking ID 100 (Test).",
+    "sql_query_gold": "DELETE FROM Bookings WHERE booking_id = 100;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Booking", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "booking_id": ["Bookings.booking_id"],
+      "table_mentions": ["Bookings"]
+    },
+    "sql_paraphrases": ["Remove booking 100.", "Booking 100 delete koro."],
+    "value_spans": [
+      { "text": "100", "column": "Bookings.booking_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_016",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Rooms"],
+      "column_info": [
+        {
+          "table_name": "Rooms",
+          "column_name": "room_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Rooms",
+          "column_name": "room_type",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) type-er koto (how many) room ache?",
+    "nl_query_english_normalized": "How many rooms are there for each type?",
+    "sql_query_gold": "SELECT room_type, count(room_id) FROM Rooms GROUP BY room_type;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Prottek", "type-er", "koto", "room", "ache"],
+      "intent": "SELECT_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "room_type": ["Rooms.room_type"],
+      "room_id": ["Rooms.room_id"],
+      "table_mentions": ["Rooms"]
+    },
+    "sql_paraphrases": ["Count rooms per type.", "Kon type er koyta room?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_017",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Bookings"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "guest_id",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kotojon (how many) unique guest booking korche?",
+    "nl_query_english_normalized": "How many unique guests have made a booking?",
+    "sql_query_gold": "SELECT count(DISTINCT guest_id) FROM Bookings;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kotojon",
+        "unique",
+        "guest",
+        "booking",
+        "korche"
+      ],
+      "intent": "SELECT_AGGREGATE_DISTINCT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "guest_id": ["Bookings.guest_id"],
+      "table_mentions": ["Bookings"]
+    },
+    "sql_paraphrases": [
+      "Count of unique guests with bookings.",
+      "Koto jon alada guest booking korse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_018",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Bookings", "Guests"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "guest_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Guests",
+          "column_name": "guest_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Guests",
+          "column_name": "guest_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Bookings.guest_id", "Guests.guest_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) guest shobcheye beshi (most) booking korche?",
+    "nl_query_english_normalized": "Which guest made the most bookings?",
+    "sql_query_gold": "SELECT T1.guest_name FROM Guests AS T1 JOIN Bookings AS T2 ON T1.guest_id = T2.guest_id GROUP BY T1.guest_name ORDER BY count(T2.booking_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "guest",
+        "shobcheye",
+        "beshi",
+        "booking",
+        "korche"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "guest_name": ["Guests.guest_name"],
+      "booking_id": ["Bookings.booking_id"],
+      "table_mentions": ["Guests", "Bookings"]
+    },
+    "sql_paraphrases": [
+      "Find the guest with the most bookings.",
+      "Kon guest shobcheye beshi booking korse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_019_nested",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Hotels", "Rooms"],
+      "column_info": [
+        {
+          "table_name": "Hotels",
+          "column_name": "hotel_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Hotels",
+          "column_name": "hotel_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Rooms",
+          "column_name": "room_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Rooms",
+          "column_name": "hotel_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Rooms.hotel_id", "Hotels.hotel_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) hotel-er naam (name) dekhao jader (which) kono (any) room listed nai (not listed).",
+    "nl_query_english_normalized": "Show names of hotels that have no rooms listed.",
+    "sql_query_gold": "SELECT hotel_name FROM Hotels WHERE hotel_id NOT IN (SELECT DISTINCT hotel_id FROM Rooms);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "hotel-er",
+        "naam",
+        "dekhao",
+        "jader",
+        "kono",
+        "room",
+        "listed",
+        "nai"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "hotel_name": ["Hotels.hotel_name"],
+      "hotel_id": ["Hotels.hotel_id", "Rooms.hotel_id"],
+      "table_mentions": ["Hotels", "Rooms"]
+    },
+    "sql_paraphrases": [
+      "Find hotels with no rooms.",
+      "Kon hotel er kono room listed nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_020_nested",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Rooms", "Bookings"],
+      "column_info": [
+        {
+          "table_name": "Rooms",
+          "column_name": "room_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Rooms",
+          "column_name": "room_type",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "room_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Bookings.room_id", "Rooms.room_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) room ID dekhao ja (which) kokhono (never) book kora hoyni (booked).",
+    "nl_query_english_normalized": "Show room IDs that have never been booked.",
+    "sql_query_gold": "SELECT room_id FROM Rooms WHERE room_id NOT IN (SELECT DISTINCT room_id FROM Bookings);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "room",
+        "ID",
+        "dekhao",
+        "ja",
+        "kokhono",
+        "book",
+        "kora",
+        "hoyni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "room_id": ["Rooms.room_id", "Bookings.room_id"],
+      "table_mentions": ["Rooms", "Bookings"]
+    },
+    "sql_paraphrases": [
+      "Find rooms that were never booked.",
+      "Kon room kokhono book hoyni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_021_nested",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Guests", "Bookings"],
+      "column_info": [
+        {
+          "table_name": "Guests",
+          "column_name": "guest_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Guests",
+          "column_name": "guest_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "guest_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Bookings.guest_id", "Guests.guest_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) guest-der naam (name) dekhao jara (who) kokhono (never) booking koreni (booked).",
+    "nl_query_english_normalized": "Show names of guests who have never made a booking.",
+    "sql_query_gold": "SELECT guest_name FROM Guests WHERE guest_id NOT IN (SELECT DISTINCT guest_id FROM Bookings);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "guest-der",
+        "naam",
+        "dekhao",
+        "jara",
+        "kokhono",
+        "booking",
+        "koreni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "guest_name": ["Guests.guest_name"],
+      "guest_id": ["Guests.guest_id", "Bookings.guest_id"],
+      "table_mentions": ["Guests", "Bookings"]
+    },
+    "sql_paraphrases": [
+      "Find guests with no bookings.",
+      "Kon guest kokhono book koreni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_022",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Rooms"],
+      "column_info": [
+        {
+          "table_name": "Rooms",
+          "column_name": "room_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Rooms",
+          "column_name": "room_type",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Rooms",
+          "column_name": "price_per_night",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye daami (most expensive) 'Single' room-er price koto?",
+    "nl_query_english_normalized": "What is the price of the most expensive 'Single' room?",
+    "sql_query_gold": "SELECT max(price_per_night) FROM Rooms WHERE room_type = 'Single';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "daami",
+        "Single",
+        "room-er",
+        "price",
+        "koto"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "price_per_night": ["Rooms.price_per_night"],
+      "room_type": ["Rooms.room_type"],
+      "table_mentions": ["Rooms"]
+    },
+    "sql_paraphrases": [
+      "Max price for a single room.",
+      "Shobcheye daami single room er price koto?"
+    ],
+    "value_spans": [
+      { "text": "Single", "column": "Rooms.room_type", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_023",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Bookings"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "check_in_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye purono (oldest) booking kon (which) tarikhe (date) kora hoyechilo?",
+    "nl_query_english_normalized": "On which date was the oldest booking made?",
+    "sql_query_gold": "SELECT min(check_in_date) FROM Bookings;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "purono",
+        "booking",
+        "kon",
+        "tarikhe",
+        "kora",
+        "hoyechilo"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "check_in_date": ["Bookings.check_in_date"],
+      "table_mentions": ["Bookings"]
+    },
+    "sql_paraphrases": [
+      "Find the earliest booking date.",
+      "Shobcheye purono booking kobe kora hoise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_024",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Bookings", "Rooms"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "room_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Rooms",
+          "column_name": "room_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Rooms",
+          "column_name": "room_type",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Bookings.room_id", "Rooms.room_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) room type shobcheye beshi (most) book kora hoy?",
+    "nl_query_english_normalized": "Which room type is booked the most?",
+    "sql_query_gold": "SELECT T1.room_type FROM Rooms AS T1 JOIN Bookings AS T2 ON T1.room_id = T2.room_id GROUP BY T1.room_type ORDER BY count(T2.booking_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "room",
+        "type",
+        "shobcheye",
+        "beshi",
+        "book",
+        "kora",
+        "hoy"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "room_type": ["Rooms.room_type"],
+      "booking_id": ["Bookings.booking_id"],
+      "table_mentions": ["Rooms", "Bookings"]
+    },
+    "sql_paraphrases": [
+      "Find the most booked room type.",
+      "Kon type room shobcheye beshi book hoy?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_025",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Bookings"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "check_in_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'2025-11' mash-e (in month) koto (how many) booking hoyechilo?",
+    "nl_query_english_normalized": "How many bookings were made in the month '2025-11'?",
+    "sql_query_gold": "SELECT count(booking_id) FROM Bookings WHERE strftime('%Y-%m', check_in_date) = '2025-11';",
+    "linguistic_annotations": {
+      "code_switched_words": ["mash-e", "koto", "booking", "hoyechilo"],
+      "intent": "SELECT_AGGREGATE_FILTER_DATE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "booking_id": ["Bookings.booking_id"],
+      "check_in_date": ["Bookings.check_in_date"],
+      "table_mentions": ["Bookings"]
+    },
+    "sql_paraphrases": [
+      "Count bookings in November 2025.",
+      "2025 November e koyta booking hoise?"
+    ],
+    "value_spans": [
+      {
+        "text": "2025-11",
+        "column": "Bookings.check_in_date",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_026_DML_nested",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Bookings", "Guests"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "guest_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Guests",
+          "column_name": "guest_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Guests",
+          "column_name": "guest_phone",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Bookings.guest_id", "Guests.guest_id"]]
+    },
+    "nl_query_code_mixed": "Phone number '018...'-er guest-er shob (all) booking delete koro.",
+    "nl_query_english_normalized": "Delete all bookings for the guest with phone number '018...'.",
+    "sql_query_gold": "DELETE FROM Bookings WHERE guest_id = (SELECT guest_id FROM Guests WHERE guest_phone = '01811111111');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Phone",
+        "number",
+        "er",
+        "guest-er",
+        "shob",
+        "booking",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "guest_id": ["Bookings.guest_id", "Guests.guest_id"],
+      "guest_phone": ["Guests.guest_phone"],
+      "table_mentions": ["Bookings", "Guests"]
+    },
+    "sql_paraphrases": [
+      "Remove all bookings for guest with phone 018...",
+      "Phone 018... er guest er shob booking delete koro."
+    ],
+    "value_spans": [
+      { "text": "018...", "column": "Guests.guest_phone", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_027_DML_nested",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Bookings", "Rooms"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "room_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Rooms",
+          "column_name": "room_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Rooms",
+          "column_name": "room_type",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Bookings.room_id", "Rooms.room_id"]]
+    },
+    "nl_query_code_mixed": "'Suite' type-er room-er shob (all) booking delete koro.",
+    "nl_query_english_normalized": "Delete all bookings for 'Suite' type rooms.",
+    "sql_query_gold": "DELETE FROM Bookings WHERE room_id IN (SELECT room_id FROM Rooms WHERE room_type = 'Suite');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Suite",
+        "type-er",
+        "room-er",
+        "shob",
+        "booking",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "room_id": ["Bookings.room_id", "Rooms.room_id"],
+      "room_type": ["Rooms.room_type"],
+      "table_mentions": ["Bookings", "Rooms"]
+    },
+    "sql_paraphrases": [
+      "Remove all bookings for Suite rooms.",
+      "Suite room er shob booking delete koro."
+    ],
+    "value_spans": [
+      { "text": "Suite", "column": "Rooms.room_type", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_028_DML",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Rooms"],
+      "column_info": [
+        {
+          "table_name": "Rooms",
+          "column_name": "room_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Rooms",
+          "column_name": "is_available",
+          "data_type": "BOOLEAN"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Room ID 3 ke (to) 'Available' hishebe (as) mark koro.",
+    "nl_query_english_normalized": "Mark Room ID 3 as 'Available'.",
+    "sql_query_gold": "UPDATE Rooms SET is_available = TRUE WHERE room_id = 3;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Room",
+        "ID",
+        "ke",
+        "Available",
+        "hishebe",
+        "mark",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "is_available": ["Rooms.is_available"],
+      "room_id": ["Rooms.room_id"],
+      "table_mentions": ["Rooms"]
+    },
+    "sql_paraphrases": [
+      "Set room 3 to available.",
+      "Room 3 ke available mark koro."
+    ],
+    "value_spans": [
+      { "text": "3", "column": "Rooms.room_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_029",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Bookings"],
+      "column_info": [
+        {
+          "table_name": "Bookings",
+          "column_name": "booking_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "check_in_date",
+          "data_type": "DATE"
+        },
+        {
+          "table_name": "Bookings",
+          "column_name": "check_out_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob (those) booking dekhao jader (whose) stay duration 7 din-er beshi (more than 7 days).",
+    "nl_query_english_normalized": "Show bookings whose stay duration is more than 7 days.",
+    "sql_query_gold": "SELECT booking_id FROM Bookings WHERE julianday(check_out_date) - julianday(check_in_date) > 7;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "booking",
+        "dekhao",
+        "jader",
+        "stay",
+        "duration",
+        "din-er",
+        "beshi"
+      ],
+      "intent": "SELECT_FILTER_DATE_CALCULATION",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "booking_id": ["Bookings.booking_id"],
+      "check_in_date": ["Bookings.check_in_date"],
+      "check_out_date": ["Bookings.check_out_date"],
+      "table_mentions": ["Bookings"]
+    },
+    "sql_paraphrases": [
+      "Find bookings longer than 7 days.",
+      "Kon booking gulo 7 diner beshi?"
+    ],
+    "value_spans": [
+      { "text": "7", "column": "DATE_DIFFERENCE", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "hotel_db",
+    "query_id": "hotel_030",
+    "db_schema": {
+      "db_name": "Hotel Management",
+      "table_names": ["Guests"],
+      "column_info": [
+        {
+          "table_name": "Guests",
+          "column_name": "guest_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Guests",
+          "column_name": "guest_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kotojon (how many) guest-er naam (name) 'A' diye shuru (starts with) hoy?",
+    "nl_query_english_normalized": "How many guest names start with 'A'?",
+    "sql_query_gold": "SELECT count(guest_id) FROM Guests WHERE guest_name LIKE 'A%';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kotojon",
+        "guest-er",
+        "naam",
+        "A",
+        "diye",
+        "shuru",
+        "hoy"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "guest_id": ["Guests.guest_id"],
+      "guest_name": ["Guests.guest_name"],
+      "table_mentions": ["Guests"]
+    },
+    "sql_paraphrases": [
+      "Count guests whose names start with A.",
+      "Koyjon guest er naam A diye shuru?"
+    ],
+    "value_spans": [
+      { "text": "A", "column": "Guests.guest_name", "type": "STRING" }
+    ]
+  }
+]

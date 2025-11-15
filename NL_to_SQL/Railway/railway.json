@@ -1,0 +1,1725 @@
+[
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_001",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": [
+        "Stations",
+        "Trains",
+        "Routes",
+        "Schedules",
+        "Passengers",
+        "Tickets"
+      ],
+      "column_info": [
+        {
+          "table_name": "Trains",
+          "column_name": "train_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trains",
+          "column_name": "train_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Trains",
+          "column_name": "train_type",
+          "data_type": "TEXT",
+          "meaning": "e.g., Intercity, Local"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) 'Intercity' train-er naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the names of all 'Intercity' trains.",
+    "sql_query_gold": "SELECT train_name FROM Trains WHERE train_type = 'Intercity';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Shob", "train-er", "naam", "dekhao"],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "train_name": ["Trains.train_name"],
+      "train_type": ["Trains.train_type"],
+      "table_mentions": ["Trains"]
+    },
+    "sql_paraphrases": [
+      "Find all Intercity trains.",
+      "Shob Intercity train-er naam ki?"
+    ],
+    "value_spans": [
+      { "text": "Intercity", "column": "Trains.train_type", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_002",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Stations"],
+      "column_info": [
+        {
+          "table_name": "Stations",
+          "column_name": "station_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Stations", "column_name": "city", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Rajshahi' shohor-e (city) koto (how many) station ache?",
+    "nl_query_english_normalized": "How many stations are in 'Rajshahi' city?",
+    "sql_query_gold": "SELECT count(station_id) FROM Stations WHERE city = 'Rajshahi';",
+    "linguistic_annotations": {
+      "code_switched_words": ["shohor-e", "koto", "station", "ache"],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "station_id": ["Stations.station_id"],
+      "city": ["Stations.city"],
+      "table_mentions": ["Stations"]
+    },
+    "sql_paraphrases": [
+      "Count stations in Rajshahi.",
+      "Rajshahi shohore koyta station?"
+    ],
+    "value_spans": [
+      { "text": "Rajshahi", "column": "Stations.city", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_003",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Trains", "Schedules", "Routes", "Stations"],
+      "column_info": [
+        {
+          "table_name": "Trains",
+          "column_name": "train_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trains",
+          "column_name": "train_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "schedule_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "train_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "route_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Routes",
+          "column_name": "route_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Routes",
+          "column_name": "origin_station_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Stations",
+          "column_name": "station_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stations",
+          "column_name": "station_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [
+        ["Schedules.train_id", "Trains.train_id"],
+        ["Schedules.route_id", "Routes.route_id"],
+        ["Routes.origin_station_id", "Stations.station_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Kamlapur' station theke (from) kon kon (which) train chare (departs)?",
+    "nl_query_english_normalized": "Which trains depart from 'Kamlapur' station?",
+    "sql_query_gold": "SELECT T1.train_name FROM Trains AS T1 JOIN Schedules AS T2 ON T1.train_id = T2.train_id JOIN Routes AS T3 ON T2.route_id = T3.route_id JOIN Stations AS T4 ON T3.origin_station_id = T4.station_id WHERE T4.station_name = 'Kamlapur';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "station",
+        "theke",
+        "kon",
+        "kon",
+        "train",
+        "chare"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "train_name": ["Trains.train_name"],
+      "station_name": ["Stations.station_name"],
+      "table_mentions": ["Trains", "Schedules", "Routes", "Stations"]
+    },
+    "sql_paraphrases": [
+      "Find trains originating from Kamlapur.",
+      "Kamlapur theke kon train gulo chare?"
+    ],
+    "value_spans": [
+      {
+        "text": "Kamlapur",
+        "column": "Stations.station_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_004",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Passengers", "Tickets", "Schedules", "Trains"],
+      "column_info": [
+        {
+          "table_name": "Passengers",
+          "column_name": "passenger_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Passengers",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Tickets",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Tickets",
+          "column_name": "passenger_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Tickets",
+          "column_name": "schedule_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "schedule_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "train_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Trains",
+          "column_name": "train_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trains",
+          "column_name": "train_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [
+        ["Tickets.passenger_id", "Passengers.passenger_id"],
+        ["Tickets.schedule_id", "Schedules.schedule_id"],
+        ["Schedules.train_id", "Trains.train_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Passenger 'Rina Akter' kon (which) train-e travel korche?",
+    "nl_query_english_normalized": "Which train did passenger 'Rina Akter' travel on?",
+    "sql_query_gold": "SELECT T1.train_name FROM Trains AS T1 JOIN Schedules AS T2 ON T1.train_id = T2.train_id JOIN Tickets AS T3 ON T2.schedule_id = T3.schedule_id JOIN Passengers AS T4 ON T3.passenger_id = T4.passenger_id WHERE T4.p_name = 'Rina Akter';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Passenger",
+        "kon",
+        "train-e",
+        "travel",
+        "korche"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "train_name": ["Trains.train_name"],
+      "p_name": ["Passengers.p_name"],
+      "table_mentions": ["Passengers", "Tickets", "Schedules", "Trains"]
+    },
+    "sql_paraphrases": [
+      "Find the train Rina Akter traveled on.",
+      "Rina Akter kon train e geche?"
+    ],
+    "value_spans": [
+      { "text": "Rina Akter", "column": "Passengers.p_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_005",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Trains", "Schedules"],
+      "column_info": [
+        {
+          "table_name": "Trains",
+          "column_name": "train_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trains",
+          "column_name": "train_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "schedule_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "train_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "departure_time",
+          "data_type": "DATETIME"
+        }
+      ],
+      "foreign_keys": [["Schedules.train_id", "Trains.train_id"]]
+    },
+    "nl_query_code_mixed": "'Silk City Express' kokhon (when) chare (departs)?",
+    "nl_query_english_normalized": "When does 'Silk City Express' depart?",
+    "sql_query_gold": "SELECT T1.departure_time FROM Schedules AS T1 JOIN Trains AS T2 ON T1.train_id = T2.train_id WHERE T2.train_name = 'Silk City Express';",
+    "linguistic_annotations": {
+      "code_switched_words": ["kokhon", "chare"],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "departure_time": ["Schedules.departure_time"],
+      "train_name": ["Trains.train_name"],
+      "table_mentions": ["Trains", "Schedules"]
+    },
+    "sql_paraphrases": [
+      "Find departure time for Silk City Express.",
+      "Silk City Express koytay chare?"
+    ],
+    "value_spans": [
+      {
+        "text": "Silk City Express",
+        "column": "Trains.train_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_006_DML",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Stations"],
+      "column_info": [
+        {
+          "table_name": "Stations",
+          "column_name": "station_name",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Stations", "column_name": "city", "data_type": "TEXT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) station 'Tongi' (City 'Gazipur') add koro.",
+    "nl_query_english_normalized": "Add a new station 'Tongi' (City 'Gazipur').",
+    "sql_query_gold": "INSERT INTO Stations (station_name, city) VALUES ('Tongi', 'Gazipur');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "station",
+        "Tongi",
+        "City",
+        "Gazipur",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "station_name": ["Stations.station_name"],
+      "city": ["Stations.city"],
+      "table_mentions": ["Stations"]
+    },
+    "sql_paraphrases": [
+      "Insert new station Tongi.",
+      "Notun station Tongi add koro."
+    ],
+    "value_spans": [
+      { "text": "Tongi", "column": "Stations.station_name", "type": "STRING" },
+      { "text": "Gazipur", "column": "Stations.city", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_007_DML",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Trains"],
+      "column_info": [
+        {
+          "table_name": "Trains",
+          "column_name": "train_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Trains",
+          "column_name": "capacity",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Trains",
+          "column_name": "train_type",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) train 'Bonolota Express' (Capacity 800, Type 'Intercity') add koro.",
+    "nl_query_english_normalized": "Add a new train 'Bonolota Express' (Capacity 800, Type 'Intercity').",
+    "sql_query_gold": "INSERT INTO Trains (train_name, capacity, train_type) VALUES ('Bonolota Express', 800, 'Intercity');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "train",
+        "Bonolota",
+        "Express",
+        "Capacity",
+        "Type",
+        "Intercity",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "train_name": ["Trains.train_name"],
+      "capacity": ["Trains.capacity"],
+      "train_type": ["Trains.train_type"],
+      "table_mentions": ["Trains"]
+    },
+    "sql_paraphrases": [
+      "Insert new train Bonolota Express.",
+      "Notun train Bonolota Express add koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Bonolota Express",
+        "column": "Trains.train_name",
+        "type": "STRING"
+      },
+      { "text": "800", "column": "Trains.capacity", "type": "NUMBER" },
+      { "text": "Intercity", "column": "Trains.train_type", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_008_DML",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Passengers"],
+      "column_info": [
+        {
+          "table_name": "Passengers",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Passengers",
+          "column_name": "p_phone",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) passenger 'Karim Ahmed' (Phone '018...') add koro.",
+    "nl_query_english_normalized": "Add a new passenger 'Karim Ahmed' (Phone '018...').",
+    "sql_query_gold": "INSERT INTO Passengers (p_name, p_phone) VALUES ('Karim Ahmed', '01811111111');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "passenger",
+        "Karim",
+        "Ahmed",
+        "Phone",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Passengers.p_name"],
+      "p_phone": ["Passengers.p_phone"],
+      "table_mentions": ["Passengers"]
+    },
+    "sql_paraphrases": [
+      "Insert new passenger Karim Ahmed.",
+      "Notun passenger Karim Ahmed add koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Karim Ahmed",
+        "column": "Passengers.p_name",
+        "type": "STRING"
+      },
+      { "text": "018...", "column": "Passengers.p_phone", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_009_DML",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Routes"],
+      "column_info": [
+        {
+          "table_name": "Routes",
+          "column_name": "origin_station_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Routes",
+          "column_name": "destination_station_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Routes",
+          "column_name": "distance_km",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) route add koro: Origin 1 (Dhaka), Destination 3 (Khulna), Distance 400 km.",
+    "nl_query_english_normalized": "Add a new route: Origin 1 (Dhaka), Destination 3 (Khulna), Distance 400 km.",
+    "sql_query_gold": "INSERT INTO Routes (origin_station_id, destination_station_id, distance_km) VALUES (1, 3, 400);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "route",
+        "add",
+        "koro",
+        "Origin",
+        "Dhaka",
+        "Destination",
+        "Khulna",
+        "Distance",
+        "km"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "origin_station_id": ["Routes.origin_station_id"],
+      "destination_station_id": ["Routes.destination_station_id"],
+      "distance_km": ["Routes.distance_km"],
+      "table_mentions": ["Routes"]
+    },
+    "sql_paraphrases": [
+      "Insert new route Dhaka to Khulna.",
+      "Notun route Dhaka-Khulna add koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Routes.origin_station_id", "type": "NUMBER" },
+      {
+        "text": "3",
+        "column": "Routes.destination_station_id",
+        "type": "NUMBER"
+      },
+      { "text": "400", "column": "Routes.distance_km", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_010_DML",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Schedules"],
+      "column_info": [
+        {
+          "table_name": "Schedules",
+          "column_name": "train_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "route_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "departure_time",
+          "data_type": "DATETIME"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) schedule add koro: Train ID 1, Route ID 1, Departure '2025-11-10 08:00'.",
+    "nl_query_english_normalized": "Add a new schedule: Train ID 1, Route ID 1, Departure '2025-11-10 08:00'.",
+    "sql_query_gold": "INSERT INTO Schedules (train_id, route_id, departure_time) VALUES (1, 1, '2025-11-10 08:00:00');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "schedule",
+        "add",
+        "koro",
+        "Train",
+        "ID",
+        "Route",
+        "ID",
+        "Departure"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "train_id": ["Schedules.train_id"],
+      "route_id": ["Schedules.route_id"],
+      "departure_time": ["Schedules.departure_time"],
+      "table_mentions": ["Schedules"]
+    },
+    "sql_paraphrases": [
+      "Insert new schedule for train 1 on route 1.",
+      "Notun schedule add koro train 1, route 1."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Schedules.train_id", "type": "NUMBER" },
+      { "text": "1", "column": "Schedules.route_id", "type": "NUMBER" },
+      {
+        "text": "2025-11-10 08:00",
+        "column": "Schedules.departure_time",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_011_DML",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Tickets"],
+      "column_info": [
+        {
+          "table_name": "Tickets",
+          "column_name": "schedule_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Tickets",
+          "column_name": "passenger_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Tickets",
+          "column_name": "seat_no",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Tickets", "column_name": "fare", "data_type": "REAL" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) ticket issue koro: Schedule ID 1, Passenger ID 1, Seat 'KA-5', Fare 450 taka.",
+    "nl_query_english_normalized": "Issue a new ticket: Schedule ID 1, Passenger ID 1, Seat 'KA-5', Fare 450 taka.",
+    "sql_query_gold": "INSERT INTO Tickets (schedule_id, passenger_id, seat_no, fare) VALUES (1, 1, 'KA-5', 450);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "ticket",
+        "issue",
+        "koro",
+        "Schedule",
+        "ID",
+        "Passenger",
+        "ID",
+        "Seat",
+        "Fare",
+        "taka"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "schedule_id": ["Tickets.schedule_id"],
+      "passenger_id": ["Tickets.passenger_id"],
+      "seat_no": ["Tickets.seat_no"],
+      "fare": ["Tickets.fare"],
+      "table_mentions": ["Tickets"]
+    },
+    "sql_paraphrases": [
+      "Insert new ticket for schedule 1.",
+      "Notun ticket issue koro schedule 1."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Tickets.schedule_id", "type": "NUMBER" },
+      { "text": "1", "column": "Tickets.passenger_id", "type": "NUMBER" },
+      { "text": "KA-5", "column": "Tickets.seat_no", "type": "STRING" },
+      { "text": "450", "column": "Tickets.fare", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_012_DML",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Trains"],
+      "column_info": [
+        {
+          "table_name": "Trains",
+          "column_name": "train_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trains",
+          "column_name": "capacity",
+          "data_type": "INT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Train ID 1-er capacity update kore 900 koro.",
+    "nl_query_english_normalized": "Update the capacity of Train ID 1 to 900.",
+    "sql_query_gold": "UPDATE Trains SET capacity = 900 WHERE train_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Train",
+        "ID",
+        "er",
+        "capacity",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "capacity": ["Trains.capacity"],
+      "train_id": ["Trains.train_id"],
+      "table_mentions": ["Trains"]
+    },
+    "sql_paraphrases": [
+      "Set train 1's capacity to 900.",
+      "Train 1 er capacity 900 koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Trains.train_id", "type": "NUMBER" },
+      { "text": "900", "column": "Trains.capacity", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_013_DML",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Tickets"],
+      "column_info": [
+        {
+          "table_name": "Tickets",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Tickets",
+          "column_name": "booking_status",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ticket ID 1-er status 'Cancelled' kore update koro.",
+    "nl_query_english_normalized": "Update the status of Ticket ID 1 to 'Cancelled'.",
+    "sql_query_gold": "UPDATE Tickets SET booking_status = 'Cancelled' WHERE ticket_id = 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ticket",
+        "ID",
+        "er",
+        "status",
+        "Cancelled",
+        "kore",
+        "update",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "booking_status": ["Tickets.booking_status"],
+      "ticket_id": ["Tickets.ticket_id"],
+      "table_mentions": ["Tickets"]
+    },
+    "sql_paraphrases": [
+      "Set ticket 1's status to Cancelled.",
+      "Ticket 1 er status Cancelled koro."
+    ],
+    "value_spans": [
+      { "text": "1", "column": "Tickets.ticket_id", "type": "NUMBER" },
+      {
+        "text": "Cancelled",
+        "column": "Tickets.booking_status",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_014_DML",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Trains"],
+      "column_info": [
+        {
+          "table_name": "Trains",
+          "column_name": "train_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Train ID 10 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete train ID 10 (Test).",
+    "sql_query_gold": "DELETE FROM Trains WHERE train_id = 10;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Train", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "train_id": ["Trains.train_id"],
+      "table_mentions": ["Trains"]
+    },
+    "sql_paraphrases": ["Remove train 10.", "Train 10 delete koro."],
+    "value_spans": [
+      { "text": "10", "column": "Trains.train_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_015_DML",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Tickets"],
+      "column_info": [
+        {
+          "table_name": "Tickets",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ticket ID 100 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete ticket ID 100 (Test).",
+    "sql_query_gold": "DELETE FROM Tickets WHERE ticket_id = 100;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Ticket", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "ticket_id": ["Tickets.ticket_id"],
+      "table_mentions": ["Tickets"]
+    },
+    "sql_paraphrases": ["Remove ticket 100.", "Ticket 100 delete koro."],
+    "value_spans": [
+      { "text": "100", "column": "Tickets.ticket_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_016",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Tickets"],
+      "column_info": [
+        {
+          "table_name": "Tickets",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Tickets", "column_name": "fare", "data_type": "REAL" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Total koto (how much) takar (taka) ticket sell hoyeche?",
+    "nl_query_english_normalized": "How much taka worth of tickets have been sold in total?",
+    "sql_query_gold": "SELECT sum(fare) FROM Tickets WHERE booking_status = 'Confirmed';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Total",
+        "koto",
+        "takar",
+        "ticket",
+        "sell",
+        "hoyeche"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "fare": ["Tickets.fare"],
+      "booking_status": ["Tickets.booking_status"],
+      "table_mentions": ["Tickets"]
+    },
+    "sql_paraphrases": [
+      "Total revenue from confirmed tickets.",
+      "Mot koto takar ticket bikri hoise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_017",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Passengers", "Tickets"],
+      "column_info": [
+        {
+          "table_name": "Passengers",
+          "column_name": "passenger_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Passengers",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Tickets",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Tickets",
+          "column_name": "passenger_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        { "table_name": "Tickets", "column_name": "fare", "data_type": "REAL" }
+      ],
+      "foreign_keys": [["Tickets.passenger_id", "Passengers.passenger_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) passenger shobcheye beshi (most) taka khoroch (spent) korche?",
+    "nl_query_english_normalized": "Which passenger spent the most money?",
+    "sql_query_gold": "SELECT T1.p_name FROM Passengers AS T1 JOIN Tickets AS T2 ON T1.passenger_id = T2.passenger_id GROUP BY T1.p_name ORDER BY sum(T2.fare) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "passenger",
+        "shobcheye",
+        "beshi",
+        "taka",
+        "khoroch",
+        "korche"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Passengers.p_name"],
+      "fare": ["Tickets.fare"],
+      "table_mentions": ["Passengers", "Tickets"]
+    },
+    "sql_paraphrases": [
+      "Find the passenger with the highest total fare.",
+      "Kon passenger shobcheye beshi taka diye ticket kineche?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_018",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Trains", "Schedules", "Tickets"],
+      "column_info": [
+        {
+          "table_name": "Trains",
+          "column_name": "train_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trains",
+          "column_name": "train_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "schedule_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "train_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Tickets",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Tickets",
+          "column_name": "schedule_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [
+        ["Schedules.train_id", "Trains.train_id"],
+        ["Tickets.schedule_id", "Schedules.schedule_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Kon (which) train-e shobcheye beshi (most) ticket book kora hoyeche?",
+    "nl_query_english_normalized": "Which train has the most tickets booked?",
+    "sql_query_gold": "SELECT T1.train_name FROM Trains AS T1 JOIN Schedules AS T2 ON T1.train_id = T2.train_id JOIN Tickets AS T3 ON T2.schedule_id = T3.schedule_id GROUP BY T1.train_name ORDER BY count(T3.ticket_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "train-e",
+        "shobcheye",
+        "beshi",
+        "ticket",
+        "book",
+        "kora",
+        "hoyeche"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "train_name": ["Trains.train_name"],
+      "ticket_id": ["Tickets.ticket_id"],
+      "table_mentions": ["Trains", "Schedules", "Tickets"]
+    },
+    "sql_paraphrases": [
+      "Find the train with the most bookings.",
+      "Kon train e shobcheye beshi ticket book hoise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_019_nested",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Passengers", "Tickets"],
+      "column_info": [
+        {
+          "table_name": "Passengers",
+          "column_name": "passenger_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Passengers",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Tickets",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Tickets",
+          "column_name": "passenger_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Tickets.passenger_id", "Passengers.passenger_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) passenger-der naam (name) dekhao jara (who) kokhono (never) ticket kateni (booked).",
+    "nl_query_english_normalized": "Show names of passengers who have never booked a ticket.",
+    "sql_query_gold": "SELECT p_name FROM Passengers WHERE passenger_id NOT IN (SELECT DISTINCT passenger_id FROM Tickets);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "passenger-der",
+        "naam",
+        "dekhao",
+        "jara",
+        "kokhono",
+        "ticket",
+        "kateni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Passengers.p_name"],
+      "passenger_id": ["Passengers.passenger_id", "Tickets.passenger_id"],
+      "table_mentions": ["Passengers", "Tickets"]
+    },
+    "sql_paraphrases": [
+      "Find passengers with no tickets.",
+      "Kon passenger kokhono ticket kateni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_020_nested",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Trains", "Schedules"],
+      "column_info": [
+        {
+          "table_name": "Trains",
+          "column_name": "train_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trains",
+          "column_name": "train_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "schedule_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "train_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Schedules.train_id", "Trains.train_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) train-er naam (name) dekhao jar (which) kono (any) schedule nai (no schedule).",
+    "nl_query_english_normalized": "Show names of trains that have no schedule.",
+    "sql_query_gold": "SELECT train_name FROM Trains WHERE train_id NOT IN (SELECT DISTINCT train_id FROM Schedules);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "train-er",
+        "naam",
+        "dekhao",
+        "jar",
+        "kono",
+        "schedule",
+        "nai"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "train_name": ["Trains.train_name"],
+      "train_id": ["Trains.train_id", "Schedules.train_id"],
+      "table_mentions": ["Trains", "Schedules"]
+    },
+    "sql_paraphrases": [
+      "Find trains with no schedule.",
+      "Kon train er kono schedule nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_021_nested",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Stations", "Routes"],
+      "column_info": [
+        {
+          "table_name": "Stations",
+          "column_name": "station_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stations",
+          "column_name": "station_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Routes",
+          "column_name": "route_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Routes",
+          "column_name": "origin_station_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Routes.origin_station_id", "Stations.station_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) station-er naam (name) dekhao jekhan (where) theke (from) kono (any) train chare na (does not depart).",
+    "nl_query_english_normalized": "Show names of stations from where no train departs.",
+    "sql_query_gold": "SELECT station_name FROM Stations WHERE station_id NOT IN (SELECT DISTINCT origin_station_id FROM Routes);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "station-er",
+        "naam",
+        "dekhao",
+        "jekhan",
+        "theke",
+        "kono",
+        "train",
+        "chare",
+        "na"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "station_name": ["Stations.station_name"],
+      "station_id": ["Stations.station_id", "Routes.origin_station_id"],
+      "table_mentions": ["Stations", "Routes"]
+    },
+    "sql_paraphrases": [
+      "Find stations with no departing trains.",
+      "Kon station theke kono train chare na?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_022",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Routes"],
+      "column_info": [
+        {
+          "table_name": "Routes",
+          "column_name": "route_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Routes",
+          "column_name": "distance_km",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye lomba (longest) route-er distance koto?",
+    "nl_query_english_normalized": "What is the distance of the longest route?",
+    "sql_query_gold": "SELECT max(distance_km) FROM Routes;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "lomba",
+        "route-er",
+        "distance",
+        "koto"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "distance_km": ["Routes.distance_km"],
+      "table_mentions": ["Routes"]
+    },
+    "sql_paraphrases": [
+      "Find the maximum route distance.",
+      "Shobcheye boro route koto km?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_023",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Tickets"],
+      "column_info": [
+        {
+          "table_name": "Tickets",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        { "table_name": "Tickets", "column_name": "fare", "data_type": "REAL" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ticket-er average fare koto?",
+    "nl_query_english_normalized": "What is the average fare of a ticket?",
+    "sql_query_gold": "SELECT avg(fare) FROM Tickets;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Ticket-er", "average", "fare", "koto"],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "fare": ["Tickets.fare"],
+      "table_mentions": ["Tickets"]
+    },
+    "sql_paraphrases": ["Average ticket fare.", "Ticket er gor daam koto?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_024",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Schedules"],
+      "column_info": [
+        {
+          "table_name": "Schedules",
+          "column_name": "schedule_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "departure_time",
+          "data_type": "DATETIME"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'2025-11-10' tarikh-e (on date) koto (how many) train chare (departs)?",
+    "nl_query_english_normalized": "How many trains depart on date '2025-11-10'?",
+    "sql_query_gold": "SELECT count(schedule_id) FROM Schedules WHERE date(departure_time) = '2025-11-10';",
+    "linguistic_annotations": {
+      "code_switched_words": ["tarikh-e", "koto", "train", "chare"],
+      "intent": "SELECT_AGGREGATE_FILTER_DATE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "schedule_id": ["Schedules.schedule_id"],
+      "departure_time": ["Schedules.departure_time"],
+      "table_mentions": ["Schedules"]
+    },
+    "sql_paraphrases": [
+      "Count train departures on 2025-11-10.",
+      "2025-11-10 tarikh e koyta train chare?"
+    ],
+    "value_spans": [
+      {
+        "text": "2025-11-10",
+        "column": "Schedules.departure_time",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_025",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Tickets"],
+      "column_info": [
+        {
+          "table_name": "Tickets",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Tickets",
+          "column_name": "booking_status",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto (how many) ticket 'Cancelled' hoyeche?",
+    "nl_query_english_normalized": "How many tickets have been 'Cancelled'?",
+    "sql_query_gold": "SELECT count(ticket_id) FROM Tickets WHERE booking_status = 'Cancelled';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Koto", "ticket", "Cancelled", "hoyeche"],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "ticket_id": ["Tickets.ticket_id"],
+      "booking_status": ["Tickets.booking_status"],
+      "table_mentions": ["Tickets"]
+    },
+    "sql_paraphrases": [
+      "Count all cancelled tickets.",
+      "Koyta ticket cancel hoise?"
+    ],
+    "value_spans": [
+      {
+        "text": "Cancelled",
+        "column": "Tickets.booking_status",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_026",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Passengers"],
+      "column_info": [
+        {
+          "table_name": "Passengers",
+          "column_name": "passenger_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Passengers",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kotojon (how many) passenger-er naam (name) 'Ahmed' diye shesh (ends with) hoy?",
+    "nl_query_english_normalized": "How many passengers' names end with 'Ahmed'?",
+    "sql_query_gold": "SELECT count(passenger_id) FROM Passengers WHERE p_name LIKE '%Ahmed';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kotojon",
+        "passenger-er",
+        "naam",
+        "Ahmed",
+        "diye",
+        "shesh",
+        "hoy"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "passenger_id": ["Passengers.passenger_id"],
+      "p_name": ["Passengers.p_name"],
+      "table_mentions": ["Passengers"]
+    },
+    "sql_paraphrases": [
+      "Count passengers with names ending in Ahmed.",
+      "Koyjon passenger er naam 'Ahmed' diye shesh?"
+    ],
+    "value_spans": [
+      { "text": "Ahmed", "column": "Passengers.p_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_027",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Stations"],
+      "column_info": [
+        {
+          "table_name": "Stations",
+          "column_name": "station_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stations",
+          "column_name": "station_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) station-er naam (name) alphabetic order-e dekhao.",
+    "nl_query_english_normalized": "Show all station names in alphabetical order.",
+    "sql_query_gold": "SELECT station_name FROM Stations ORDER BY station_name ASC;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "station-er",
+        "naam",
+        "alphabetic",
+        "order-e",
+        "dekhao"
+      ],
+      "intent": "SELECT_ORDERBY",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "station_name": ["Stations.station_name"],
+      "table_mentions": ["Stations"]
+    },
+    "sql_paraphrases": [
+      "List all station names sorted alphabetically.",
+      "Shob station er naam A-Z onujayi dekhao."
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_028_DML_nested",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Tickets", "Passengers"],
+      "column_info": [
+        {
+          "table_name": "Tickets",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Tickets",
+          "column_name": "passenger_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Passengers",
+          "column_name": "passenger_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Passengers",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Tickets.passenger_id", "Passengers.passenger_id"]]
+    },
+    "nl_query_code_mixed": "Passenger 'Karim Ahmed'-er shob (all) ticket delete koro.",
+    "nl_query_english_normalized": "Delete all tickets for passenger 'Karim Ahmed'.",
+    "sql_query_gold": "DELETE FROM Tickets WHERE passenger_id = (SELECT passenger_id FROM Passengers WHERE p_name = 'Karim Ahmed');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Passenger",
+        "Karim",
+        "Ahmed",
+        "er",
+        "shob",
+        "ticket",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "passenger_id": ["Tickets.passenger_id", "Passengers.passenger_id"],
+      "p_name": ["Passengers.p_name"],
+      "table_mentions": ["Tickets", "Passengers"]
+    },
+    "sql_paraphrases": [
+      "Remove all tickets for Karim Ahmed.",
+      "Karim Ahmed er shob ticket delete koro."
+    ],
+    "value_spans": [
+      { "text": "Karim Ahmed", "column": "Passengers.p_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_029_DML_nested",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Tickets", "Schedules", "Trains"],
+      "column_info": [
+        {
+          "table_name": "Tickets",
+          "column_name": "ticket_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Tickets",
+          "column_name": "schedule_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "schedule_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Schedules",
+          "column_name": "train_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Trains",
+          "column_name": "train_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Trains",
+          "column_name": "train_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [
+        ["Tickets.schedule_id", "Schedules.schedule_id"],
+        ["Schedules.train_id", "Trains.train_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Silk City Express'-er shob (all) ticket delete koro.",
+    "nl_query_english_normalized": "Delete all tickets for 'Silk City Express'.",
+    "sql_query_gold": "DELETE FROM Tickets WHERE schedule_id IN (SELECT schedule_id FROM Schedules WHERE train_id = (SELECT train_id FROM Trains WHERE train_name = 'Silk City Express'));",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Silk",
+        "City",
+        "Express",
+        "er",
+        "shob",
+        "ticket",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Hard (DML)"
+    },
+    "schema_linking_gold": {
+      "schedule_id": ["Tickets.schedule_id", "Schedules.schedule_id"],
+      "train_id": ["Schedules.train_id", "Trains.train_id"],
+      "train_name": ["Trains.train_name"],
+      "table_mentions": ["Tickets", "Schedules", "Trains"]
+    },
+    "sql_paraphrases": [
+      "Remove all tickets for Silk City Express.",
+      "Silk City Express er shob ticket delete koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Silk City Express",
+        "column": "Trains.train_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "railway_db",
+    "query_id": "rail_030",
+    "db_schema": {
+      "db_name": "Bangladesh Railway",
+      "table_names": ["Routes", "Stations"],
+      "column_info": [
+        {
+          "table_name": "Routes",
+          "column_name": "route_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Routes",
+          "column_name": "origin_station_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Routes",
+          "column_name": "destination_station_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Stations",
+          "column_name": "station_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Stations",
+          "column_name": "station_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [
+        ["Routes.origin_station_id", "Stations.station_id"],
+        ["Routes.destination_station_id", "Stations.station_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Dhaka' theke (from) 'Rajshahi' porjonto (to) koto (how many) route ache?",
+    "nl_query_english_normalized": "How many routes are from 'Dhaka' to 'Rajshahi'?",
+    "sql_query_gold": "SELECT count(T1.route_id) FROM Routes AS T1 JOIN Stations AS T2 ON T1.origin_station_id = T2.station_id JOIN Stations AS T3 ON T1.destination_station_id = T3.station_id WHERE T2.city = 'Dhaka' AND T3.city = 'Rajshahi';",
+    "linguistic_annotations": {
+      "code_switched_words": ["theke", "porjonto", "koto", "route", "ache"],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "route_id": ["Routes.route_id"],
+      "city": ["Stations.city"],
+      "table_mentions": ["Routes", "Stations"]
+    },
+    "sql_paraphrases": [
+      "Count routes from Dhaka to Rajshahi.",
+      "Dhaka theke Rajshahi koyta route ache?"
+    ],
+    "value_spans": [
+      { "text": "Dhaka", "column": "Stations.city", "type": "STRING" },
+      { "text": "Rajshahi", "column": "Stations.city", "type": "STRING" }
+    ]
+  }
+]

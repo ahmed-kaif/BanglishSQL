@@ -1,0 +1,2676 @@
+[
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_001",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors", "Patients", "Appointments"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "specialization",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_age",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_date",
+          "data_type": "DATE"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "fee",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": [
+        ["Appointments.patient_id", "Patients.patient_id"],
+        ["Appointments.doc_id", "Doctors.doc_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Cardiology' department-e kotojon (how many) doctor achen (are there)?",
+    "nl_query_english_normalized": "How many doctors are in the 'Cardiology' department?",
+    "sql_query_gold": "SELECT count(*) FROM Doctors WHERE specialization = 'Cardiology';",
+    "linguistic_annotations": {
+      "code_switched_words": ["department-e", "kotojon", "doctor", "achen"],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "doc_id": ["Doctors.doc_id"],
+      "specialization": ["Doctors.specialization"],
+      "table_mentions": ["Doctors"]
+    },
+    "sql_paraphrases": [
+      "Count doctors in Cardiology.",
+      "Cardiology te kotojon doctor?"
+    ],
+    "value_spans": [
+      {
+        "text": "Cardiology",
+        "column": "Doctors.specialization",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_002",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Patients", "column_name": "p_age", "data_type": "INT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob rogi-der (patients) naam (name) dekhao jader (whose) boyosh (age) 50 bochor-er (years) beshi (more than).",
+    "nl_query_english_normalized": "Show the names of patients whose age is more than 50 years.",
+    "sql_query_gold": "SELECT p_name FROM Patients WHERE p_age > 50;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "rogi-der",
+        "naam",
+        "dekhao",
+        "jader",
+        "boyosh",
+        "bochor-er",
+        "beshi"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Patients.p_name"],
+      "p_age": ["Patients.p_age"],
+      "table_mentions": ["Patients"]
+    },
+    "sql_paraphrases": [
+      "Find patients older than 50.",
+      "50 bochor er beshi boyosh er rogi কারা?"
+    ],
+    "value_spans": [
+      { "text": "50", "column": "Patients.p_age", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_003",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors", "Appointments"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": [["Appointments.doc_id", "Doctors.doc_id"]]
+    },
+    "nl_query_code_mixed": "Doctor 'Dr. Alam' '2025-11-10' tarikh-e (on date) koto gula (how many) appointment dekhen (sees)?",
+    "nl_query_english_normalized": "How many appointments does 'Dr. Alam' have on '2025-11-10'?",
+    "sql_query_gold": "SELECT count(T1.app_id) FROM Appointments AS T1 JOIN Doctors AS T2 ON T1.doc_id = T2.doc_id WHERE T2.doc_name = 'Dr. Alam' AND T1.app_date = '2025-11-10';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Doctor",
+        "tarikh-e",
+        "koto",
+        "gula",
+        "appointment",
+        "dekhen"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "app_id": ["Appointments.app_id"],
+      "doc_name": ["Doctors.doc_name"],
+      "app_date": ["Appointments.app_date"],
+      "table_mentions": ["Appointments", "Doctors"]
+    },
+    "sql_paraphrases": [
+      "Count Dr. Alam's appointments on 2025-11-10.",
+      "Dr. Alam 2025-11-10 tarikh e koyta rogi dekhe?"
+    ],
+    "value_spans": [
+      { "text": "Dr. Alam", "column": "Doctors.doc_name", "type": "STRING" },
+      {
+        "text": "2025-11-10",
+        "column": "Appointments.app_date",
+        "type": "DATE"
+      }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_004",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients", "Appointments", "Doctors"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [
+        ["Appointments.patient_id", "Patients.patient_id"],
+        ["Appointments.doc_id", "Doctors.doc_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Rogi (patient) 'Salma' kon (which) doctor-ke dekhiyeche (visited)?",
+    "nl_query_english_normalized": "Which doctor did patient 'Salma' visit?",
+    "sql_query_gold": "SELECT T3.doc_name FROM Patients AS T1 JOIN Appointments AS T2 ON T1.patient_id = T2.patient_id JOIN Doctors AS T3 ON T2.doc_id = T3.doc_id WHERE T1.p_name = 'Salma';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Rogi", "kon", "doctor-ke", "dekhiyeche"],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "doc_name": ["Doctors.doc_name"],
+      "p_name": ["Patients.p_name"],
+      "table_mentions": ["Patients", "Appointments", "Doctors"]
+    },
+    "sql_paraphrases": [
+      "Find the doctor for patient Salma.",
+      "Salma-r doctor er naam ki?"
+    ],
+    "value_spans": [
+      { "text": "Salma", "column": "Patients.p_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_005",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Appointments", "Doctors"],
+      "column_info": [
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "fee",
+          "data_type": "REAL"
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Appointments.doc_id", "Doctors.doc_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) doctor-er total koto (how much) fee collection hoise?",
+    "nl_query_english_normalized": "How much total fee was collected for each doctor?",
+    "sql_query_gold": "SELECT T2.doc_name, sum(T1.fee) FROM Appointments AS T1 JOIN Doctors AS T2 ON T1.doc_id = T2.doc_id GROUP BY T2.doc_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "doctor-er",
+        "total",
+        "koto",
+        "fee",
+        "collection",
+        "hoise"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "doc_name": ["Doctors.doc_name"],
+      "fee": ["Appointments.fee"],
+      "table_mentions": ["Appointments", "Doctors"]
+    },
+    "sql_paraphrases": [
+      "Total fee collection per doctor.",
+      "Kon doctor koto fee collect korse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_006",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients", "Appointments"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "fee",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": [["Appointments.patient_id", "Patients.patient_id"]]
+    },
+    "nl_query_code_mixed": "Shobcheye beshi (highest) fee pay kora (paid) rogi-tar (patient) naam ki?",
+    "nl_query_english_normalized": "What is the name of the patient who paid the highest fee?",
+    "sql_query_gold": "SELECT T1.p_name FROM Patients AS T1 JOIN Appointments AS T2 ON T1.patient_id = T2.patient_id ORDER BY T2.fee DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "beshi",
+        "fee",
+        "pay",
+        "kora",
+        "rogi-tar",
+        "naam",
+        "ki"
+      ],
+      "intent": "SELECT_JOIN_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Patients.p_name"],
+      "fee": ["Appointments.fee"],
+      "table_mentions": ["Patients", "Appointments"]
+    },
+    "sql_paraphrases": [
+      "Find patient with highest fee.",
+      "Ke shobcheye beshi fee dise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_007",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "specialization",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) 'Medicine' specialist doctor-der naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the names of all 'Medicine' specialist doctors.",
+    "sql_query_gold": "SELECT doc_name FROM Doctors WHERE specialization = 'Medicine';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "specialist",
+        "doctor-der",
+        "naam",
+        "dekhao"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "doc_name": ["Doctors.doc_name"],
+      "specialization": ["Doctors.specialization"],
+      "table_mentions": ["Doctors"]
+    },
+    "sql_paraphrases": [
+      "Find all medicine specialists.",
+      "Medicine doctor ke ke achen?"
+    ],
+    "value_spans": [
+      {
+        "text": "Medicine",
+        "column": "Doctors.specialization",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_008_nested",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors", "Appointments"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Appointments.doc_id", "Doctors.doc_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) doctor-ra ekhono (yet) kono (any) appointment dekheni (hasn't seen)?",
+    "nl_query_english_normalized": "Which doctors haven't seen any appointments yet?",
+    "sql_query_gold": "SELECT doc_name FROM Doctors WHERE doc_id NOT IN (SELECT DISTINCT doc_id FROM Appointments);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "doctor-ra",
+        "ekhono",
+        "kono",
+        "appointment",
+        "dekheni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "doc_name": ["Doctors.doc_name"],
+      "doc_id": ["Doctors.doc_id", "Appointments.doc_id"],
+      "table_mentions": ["Doctors", "Appointments"]
+    },
+    "sql_paraphrases": [
+      "Find doctors with no appointments.",
+      "Kon doctor ekhono rogi dekheni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_009_nested",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients", "Appointments"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Appointments.patient_id", "Patients.patient_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob rogi-der (patients) naam (name) dekhao jara (who) ekhono (yet) kono (any) doctor dekhan (visited) ni.",
+    "nl_query_english_normalized": "Show names of patients who haven't visited any doctor yet.",
+    "sql_query_gold": "SELECT p_name FROM Patients WHERE patient_id NOT IN (SELECT DISTINCT patient_id FROM Appointments);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "rogi-der",
+        "naam",
+        "dekhao",
+        "jara",
+        "ekhono",
+        "kono",
+        "doctor",
+        "dekhan",
+        "ni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Patients.p_name"],
+      "patient_id": ["Patients.patient_id", "Appointments.patient_id"],
+      "table_mentions": ["Patients", "Appointments"]
+    },
+    "sql_paraphrases": [
+      "Find patients with no appointments.",
+      "Kon rogi ekhono doctor dekhaay ni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_010",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients"],
+      "column_info": [
+        { "table_name": "Patients", "column_name": "p_age", "data_type": "INT" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob rogi-der (patients) average boyosh (age) koto?",
+    "nl_query_english_normalized": "What is the average age of all patients?",
+    "sql_query_gold": "SELECT avg(p_age) FROM Patients;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Shob", "rogi-der", "average", "boyosh", "koto"],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "p_age": ["Patients.p_age"],
+      "table_mentions": ["Patients"]
+    },
+    "sql_paraphrases": ["Average patient age.", "Rogider gor boyosh koto?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_011_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_age",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_phone",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) rogi (patient) 'Kabir' (boyosh 45, phone '018...') add koro.",
+    "nl_query_english_normalized": "Add a new patient 'Kabir' (age 45, phone '018...').",
+    "sql_query_gold": "INSERT INTO Patients (p_name, p_age, p_phone) VALUES ('Kabir', 45, '01811223344');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "rogi",
+        "boyosh",
+        "phone",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Patients.p_name"],
+      "p_age": ["Patients.p_age"],
+      "p_phone": ["Patients.p_phone"],
+      "table_mentions": ["Patients"]
+    },
+    "sql_paraphrases": [
+      "Insert new patient Kabir.",
+      "Notun rogi Kabir ke add koro."
+    ],
+    "value_spans": [
+      { "text": "Kabir", "column": "Patients.p_name", "type": "STRING" },
+      { "text": "45", "column": "Patients.p_age", "type": "NUMBER" },
+      { "text": "018...", "column": "Patients.p_phone", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_012_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "specialization",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) doctor 'Dr. Tasnim' (specialization 'Pediatrics') add koro.",
+    "nl_query_english_normalized": "Add a new doctor 'Dr. Tasnim' (specialization 'Pediatrics').",
+    "sql_query_gold": "INSERT INTO Doctors (doc_name, specialization) VALUES ('Dr. Tasnim', 'Pediatrics');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "doctor",
+        "specialization",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "doc_name": ["Doctors.doc_name"],
+      "specialization": ["Doctors.specialization"],
+      "table_mentions": ["Doctors"]
+    },
+    "sql_paraphrases": [
+      "Insert Dr. Tasnim, Pediatrics.",
+      "Dr. Tasnim, shishu bishesoggo, add koro."
+    ],
+    "value_spans": [
+      { "text": "Dr. Tasnim", "column": "Doctors.doc_name", "type": "STRING" },
+      {
+        "text": "Pediatrics",
+        "column": "Doctors.specialization",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_013_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Appointments"],
+      "column_info": [
+        {
+          "table_name": "Appointments",
+          "column_name": "patient_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "doc_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_date",
+          "data_type": "DATE"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "fee",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Patient ID 101 ar Doctor ID 1 er jonno (for) '2025-11-15' tarikh-e (on date) 1000 taka fee diye ekti appointment book koro.",
+    "nl_query_english_normalized": "Book an appointment for Patient ID 101 and Doctor ID 1 on '2025-11-15' with a 1000 taka fee.",
+    "sql_query_gold": "INSERT INTO Appointments (patient_id, doc_id, app_date, fee) VALUES (101, 1, '2025-11-15', 1000);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Patient",
+        "ID",
+        "ar",
+        "Doctor",
+        "ID",
+        "er",
+        "jonno",
+        "tarikh-e",
+        "taka",
+        "fee",
+        "diye",
+        "ekti",
+        "appointment",
+        "book",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "patient_id": ["Appointments.patient_id"],
+      "doc_id": ["Appointments.doc_id"],
+      "app_date": ["Appointments.app_date"],
+      "fee": ["Appointments.fee"],
+      "table_mentions": ["Appointments"]
+    },
+    "sql_paraphrases": [
+      "Insert new appointment for PID 101, DID 1.",
+      "Notun appointment add koro 101 ar 1 er jonno."
+    ],
+    "value_spans": [
+      { "text": "101", "column": "Appointments.patient_id", "type": "NUMBER" },
+      { "text": "1", "column": "Appointments.doc_id", "type": "NUMBER" },
+      {
+        "text": "2025-11-15",
+        "column": "Appointments.app_date",
+        "type": "DATE"
+      },
+      { "text": "1000", "column": "Appointments.fee", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_014_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_phone",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Rogi (patient) ID 102 er phone number change kore '019...' koro.",
+    "nl_query_english_normalized": "Change the phone number of patient ID 102 to '019...'.",
+    "sql_query_gold": "UPDATE Patients SET p_phone = '01911223344' WHERE patient_id = 102;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Rogi",
+        "ID",
+        "er",
+        "phone",
+        "number",
+        "change",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "p_phone": ["Patients.p_phone"],
+      "patient_id": ["Patients.patient_id"],
+      "table_mentions": ["Patients"]
+    },
+    "sql_paraphrases": [
+      "Update phone for patient 102.",
+      "102 number rogir phone update koro."
+    ],
+    "value_spans": [
+      { "text": "102", "column": "Patients.patient_id", "type": "NUMBER" },
+      { "text": "019...", "column": "Patients.p_phone", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_015_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "specialization",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Dr. Alam' er specialization 'Cardiology' theke (from) 'Internal Medicine' koro.",
+    "nl_query_english_normalized": "Change 'Dr. Alam''s specialization from 'Cardiology' to 'Internal Medicine'.",
+    "sql_query_gold": "UPDATE Doctors SET specialization = 'Internal Medicine' WHERE doc_name = 'Dr. Alam' AND specialization = 'Cardiology';",
+    "linguistic_annotations": {
+      "code_switched_words": ["er", "specialization", "theke", "koro"],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "specialization": ["Doctors.specialization"],
+      "doc_name": ["Doctors.doc_name"],
+      "table_mentions": ["Doctors"]
+    },
+    "sql_paraphrases": [
+      "Update Dr. Alam's specialization.",
+      "Dr. Alam er specialization change koro."
+    ],
+    "value_spans": [
+      { "text": "Dr. Alam", "column": "Doctors.doc_name", "type": "STRING" },
+      {
+        "text": "Cardiology",
+        "column": "Doctors.specialization",
+        "type": "STRING"
+      },
+      {
+        "text": "Internal Medicine",
+        "column": "Doctors.specialization",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_016_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Appointments"],
+      "column_info": [
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "fee",
+          "data_type": "REAL"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Appointment ID 2001 er fee 10% barie (increase) dao.",
+    "nl_query_english_normalized": "Increase the fee for appointment ID 2001 by 10%.",
+    "sql_query_gold": "UPDATE Appointments SET fee = fee * 1.10 WHERE app_id = 2001;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Appointment", "ID", "er", "fee", "barie", "dao"],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "fee": ["Appointments.fee"],
+      "app_id": ["Appointments.app_id"],
+      "table_mentions": ["Appointments"]
+    },
+    "sql_paraphrases": [
+      "Increase fee by 10% for appt 2001.",
+      "2001 ID-r appointment er fee 10% barao."
+    ],
+    "value_spans": [
+      { "text": "2001", "column": "Appointments.app_id", "type": "NUMBER" },
+      { "text": "10%", "column": "Appointments.fee", "type": "PERCENTAGE" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_017_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Appointments"],
+      "column_info": [
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Appointment ID 2005-ta (the) delete kore dao.",
+    "nl_query_english_normalized": "Delete appointment ID 2005.",
+    "sql_query_gold": "DELETE FROM Appointments WHERE app_id = 2005;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Appointment",
+        "ID",
+        "ta",
+        "delete",
+        "kore",
+        "dao"
+      ],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "app_id": ["Appointments.app_id"],
+      "table_mentions": ["Appointments"]
+    },
+    "sql_paraphrases": [
+      "Remove appointment 2005.",
+      "2005 number appointment ta muchhe felo."
+    ],
+    "value_spans": [
+      { "text": "2005", "column": "Appointments.app_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_018_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Test Patient' naam-er (named) shob (all) rogi-der (patients) delete koro.",
+    "nl_query_english_normalized": "Delete all patients named 'Test Patient'.",
+    "sql_query_gold": "DELETE FROM Patients WHERE p_name = 'Test Patient';",
+    "linguistic_annotations": {
+      "code_switched_words": ["naam-er", "shob", "rogi-der", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Patients.p_name"],
+      "table_mentions": ["Patients"]
+    },
+    "sql_paraphrases": [
+      "Remove all 'Test Patient' entries.",
+      "'Test Patient' namer shobar entry baad dao."
+    ],
+    "value_spans": [
+      { "text": "Test Patient", "column": "Patients.p_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_019",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "specialization",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) specialization-e kotojon (how many) kore (each) doctor achen?",
+    "nl_query_english_normalized": "How many doctors are there in each specialization?",
+    "sql_query_gold": "SELECT specialization, count(doc_id) FROM Doctors GROUP BY specialization;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "specialization-e",
+        "kotojon",
+        "kore",
+        "doctor",
+        "achen"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "specialization": ["Doctors.specialization"],
+      "doc_id": ["Doctors.doc_id"],
+      "table_mentions": ["Doctors"]
+    },
+    "sql_paraphrases": [
+      "Count of doctors per specialization.",
+      "Kon specialization e kotojon doctor?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_020",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Appointments", "Doctors"],
+      "column_info": [
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Appointments.doc_id", "Doctors.doc_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) doctor shobcheye beshi (most) rogi (patient) dekhechen (has seen)?",
+    "nl_query_english_normalized": "Which doctor has seen the most patients?",
+    "sql_query_gold": "SELECT T2.doc_name FROM Appointments AS T1 JOIN Doctors AS T2 ON T1.doc_id = T2.doc_id GROUP BY T2.doc_name ORDER BY count(T1.app_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "doctor",
+        "shobcheye",
+        "beshi",
+        "rogi",
+        "dekhechen"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "doc_name": ["Doctors.doc_name"],
+      "app_id": ["Appointments.app_id"],
+      "table_mentions": ["Appointments", "Doctors"]
+    },
+    "sql_paraphrases": [
+      "Find the doctor with the most appointments.",
+      "Shobcheye beshi rogi kon doctor dekhe?"
+    ],
+    "value_spans": []
+  },
+
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_051",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "specialization",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Medicine' e kotojon (how many) specialist achen?",
+    "nl_query_english_normalized": "How many specialists are there in 'Medicine'?",
+    "sql_query_gold": "SELECT count(doc_id) FROM Doctors WHERE specialization = 'Medicine';",
+    "linguistic_annotations": {
+      "code_switched_words": ["e", "kotojon", "specialist", "achen"],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "doc_id": ["Doctors.doc_id"],
+      "specialization": ["Doctors.specialization"],
+      "table_mentions": ["Doctors"]
+    },
+    "sql_paraphrases": [
+      "Count doctors in Medicine.",
+      "Medicine specialist koyjon?"
+    ],
+    "value_spans": [
+      {
+        "text": "Medicine",
+        "column": "Doctors.specialization",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_052",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients", "Appointments"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": [["Appointments.patient_id", "Patients.patient_id"]]
+    },
+    "nl_query_code_mixed": "Patient 'Farida' shesh (last) kobe (when) appointment niyechilo (took)?",
+    "nl_query_english_normalized": "When did patient 'Farida' last take an appointment?",
+    "sql_query_gold": "SELECT max(T1.app_date) FROM Appointments AS T1 JOIN Patients AS T2 ON T1.patient_id = T2.patient_id WHERE T2.p_name = 'Farida';",
+    "linguistic_annotations": {
+      "code_switched_words": ["shesh", "kobe", "appointment", "niyechilo"],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "app_date": ["Appointments.app_date"],
+      "p_name": ["Patients.p_name"],
+      "table_mentions": ["Appointments", "Patients"]
+    },
+    "sql_paraphrases": [
+      "Find Farida's last appointment date.",
+      "Farida shesh kobe doctor dekhaise?"
+    ],
+    "value_spans": [
+      { "text": "Farida", "column": "Patients.p_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_053",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors", "Appointments"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Appointments.doc_id", "Doctors.doc_id"]]
+    },
+    "nl_query_code_mixed": "Shobcheye beshi (most) rogi (patient) dekheche kon (which) doctor?",
+    "nl_query_english_normalized": "Which doctor has seen the most patients (appointments)?",
+    "sql_query_gold": "SELECT T1.doc_name FROM Doctors AS T1 JOIN Appointments AS T2 ON T1.doc_id = T2.doc_id GROUP BY T1.doc_name ORDER BY count(T2.app_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "beshi",
+        "rogi",
+        "dekheche",
+        "kon",
+        "doctor"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "doc_name": ["Doctors.doc_name"],
+      "app_id": ["Appointments.app_id"],
+      "table_mentions": ["Doctors", "Appointments"]
+    },
+    "sql_paraphrases": [
+      "Find the doctor with the most appointments.",
+      "Kon doctor shobcheye beshi rogi dekhe?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_054",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Patient 'Rahim' ba (or) 'Karim' naam-e (named) keu (anyone) ache?",
+    "nl_query_english_normalized": "Is there anyone named patient 'Rahim' or 'Karim'?",
+    "sql_query_gold": "SELECT * FROM Patients WHERE p_name = 'Rahim' OR p_name = 'Karim';",
+    "linguistic_annotations": {
+      "code_switched_words": ["ba", "naam-e", "keu", "ache"],
+      "intent": "SELECT_FILTER_OR",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Patients.p_name"],
+      "table_mentions": ["Patients"]
+    },
+    "sql_paraphrases": [
+      "Find patients named Rahim or Karim.",
+      "Rahim ba Karim naamer rogi ache?"
+    ],
+    "value_spans": [
+      { "text": "Rahim", "column": "Patients.p_name", "type": "STRING" },
+      { "text": "Karim", "column": "Patients.p_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_055",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Appointments"],
+      "column_info": [
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'2025-11-01' theke (from) '2025-11-10' er moddhe (between) koto (how many) appointment chilo?",
+    "nl_query_english_normalized": "How many appointments were there between '2025-11-01' and '2025-11-10'?",
+    "sql_query_gold": "SELECT count(app_id) FROM Appointments WHERE app_date BETWEEN '2025-11-01' AND '2025-11-10';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "theke",
+        "er",
+        "moddhe",
+        "koto",
+        "appointment",
+        "chilo"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER_BETWEEN",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "app_id": ["Appointments.app_id"],
+      "app_date": ["Appointments.app_date"],
+      "table_mentions": ["Appointments"]
+    },
+    "sql_paraphrases": [
+      "Count appointments between Nov 1 and Nov 10, 2025.",
+      "Nov 1 theke Nov 10, 2025 porjonto koyta appointment?"
+    ],
+    "value_spans": [
+      {
+        "text": "2025-11-01",
+        "column": "Appointments.app_date",
+        "type": "STRING"
+      },
+      {
+        "text": "2025-11-10",
+        "column": "Appointments.app_date",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_056_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_address",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) patient 'Asif' (Address 'Uttara') add koro.",
+    "nl_query_english_normalized": "Add a new patient 'Asif' (Address 'Uttara').",
+    "sql_query_gold": "INSERT INTO Patients (p_name, p_address) VALUES ('Asif', 'Uttara');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "patient",
+        "Address",
+        "Uttara",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Patients.p_name"],
+      "p_address": ["Patients.p_address"],
+      "table_mentions": ["Patients"]
+    },
+    "sql_paraphrases": [
+      "Insert new patient Asif.",
+      "Notun patient Asif add koro."
+    ],
+    "value_spans": [
+      { "text": "Asif", "column": "Patients.p_name", "type": "STRING" },
+      { "text": "Uttara", "column": "Patients.p_address", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_057_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "specialization",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) doctor 'Dr. Rekha' (Specialization 'Pediatric') add koro.",
+    "nl_query_english_normalized": "Add a new doctor 'Dr. Rekha' (Specialization 'Pediatric').",
+    "sql_query_gold": "INSERT INTO Doctors (doc_name, specialization) VALUES ('Dr. Rekha', 'Pediatric');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "doctor",
+        "Specialization",
+        "Pediatric",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "doc_name": ["Doctors.doc_name"],
+      "specialization": ["Doctors.specialization"],
+      "table_mentions": ["Doctors"]
+    },
+    "sql_paraphrases": [
+      "Insert new doctor Dr. Rekha.",
+      "Notun doctor Dr. Rekha add koro."
+    ],
+    "value_spans": [
+      { "text": "Dr. Rekha", "column": "Doctors.doc_name", "type": "STRING" },
+      {
+        "text": "Pediatric",
+        "column": "Doctors.specialization",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_058_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Appointments"],
+      "column_info": [
+        {
+          "table_name": "Appointments",
+          "column_name": "patient_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "doc_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Patient ID 4 ar Doctor ID 3 er jonno (for) '2025-12-01' tarikh-e (on date) ekti appointment add koro.",
+    "nl_query_english_normalized": "Add an appointment for Patient ID 4 and Doctor ID 3 on date '2025-12-01'.",
+    "sql_query_gold": "INSERT INTO Appointments (patient_id, doc_id, app_date) VALUES (4, 3, '2025-12-01');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "ar",
+        "er",
+        "jonno",
+        "tarikh-e",
+        "ekti",
+        "appointment",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "patient_id": ["Appointments.patient_id"],
+      "doc_id": ["Appointments.doc_id"],
+      "app_date": ["Appointments.app_date"],
+      "table_mentions": ["Appointments"]
+    },
+    "sql_paraphrases": [
+      "Insert new appointment for patient 4, doc 3.",
+      "Patient 4 ar Doctor 3 er appointment add koro."
+    ],
+    "value_spans": [
+      { "text": "4", "column": "Appointments.patient_id", "type": "NUMBER" },
+      { "text": "3", "column": "Appointments.doc_id", "type": "NUMBER" },
+      {
+        "text": "2025-12-01",
+        "column": "Appointments.app_date",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_059_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_address",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Patient ID 2-er address update kore 'Banani' koro.",
+    "nl_query_english_normalized": "Update the address of Patient ID 2 to 'Banani'.",
+    "sql_query_gold": "UPDATE Patients SET p_address = 'Banani' WHERE patient_id = 2;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Patient",
+        "ID",
+        "er",
+        "address",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "p_address": ["Patients.p_address"],
+      "patient_id": ["Patients.patient_id"],
+      "table_mentions": ["Patients"]
+    },
+    "sql_paraphrases": [
+      "Set patient 2's address to Banani.",
+      "Patient 2 er address Banani koro."
+    ],
+    "value_spans": [
+      { "text": "2", "column": "Patients.patient_id", "type": "NUMBER" },
+      { "text": "Banani", "column": "Patients.p_address", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_060_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "specialization",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Dr. Hamid'-er specialization change kore 'Chief Surgeon' koro.",
+    "nl_query_english_normalized": "Change the specialization of 'Dr. Hamid' to 'Chief Surgeon'.",
+    "sql_query_gold": "UPDATE Doctors SET specialization = 'Chief Surgeon' WHERE doc_name = 'Dr. Hamid';",
+    "linguistic_annotations": {
+      "code_switched_words": ["er", "specialization", "change", "kore", "koro"],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "specialization": ["Doctors.specialization"],
+      "doc_name": ["Doctors.doc_name"],
+      "table_mentions": ["Doctors"]
+    },
+    "sql_paraphrases": [
+      "Set Dr. Hamid's specialization to Chief Surgeon.",
+      "Dr. Hamid er specialization 'Chief Surgeon' koro."
+    ],
+    "value_spans": [
+      { "text": "Dr. Hamid", "column": "Doctors.doc_name", "type": "STRING" },
+      {
+        "text": "Chief Surgeon",
+        "column": "Doctors.specialization",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_061_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Patient ID 10 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete patient ID 10 (Test).",
+    "sql_query_gold": "DELETE FROM Patients WHERE patient_id = 10;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Patient", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "patient_id": ["Patients.patient_id"],
+      "table_mentions": ["Patients"]
+    },
+    "sql_paraphrases": ["Remove patient 10.", "Patient 10 delete koro."],
+    "value_spans": [
+      { "text": "10", "column": "Patients.patient_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_062_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Doctor ID 7 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete doctor ID 7 (Test).",
+    "sql_query_gold": "DELETE FROM Doctors WHERE doc_id = 7;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Doctor", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "doc_id": ["Doctors.doc_id"],
+      "table_mentions": ["Doctors"]
+    },
+    "sql_paraphrases": ["Remove doctor 7.", "Doctor 7 delete koro."],
+    "value_spans": [
+      { "text": "7", "column": "Doctors.doc_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_063_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Appointments"],
+      "column_info": [
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Appointment ID 205 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete appointment ID 205 (Test).",
+    "sql_query_gold": "DELETE FROM Appointments WHERE app_id = 205;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Appointment", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "app_id": ["Appointments.app_id"],
+      "table_mentions": ["Appointments"]
+    },
+    "sql_paraphrases": [
+      "Remove appointment 205.",
+      "Appointment 205 delete koro."
+    ],
+    "value_spans": [
+      { "text": "205", "column": "Appointments.app_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_064_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "p_address",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) 'Bogra' rogi-der (patients) delete koro.",
+    "nl_query_english_normalized": "Delete all patients from 'Bogra'.",
+    "sql_query_gold": "DELETE FROM Patients WHERE p_address = 'Bogra';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Shob", "Bogra", "rogi-der", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "p_address": ["Patients.p_address"],
+      "table_mentions": ["Patients"]
+    },
+    "sql_paraphrases": [
+      "Remove all patients from Bogra.",
+      "Bogra r shob rogi delete koro."
+    ],
+    "value_spans": [
+      { "text": "Bogra", "column": "Patients.p_address", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_065_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "specialization",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) 'Pediatric' doctor-der (doctors) delete koro.",
+    "nl_query_english_normalized": "Delete all 'Pediatric' doctors.",
+    "sql_query_gold": "DELETE FROM Doctors WHERE specialization = 'Pediatric';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "Pediatric",
+        "doctor-der",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "specialization": ["Doctors.specialization"],
+      "table_mentions": ["Doctors"]
+    },
+    "sql_paraphrases": [
+      "Remove all Pediatric doctors.",
+      "Shob Pediatric doctor delete koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Pediatric",
+        "column": "Doctors.specialization",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_066_DML",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Appointments"],
+      "column_info": [
+        {
+          "table_name": "Appointments",
+          "column_name": "app_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) appointment 2024 saal-er (of year) delete koro.",
+    "nl_query_english_normalized": "Delete all appointments from the year 2024.",
+    "sql_query_gold": "DELETE FROM Appointments WHERE app_date BETWEEN '2024-01-01' AND '2024-12-31';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "appointment",
+        "saal-er",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_BETWEEN",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "app_date": ["Appointments.app_date"],
+      "table_mentions": ["Appointments"]
+    },
+    "sql_paraphrases": [
+      "Remove all 2024 appointments.",
+      "2024 saal er shob appointment delete koro."
+    ],
+    "value_spans": [
+      { "text": "2024", "column": "Appointments.app_date", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_067",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye notun (newest) register kora 5 jon rogi-r (patient) naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the names of the 5 newest registered patients.",
+    "sql_query_gold": "SELECT p_name FROM Patients ORDER BY patient_id DESC LIMIT 5;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "notun",
+        "register",
+        "kora",
+        "jon",
+        "rogi-r",
+        "naam",
+        "dekhao"
+      ],
+      "intent": "SELECT_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Patients.p_name"],
+      "patient_id": ["Patients.patient_id"],
+      "table_mentions": ["Patients"]
+    },
+    "sql_paraphrases": [
+      "Find the 5 most recent patients.",
+      "Shesh 5 jon register kora rogi ke?"
+    ],
+    "value_spans": [{ "text": "5", "column": "LIMIT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_068",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Doctor-der shob (all) details dekhao, ID-r opor (on) base kore sort (sorted) koro.",
+    "nl_query_english_normalized": "Show all details of doctors, sorted based on ID.",
+    "sql_query_gold": "SELECT * FROM Doctors ORDER BY doc_id ASC;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Doctor-der",
+        "shob",
+        "details",
+        "dekhao",
+        "ID-r",
+        "opor",
+        "base",
+        "kore",
+        "sort",
+        "koro"
+      ],
+      "intent": "SELECT_ORDERBY",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "doc_id": ["Doctors.doc_id"],
+      "table_mentions": ["Doctors"]
+    },
+    "sql_paraphrases": [
+      "List all doctors sorted by ID.",
+      "Doctor-der details ID onujayi dekhao."
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_069",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kotojon (how many) rogi-r (patient) naam (name) 'A' diye shuru (starts with)?",
+    "nl_query_english_normalized": "How many patients' names start with 'A'?",
+    "sql_query_gold": "SELECT count(patient_id) FROM Patients WHERE p_name LIKE 'A%';",
+    "linguistic_annotations": {
+      "code_switched_words": ["Kotojon", "rogi-r", "naam", "diye", "shuru"],
+      "intent": "SELECT_AGGREGATE_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "patient_id": ["Patients.patient_id"],
+      "p_name": ["Patients.p_name"],
+      "table_mentions": ["Patients"]
+    },
+    "sql_paraphrases": [
+      "Count patients with names starting with A.",
+      "Koyjon rogir naam 'A' diye shuru?"
+    ],
+    "value_spans": [
+      { "text": "A", "column": "Patients.p_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_070",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kotojon (how many) doctor-er naam-e (in name) 'Ahmed' ache?",
+    "nl_query_english_normalized": "How many doctors have 'Ahmed' in their name?",
+    "sql_query_gold": "SELECT count(doc_id) FROM Doctors WHERE doc_name LIKE '%Ahmed%';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kotojon",
+        "doctor-er",
+        "naam-e",
+        "Ahmed",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER_LIKE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "doc_id": ["Doctors.doc_id"],
+      "doc_name": ["Doctors.doc_name"],
+      "table_mentions": ["Doctors"]
+    },
+    "sql_paraphrases": [
+      "Count doctors with 'Ahmed' in their name.",
+      "Koyjon doctor er naame 'Ahmed' ache?"
+    ],
+    "value_spans": [
+      { "text": "Ahmed", "column": "Doctors.doc_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_071_nested",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients", "Appointments", "Doctors"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [
+        ["Appointments.patient_id", "Patients.patient_id"],
+        ["Appointments.doc_id", "Doctors.doc_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Patient 'Abir'-ke (patient) kon kon (which) doctor dekheche (has seen)?",
+    "nl_query_english_normalized": "Which doctors have seen patient 'Abir'?",
+    "sql_query_gold": "SELECT T1.doc_name FROM Doctors AS T1 JOIN Appointments AS T2 ON T1.doc_id = T2.doc_id WHERE T2.patient_id = (SELECT patient_id FROM Patients WHERE p_name = 'Abir');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Patient",
+        "ke",
+        "kon",
+        "kon",
+        "doctor",
+        "dekheche"
+      ],
+      "intent": "SELECT_JOIN_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "doc_name": ["Doctors.doc_name"],
+      "patient_id": ["Appointments.patient_id", "Patients.patient_id"],
+      "p_name": ["Patients.p_name"],
+      "table_mentions": ["Doctors", "Appointments", "Patients"]
+    },
+    "sql_paraphrases": [
+      "Find doctors who treated patient Abir.",
+      "Patient Abir kon kon doctor ke dekhiyeche?"
+    ],
+    "value_spans": [
+      { "text": "Abir", "column": "Patients.p_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_072_nested",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients", "Appointments", "Doctors"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [
+        ["Appointments.patient_id", "Patients.patient_id"],
+        ["Appointments.doc_id", "Doctors.doc_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Dr. Hamid' kon kon (which) rogi-ke (patients) dekhechen (has seen)?",
+    "nl_query_english_normalized": "Which patients has 'Dr. Hamid' seen?",
+    "sql_query_gold": "SELECT T1.p_name FROM Patients AS T1 JOIN Appointments AS T2 ON T1.patient_id = T2.patient_id WHERE T2.doc_id = (SELECT doc_id FROM Doctors WHERE doc_name = 'Dr. Hamid');",
+    "linguistic_annotations": {
+      "code_switched_words": ["kon", "kon", "rogi-ke", "dekhechen"],
+      "intent": "SELECT_JOIN_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Patients.p_name"],
+      "doc_id": ["Appointments.doc_id", "Doctors.doc_id"],
+      "doc_name": ["Doctors.doc_name"],
+      "table_mentions": ["Patients", "Appointments", "Doctors"]
+    },
+    "sql_paraphrases": [
+      "Find patients treated by Dr. Hamid.",
+      "Dr. Hamid kon kon rogi dekhechen?"
+    ],
+    "value_spans": [
+      { "text": "Dr. Hamid", "column": "Doctors.doc_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_073",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors", "Appointments"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "specialization",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Appointments.doc_id", "Doctors.doc_id"]]
+    },
+    "nl_query_code_mixed": "'Cardiology' ba (or) 'Medicine' department-er shob (all) doctor-er koto (how many) appointment ache?",
+    "nl_query_english_normalized": "How many appointments do all doctors from 'Cardiology' or 'Medicine' departments have?",
+    "sql_query_gold": "SELECT T1.doc_name, count(T2.app_id) FROM Doctors AS T1 JOIN Appointments AS T2 ON T1.doc_id = T2.doc_id WHERE T1.specialization = 'Cardiology' OR T1.specialization = 'Medicine' GROUP BY T1.doc_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "ba",
+        "department-er",
+        "shob",
+        "doctor-er",
+        "koto",
+        "appointment",
+        "ache"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER_OR_GROUPBY",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "doc_name": ["Doctors.doc_name"],
+      "app_id": ["Appointments.app_id"],
+      "specialization": ["Doctors.specialization"],
+      "table_mentions": ["Doctors", "Appointments"]
+    },
+    "sql_paraphrases": [
+      "Count appointments for Cardiology or Medicine doctors.",
+      "Cardiology ba Medicine doctor der appointment count koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Cardiology",
+        "column": "Doctors.specialization",
+        "type": "STRING"
+      },
+      {
+        "text": "Medicine",
+        "column": "Doctors.specialization",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_074",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_address",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Dhaka' ba (or) 'Bogra' ba (or) 'Rajshahi' theke (from) kotojon (how many) rogi (patient) ache?",
+    "nl_query_english_normalized": "How many patients are from 'Dhaka' or 'Bogra' or 'Rajshahi'?",
+    "sql_query_gold": "SELECT count(patient_id) FROM Patients WHERE p_address = 'Dhaka' OR p_address = 'Bogra' OR p_address = 'Rajshahi';",
+    "linguistic_annotations": {
+      "code_switched_words": ["ba", "ba", "theke", "kotojon", "rogi", "ache"],
+      "intent": "SELECT_AGGREGATE_FILTER_OR",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "patient_id": ["Patients.patient_id"],
+      "p_address": ["Patients.p_address"],
+      "table_mentions": ["Patients"]
+    },
+    "sql_paraphrases": [
+      "Count patients from Dhaka, Bogra, or Rajshahi.",
+      "Dhaka, Bogra, ba Rajshahi theke kotojon rogi?"
+    ],
+    "value_spans": [
+      { "text": "Dhaka", "column": "Patients.p_address", "type": "STRING" },
+      { "text": "Bogra", "column": "Patients.p_address", "type": "STRING" },
+      { "text": "Rajshahi", "column": "Patients.p_address", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_075",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) doctor-der (doctors) total songkha (number) koto?",
+    "nl_query_english_normalized": "What is the total number of all doctors?",
+    "sql_query_gold": "SELECT count(doc_id) FROM Doctors;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Shob", "doctor-der", "total", "songkha", "koto"],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "doc_id": ["Doctors.doc_id"],
+      "table_mentions": ["Doctors"]
+    },
+    "sql_paraphrases": ["Count all doctors.", "Total koyjon doctor achen?"],
+    "value_spans": []
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_076",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Appointments"],
+      "column_info": [
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Total koto (how many) appointment book kora hoise (has been booked)?",
+    "nl_query_english_normalized": "How many appointments have been booked in total?",
+    "sql_query_gold": "SELECT count(app_id) FROM Appointments;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Total",
+        "koto",
+        "appointment",
+        "book",
+        "kora",
+        "hoise"
+      ],
+      "intent": "SELECT_AGGREGATE",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "app_id": ["Appointments.app_id"],
+      "table_mentions": ["Appointments"]
+    },
+    "sql_paraphrases": [
+      "Count all appointments.",
+      "Total koyta appointment book hoise?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_077",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients", "Appointments"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Patients",
+          "column_name": "p_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Appointments.patient_id", "Patients.patient_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) rogi-der (patients) dekhao jara (who) 2-bar er beshi (more than 2 times) appointment nise (took).",
+    "nl_query_english_normalized": "Show patients who took appointments more than 2 times.",
+    "sql_query_gold": "SELECT T1.p_name FROM Patients AS T1 JOIN Appointments AS T2 ON T1.patient_id = T2.patient_id GROUP BY T1.p_name HAVING count(T2.app_id) > 2;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "rogi-der",
+        "dekhao",
+        "jara",
+        "bar",
+        "er",
+        "beshi",
+        "appointment",
+        "nise"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_HAVING",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "p_name": ["Patients.p_name"],
+      "app_id": ["Appointments.app_id"],
+      "table_mentions": ["Patients", "Appointments"]
+    },
+    "sql_paraphrases": [
+      "Find patients with more than 2 appointments.",
+      "Kon rogi 2 bar er beshi appointment nise?"
+    ],
+    "value_spans": [{ "text": "2", "column": "HAVING_COUNT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_078",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Appointments"],
+      "column_info": [
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye purono (oldest) 5-ta (5) appointment-er date dekhao.",
+    "nl_query_english_normalized": "Show the dates of the 5 oldest appointments.",
+    "sql_query_gold": "SELECT app_date FROM Appointments ORDER BY app_date ASC LIMIT 5;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "purono",
+        "ta",
+        "appointment-er",
+        "date",
+        "dekhao"
+      ],
+      "intent": "SELECT_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "app_date": ["Appointments.app_date"],
+      "table_mentions": ["Appointments"]
+    },
+    "sql_paraphrases": [
+      "Find the 5 earliest appointments.",
+      "Shobcheye prothom 5 ta appointment kobe chilo?"
+    ],
+    "value_spans": [{ "text": "5", "column": "LIMIT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_079_DML_nested",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Patients", "Appointments"],
+      "column_info": [
+        {
+          "table_name": "Patients",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "patient_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Appointments.patient_id", "Patients.patient_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) rogi-der (patients) delete koro jara (who) ekhono (yet) kono (any) appointment ney nai (hasn't taken).",
+    "nl_query_english_normalized": "Delete all patients who haven't taken any appointments yet.",
+    "sql_query_gold": "DELETE FROM Patients WHERE patient_id NOT IN (SELECT DISTINCT patient_id FROM Appointments);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "rogi-der",
+        "delete",
+        "koro",
+        "jara",
+        "ekhono",
+        "kono",
+        "appointment",
+        "ney",
+        "nai"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Hard (DML)"
+    },
+    "schema_linking_gold": {
+      "patient_id": ["Patients.patient_id", "Appointments.patient_id"],
+      "table_mentions": ["Patients", "Appointments"]
+    },
+    "sql_paraphrases": [
+      "Remove patients with no appointments.",
+      "Jara appointment ney ni tader delete koro."
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "hospital_db",
+    "query_id": "hos_080_DML_nested",
+    "db_schema": {
+      "db_name": "Hospital Management",
+      "table_names": ["Doctors", "Appointments"],
+      "column_info": [
+        {
+          "table_name": "Doctors",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Appointments",
+          "column_name": "doc_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Appointments.doc_id", "Doctors.doc_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) doctor-der (doctors) delete koro jara (who) ekhono (yet) kono (any) appointment attend koreni (hasn't attended).",
+    "nl_query_english_normalized": "Delete all doctors who haven't attended any appointments yet.",
+    "sql_query_gold": "DELETE FROM Doctors WHERE doc_id NOT IN (SELECT DISTINCT doc_id FROM Appointments);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "doctor-der",
+        "delete",
+        "koro",
+        "jara",
+        "ekhono",
+        "kono",
+        "appointment",
+        "attend",
+        "koreni"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Hard (DML)"
+    },
+    "schema_linking_gold": {
+      "doc_id": ["Doctors.doc_id", "Appointments.doc_id"],
+      "table_mentions": ["Doctors", "Appointments"]
+    },
+    "sql_paraphrases": [
+      "Remove doctors with no appointments.",
+      "Jara ekhono appointment attend koreni tader delete koro."
+    ],
+    "value_spans": []
+  }
+]

@@ -1,0 +1,2753 @@
+[
+  {
+    "db_id": "government_db",
+    "query_id": "gov_001",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Citizens", "Services", "Applications"],
+      "column_info": [
+        {
+          "table_name": "Citizens",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_district",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Services",
+          "column_name": "service_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Services",
+          "column_name": "service_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "service_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "status",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [
+        ["Applications.nid_no", "Citizens.nid_no"],
+        ["Applications.service_id", "Services.service_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'Passport' service-er jonno (for) kotojon (how many) 'Pending' application ache?",
+    "nl_query_english_normalized": "How many 'Pending' applications are there for the 'Passport' service?",
+    "sql_query_gold": "SELECT count(T1.app_id) FROM Applications AS T1 JOIN Services AS T2 ON T1.service_id = T2.service_id WHERE T1.status = 'Pending' AND T2.service_name = 'Passport';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "service-er",
+        "jonno",
+        "kotojon",
+        "application",
+        "ache"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "app_id": ["Applications.app_id"],
+      "status": ["Applications.status"],
+      "service_name": ["Services.service_name"],
+      "table_mentions": ["Applications", "Services"]
+    },
+    "sql_paraphrases": [
+      "Count pending passport applications.",
+      "Koyta passport application pending e ache?"
+    ],
+    "value_spans": [
+      { "text": "Pending", "column": "Applications.status", "type": "STRING" },
+      {
+        "text": "Passport",
+        "column": "Services.service_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_002",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Citizens"],
+      "column_info": [
+        {
+          "table_name": "Citizens",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_district",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Bogura' district-er shob (all) citizen-der naam (name) dekhao.",
+    "nl_query_english_normalized": "Show the names of all citizens from 'Bogura' district.",
+    "sql_query_gold": "SELECT c_name FROM Citizens WHERE c_district = 'Bogura';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "district-er",
+        "shob",
+        "citizen-der",
+        "naam",
+        "dekhao"
+      ],
+      "intent": "SELECT_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Citizens.c_name"],
+      "c_district": ["Citizens.c_district"],
+      "table_mentions": ["Citizens"]
+    },
+    "sql_paraphrases": ["Find citizens from Bogura.", "Bogura-r citizen কারা?"],
+    "value_spans": [
+      { "text": "Bogura", "column": "Citizens.c_district", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_003",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Citizens", "Applications"],
+      "column_info": [
+        {
+          "table_name": "Citizens",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "status",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Applications.nid_no", "Citizens.nid_no"]]
+    },
+    "nl_query_code_mixed": "Citizen 'Rina Akter'-er application-gular (applications) status ki (what)?",
+    "nl_query_english_normalized": "What is the status of applications for citizen 'Rina Akter'?",
+    "sql_query_gold": "SELECT T1.status FROM Applications AS T1 JOIN Citizens AS T2 ON T1.nid_no = T2.nid_no WHERE T2.c_name = 'Rina Akter';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Citizen",
+        "er",
+        "application-gular",
+        "status",
+        "ki"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "status": ["Applications.status"],
+      "c_name": ["Citizens.c_name"],
+      "table_mentions": ["Applications", "Citizens"]
+    },
+    "sql_paraphrases": [
+      "Find application status for Rina Akter.",
+      "Rina Akter-er application status ki?"
+    ],
+    "value_spans": [
+      { "text": "Rina Akter", "column": "Citizens.c_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_004",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Applications"],
+      "column_info": [
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "status",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto gula (how many) application 'Approved' hoise (has become)?",
+    "nl_query_english_normalized": "How many applications have been 'Approved'?",
+    "sql_query_gold": "SELECT count(*) FROM Applications WHERE status = 'Approved';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Koto",
+        "gula",
+        "application",
+        "Approved",
+        "hoise"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "app_id": ["Applications.app_id"],
+      "status": ["Applications.status"],
+      "table_mentions": ["Applications"]
+    },
+    "sql_paraphrases": [
+      "Count approved applications.",
+      "Koyta application approve hoise?"
+    ],
+    "value_spans": [
+      { "text": "Approved", "column": "Applications.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_005",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Citizens", "Services", "Applications"],
+      "column_info": [
+        {
+          "table_name": "Citizens",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Services",
+          "column_name": "service_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Services",
+          "column_name": "service_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "service_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [
+        ["Applications.nid_no", "Citizens.nid_no"],
+        ["Applications.service_id", "Services.service_id"]
+      ]
+    },
+    "nl_query_code_mixed": "'NID Correction' service-er jonno (for) kon kon (which) citizen apply korse (applied)?",
+    "nl_query_english_normalized": "Which citizens applied for the 'NID Correction' service?",
+    "sql_query_gold": "SELECT T1.c_name FROM Citizens AS T1 JOIN Applications AS T2 ON T1.nid_no = T2.nid_no JOIN Services AS T3 ON T2.service_id = T3.service_id WHERE T3.service_name = 'NID Correction';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "service-er",
+        "jonno",
+        "kon",
+        "kon",
+        "citizen",
+        "apply",
+        "korse"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Citizens.c_name"],
+      "service_name": ["Services.service_name"],
+      "table_mentions": ["Citizens", "Applications", "Services"]
+    },
+    "sql_paraphrases": [
+      "Find citizens who applied for NID Correction.",
+      "Kara NID correction er jonno apply korse?"
+    ],
+    "value_spans": [
+      {
+        "text": "NID Correction",
+        "column": "Services.service_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_006_nested",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Citizens", "Applications"],
+      "column_info": [
+        {
+          "table_name": "Citizens",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Applications.nid_no", "Citizens.nid_no"]]
+    },
+    "nl_query_code_mixed": "Kon (which) citizen-ra ekhono (yet) kono (any) service-er jonno (for) apply koreni (haven't applied)?",
+    "nl_query_english_normalized": "Which citizens haven't applied for any services yet?",
+    "sql_query_gold": "SELECT c_name FROM Citizens WHERE nid_no NOT IN (SELECT DISTINCT nid_no FROM Applications);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "citizen-ra",
+        "ekhono",
+        "kono",
+        "service-er",
+        "jonno",
+        "apply",
+        "koreni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Citizens.c_name"],
+      "nid_no": ["Citizens.nid_no", "Applications.nid_no"],
+      "table_mentions": ["Citizens", "Applications"]
+    },
+    "sql_paraphrases": [
+      "Find citizens with no applications.",
+      "Kon citizen kokhono apply koreni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_007_nested",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Services", "Applications"],
+      "column_info": [
+        {
+          "table_name": "Services",
+          "column_name": "service_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Services",
+          "column_name": "service_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "service_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Applications.service_id", "Services.service_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) service-gula (services) ekhono (yet) keu (anyone) neyni (hasn't taken)?",
+    "nl_query_english_normalized": "Which services has no one taken yet?",
+    "sql_query_gold": "SELECT service_name FROM Services WHERE service_id NOT IN (SELECT DISTINCT service_id FROM Applications);",
+    "linguistic_annotations": {
+      "code_switched_words": ["Kon", "service-gula", "ekhono", "keu", "neyni"],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "service_name": ["Services.service_name"],
+      "service_id": ["Services.service_id", "Applications.service_id"],
+      "table_mentions": ["Services", "Applications"]
+    },
+    "sql_paraphrases": [
+      "Find services with no applications.",
+      "Kon service keu ney nai?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_008",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Services", "Applications"],
+      "column_info": [
+        {
+          "table_name": "Services",
+          "column_name": "service_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Services",
+          "column_name": "service_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "service_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Applications.service_id", "Services.service_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) service-er jonno (for) koto gula (how many) kore (each) application porse (was submitted)?",
+    "nl_query_english_normalized": "How many applications were submitted for each service?",
+    "sql_query_gold": "SELECT T1.service_name, count(T2.app_id) FROM Services AS T1 JOIN Applications AS T2 ON T1.service_id = T2.service_id GROUP BY T1.service_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "service-er",
+        "jonno",
+        "koto",
+        "gula",
+        "kore",
+        "application",
+        "porse"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "service_name": ["Services.service_name"],
+      "app_id": ["Applications.app_id"],
+      "table_mentions": ["Services", "Applications"]
+    },
+    "sql_paraphrases": [
+      "Count applications per service.",
+      "Kon service e koyta application?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_009",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Services", "Applications"],
+      "column_info": [
+        {
+          "table_name": "Services",
+          "column_name": "service_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Services",
+          "column_name": "service_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "service_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Applications.service_id", "Services.service_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) service-ta (service) shobcheye beshi (most) use kora hoise?",
+    "nl_query_english_normalized": "Which service was used the most?",
+    "sql_query_gold": "SELECT T1.service_name FROM Services AS T1 JOIN Applications AS T2 ON T1.service_id = T2.service_id GROUP BY T1.service_name ORDER BY count(T2.app_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "service-ta",
+        "shobcheye",
+        "beshi",
+        "use",
+        "kora",
+        "hoise"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "service_name": ["Services.service_name"],
+      "app_id": ["Applications.app_id"],
+      "table_mentions": ["Services", "Applications"]
+    },
+    "sql_paraphrases": [
+      "Find the most popular service.",
+      "Kon service shobcheye beshi choltese?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_010",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Citizens", "Applications"],
+      "column_info": [
+        {
+          "table_name": "Citizens",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_district",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Applications.nid_no", "Citizens.nid_no"]]
+    },
+    "nl_query_code_mixed": "'Dhaka' district theke (from) kotojon (how many) citizen apply korse (applied)?",
+    "nl_query_english_normalized": "How many citizens from 'Dhaka' district have applied?",
+    "sql_query_gold": "SELECT count(DISTINCT T1.nid_no) FROM Citizens AS T1 JOIN Applications AS T2 ON T1.nid_no = T2.nid_no WHERE T1.c_district = 'Dhaka';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "district",
+        "theke",
+        "kotojon",
+        "citizen",
+        "apply",
+        "korse"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "nid_no": ["Citizens.nid_no"],
+      "c_district": ["Citizens.c_district"],
+      "table_mentions": ["Citizens", "Applications"]
+    },
+    "sql_paraphrases": [
+      "Count applicants from Dhaka.",
+      "Dhaka theke kotojon apply korse?"
+    ],
+    "value_spans": [
+      { "text": "Dhaka", "column": "Citizens.c_district", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_011_DML",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Citizens"],
+      "column_info": [
+        {
+          "table_name": "Citizens",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_district",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Citizens", "column_name": "dob", "data_type": "DATE" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) citizen 'Jamal' (NID '1990...'), district 'Khulna', add koro.",
+    "nl_query_english_normalized": "Add a new citizen 'Jamal' (NID '1990...'), district 'Khulna'.",
+    "sql_query_gold": "INSERT INTO Citizens (nid_no, c_name, c_district, dob) VALUES ('1990111111111', 'Jamal', 'Khulna', '1990-01-01');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "citizen",
+        "NID",
+        "district",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "nid_no": ["Citizens.nid_no"],
+      "c_name": ["Citizens.c_name"],
+      "c_district": ["Citizens.c_district"],
+      "dob": ["Citizens.dob"],
+      "table_mentions": ["Citizens"]
+    },
+    "sql_paraphrases": [
+      "Insert new citizen Jamal from Khulna.",
+      "Notun citizen Jamal, Khulna, add koro."
+    ],
+    "value_spans": [
+      { "text": "Jamal", "column": "Citizens.c_name", "type": "STRING" },
+      { "text": "1990...", "column": "Citizens.nid_no", "type": "STRING" },
+      { "text": "Khulna", "column": "Citizens.c_district", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_012_DML",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Services"],
+      "column_info": [
+        {
+          "table_name": "Services",
+          "column_name": "service_name",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Services", "column_name": "fees", "data_type": "REAL" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) service 'Trade License' (fee 5000) add koro.",
+    "nl_query_english_normalized": "Add a new service 'Trade License' (fee 5000).",
+    "sql_query_gold": "INSERT INTO Services (service_name, fees) VALUES ('Trade License', 5000);",
+    "linguistic_annotations": {
+      "code_switched_words": ["Ekti", "notun", "service", "fee", "add", "koro"],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "service_name": ["Services.service_name"],
+      "fees": ["Services.fees"],
+      "table_mentions": ["Services"]
+    },
+    "sql_paraphrases": [
+      "Insert new service Trade License.",
+      "Notun service Trade License add koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Trade License",
+        "column": "Services.service_name",
+        "type": "STRING"
+      },
+      { "text": "5000", "column": "Services.fees", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_013_DML",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Applications"],
+      "column_info": [
+        {
+          "table_name": "Applications",
+          "column_name": "nid_no",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "service_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "status",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "apply_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Citizen NID '1980...789'-er jonno (for) Service ID 1-e ekti notun (new) 'Pending' application add koro.",
+    "nl_query_english_normalized": "Add a new 'Pending' application for Service ID 1 for citizen NID '1980...789'.",
+    "sql_query_gold": "INSERT INTO Applications (nid_no, service_id, status, apply_date) VALUES ('1980123456789', 1, 'Pending', '2025-10-24');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Citizen",
+        "NID",
+        "er",
+        "jonno",
+        "Service",
+        "ID",
+        "e",
+        "ekti",
+        "notun",
+        "Pending",
+        "application",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "nid_no": ["Applications.nid_no"],
+      "service_id": ["Applications.service_id"],
+      "status": ["Applications.status"],
+      "apply_date": ["Applications.apply_date"],
+      "table_mentions": ["Applications"]
+    },
+    "sql_paraphrases": [
+      "Insert new pending application for NID 1980...789 and Service 1.",
+      "NID 1980...789 er Service 1 e notun application add koro."
+    ],
+    "value_spans": [
+      {
+        "text": "1980...789",
+        "column": "Applications.nid_no",
+        "type": "STRING"
+      },
+      { "text": "1", "column": "Applications.service_id", "type": "NUMBER" },
+      { "text": "Pending", "column": "Applications.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_014_DML",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Applications"],
+      "column_info": [
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "status",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Application ID 1001-er status update kore 'Approved' koro.",
+    "nl_query_english_normalized": "Update the status of application ID 1001 to 'Approved'.",
+    "sql_query_gold": "UPDATE Applications SET status = 'Approved' WHERE app_id = 1001;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Application",
+        "ID",
+        "er",
+        "status",
+        "update",
+        "kore",
+        "Approved",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "status": ["Applications.status"],
+      "app_id": ["Applications.app_id"],
+      "table_mentions": ["Applications"]
+    },
+    "sql_paraphrases": [
+      "Set application 1001 status to Approved.",
+      "App ID 1001 ke Approved koro."
+    ],
+    "value_spans": [
+      { "text": "1001", "column": "Applications.app_id", "type": "NUMBER" },
+      { "text": "Approved", "column": "Applications.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_015_DML",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Applications"],
+      "column_info": [
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "status",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Application ID 1002-ke (application) 'Rejected' hishebe (as) mark koro.",
+    "nl_query_english_normalized": "Mark application ID 1002 as 'Rejected'.",
+    "sql_query_gold": "UPDATE Applications SET status = 'Rejected' WHERE app_id = 1002;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Application",
+        "ID",
+        "ke",
+        "Rejected",
+        "hishebe",
+        "mark",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "status": ["Applications.status"],
+      "app_id": ["Applications.app_id"],
+      "table_mentions": ["Applications"]
+    },
+    "sql_paraphrases": [
+      "Set application 1002 status to Rejected.",
+      "App ID 1002 ke Rejected koro."
+    ],
+    "value_spans": [
+      { "text": "1002", "column": "Applications.app_id", "type": "NUMBER" },
+      { "text": "Rejected", "column": "Applications.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_016_DML",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Citizens"],
+      "column_info": [
+        {
+          "table_name": "Citizens",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_district",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "NID '1990...111'-er citizen-er district change kore 'Dhaka' koro.",
+    "nl_query_english_normalized": "Change the district of the citizen with NID '1990...111' to 'Dhaka'.",
+    "sql_query_gold": "UPDATE Citizens SET c_district = 'Dhaka' WHERE nid_no = '1990111111111';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "NID",
+        "er",
+        "citizen-er",
+        "district",
+        "change",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "c_district": ["Citizens.c_district"],
+      "nid_no": ["Citizens.nid_no"],
+      "table_mentions": ["Citizens"]
+    },
+    "sql_paraphrases": [
+      "Update NID 1990...111's district to Dhaka.",
+      "NID 1990...111 er district Dhaka koro."
+    ],
+    "value_spans": [
+      { "text": "1990...111", "column": "Citizens.nid_no", "type": "STRING" },
+      { "text": "Dhaka", "column": "Citizens.c_district", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_017_DML",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Applications"],
+      "column_info": [
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Application ID 1005 (Test Application) delete kore dao.",
+    "nl_query_english_normalized": "Delete application ID 1005 (Test Application).",
+    "sql_query_gold": "DELETE FROM Applications WHERE app_id = 1005;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Application",
+        "ID",
+        "Test",
+        "Application",
+        "delete",
+        "kore",
+        "dao"
+      ],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "app_id": ["Applications.app_id"],
+      "table_mentions": ["Applications"]
+    },
+    "sql_paraphrases": [
+      "Remove application 1005.",
+      "Application 1005 delete koro."
+    ],
+    "value_spans": [
+      { "text": "1005", "column": "Applications.app_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_018_DML",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Citizens"],
+      "column_info": [
+        {
+          "table_name": "Citizens",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "NID '1970...555'-er citizen-ke (citizen) delete koro.",
+    "nl_query_english_normalized": "Delete the citizen with NID '1970...555'.",
+    "sql_query_gold": "DELETE FROM Citizens WHERE nid_no = '1970555555555';",
+    "linguistic_annotations": {
+      "code_switched_words": ["NID", "er", "citizen-ke", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "nid_no": ["Citizens.nid_no"],
+      "table_mentions": ["Citizens"]
+    },
+    "sql_paraphrases": [
+      "Remove citizen 1970...555.",
+      "NID 1970...555 ke delete koro."
+    ],
+    "value_spans": [
+      { "text": "1970...555", "column": "Citizens.nid_no", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_019_DML",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Services"],
+      "column_info": [
+        {
+          "table_name": "Services",
+          "column_name": "service_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Service ID 5 (Test Service) delete kore dao.",
+    "nl_query_english_normalized": "Delete service ID 5 (Test Service).",
+    "sql_query_gold": "DELETE FROM Services WHERE service_id = 5;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Service",
+        "ID",
+        "Test",
+        "Service",
+        "delete",
+        "kore",
+        "dao"
+      ],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "service_id": ["Services.service_id"],
+      "table_mentions": ["Services"]
+    },
+    "sql_paraphrases": ["Remove service 5.", "Service 5 delete koro."],
+    "value_spans": [
+      { "text": "5", "column": "Services.service_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_020",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Citizens"],
+      "column_info": [
+        {
+          "table_name": "Citizens",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_district",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) district-e koto jon (how many) kore (each) citizen ache?",
+    "nl_query_english_normalized": "How many citizens are in each district?",
+    "sql_query_gold": "SELECT c_district, count(*) FROM Citizens GROUP BY c_district;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "district-e",
+        "koto",
+        "jon",
+        "kore",
+        "citizen",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "c_district": ["Citizens.c_district"],
+      "nid_no": ["Citizens.nid_no"],
+      "table_mentions": ["Citizens"]
+    },
+    "sql_paraphrases": [
+      "Count citizens per district.",
+      "Kon district e kotojon citizen?"
+    ],
+    "value_spans": []
+  },
+
+  {
+    "db_id": "government_db",
+    "query_id": "gov_021",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Citizens", "Services", "Applications"],
+      "column_info": [
+        {
+          "table_name": "Citizens",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_district",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Services",
+          "column_name": "service_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Services",
+          "column_name": "service_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": [
+        ["Applications.nid_no", "Citizens.nid_no"],
+        ["Applications.service_id", "Services.service_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Shob (all) citizen-der naam (name) ar tader (their) NID number dekhao.",
+    "nl_query_english_normalized": "Show the name and NID number of all citizens.",
+    "sql_query_gold": "SELECT c_name, nid_no FROM Citizens;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "citizen-der",
+        "naam",
+        "ar",
+        "tader",
+        "NID",
+        "number",
+        "dekhao"
+      ],
+      "intent": "SELECT",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Citizens.c_name"],
+      "nid_no": ["Citizens.nid_no"],
+      "table_mentions": ["Citizens"]
+    },
+    "sql_paraphrases": [
+      "List all citizen names and NIDs.",
+      "Shob citizen er naam ar NID ki?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_022",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Citizens"],
+      "column_info": [
+        {
+          "table_name": "Citizens",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_district",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'Rajshahi' district-er kotojon (how many) citizen ache?",
+    "nl_query_english_normalized": "How many citizens are from the 'Rajshahi' district?",
+    "sql_query_gold": "SELECT count(nid_no) FROM Citizens WHERE c_district = 'Rajshahi';",
+    "linguistic_annotations": {
+      "code_switched_words": ["district-er", "kotojon", "citizen", "ache"],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "nid_no": ["Citizens.nid_no"],
+      "c_district": ["Citizens.c_district"],
+      "table_mentions": ["Citizens"]
+    },
+    "sql_paraphrases": [
+      "Count citizens from Rajshahi.",
+      "Rajshahi te kotojon citizen ache?"
+    ],
+    "value_spans": [
+      { "text": "Rajshahi", "column": "Citizens.c_district", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_023",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Services"],
+      "column_info": [
+        {
+          "table_name": "Services",
+          "column_name": "service_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Services",
+          "column_name": "service_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ki ki dhoroner (what types of) government service available ache?",
+    "nl_query_english_normalized": "What types of government services are available?",
+    "sql_query_gold": "SELECT DISTINCT service_name FROM Services;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ki",
+        "ki",
+        "dhoroner",
+        "government",
+        "service",
+        "available",
+        "ache"
+      ],
+      "intent": "SELECT_DISTINCT",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "service_name": ["Services.service_name"],
+      "table_mentions": ["Services"]
+    },
+    "sql_paraphrases": [
+      "List all distinct government services.",
+      "Ki ki service pawa jay?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_024",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Applications"],
+      "column_info": [
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "status",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Koto (how many) application ekhon 'Approved' status-e ache?",
+    "nl_query_english_normalized": "How many applications are currently in 'Approved' status?",
+    "sql_query_gold": "SELECT count(app_id) FROM Applications WHERE status = 'Approved';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Koto",
+        "application",
+        "ekhon",
+        "Approved",
+        "status-e",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Easy"
+    },
+    "schema_linking_gold": {
+      "app_id": ["Applications.app_id"],
+      "status": ["Applications.status"],
+      "table_mentions": ["Applications"]
+    },
+    "sql_paraphrases": [
+      "Count approved applications.",
+      "Koyta application approve hoise?"
+    ],
+    "value_spans": [
+      { "text": "Approved", "column": "Applications.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_025",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Citizens", "Applications", "Services"],
+      "column_info": [
+        {
+          "table_name": "Citizens",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "service_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Services",
+          "column_name": "service_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Services",
+          "column_name": "service_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [
+        ["Applications.nid_no", "Citizens.nid_no"],
+        ["Applications.service_id", "Services.service_id"]
+      ]
+    },
+    "nl_query_code_mixed": "Citizen 'Abul Kalam' kon (which) service-er jonno (for) apply korche?",
+    "nl_query_english_normalized": "Which service did citizen 'Abul Kalam' apply for?",
+    "sql_query_gold": "SELECT T3.service_name FROM Citizens AS T1 JOIN Applications AS T2 ON T1.nid_no = T2.nid_no JOIN Services AS T3 ON T2.service_id = T3.service_id WHERE T1.c_name = 'Abul Kalam';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Citizen",
+        "kon",
+        "service-er",
+        "jonno",
+        "apply",
+        "korche"
+      ],
+      "intent": "SELECT_JOIN_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "service_name": ["Services.service_name"],
+      "c_name": ["Citizens.c_name"],
+      "table_mentions": ["Citizens", "Applications", "Services"]
+    },
+    "sql_paraphrases": [
+      "Find services applied for by Abul Kalam.",
+      "Abul Kalam kon service er jonno apply korse?"
+    ],
+    "value_spans": [
+      { "text": "Abul Kalam", "column": "Citizens.c_name", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_026_DML",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Citizens"],
+      "column_info": [
+        {
+          "table_name": "Citizens",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_district",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Citizens", "column_name": "dob", "data_type": "DATE" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) citizen add koro: NID '1995...', Name 'Fatema', District 'Bogura'.",
+    "nl_query_english_normalized": "Add a new citizen: NID '1995...', Name 'Fatema', District 'Bogura'.",
+    "sql_query_gold": "INSERT INTO Citizens (nid_no, c_name, c_district) VALUES ('1995123456789', 'Fatema', 'Bogura');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "citizen",
+        "add",
+        "koro",
+        "NID",
+        "Name",
+        "District"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "nid_no": ["Citizens.nid_no"],
+      "c_name": ["Citizens.c_name"],
+      "c_district": ["Citizens.c_district"],
+      "table_mentions": ["Citizens"]
+    },
+    "sql_paraphrases": [
+      "Insert new citizen Fatema.",
+      "Notun citizen Fatema add koro."
+    ],
+    "value_spans": [
+      { "text": "1995...", "column": "Citizens.nid_no", "type": "STRING" },
+      { "text": "Fatema", "column": "Citizens.c_name", "type": "STRING" },
+      { "text": "Bogura", "column": "Citizens.c_district", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_027_DML",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Services"],
+      "column_info": [
+        {
+          "table_name": "Services",
+          "column_name": "service_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) service 'Birth Certificate Correction' add koro.",
+    "nl_query_english_normalized": "Add a new service 'Birth Certificate Correction'.",
+    "sql_query_gold": "INSERT INTO Services (service_name) VALUES ('Birth Certificate Correction');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "service",
+        "Birth",
+        "Certificate",
+        "Correction",
+        "add",
+        "koro"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "service_name": ["Services.service_name"],
+      "table_mentions": ["Services"]
+    },
+    "sql_paraphrases": [
+      "Insert new service Birth Certificate Correction.",
+      "Notun service Birth Certificate Correction add koro."
+    ],
+    "value_spans": [
+      {
+        "text": "Birth Certificate Correction",
+        "column": "Services.service_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_028_DML",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Applications"],
+      "column_info": [
+        {
+          "table_name": "Applications",
+          "column_name": "nid_no",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "service_id",
+          "data_type": "INT"
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "status",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Ekti notun (new) application record koro: NID '1990...', Service ID 1, Status 'Pending'.",
+    "nl_query_english_normalized": "Record a new application: NID '1990...', Service ID 1, Status 'Pending'.",
+    "sql_query_gold": "INSERT INTO Applications (nid_no, service_id, status) VALUES ('1990123456789', 1, 'Pending');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Ekti",
+        "notun",
+        "application",
+        "record",
+        "koro",
+        "NID",
+        "Service",
+        "ID",
+        "Status",
+        "Pending"
+      ],
+      "intent": "INSERT",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "nid_no": ["Applications.nid_no"],
+      "service_id": ["Applications.service_id"],
+      "status": ["Applications.status"],
+      "table_mentions": ["Applications"]
+    },
+    "sql_paraphrases": [
+      "Insert new application for NID 1990...",
+      "Notun application add koro NID 1990..."
+    ],
+    "value_spans": [
+      { "text": "1990...", "column": "Applications.nid_no", "type": "STRING" },
+      { "text": "1", "column": "Applications.service_id", "type": "NUMBER" },
+      { "text": "Pending", "column": "Applications.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_029_DML",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Citizens"],
+      "column_info": [
+        {
+          "table_name": "Citizens",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_district",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "NID '1995...'-er district update kore 'Dhaka' koro.",
+    "nl_query_english_normalized": "Update the district of NID '1995...' to 'Dhaka'.",
+    "sql_query_gold": "UPDATE Citizens SET c_district = 'Dhaka' WHERE nid_no = '1995123456789';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "NID",
+        "er",
+        "district",
+        "update",
+        "kore",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "c_district": ["Citizens.c_district"],
+      "nid_no": ["Citizens.nid_no"],
+      "table_mentions": ["Citizens"]
+    },
+    "sql_paraphrases": [
+      "Set NID 1995...'s district to Dhaka.",
+      "NID 1995... er district Dhaka koro."
+    ],
+    "value_spans": [
+      { "text": "1995...", "column": "Citizens.nid_no", "type": "STRING" },
+      { "text": "Dhaka", "column": "Citizens.c_district", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_030_DML",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Applications"],
+      "column_info": [
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "status",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Application ID 5-er status update kore 'Approved' koro.",
+    "nl_query_english_normalized": "Update the status of Application ID 5 to 'Approved'.",
+    "sql_query_gold": "UPDATE Applications SET status = 'Approved' WHERE app_id = 5;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Application",
+        "ID",
+        "er",
+        "status",
+        "update",
+        "kore",
+        "Approved",
+        "koro"
+      ],
+      "intent": "UPDATE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "status": ["Applications.status"],
+      "app_id": ["Applications.app_id"],
+      "table_mentions": ["Applications"]
+    },
+    "sql_paraphrases": [
+      "Set application 5's status to Approved.",
+      "Application 5 er status Approved koro."
+    ],
+    "value_spans": [
+      { "text": "5", "column": "Applications.app_id", "type": "NUMBER" },
+      { "text": "Approved", "column": "Applications.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_031_DML",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Services"],
+      "column_info": [
+        {
+          "table_name": "Services",
+          "column_name": "service_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Service ID 10 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete service ID 10 (Test).",
+    "sql_query_gold": "DELETE FROM Services WHERE service_id = 10;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Service", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "service_id": ["Services.service_id"],
+      "table_mentions": ["Services"]
+    },
+    "sql_paraphrases": ["Remove service 10.", "Service 10 delete koro."],
+    "value_spans": [
+      { "text": "10", "column": "Services.service_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_032_DML",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Citizens"],
+      "column_info": [
+        {
+          "table_name": "Citizens",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "NID '111...' (Test) delete koro.",
+    "nl_query_english_normalized": "Delete NID '111...' (Test).",
+    "sql_query_gold": "DELETE FROM Citizens WHERE nid_no = '1111111111111';",
+    "linguistic_annotations": {
+      "code_switched_words": ["NID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "nid_no": ["Citizens.nid_no"],
+      "table_mentions": ["Citizens"]
+    },
+    "sql_paraphrases": [
+      "Remove citizen with NID 111...",
+      "NID 111... delete koro."
+    ],
+    "value_spans": [
+      { "text": "111...", "column": "Citizens.nid_no", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_033_DML",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Applications"],
+      "column_info": [
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Application ID 100 (Test) delete koro.",
+    "nl_query_english_normalized": "Delete application ID 100 (Test).",
+    "sql_query_gold": "DELETE FROM Applications WHERE app_id = 100;",
+    "linguistic_annotations": {
+      "code_switched_words": ["Application", "ID", "Test", "delete", "koro"],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "app_id": ["Applications.app_id"],
+      "table_mentions": ["Applications"]
+    },
+    "sql_paraphrases": [
+      "Remove application 100.",
+      "Application 100 delete koro."
+    ],
+    "value_spans": [
+      { "text": "100", "column": "Applications.app_id", "type": "NUMBER" }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_034",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Citizens", "Applications"],
+      "column_info": [
+        {
+          "table_name": "Citizens",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Applications.nid_no", "Citizens.nid_no"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) citizen koto (how many) application submit korche?",
+    "nl_query_english_normalized": "How many applications did each citizen submit?",
+    "sql_query_gold": "SELECT T1.c_name, count(T2.app_id) FROM Citizens AS T1 JOIN Applications AS T2 ON T1.nid_no = T2.nid_no GROUP BY T1.c_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "citizen",
+        "koto",
+        "application",
+        "submit",
+        "korche"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Citizens.c_name"],
+      "app_id": ["Applications.app_id"],
+      "table_mentions": ["Citizens", "Applications"]
+    },
+    "sql_paraphrases": [
+      "Count applications per citizen.",
+      "Kon citizen koyta application korse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_035",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Services", "Applications"],
+      "column_info": [
+        {
+          "table_name": "Services",
+          "column_name": "service_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Services",
+          "column_name": "service_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "service_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Applications.service_id", "Services.service_id"]]
+    },
+    "nl_query_code_mixed": "Prottek (each) service-er jonno (for) koto (how many) application asche (received)?",
+    "nl_query_english_normalized": "How many applications were received for each service?",
+    "sql_query_gold": "SELECT T1.service_name, count(T2.app_id) FROM Services AS T1 JOIN Applications AS T2 ON T1.service_id = T2.service_id GROUP BY T1.service_name;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "service-er",
+        "jonno",
+        "koto",
+        "application",
+        "asche"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "service_name": ["Services.service_name"],
+      "app_id": ["Applications.app_id"],
+      "table_mentions": ["Services", "Applications"]
+    },
+    "sql_paraphrases": [
+      "Count applications per service.",
+      "Kon service er jonno koyta application?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_036",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Citizens", "Applications"],
+      "column_info": [
+        {
+          "table_name": "Citizens",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Applications.nid_no", "Citizens.nid_no"]]
+    },
+    "nl_query_code_mixed": "Kon (which) citizen shobcheye beshi (most) application submit korche?",
+    "nl_query_english_normalized": "Which citizen submitted the most applications?",
+    "sql_query_gold": "SELECT T1.c_name FROM Citizens AS T1 JOIN Applications AS T2 ON T1.nid_no = T2.nid_no GROUP BY T1.c_name ORDER BY count(T2.app_id) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "citizen",
+        "shobcheye",
+        "beshi",
+        "application",
+        "submit",
+        "korche"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Citizens.c_name"],
+      "app_id": ["Applications.app_id"],
+      "table_mentions": ["Citizens", "Applications"]
+    },
+    "sql_paraphrases": [
+      "Find the citizen with the most applications.",
+      "Kon citizen shobcheye beshi apply korse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_037",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Services", "Applications"],
+      "column_info": [
+        {
+          "table_name": "Services",
+          "column_name": "service_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Services",
+          "column_name": "service_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "service_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Applications.service_id", "Services.service_id"]]
+    },
+    "nl_query_code_mixed": "Kon (which) service-er jonno (for) shobcheye kom (least) application asche?",
+    "nl_query_english_normalized": "Which service received the least applications?",
+    "sql_query_gold": "SELECT T1.service_name FROM Services AS T1 JOIN Applications AS T2 ON T1.service_id = T2.service_id GROUP BY T1.service_name ORDER BY count(T2.app_id) ASC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "service-er",
+        "jonno",
+        "shobcheye",
+        "kom",
+        "application",
+        "asche"
+      ],
+      "intent": "SELECT_JOIN_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "service_name": ["Services.service_name"],
+      "app_id": ["Applications.app_id"],
+      "table_mentions": ["Services", "Applications"]
+    },
+    "sql_paraphrases": [
+      "Find the service with the fewest applications.",
+      "Kon service er jonno shobcheye kom apply porse?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_038_nested",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Citizens", "Applications"],
+      "column_info": [
+        {
+          "table_name": "Citizens",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Applications.nid_no", "Citizens.nid_no"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) citizen-der naam (name) dekhao jara (who) ekhono (yet) kono (any) application submit koreni (submitted).",
+    "nl_query_english_normalized": "Show names of citizens who have not submitted any applications yet.",
+    "sql_query_gold": "SELECT c_name FROM Citizens WHERE nid_no NOT IN (SELECT DISTINCT nid_no FROM Applications);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "citizen-der",
+        "naam",
+        "dekhao",
+        "jara",
+        "ekhono",
+        "kono",
+        "application",
+        "submit",
+        "koreni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Citizens.c_name"],
+      "nid_no": ["Citizens.nid_no", "Applications.nid_no"],
+      "table_mentions": ["Citizens", "Applications"]
+    },
+    "sql_paraphrases": [
+      "Find citizens with no applications.",
+      "Kon citizen ekhono apply koreni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_039_nested",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Services", "Applications"],
+      "column_info": [
+        {
+          "table_name": "Services",
+          "column_name": "service_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Services",
+          "column_name": "service_name",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "service_id",
+          "data_type": "INT",
+          "is_pk": false
+        }
+      ],
+      "foreign_keys": [["Applications.service_id", "Services.service_id"]]
+    },
+    "nl_query_code_mixed": "Oi shob (those) service-er naam (name) dekhao jader (which) jonno (for) kono (any) application asheni (received).",
+    "nl_query_english_normalized": "Show names of services for which no application has been received.",
+    "sql_query_gold": "SELECT service_name FROM Services WHERE service_id NOT IN (SELECT DISTINCT service_id FROM Applications);",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "service-er",
+        "naam",
+        "dekhao",
+        "jader",
+        "jonno",
+        "kono",
+        "application",
+        "asheni"
+      ],
+      "intent": "SELECT_FILTER_NESTED",
+      "query_complexity": "Hard"
+    },
+    "schema_linking_gold": {
+      "service_name": ["Services.service_name"],
+      "service_id": ["Services.service_id", "Applications.service_id"],
+      "table_mentions": ["Services", "Applications"]
+    },
+    "sql_paraphrases": [
+      "Find services with no applications.",
+      "Kon service er jonno kono application asheni?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_040",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Citizens"],
+      "column_info": [
+        {
+          "table_name": "Citizens",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Citizens", "column_name": "dob", "data_type": "DATE" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye boyoshko (oldest) citizen ke (who)? Naam dekhao.",
+    "nl_query_english_normalized": "Who is the oldest citizen? Show the name.",
+    "sql_query_gold": "SELECT c_name FROM Citizens ORDER BY dob ASC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "boyoshko",
+        "citizen",
+        "ke",
+        "Naam",
+        "dekhao"
+      ],
+      "intent": "SELECT_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Citizens.c_name"],
+      "dob": ["Citizens.dob"],
+      "table_mentions": ["Citizens"]
+    },
+    "sql_paraphrases": [
+      "Find the oldest citizen.",
+      "Shobcheye boyoshko citizen ke?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_041",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Applications"],
+      "column_info": [
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "apply_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shobcheye notun (newest) 5-ta (5) application-er ID dekhao.",
+    "nl_query_english_normalized": "Show the IDs of the 5 newest applications.",
+    "sql_query_gold": "SELECT app_id FROM Applications ORDER BY apply_date DESC LIMIT 5;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shobcheye",
+        "notun",
+        "ta",
+        "application-er",
+        "ID",
+        "dekhao"
+      ],
+      "intent": "SELECT_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "app_id": ["Applications.app_id"],
+      "apply_date": ["Applications.apply_date"],
+      "table_mentions": ["Applications"]
+    },
+    "sql_paraphrases": [
+      "Find the 5 most recent application IDs.",
+      "Shobcheye notun 5 ta application konta?"
+    ],
+    "value_spans": [{ "text": "5", "column": "LIMIT", "type": "NUMBER" }]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_042",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Citizens"],
+      "column_info": [
+        {
+          "table_name": "Citizens",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_district",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) district-e kotojon (how many) citizen ache?",
+    "nl_query_english_normalized": "How many citizens are in each district?",
+    "sql_query_gold": "SELECT c_district, count(nid_no) FROM Citizens GROUP BY c_district;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "district-e",
+        "kotojon",
+        "citizen",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "c_district": ["Citizens.c_district"],
+      "nid_no": ["Citizens.nid_no"],
+      "table_mentions": ["Citizens"]
+    },
+    "sql_paraphrases": [
+      "Count citizens per district.",
+      "Kon district e kotojon citizen?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_043",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Citizens"],
+      "column_info": [
+        {
+          "table_name": "Citizens",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_district",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Kon (which) district-e shobcheye beshi (most) citizen ache?",
+    "nl_query_english_normalized": "Which district has the most citizens?",
+    "sql_query_gold": "SELECT c_district FROM Citizens GROUP BY c_district ORDER BY count(nid_no) DESC LIMIT 1;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Kon",
+        "district-e",
+        "shobcheye",
+        "beshi",
+        "citizen",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY_ORDERBY_LIMIT",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "c_district": ["Citizens.c_district"],
+      "nid_no": ["Citizens.nid_no"],
+      "table_mentions": ["Citizens"]
+    },
+    "sql_paraphrases": [
+      "Find the district with the highest population.",
+      "Kon district e shobcheye beshi citizen?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_044",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Applications"],
+      "column_info": [
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "status",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Prottek (each) status-e koto (how many) application ache?",
+    "nl_query_english_normalized": "How many applications are in each status?",
+    "sql_query_gold": "SELECT status, count(app_id) FROM Applications GROUP BY status;",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Prottek",
+        "status-e",
+        "koto",
+        "application",
+        "ache"
+      ],
+      "intent": "SELECT_AGGREGATE_GROUPBY",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "status": ["Applications.status"],
+      "app_id": ["Applications.app_id"],
+      "table_mentions": ["Applications"]
+    },
+    "sql_paraphrases": [
+      "Count applications per status.",
+      "Kon status e koyta application?"
+    ],
+    "value_spans": []
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_045",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Applications"],
+      "column_info": [
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "apply_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "'2025-10' mash-e (in month) koto (how many) application submit hoyechilo?",
+    "nl_query_english_normalized": "How many applications were submitted in the month '2025-10'?",
+    "sql_query_gold": "SELECT count(app_id) FROM Applications WHERE strftime('%Y-%m', apply_date) = '2025-10';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "mash-e",
+        "koto",
+        "application",
+        "submit",
+        "hoyechilo"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER_DATE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "app_id": ["Applications.app_id"],
+      "apply_date": ["Applications.apply_date"],
+      "table_mentions": ["Applications"]
+    },
+    "sql_paraphrases": [
+      "Count applications submitted in October 2025.",
+      "2025 October e koyta application submit hoise?"
+    ],
+    "value_spans": [
+      {
+        "text": "2025-10",
+        "column": "Applications.apply_date",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_046_DML_nested",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Applications", "Citizens"],
+      "column_info": [
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_district",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Applications.nid_no", "Citizens.nid_no"]]
+    },
+    "nl_query_code_mixed": "'Bogura' district-er shob (all) citizen-er application delete koro.",
+    "nl_query_english_normalized": "Delete all applications from citizens in the 'Bogura' district.",
+    "sql_query_gold": "DELETE FROM Applications WHERE nid_no IN (SELECT nid_no FROM Citizens WHERE c_district = 'Bogura');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Bogura",
+        "district-er",
+        "shob",
+        "citizen-er",
+        "application",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "nid_no": ["Applications.nid_no", "Citizens.nid_no"],
+      "c_district": ["Citizens.c_district"],
+      "table_mentions": ["Applications", "Citizens"]
+    },
+    "sql_paraphrases": [
+      "Remove applications from Bogura citizens.",
+      "Bogura district er shob citizen er application delete koro."
+    ],
+    "value_spans": [
+      { "text": "Bogura", "column": "Citizens.c_district", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_047_DML_nested",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Applications", "Services"],
+      "column_info": [
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "service_id",
+          "data_type": "INT",
+          "is_pk": false
+        },
+        {
+          "table_name": "Services",
+          "column_name": "service_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Services",
+          "column_name": "service_name",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": [["Applications.service_id", "Services.service_id"]]
+    },
+    "nl_query_code_mixed": "'NID Correction' service-er shob (all) application delete koro.",
+    "nl_query_english_normalized": "Delete all applications for the 'NID Correction' service.",
+    "sql_query_gold": "DELETE FROM Applications WHERE service_id = (SELECT service_id FROM Services WHERE service_name = 'NID Correction');",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "NID",
+        "Correction",
+        "service-er",
+        "shob",
+        "application",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER_NESTED",
+      "query_complexity": "Medium (DML)"
+    },
+    "schema_linking_gold": {
+      "service_id": ["Applications.service_id", "Services.service_id"],
+      "service_name": ["Services.service_name"],
+      "table_mentions": ["Applications", "Services"]
+    },
+    "sql_paraphrases": [
+      "Remove all NID Correction applications.",
+      "NID Correction service er shob application delete koro."
+    ],
+    "value_spans": [
+      {
+        "text": "NID Correction",
+        "column": "Services.service_name",
+        "type": "STRING"
+      }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_048_DML",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Applications"],
+      "column_info": [
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "status",
+          "data_type": "TEXT"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Shob (all) 'Rejected' application delete koro.",
+    "nl_query_english_normalized": "Delete all 'Rejected' applications.",
+    "sql_query_gold": "DELETE FROM Applications WHERE status = 'Rejected';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Shob",
+        "Rejected",
+        "application",
+        "delete",
+        "koro"
+      ],
+      "intent": "DELETE_FILTER",
+      "query_complexity": "Easy (DML)"
+    },
+    "schema_linking_gold": {
+      "status": ["Applications.status"],
+      "table_mentions": ["Applications"]
+    },
+    "sql_paraphrases": [
+      "Remove all rejected applications.",
+      "Shob rejected application delete koro."
+    ],
+    "value_spans": [
+      { "text": "Rejected", "column": "Applications.status", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_049",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Citizens"],
+      "column_info": [
+        {
+          "table_name": "Citizens",
+          "column_name": "nid_no",
+          "data_type": "TEXT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Citizens",
+          "column_name": "c_name",
+          "data_type": "TEXT"
+        },
+        { "table_name": "Citizens", "column_name": "dob", "data_type": "DATE" }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "Oi shob (those) citizen-der naam (name) dekhao jader (whose) jonmo (birth) 1990 saal-er (year) age (before).",
+    "nl_query_english_normalized": "Show names of citizens whose birth year is before 1990.",
+    "sql_query_gold": "SELECT c_name FROM Citizens WHERE strftime('%Y', dob) < '1990';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "Oi",
+        "shob",
+        "citizen-der",
+        "naam",
+        "dekhao",
+        "jader",
+        "jonmo",
+        "saal-er",
+        "age"
+      ],
+      "intent": "SELECT_FILTER_DATE",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "c_name": ["Citizens.c_name"],
+      "dob": ["Citizens.dob"],
+      "table_mentions": ["Citizens"]
+    },
+    "sql_paraphrases": [
+      "Find citizens born before 1990.",
+      "Kon citizen 1990 saaler age jonmo?"
+    ],
+    "value_spans": [
+      { "text": "1990", "column": "Citizens.dob", "type": "STRING" }
+    ]
+  },
+  {
+    "db_id": "government_db",
+    "query_id": "gov_050",
+    "db_schema": {
+      "db_name": "Government Services",
+      "table_names": ["Applications"],
+      "column_info": [
+        {
+          "table_name": "Applications",
+          "column_name": "app_id",
+          "data_type": "INT",
+          "is_pk": true
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "nid_no",
+          "data_type": "TEXT"
+        },
+        {
+          "table_name": "Applications",
+          "column_name": "apply_date",
+          "data_type": "DATE"
+        }
+      ],
+      "foreign_keys": []
+    },
+    "nl_query_code_mixed": "NID '1985...'-er last application kokhon (when) kora hoyechilo?",
+    "nl_query_english_normalized": "When was the last application made for NID '1985...'?",
+    "sql_query_gold": "SELECT max(apply_date) FROM Applications WHERE nid_no = '1985123456789';",
+    "linguistic_annotations": {
+      "code_switched_words": [
+        "NID",
+        "er",
+        "last",
+        "application",
+        "kokhon",
+        "kora",
+        "hoyechilo"
+      ],
+      "intent": "SELECT_AGGREGATE_FILTER",
+      "query_complexity": "Medium"
+    },
+    "schema_linking_gold": {
+      "apply_date": ["Applications.apply_date"],
+      "nid_no": ["Applications.nid_no"],
+      "table_mentions": ["Applications"]
+    },
+    "sql_paraphrases": [
+      "Find the latest application date for NID 1985...",
+      "NID 1985... shesh kobe apply korse?"
+    ],
+    "value_spans": [
+      { "text": "1985...", "column": "Applications.nid_no", "type": "STRING" }
+    ]
+  }
+]
