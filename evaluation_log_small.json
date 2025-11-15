@@ -1,0 +1,2102 @@
+[
+  {
+    "db_id": "Bank",
+    "query": "Kon (which) customer-er shobcheye beshi (most) account ache?",
+    "gold_sql": "SELECT T1.name FROM BankCustomers AS T1 JOIN Accounts AS T2 ON T1.cust_id = T2.cust_id GROUP BY T1.name ORDER BY count(T2.acc_no) DESC LIMIT 1;",
+    "pred_sql": "<extra_id_0>_SELECT_SELECT_SELECT_ROM_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_ROM_SELECT SELECT SELECT_id_SELECT SELECT_id_SELECT SELECT_id_SELECT_id_SELECT SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Abul Mia',)}"
+  },
+  {
+    "db_id": "University",
+    "query": "Student 'Rahim'-ke (student) kon kon (which) course-e enroll kora hoise?",
+    "gold_sql": "SELECT T3.c_name FROM Students AS T1 JOIN Enrollment AS T2 ON T1.student_id = T2.student_id JOIN Courses AS T3 ON T2.course_id = T3.course_id WHERE T1.st_name = 'Rahim';",
+    "pred_sql": "<extra_id_0>_id FROM_SELECT SELECT SELECT SELECT_id SELECT SELECT_id SELECTid_id_id_id_id_id_id_id_id_id_id_id SELECT id_id_id SELECT_ id_ id_ id_ id_ id_ id_ id_ id_ id_ id_ id_ id_ id_ id_ id_ id_ id_id_ id SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Intro to Programming',)}"
+  },
+  {
+    "db_id": "Blood_donation",
+    "query": "'DMCH' hospital-e kotojon (how many) patient-er 'Pending' blood request ache?",
+    "gold_sql": "SELECT count(T1.recipient_id) FROM Recipients AS T1 JOIN Requests AS T2 ON T1.recipient_id = T2.recipient_id WHERE T1.hospital = 'DMCH' AND T2.status = 'Pending';",
+    "pred_sql": "<extra_id_0>_name SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_ROM_SELECT_SELECT_SELECT_ROM_SELECT_SELECT_SELECT_SELECT_id_SELECT_SELECT_SELECT_SELECT_id_ROM_SELECT_SELECT_id_SELECT_SELECT_id_SELECT_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_id_id_id_id_id_id SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(0,)}"
+  },
+  {
+    "db_id": "Fashion_store",
+    "query": "Shobcheye beshi (most) taka khoroch (spent) korche kon (which) customer?",
+    "gold_sql": "SELECT T1.c_name FROM Customers AS T1 JOIN Sales AS T2 ON T1.cust_id = T2.cust_id GROUP BY T1.c_name ORDER BY sum(T2.total_bill_taka) DESC LIMIT 1;",
+    "pred_sql": "<extra_id_0>_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Afia Rahman',)}"
+  },
+  {
+    "db_id": "Combined",
+    "query": "Agent 'Rofiq' er under-e kotogulo (how many) property list kora ache?",
+    "gold_sql": "SELECT count(T1.prop_id) FROM Properties AS T1 JOIN Agents AS T2 ON T1.agent_id = T2.agent_id WHERE T2.a_name = 'Rofiq';",
+    "pred_sql": "<extra_id_0> SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_ROM_SELECT_ROM_SELECT_SELECT_ROM_SELECT_ROM_SELECT SELECT SELECT SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_id_id_id_id_id_id_id_id",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(0,)}"
+  },
+  {
+    "db_id": "Combined",
+    "query": "'Appetizer' category-r shob item-er average daam (price) koto?",
+    "gold_sql": "SELECT avg(price) FROM MenuItems WHERE category = 'Appetizer';",
+    "pred_sql": "<extra_id_0>SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_ROM_SELECTROM_SELECTROM_ROM_ROM_ROM_ROM_ROM_ROM_SELECTROM_SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(None,)}"
+  },
+  {
+    "db_id": "Real_State",
+    "query": "Property ID 101-er daam (price) change kore 2.5 koti (crore) koro.",
+    "gold_sql": "UPDATE Properties SET price = 25000000 WHERE prop_id = 101;",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Weather",
+    "query": "Prottek (each) shohor-er (city) average tapmatra (temperature) koto?",
+    "gold_sql": "SELECT T1.city_name, avg(T2.value) FROM Locations AS T1 JOIN Sensors AS T3 ON T1.location_id = T3.location_id JOIN Readings AS T2 ON T3.sensor_id = T2.sensor_id WHERE T3.sensor_type = 'Temperature' GROUP BY T1.city_name;",
+    "pred_sql": "<extra_id_0>_id",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(\"Cox's Bazar\", 31.5), ('Rajshahi', 35.0), ('Dhaka', 34.8)}"
+  },
+  {
+    "db_id": "Research_lab",
+    "query": "Project ID 10 (Test) delete koro.",
+    "gold_sql": "DELETE FROM Projects WHERE project_id = 10;",
+    "pred_sql": "<extra_id_0>_id",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Agriculture",
+    "query": "Oi shob (those) plot-er location dekhao jekhane (where) kokhono (never) chaash (cultivate) kora hoyni (been).",
+    "gold_sql": "SELECT location FROM Plots WHERE plot_id NOT IN (SELECT DISTINCT plot_id FROM Cultivations);",
+    "pred_sql": "<extra_id_0>_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT SELECT SELECT SELECT SELECT_id SELECT_id SELECT SELECT_id SELECT_id_id_id_id_id_id_id_id_id_id_id_  SELECT_       _       _            _ id__ _ id__ __ id_    SELECT SELECT SELECT SELECT SELECT SELECT SELECT_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Majh Para',), ('Dokkhin Math',)}"
+  },
+  {
+    "db_id": "Fashion_store",
+    "query": "Sale ID 200 (Test) delete koro.",
+    "gold_sql": "DELETE FROM Sales WHERE sale_id = 200;",
+    "pred_sql": "<extra_id_0>SELECTSELECTSELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT F SELECT SELECT_SELECT F ______ SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Social_Media",
+    "query": "User 'tarek_bd'-er shob (all) comment delete kore dao.",
+    "gold_sql": "DELETE FROM Comments WHERE user_id = (SELECT user_id FROM SocialUsers WHERE username = 'tarek_bd');",
+    "pred_sql": "<extra_id_0> SELECT_id_id_id_id_id__id__id_id__id__id_id_id__id_id__id__id__id__id__id_id_id_id_id_id_id_id_id_id_id_id_id_id_id SELECT_id_id SELECT_id_id SELECT_id_id_id SELECT_id_id_id_id SELECT_ id_id_id_id_id_id_id_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Agriculture",
+    "query": "Database-e koto (how many) dhoroner (types of) shaar (fertilizer) ache?",
+    "gold_sql": "SELECT count(fert_id) FROM Fertilizers;",
+    "pred_sql": "<extra_id_0>_id_name_name_name_name_id_id_id_id_id_id_id_id__id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_ SELECT_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id__id__id__id__id_ _ SELECT SELECT SELECT SELECT SELECT SELECT SELECT_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(2,)}"
+  },
+  {
+    "db_id": "Restaurant",
+    "query": "Prottek (each) category-te koto gula (how many) item ache?",
+    "gold_sql": "SELECT category, count(*) FROM MenuItems GROUP BY category;",
+    "pred_sql": "<extra_id_0>SELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT ROM SELECT SELECT SELECT SELECT  T  T _ SELECT SELECT  T SELECT  T  SELECT  T SELECT  T SELECT  T SELECT  T SELECT SELECT  T SELECT SELECT  T SELECT SELECT  T SELECT SELECT  T  T T  SELECT  T  T",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Drinks', 2), ('Test', 1), ('Bread', 1), ('Dessert', 2), ('Main Course', 4)}"
+  },
+  {
+    "db_id": "E_Commerce",
+    "query": "Customer 'Jabir' kon (which) tarikh-e (on date) order korchilo (placed)?",
+    "gold_sql": "SELECT T1.order_date FROM Orders AS T1 JOIN Customers AS T2 ON T1.cust_id = T2.cust_id WHERE T2.c_name = 'Jabir';",
+    "pred_sql": "<extra_id_0>_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "set()"
+  },
+  {
+    "db_id": "Library",
+    "query": "'Test Author'-er shob (all) boi (books) delete koro.",
+    "gold_sql": "DELETE FROM Books WHERE author = 'Test Author';",
+    "pred_sql": "<extra_id_0>SELECTROM TROM SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Pharmacy",
+    "query": "'Seclo 20'-r daam (price) update kore 8 taka koro.",
+    "gold_sql": "UPDATE Medicines SET price_taka = 8 WHERE trade_name = 'Seclo 20';",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT SELECT T SELECT _    SELECT   _     SELECT   _                                                      _        _       _           _ SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Real_State",
+    "query": "'Mirpur' ba (or) 'Gulshan'-e ache emon (such) shob property dekhao.",
+    "gold_sql": "SELECT p_address FROM Properties WHERE p_area = 'Mirpur' OR p_area = 'Gulshan';",
+    "pred_sql": "<extra_id_0>SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Flat A1, House 5, Rd 10, Gulshan 1',), ('Plot 20, Block C, Mirpur 10',), ('Flat C4, Mirpur DOHS',)}"
+  },
+  {
+    "db_id": "Travel_agency",
+    "query": "Shob (all) package-er naam (name) dekhao, price-er basis-e (based on) choto (small) theke (to) boro (big) sajiye (sorted).",
+    "gold_sql": "SELECT pkg_name FROM Packages ORDER BY price ASC;",
+    "pred_sql": "<extra_id_0>_name",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(\"Cox's Bazar Relax Tour\",), ('Sajek Valley Escape',), ('Sylhet Tea Garden Tour',), ('Sundarban Adventure',)}"
+  },
+  {
+    "db_id": "Job",
+    "query": "Shob (all) company-gular (companies) naam (name) ar tader (their) job title-gulo dekhao.",
+    "gold_sql": "SELECT T1.comp_name, T2.job_title FROM Companies AS T1 JOIN Jobs AS T2 ON T1.comp_id = T2.comp_id;",
+    "pred_sql": "<extra_id_0> SELECT_SELECT_SELECT_SELECT_SELECT_SELECT SELECT SELECT SELECT SELECT SELECT F_id_id_id_id_ _ _ ___ ___ _ _ SELECT F SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Grameenphone', 'Unfilled Job'), ('Tiger IT', 'QA Engineer'), ('Grameenphone', 'Software Engineer'), ('Test Company', 'Test Job'), ('Robi', 'Data Analyst'), ('Pathao', 'Operations Manager'), ('Grameenphone', 'Network Engineer'), ('Pathao', 'Software Engineer')}"
+  },
+  {
+    "db_id": "Real_State",
+    "query": "Agent 'Rofiq'-er listed shob (all) property delete koro.",
+    "gold_sql": "DELETE FROM Properties WHERE agent_id = (SELECT agent_id FROM Agents WHERE a_name = 'Rofiq');",
+    "pred_sql": "<extra_id_0>_id SELECT SELECT_SELECT SELECT SELECT SELECT SELECT_id SELECT_id SELECT_id SELECT_id SELECT_id SELECT_id_id SELECT_id_id SELECT_id_SELECT_id_id SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id _SELECT__SELECT_ SELECT SELECT SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Blood_donation",
+    "query": "Shobcheye notun (latest) 5-ta (5) donation-er date dekhao.",
+    "gold_sql": "SELECT donation_date FROM Donations ORDER BY donation_date DESC LIMIT 5;",
+    "pred_sql": "<extra_id_0>SELECTROMROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_ROM_SELECTROM_ROM_SELECTROM_ROM_SELECTROM_ROM_SELECTROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('2024-01-20',), ('2024-07-15',), ('2024-05-10',)}"
+  },
+  {
+    "db_id": "University",
+    "query": "Enrollment ID 101 (Test) delete koro.",
+    "gold_sql": "DELETE FROM Enrollment WHERE enroll_id = 101;",
+    "pred_sql": "<extra_id_0>SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECTSELECT_SELECT_SELECT_SELECT_SELECT_SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Research_lab",
+    "query": "Publication ID 1-e Researcher ID 1-ke (to) author hishebe (as) add koro.",
+    "gold_sql": "INSERT INTO PublicationAuthors (pub_id, researcher_id) VALUES (1, 1);",
+    "pred_sql": "<extra_id_0>_id_id_id_id____________________id_________________________ __ _ ___ ____ __ _____ _______ ______ _________________________________",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Travel_agency",
+    "query": "Prottek (each) agent total koto (how much) takar (taka) booking korche?",
+    "gold_sql": "SELECT T1.agent_name, sum(T3.price) FROM Agents AS T1 JOIN Bookings AS T2 ON T1.agent_id = T2.agent_id JOIN Packages AS T3 ON T2.pkg_id = T3.pkg_id GROUP BY T1.agent_name;",
+    "pred_sql": "<extra_id_0>_idSELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_ROM_id_id_id_id_id_id_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Rina Khan', 12000.0), ('Kashem Chowdhury', 13000.0)}"
+  },
+  {
+    "db_id": "Airline",
+    "query": "Ekti notun (new) flight add koro: Number 'BG501', Airline ID 1, Origin 1, Destination 2.",
+    "gold_sql": "INSERT INTO Flights (flight_number, airline_id, origin_airport_id, destination_airport_id) VALUES ('BG501', 1, 1, 2);",
+    "pred_sql": "<extra_id_0>_id FROM SELECT SELECT SELECT SELECT SELECT SELECT  F  SELECT SELECT F _ T SELECT SELECT  F SELECT  F SELECT F id      _",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Pharmacy",
+    "query": "Oi shob (those) customer-er naam (name) dekhao jara (who) kokhono (never) oushod (medicine) kineni (bought).",
+    "gold_sql": "SELECT customer_name FROM Customers WHERE customer_id NOT IN (SELECT DISTINCT customer_id FROM Sales);",
+    "pred_sql": "<extra_id_0>_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Kamal Hossain',)}"
+  },
+  {
+    "db_id": "Real_State",
+    "query": "Prottek (each) area-r shobcheye daami (most expensive) property-r price koto?",
+    "gold_sql": "SELECT p_area, max(price) FROM Properties GROUP BY p_area;",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Uttara', 18000000.0), ('Dhanmondi', 30000000.0), ('Gulshan', 25000000.0), ('Mirpur', 12000000.0)}"
+  },
+  {
+    "db_id": "Combined",
+    "query": "Ekti notun (new) member 'Nafiz' (email: nafiz@ruet.ac.bd) system-e add koro.",
+    "gold_sql": "INSERT INTO Members (m_name, m_email, join_date) VALUES ('Nafiz', 'nafiz@ruet.ac.bd', '2025-10-23');",
+    "pred_sql": "<extra_id_0> SELECTROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM SELECT SELECT SELECT id_id_id_id_id SELECT id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Hotel",
+    "query": "'2025-11' mash-e (in month) koto (how many) booking hoyechilo?",
+    "gold_sql": "SELECT count(booking_id) FROM Bookings WHERE strftime('%Y-%m', check_in_date) = '2025-11';",
+    "pred_sql": "<extra_id_0> SELECT_SELECT_SELECT_ROM_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(3,)}"
+  },
+  {
+    "db_id": "Fashion_store",
+    "query": "Ekti notun (new) customer 'David' (Phone '015...') add koro.",
+    "gold_sql": "INSERT INTO Customers (c_name, phone) VALUES ('David', '01511111111');",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT SELECT SELECT SELECT F SELECT _ SELECT _ SELECT SELECT _ SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT T",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "E_Commerce",
+    "query": "Product ID 9 (Test Product) delete koro.",
+    "gold_sql": "DELETE FROM Products WHERE prod_id = 9;",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT SELECT SELECT SELECT _id_id SELECT _ _  _              _ _ SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Job",
+    "query": "Job ID 100 (Test) delete koro.",
+    "gold_sql": "DELETE FROM Jobs WHERE job_id = 100;",
+    "pred_sql": "<extra_id_0>SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Hospital",
+    "query": "Ekti notun (new) patient 'Asif' (Address 'Uttara') add koro.",
+    "gold_sql": "INSERT INTO Patients (p_name, p_address) VALUES ('Asif', 'Uttara');",
+    "pred_sql": "<extra_id_0> SELECT_SELECT_SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT _ _ _ _ _ _ _ SELECT _ SELECT _ SELECT _ SELECT _ SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Grocery_store",
+    "query": "Order ID 200 (Test) delete koro.",
+    "gold_sql": "DELETE FROM Orders WHERE order_id = 200;",
+    "pred_sql": "<extra_id_0>SELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTROMSELECTROMSELECTROMSELECTROMSELECTROMSELECTROMSELECTROMSELECTROMSELECTROMSELECTROMSELECTROMSELECTROMSELECTROMSELECTROMSELECTROMSELECTROMSELECTROMSELECTROMSELECTROMSELECTROMSELECTSELECTROMSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Government",
+    "query": "NID '1970...555'-er citizen-ke (citizen) delete koro.",
+    "gold_sql": "DELETE FROM Citizens WHERE nid_no = '1970555555555';",
+    "pred_sql": "<extra_id_0>SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "University",
+    "query": "Ekti notun (new) chhatro (student) 'Laila' (GPA 3.8, Dept ID 2) add koro.",
+    "gold_sql": "INSERT INTO Students (st_name, gpa, dept_id) VALUES ('Laila', 3.8, 2);",
+    "pred_sql": "<extra_id_0>_id",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Fashion_store",
+    "query": "Customer ID 1-er loyalty points 100 barie (increase) dao.",
+    "gold_sql": "UPDATE Customers SET loyalty_points = loyalty_points + 100 WHERE cust_id = 1;",
+    "pred_sql": "<extra_id_0>_id",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Railway",
+    "query": "Passenger 'Rina Akter' kon (which) train-e travel korche?",
+    "gold_sql": "SELECT T1.train_name FROM Trains AS T1 JOIN Schedules AS T2 ON T1.train_id = T2.train_id JOIN Tickets AS T3 ON T2.schedule_id = T3.schedule_id JOIN Passengers AS T4 ON T3.passenger_id = T4.passenger_id WHERE T4.p_name = 'Rina Akter';",
+    "pred_sql": "<extra_id_0>_id_id__id_______________ ___________ ______________________________________________________________________________ ____________",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Silk City Express',)}"
+  },
+  {
+    "db_id": "Airline",
+    "query": "Schedule ID 1-er status update kore 'Delayed' koro.",
+    "gold_sql": "UPDATE Schedules SET status = 'Delayed' WHERE schedule_id = 1;",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT SELECT SELECT SELECT _ _ _ _ _  _ _ _ SELECT _ SELECT  _ SELECT SELECT SELECT _ SELECT SELECT SELECT _ SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Hospital",
+    "query": "Prottek (each) specialization-e kotojon (how many) kore (each) doctor achen?",
+    "gold_sql": "SELECT specialization, count(doc_id) FROM Doctors GROUP BY specialization;",
+    "pred_sql": "<extra_id_0>SELECTSELECTSELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Medicine', 2), ('Gynaecology', 1), ('Cardiology', 1), ('Neurology', 1), ('Pediatrics', 1)}"
+  },
+  {
+    "db_id": "Fashion_store",
+    "query": "Ekti notun (new) inventory record add koro: Product ID 1, Store ID 1, Stock 50.",
+    "gold_sql": "INSERT INTO Inventory (prod_id, store_id, stock_quantity) VALUES (1, 1, 50);",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Real_State",
+    "query": "Client 'Nasim'-er agent-er naam (name) ki?",
+    "gold_sql": "SELECT T2.a_name FROM Clients AS T1 JOIN Agents AS T2 ON T1.agent_id = T2.agent_id WHERE T1.client_name = 'Nasim';",
+    "pred_sql": "<extra_id_0>_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT SELECT SELECT SELECT_id SELECT SELECT_id SELECT_id SELECT SELECT_ id_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_id_id_id_id_SELECT_SELECT_SELECT_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "set()"
+  },
+  {
+    "db_id": "Telecom",
+    "query": "'Prepaid' plan-gulor (plans) average monthly fee koto?",
+    "gold_sql": "SELECT avg(monthly_fee) FROM Plans WHERE plan_name LIKE '%Prepaid%';",
+    "pred_sql": "<extra_id_0>_SELECT_SELECT_name_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_ROM_SELECT_SELECT_SELECT_SELECT_SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(149.5,)}"
+  },
+  {
+    "db_id": "Agriculture",
+    "query": "Cultivation ID 100 (Test) delete koro.",
+    "gold_sql": "DELETE FROM Cultivations WHERE cultivation_id = 100;",
+    "pred_sql": "<extra_id_0>SELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECT SELECT SELECT SELECT SELECT SELECT F SELECT T _ SELECT SELECT SELECT SELECT SELECT SELECT SELECT T id SELECT SELECT SELECT SELECT T SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT T SELECT T SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT F T  SELECT SELECT SELECT T T T",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Airline",
+    "query": "Ekti notun (new) schedule add koro: Flight ID 1, Departure '2025-12-01 09:00', Arrival '2025-12-01 10:00', Aircraft 'Boeing 737', Status 'On-Time'.",
+    "gold_sql": "INSERT INTO Schedules (flight_id, departure_time, arrival_time, aircraft_type, status) VALUES (1, '2025-12-01 09:00:00', '2025-12-01 10:00:00', 'Boeing 737', 'On-Time');",
+    "pred_sql": "<extra_id_0> SELECT F F SELECT SELECT SELECT SELECT F SELECT _ _ _ T SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT F F",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Rideshare",
+    "query": "Koto (how many) different start location ache?",
+    "gold_sql": "SELECT count(DISTINCT start_loc) FROM Trips;",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(5,)}"
+  },
+  {
+    "db_id": "Social_Media",
+    "query": "Shob (all) user-der (users) username ar tader (their) join date dekhao.",
+    "gold_sql": "SELECT username, join_date FROM SocialUsers;",
+    "pred_sql": "<extra_id_0>_idROM_ROM_ROM_ROM_id__id__id__id__id__id__id__id__id__id__id_id ___ _ _ __ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ________________",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('silent_user', '2023-11-11'), ('rahul_roy', '2024-05-01'), ('commenter_only', '2024-02-02'), ('laila_begum', '2024-01-10'), ('nafiz_178', '2023-03-15'), ('tarek_bd', '2023-07-20'), ('test_user', '2023-12-12')}"
+  },
+  {
+    "db_id": "Cinema",
+    "query": "'Inception' movie-tar (movie) show time-gulo (showtimes) kokhon (when)?",
+    "gold_sql": "SELECT T1.show_time FROM Showtimes AS T1 JOIN Movies AS T2 ON T1.movie_id = T2.movie_id WHERE T2.title = 'Inception';",
+    "pred_sql": "<extra_id_0>_id SELECT SELECT id _ id_  _ _ _ __ _   SELECT  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "set()"
+  },
+  {
+    "db_id": "Cinema",
+    "query": "'Jawan' movie-tar (movie) shob (all) show delete koro.",
+    "gold_sql": "DELETE FROM Showtimes WHERE movie_id = (SELECT movie_id FROM Movies WHERE title = 'Jawan');",
+    "pred_sql": "<extra_id_0>_id SELECT_id_id_id _ SELECT SELECT SELECT SELECT id_id SELECT_id SELECT_id SELECT_id SELECT_id SELECT_id_id SELECT_id SELECT _id_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Agriculture",
+    "query": "'Alu' (Potato) foshol-er average folon (yield) koto?",
+    "gold_sql": "SELECT avg(T1.yield_kg) FROM Cultivations AS T1 JOIN Crops AS T2 ON T1.crop_id = T2.crop_id WHERE T2.crop_name = 'Alu';",
+    "pred_sql": "<extra_id_0>_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(5000.0,)}"
+  },
+  {
+    "db_id": "Bank",
+    "query": "Account '10002'-e 5000 taka add koro (add).",
+    "gold_sql": "UPDATE Accounts SET balance = balance + 5000 WHERE acc_no = '10002';",
+    "pred_sql": "<extra_id_0>SELECT FROM_SELECT SELECT SELECT SELECT SELECT SELECT      _   _   _    _            _  '  __ SELECT_ SELECT SELECT_ SELECT SELECT_ SELECT SELECT_ SELECT SELECT_ SELECT SELECT_ SELECT SELECT_ SELECT F SELECT SELECT_ SELECT SELECT SELECT SELECT SELECT SELECT SELECT F",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Fashion_store",
+    "query": "Prottek (each) category-te koto (how many) product ache?",
+    "gold_sql": "SELECT category, count(prod_id) FROM Products GROUP BY category;",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT SELECT SELECT_id SELECT_id SELECT_id SELECT_id SELECT_id SELECT_id SELECT _    _      _ _ _ _ SELECT_ SELECT SELECT_ SELECT SELECT_ SELECT SELECT_ SELECT SELECT_ SELECT SELECT SELECT_ SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Saree', 1), ('Kurti', 1), ('Panjabi', 1), ('Shoe', 1)}"
+  },
+  {
+    "db_id": "Library",
+    "query": "Prottek (each) author-er koto gula (how many) kore (each) boi (book) ache?",
+    "gold_sql": "SELECT author, count(*) FROM Books GROUP BY author;",
+    "pred_sql": "<extra_id_0> SELECTROM_SELECT_ROM_SELECT_ROM_SELECT_ROM_SELECT_ROM_SELECT_ROM_SELECT_ROM_SELECT_ROM_SELECT_ROM_SELECT_ROM_SELECT_ROM_SELECT_ROM_SELECT_ROM_SELECT_ROM_SELECT_ROM_SELECT_ROM_SELECT_ROM_SELECT_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_SELECT_ROM",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Rabindranath Tagore', 2), ('Paulo Coelho', 1), ('Manik Bandopadhyay', 1), ('Test Author', 2), ('Humayun Ahmed', 3), ('George Orwell', 1)}"
+  },
+  {
+    "db_id": "Blood_donation",
+    "query": "Ekti notun (new) grohita (recipient) 'Laila Banu' (Group 'AB+', Hospital 'RMCH', City 'Rajshahi') add koro.",
+    "gold_sql": "INSERT INTO Recipients (recipient_name, blood_group, hospital, city) VALUES ('Laila Banu', 'AB+', 'RMCH', 'Rajshahi');",
+    "pred_sql": "<extra_id_0>_name",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Cinema",
+    "query": "'Priyotoma' movie-tar (movie) total koto gula (how many) seat book hoise (booked)?",
+    "gold_sql": "SELECT sum(T1.seats_booked) FROM Bookings AS T1 JOIN Showtimes AS T2 ON T1.show_id = T2.show_id JOIN Movies AS T3 ON T2.movie_id = T3.movie_id WHERE T3.title = 'Priyotoma';",
+    "pred_sql": "<extra_id_0>_idROM_SELECT_SELECT_ROM_SELECT_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM SELECT SELECT SELECT_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM SELECT SELECT id SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(None,)}"
+  },
+  {
+    "db_id": "Restaurant",
+    "query": "Order ID 10-er quantity update kore 3 koro.",
+    "gold_sql": "UPDATE Orders SET quantity = 3 WHERE order_id = 10;",
+    "pred_sql": "<extra_id_0>SELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTROMSELECTSELECTSELECTSELECTSELECTROMSELECTSELECTSELECTROMSELECTSELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Research_lab",
+    "query": "Oi shob (those) publication-er title dekhao jate (that has) kono (any) author nai (no author).",
+    "gold_sql": "SELECT title FROM Publications WHERE pub_id NOT IN (SELECT DISTINCT pub_id FROM PublicationAuthors);",
+    "pred_sql": "<extra_id_0>SELECTROM_SELECTROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('AI Chatbot for Health',)}"
+  },
+  {
+    "db_id": "Telecom",
+    "query": "Shobcheye beshi (most) call korche kon (which) 3-ta (3) user?",
+    "gold_sql": "SELECT T1.phone_number FROM Users AS T1 JOIN CallRecords AS T2 ON T1.user_id = T2.user_id GROUP BY T1.phone_number ORDER BY count(T2.call_id) DESC LIMIT 3;",
+    "pred_sql": "<extra_id_0>SELECTROM_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('01911121212',), ('01811556677',), ('01711223344',)}"
+  },
+  {
+    "db_id": "Travel_agency",
+    "query": "Booking ID 100 (Test) delete koro.",
+    "gold_sql": "DELETE FROM Bookings WHERE booking_id = 100;",
+    "pred_sql": "<extra_id_0>_id",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Railway",
+    "query": "Kon (which) passenger shobcheye beshi (most) taka khoroch (spent) korche?",
+    "gold_sql": "SELECT T1.p_name FROM Passengers AS T1 JOIN Tickets AS T2 ON T1.passenger_id = T2.passenger_id GROUP BY T1.p_name ORDER BY sum(T2.fare) DESC LIMIT 1;",
+    "pred_sql": "<extra_id_0>_id_id__id__id____________________________________________________________________________________________________________________",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Masud Rana',)}"
+  },
+  {
+    "db_id": "University",
+    "query": "Prottek (each) specialization-e kotojon (how many) doctor achen?",
+    "gold_sql": "SELECT specialization, count(doc_id) FROM Doctors GROUP BY specialization;",
+    "pred_sql": "<extra_id_0> SELECT_SELECT_SELECT_ROM_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Blood_donation",
+    "query": "'O-' (O negative) group-er rokto (blood) kon (which) recipient-er proyojon (need)?",
+    "gold_sql": "SELECT T1.recipient_name FROM Recipients AS T1 JOIN Requests AS T2 ON T1.recipient_id = T2.recipient_id WHERE T2.required_group = 'O-';",
+    "pred_sql": "<extra_id_0>_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "set()"
+  },
+  {
+    "db_id": "Telecom",
+    "query": "'Postpaid' plan-er shob (all) user-der (users) delete koro.",
+    "gold_sql": "DELETE FROM Users WHERE plan_id = (SELECT plan_id FROM Plans WHERE plan_name = 'Postpaid');",
+    "pred_sql": "<extra_id_0>_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_id_id_id_id_id_id_id",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Research_lab",
+    "query": "'AI' field-e kon kon (which) researcher kaj (work) kore?",
+    "gold_sql": "SELECT r_name FROM Researchers WHERE field = 'AI';",
+    "pred_sql": "<extra_id_0>_name SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Dr. Amin',), ('Dr. Salma',)}"
+  },
+  {
+    "db_id": "Bank",
+    "query": "Shobcheye kom (least) balance-er 3-ta (3) account dekhao.",
+    "gold_sql": "SELECT acc_no FROM Accounts ORDER BY balance ASC LIMIT 3;",
+    "pred_sql": "<extra_id_0> SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('10008',), ('10005',), ('10007',)}"
+  },
+  {
+    "db_id": "Grocery_store",
+    "query": "'Miniket Chal'-er daam (price) koto?",
+    "gold_sql": "SELECT price_taka FROM Products WHERE p_name = 'Miniket Chal';",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT SELECT SELECT _ _ _ _ _ __ _ _ _ __ SELECT _ SELECT  _ SELECT id_ _ SELECT _ SELECT _",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(70.0,)}"
+  },
+  {
+    "db_id": "Cinema",
+    "query": "Ekti notun (new) theatre 'Modhumita' (location 'Motijheel') add koro.",
+    "gold_sql": "INSERT INTO Theatres (t_name, location) VALUES ('Modhumita', 'Motijheel');",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT SELECT SELECTid SELECT SELECT      SELECT       _                                                   _     _   _   'SELECT  _  SELECT _ SELECT SELECT SELECT SELECT SELECT SELECT SELECT T_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Airline",
+    "query": "Prottek (each) passenger total koto (how much) taka-r ticket kineche?",
+    "gold_sql": "SELECT T1.p_name, sum(T2.fare) FROM Passengers AS T1 JOIN Bookings AS T2 ON T1.passenger_id = T2.passenger_id GROUP BY T1.p_name;",
+    "pred_sql": "<extra_id_0>_id_id__id____________________________________________________________________________________________________________ __________",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Rezaul Karim', 3500.0), ('Arif Hossain', 4500.0)}"
+  },
+  {
+    "db_id": "University",
+    "query": "Oi shob (those) department-er naam (name) dekhao jekhane (where) kono (no) teacher nai (are).",
+    "gold_sql": "SELECT dept_name FROM Departments WHERE dept_id NOT IN (SELECT DISTINCT dept_id FROM Teachers);",
+    "pred_sql": "<extra_id_0>_name_name_id_id__id_id_id_id_id_id_id_id_id_id_id_id SELECT SELECT SELECT    SELECT     _ id_  _ id_   _ id_ id_ id_ id_  _ id_ id_ id_ id_ id_ id_id_ id_ id_id_ id_id_ id_id_id_id_id_id_id_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('ME',)}"
+  },
+  {
+    "db_id": "Hospital",
+    "query": "Prottek (each) doctor-er total koto (how much) fee collection hoise?",
+    "gold_sql": "SELECT T2.doc_name, sum(T1.fee) FROM Appointments AS T1 JOIN Doctors AS T2 ON T1.doc_id = T2.doc_id GROUP BY T2.doc_name;",
+    "pred_sql": "<extra_id_0>_id SELECT_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_ SELECT SELECT SELECTid_id SELECT SELECTid_id SELECTid_id SELECTid_id SELECTid_id SELECTid_id SELECTid_id SELECT _",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "E_Commerce",
+    "query": "Shob (all) product-er average daam (price) koto?",
+    "gold_sql": "SELECT avg(price) FROM Products;",
+    "pred_sql": "<extra_id_0>_id",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(15578.714285714286,)}"
+  },
+  {
+    "db_id": "E_Commerce",
+    "query": "Kotojon (how many) product-er naam-e (in name) 'Shirt' ache?",
+    "gold_sql": "SELECT count(prod_id) FROM Products WHERE p_name LIKE '%Shirt%';",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT SELECT SELECT id SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT T SELECT ROM",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(1,)}"
+  },
+  {
+    "db_id": "Pharmacy",
+    "query": "Customer ID 1-er phone number update kore '017...890' koro.",
+    "gold_sql": "UPDATE Customers SET phone = '01711111890' WHERE customer_id = 1;",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT F SELECT SELECT_ _ _ _ _ __ _ _ ____ _  __ SELECT _ SELECT _ SELECT _ SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT T",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "University",
+    "query": "Shob (all) 3 credit-er course-gular (courses) naam (name) dekhao.",
+    "gold_sql": "SELECT c_name FROM Courses WHERE credits = 3;",
+    "pred_sql": "<extra_id_0>_id",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Basic Electrical Eng.',), ('Intro to Programming',), ('Physics 101',)}"
+  },
+  {
+    "db_id": "Travel_agency",
+    "query": "Oi shob (those) package dekhao jar (whose) price 5000 theke (from) 10000 takar moddhe (between).",
+    "gold_sql": "SELECT pkg_name FROM Packages WHERE price BETWEEN 5000 AND 10000;",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT id SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT T",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(\"Cox's Bazar Relax Tour\",), ('Sajek Valley Escape',), ('Sylhet Tea Garden Tour',)}"
+  },
+  {
+    "db_id": "Weather",
+    "query": "Prottek (each) dhoroner (type) koto (how many) sensor ache?",
+    "gold_sql": "SELECT sensor_type, count(sensor_id) FROM Sensors GROUP BY sensor_type;",
+    "pred_sql": "<extra_id_0> SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Temperature', 3), ('Rain', 1), ('Humidity', 1)}"
+  },
+  {
+    "db_id": "Telecom",
+    "query": "Kon (which) user shobcheye beshi (most) kotha bolse (talked)?",
+    "gold_sql": "SELECT T1.user_name FROM Users AS T1 JOIN CallRecords AS T2 ON T1.user_id = T2.user_id GROUP BY T1.user_name ORDER BY sum(T2.call_duration_min) DESC LIMIT 1;",
+    "pred_sql": "<extra_id_0>SELECTROM_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECTROM_id_id_id_id_id_id_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Fatima',)}"
+  },
+  {
+    "db_id": "University",
+    "query": "Ekti notun (new) department 'Bangla' (ID 5) add koro.",
+    "gold_sql": "INSERT INTO Departments (dept_id, dept_name) VALUES (5, 'Bangla');",
+    "pred_sql": "<extra_id_0> SELECTid_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECTid_SELECT_SELECT_SELECT_SELECT_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECTid_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id SELECT_id_SELECT_id_id_id_id_id_id_id_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Rideshare",
+    "query": "Prottek (each) rider koto (how many) trip nise?",
+    "gold_sql": "SELECT T1.r_name, count(T2.trip_id) FROM Riders AS T1 JOIN Trips AS T2 ON T1.rider_id = T2.rider_id GROUP BY T1.r_name;",
+    "pred_sql": "<extra_id_0>_id_id__id__id___________________id___________________________________________________________________________________ ____ _______",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Rina', 2), ('Sumon', 1), ('Karim', 1), ('Test Rider', 1)}"
+  },
+  {
+    "db_id": "Agriculture",
+    "query": "Chashi (farmer) 'Abdul Hasan' er total koto (how much) bigha jomi (land) ache?",
+    "gold_sql": "SELECT sum(T1.area_bigha) FROM Plots AS T1 JOIN Farmers AS T2 ON T1.farmer_id = T2.farmer_id WHERE T2.farmer_name = 'Abdul Hasan';",
+    "pred_sql": "<extra_id_0> SELECT FROM_SELECT F_id_id SELECT SELECT_id SELECT_id_id_id_id SELECT_id_id_id SELECT_id_id_id SELECT_id_id SELECT_id_id_id SELECT_id_id_id SELECT_id__id_id_id SELECT _id__id__id__id_id__id__id__id SELECT _ id_id _ SELECT SELECT F SELECT F",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(8.0,)}"
+  },
+  {
+    "db_id": "Telecom",
+    "query": "'01711223344' number-tar (number) user-er (user) naam (name) ki?",
+    "gold_sql": "SELECT user_name FROM Users WHERE phone_number = '01711223344';",
+    "pred_sql": "<extra_id_0>SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM SELECT SELECTROM_ROM_SELECTROM_SELECTROM_ROM_SELECTROM_ROM_SELECTROM_ROM_SELECTROM_ROM_SELECTROM_ROM_SELECTROM_ROM_SELECTROM_ROM_SELECTROM_ROM_SELECTROM_ROM_SELECTROM SELECTROM_ROM_ROM_ROM_ROM_ROM_SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Rahim',)}"
+  },
+  {
+    "db_id": "Government",
+    "query": "Ekti notun (new) service 'Birth Certificate Correction' add koro.",
+    "gold_sql": "INSERT INTO Services (service_name) VALUES ('Birth Certificate Correction');",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT SELECT SELECT F SELECT _ SELECT _ SELECT _ SELECT T _ SELECT _ SELECT _ SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Hospital",
+    "query": "'Dr. Hamid' kon kon (which) rogi-ke (patients) dekhechen (has seen)?",
+    "gold_sql": "SELECT T1.p_name FROM Patients AS T1 JOIN Appointments AS T2 ON T1.patient_id = T2.patient_id WHERE T2.doc_id = (SELECT doc_id FROM Doctors WHERE doc_name = 'Dr. Hamid');",
+    "pred_sql": "<extra_id_0>_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "set()"
+  },
+  {
+    "db_id": "E_Commerce",
+    "query": "Customer ID 5 (Test) delete koro.",
+    "gold_sql": "DELETE FROM Customers WHERE cust_id = 5;",
+    "pred_sql": "<extra_id_0>SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT SELECT F SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT T SELECT SELECT SELECT SELECT SELECT SELECT T _ SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT_ F SELECT_ id _  _  _  _  _",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Rideshare",
+    "query": "Shobcheye beshi (highest) fare koto (how much) chilo?",
+    "gold_sql": "SELECT max(fare) FROM Trips;",
+    "pred_sql": "<extra_id_0>_id_id_id__id_id_id_id__id__id__id_id_id_id_id_id_id_id_id id_id_id_id id__id__id__id _id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(300.0,)}"
+  },
+  {
+    "db_id": "Social_Media",
+    "query": "Post ID 101-er like 1 barie (increase) dao.",
+    "gold_sql": "UPDATE Posts SET likes = likes + 1 WHERE post_id = 101;",
+    "pred_sql": "<extra_id_0> SELECT_SELECT_SELECT_ROM_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT SELECT_SELECT SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_ROM_id",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Job",
+    "query": "Company ID 1-er jonno (for) ekti notun (new) job 'Marketing Manager' (salary 70000, status 'Open') add koro.",
+    "gold_sql": "INSERT INTO Jobs (comp_id, job_title, salary_taka, status) VALUES (1, 'Marketing Manager', 70000, 'Open');",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Hotel",
+    "query": "Prottek (each) hotel-er average room price koto?",
+    "gold_sql": "SELECT T1.hotel_name, avg(T2.price_per_night) FROM Hotels AS T1 JOIN Rooms AS T2 ON T1.hotel_id = T2.hotel_id GROUP BY T1.hotel_name;",
+    "pred_sql": "<extra_id_0>_name_name_name_id_id_id__id__id_______________________________________________________________________________________________ ____ ___ ___",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Green Heaven Resort', 2200.0), ('Hotel Raj Palace', 2833.3333333333335)}"
+  },
+  {
+    "db_id": "Research_lab",
+    "query": "Oi shob (those) researcher-der naam (name) dekhao jara (who) kono (any) project-e (in project) nai (not in).",
+    "gold_sql": "SELECT r_name FROM Researchers WHERE researcher_id NOT IN (SELECT DISTINCT researcher_id FROM ProjectMembers);",
+    "pred_sql": "<extra_id_0>_name",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Ms. Faria',), ('Dr. Amin',), ('Dr. Rahim',)}"
+  },
+  {
+    "db_id": "Rideshare",
+    "query": "Rider ID 3-er phone change kore '015...789' koro.",
+    "gold_sql": "UPDATE Riders SET r_phone = '01511111789' WHERE rider_id = 3;",
+    "pred_sql": "<extra_id_0>_id",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Social_Media",
+    "query": "Kon (which) user shobcheye beshi (most) comment korche?",
+    "gold_sql": "SELECT T1.username FROM SocialUsers AS T1 JOIN Comments AS T2 ON T1.user_id = T2.user_id GROUP BY T1.username ORDER BY count(T2.comment_id) DESC LIMIT 1;",
+    "pred_sql": "<extra_id_0>_id SELECT_id_id_id_id_id_id_id_id__id_id__id_id__id_id__id_id__id_ SELECT_id_id SELECT id_id_id SELECT_  SELECT_  _   SELECT_ _ _   _   _ __id__ _id_ __id__ __id__ __id_id__id__id_id_id_id_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('tarek_bd',)}"
+  },
+  {
+    "db_id": "Pharmacy",
+    "query": "Ekti notun (new) oushod (medicine) add koro: 'Monas 10', Generic 'Montelukast', Manufacturer 'Incepta', Price 15, Stock 100.",
+    "gold_sql": "INSERT INTO Medicines (trade_name, generic_name, manufacturer, price_taka, stock_quantity) VALUES ('Monas 10', 'Montelukast', 'Incepta', 15, 100);",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT SELECT SELECTid SELECT SELECT  'SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Research_lab",
+    "query": "Ekti notun (new) researcher 'Dr. Salma' (Field 'AI', Lab ID 1) add koro.",
+    "gold_sql": "INSERT INTO Researchers (r_name, field, lab_id) VALUES ('Dr. Salma', 'AI', 1);",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT SELECT SELECT SELECT _id_id SELECT _ _ _ _ _ _ _ SELECT _ SELECT _ SELECT SELECT _ SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Blood_donation",
+    "query": "Kon (which) blood group-er donor shobcheye kom (least) ache?",
+    "gold_sql": "SELECT blood_group FROM Donors GROUP BY blood_group ORDER BY count(donor_id) ASC LIMIT 1;",
+    "pred_sql": "<extra_id_0> SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('A+',)}"
+  },
+  {
+    "db_id": "Travel_agency",
+    "query": "Oi shob (those) package dekhao jar (whose) duration 5 din-er beshi (more than 5 days).",
+    "gold_sql": "SELECT pkg_name FROM Packages WHERE duration_days > 5;",
+    "pred_sql": "<extra_id_0>_name",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "set()"
+  },
+  {
+    "db_id": "Restaurant",
+    "query": "200 taka-r kom daami (cheaper than) shob (all) item-er list dao.",
+    "gold_sql": "SELECT item_name FROM MenuItems WHERE price < 200;",
+    "pred_sql": "<extra_id_0>_SELECTSELECT_SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Chicken Grill (Quarter)',), ('Test Food',), ('Chicken Roast',), ('Firni',), ('Borhani',), ('Naan Ruti',), ('Soft Drink',), ('Falooda',)}"
+  },
+  {
+    "db_id": "Library",
+    "query": "Loan ID 10-er return_date '2025-11-01' hishebe (as) update koro.",
+    "gold_sql": "UPDATE Loans SET return_date = '2025-11-01' WHERE loan_id = 10;",
+    "pred_sql": "<extra_id_0>SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Social_Media",
+    "query": "User ID 3-er username change kore 'laila_new' koro.",
+    "gold_sql": "UPDATE SocialUsers SET username = 'laila_new' WHERE user_id = 3;",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT id' id = idid_id_id_id_ididid idid = id_id = id_id = _id_id_id =  = _ id_  id _   id   id_   id_   id _  _  _  _  _ _ _ _ _ _ _  id_id_idid_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Job",
+    "query": "'Dhaka'-te HQ thaka (located) company-gulor (companies) naam (name) dekhao.",
+    "gold_sql": "SELECT comp_name FROM Companies WHERE hq_location = 'Dhaka';",
+    "pred_sql": "<extra_id_0> SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Tiger IT',), ('Grameenphone',), ('Robi',), ('Pathao',)}"
+  },
+  {
+    "db_id": "Agriculture",
+    "query": "Oi shob (those) chashi-der (farmer) naam (name) dekhao jader (who) kono (any) plot nai (no plots).",
+    "gold_sql": "SELECT farmer_name FROM Farmers WHERE farmer_id NOT IN (SELECT DISTINCT farmer_id FROM Plots);",
+    "pred_sql": "<extra_id_0>_name FROM_SELECT_SELECT SELECT SELECT SELECT SELECT F_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_  SELECT_id_  SELECT_id__id_  SELECT_id__id_  SELECT_id_ _ _ _ _ _ _ _ _ __ __ __ __ __ __id SELECT SELECT F",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Mofiz Uddin',), ('Alomgir Hossain',)}"
+  },
+  {
+    "db_id": "Telecom",
+    "query": "User '017...123'-er shob (all) call record delete koro.",
+    "gold_sql": "DELETE FROM CallRecords WHERE user_id = (SELECT user_id FROM Users WHERE phone_number = '01711111123');",
+    "pred_sql": "<extra_id_0>SELECTROM_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_ROM_SELECT SELECT SELECT_id SELECT_id SELECT_id SELECT_id SELECT   _ SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Cinema",
+    "query": "Kon (which) movie-te shobcheye beshi (most) seat book hoise?",
+    "gold_sql": "SELECT T1.title FROM Movies AS T1 JOIN Showtimes AS T2 ON T1.movie_id = T2.movie_id JOIN Bookings AS T3 ON T2.show_id = T3.show_id GROUP BY T1.title ORDER BY sum(T3.seats_booked) DESC LIMIT 1;",
+    "pred_sql": "<extra_id_0>_id SELECT_id_id_id _ SELECT SELECT SELECTid SELECT SELECT SELECT  id id_id SELECT id id_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "set()"
+  },
+  {
+    "db_id": "E_Commerce",
+    "query": "Dhaka-r customer-der total koto taka-r order ache, sheta (that) ber (calculate) koro.",
+    "gold_sql": "SELECT sum(T3.quantity * T4.price) FROM Customers AS T1 JOIN Orders AS T2 ON T1.cust_id = T2.cust_id JOIN OrderDetails AS T3 ON T2.order_id = T3.order_id JOIN Products AS T4 ON T3.prod_id = T4.prod_id WHERE T1.c_city = 'Dhaka';",
+    "pred_sql": "<extra_id_0>_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(105900.0,)}"
+  },
+  {
+    "db_id": "Job",
+    "query": "Job ID 102-er status update kore 'Closed' koro.",
+    "gold_sql": "UPDATE Jobs SET status = 'Closed' WHERE job_id = 102;",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Bank",
+    "query": "Kon (which) account-gulay ekhono (yet) kono (any) transaction hoyni (hasn't happened)?",
+    "gold_sql": "SELECT acc_no FROM Accounts WHERE acc_no NOT IN (SELECT DISTINCT acc_no FROM Transactions);",
+    "pred_sql": "<extra_id_0>SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_ROM_SELECT_ROM_SELECT SELECT SELECT SELECT SELECT F_SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT T SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('10006',), ('10007',), ('10004',), ('10008',), ('10005',)}"
+  },
+  {
+    "db_id": "Hospital",
+    "query": "Shob (all) 'Pediatric' doctor-der (doctors) delete koro.",
+    "gold_sql": "DELETE FROM Doctors WHERE specialization = 'Pediatric';",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT F SELECT SELECT _ _  _  _     _        _ _ SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Travel_agency",
+    "query": "Average package price koto?",
+    "gold_sql": "SELECT avg(price) FROM Packages;",
+    "pred_sql": "<extra_id_0>_id_id_id__id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_ SELECT_id_ id_id_id_id_id_id_id_id_id_id_id_id_id_id__id__id__id__id_id_ SELECT SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(7875.0,)}"
+  },
+  {
+    "db_id": "University",
+    "query": "'Fall 2025' semester-e kotojon (how many) student enroll korse?",
+    "gold_sql": "SELECT count(DISTINCT student_id) FROM Enrollment WHERE semester = 'Fall 2025';",
+    "pred_sql": "<extra_id_0> SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_id_SELECT_SELECT_SELECT_id_SELECT_SELECT_SELECT_SELECT_id_SELECT_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT SELECT_id_SELECT_id_SELECT SELECT_id_SELECT_id_SELECT SELECT_id_SELECT_id_SELECT_id_id_id_id_id_id_id_id",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(2,)}"
+  },
+  {
+    "db_id": "Telecom",
+    "query": "Plan ID 10 (Test) delete koro.",
+    "gold_sql": "DELETE FROM Plans WHERE plan_id = 10;",
+    "pred_sql": "<extra_id_0> SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT SELECT F SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT F_ id _ id _ id _ id _ id _ id _ id _ id",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Agriculture",
+    "query": "'Bogura' gram-er (village) shob (all) chashi-der (farmers) naam (name) dekhao.",
+    "gold_sql": "SELECT farmer_name FROM Farmers WHERE village = 'Bogura';",
+    "pred_sql": "<extra_id_0> SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT FROM FSELECT SELECT SELECT SELECT SELECT_SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Rahima Begum',), ('Abdul Hasan',)}"
+  },
+  {
+    "db_id": "E_Commerce",
+    "query": "'Dhaka' ba (or) 'Chattogram' city-r shob (all) customer-er naam (name) dekhao.",
+    "gold_sql": "SELECT c_name FROM Customers WHERE c_city = 'Dhaka' OR c_city = 'Chattogram';",
+    "pred_sql": "<extra_id_0>SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT SELECT SELECT SELECT F_SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Karim',), ('Babul Ahmed',), ('Mizan',), ('Rahim',)}"
+  },
+  {
+    "db_id": "Bank",
+    "query": "Kon (which) account-e 1,00,000 taka-r beshi (more than) balance ache?",
+    "gold_sql": "SELECT acc_no FROM Accounts WHERE balance > 100000;",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('10004',), ('10001',), ('10002',), ('10006',)}"
+  },
+  {
+    "db_id": "Hospital",
+    "query": "Shob (all) 'Bogra' rogi-der (patients) delete koro.",
+    "gold_sql": "DELETE FROM Patients WHERE p_address = 'Bogra';",
+    "pred_sql": "<extra_id_0>SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT SELECT SELECT SELECT_SELECT SELECT_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Airline",
+    "query": "Prottek (each) aircraft type diye (with) koto (how many) flight schedule kora hoyeche?",
+    "gold_sql": "SELECT aircraft_type, count(schedule_id) FROM Schedules GROUP BY aircraft_type;",
+    "pred_sql": "<extra_id_0> SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('ATR 72', 1), ('Boeing 737', 1)}"
+  },
+  {
+    "db_id": "University",
+    "query": "Appointment ID 101 (Test) delete koro.",
+    "gold_sql": "DELETE FROM Appointments WHERE app_id = 101;",
+    "pred_sql": "<extra_id_0>_id SELECT SELECT _id _   _  _ id _ _ _  SELECT _  _  _ _ _ _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _ _ _ _ __ SELECT _id_ _id_ _",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Government",
+    "query": "Ki ki dhoroner (what types of) government service available ache?",
+    "gold_sql": "SELECT DISTINCT service_name FROM Services;",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT T ROM T ROM T",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Birth Certificate',), ('Test Service',), ('NID Correction',), ('Unused Service',), ('Passport',)}"
+  },
+  {
+    "db_id": "Travel_agency",
+    "query": "Kon (which) package shobcheye beshi (most) book kora hoyeche?",
+    "gold_sql": "SELECT T1.pkg_name FROM Packages AS T1 JOIN Bookings AS T2 ON T1.pkg_id = T2.pkg_id GROUP BY T1.pkg_name ORDER BY count(T2.booking_id) DESC LIMIT 1;",
+    "pred_sql": "<extra_id_0>SELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTROMSELECTSELECTROMSELECTSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTROMSELECTSELECTROMSELECTSELECTSELECTROMSELECTSELECTSELECTROMSELECTSELECTSELECTSELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Sylhet Tea Garden Tour',)}"
+  },
+  {
+    "db_id": "Hospital",
+    "query": "Ekti notun (new) doctor 'Dr. Tasnim' (specialization 'Pediatrics') add koro.",
+    "gold_sql": "INSERT INTO Doctors (doc_name, specialization) VALUES ('Dr. Tasnim', 'Pediatrics');",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT SELECT SELECTid SELECT SELECT  _ SELECT _ SELECT _ SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT F SELECT SELECT SELECT SELECT SELECT SELECT SELECT F SELECT SELECT SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Rideshare",
+    "query": "Driver ID 2-er rating update kore 4.8 koro.",
+    "gold_sql": "UPDATE Drivers SET d_rating = 4.8 WHERE driver_id = 2;",
+    "pred_sql": "<extra_id_0>_id_id",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Agriculture",
+    "query": "Oi shob (those) foshol-er (crop) naam (name) dekhao ja (which) kokhono (never) chaash (cultivate) kora hoyni (been).",
+    "gold_sql": "SELECT crop_name FROM Crops WHERE crop_id NOT IN (SELECT DISTINCT crop_id FROM Cultivations);",
+    "pred_sql": "<extra_id_0>SELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTROMSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Paat',), ('Gom',)}"
+  },
+  {
+    "db_id": "University",
+    "query": "'Gynae' specialization-er shob (all) doctor-der (doctors) appointment delete koro.",
+    "gold_sql": "DELETE FROM Appointments WHERE doc_id IN (SELECT doc_id FROM Doctors WHERE specialization = 'Gynae');",
+    "pred_sql": "<extra_id_0>_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id__id_id__id_id__id__id__id__id__id__id__id__id__id__id__id__id_ _ _ _  SELECT_id_ SELECT_id_id_id_id_id_id_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Real_State",
+    "query": "Koto gulo (how many) property ekhon (now) 'For Sale' status-e ache?",
+    "gold_sql": "SELECT count(*) FROM Properties WHERE status = 'For Sale';",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(4,)}"
+  },
+  {
+    "db_id": "Fashion_store",
+    "query": "Oi shob (those) product-er naam (name) dekhao jetar (which) naam-e 'Cotton' kotha-ta (word) ache.",
+    "gold_sql": "SELECT p_name FROM Products WHERE p_name LIKE '%Cotton%';",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Cotton Panjabi',)}"
+  },
+  {
+    "db_id": "Cinema",
+    "query": "Ekti notun (new) movie 'Jawan' (Genre 'Action') add koro.",
+    "gold_sql": "INSERT INTO Movies (title, genre, release_date) VALUES ('Jawan', 'Action', '2023-09-07');",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Bank",
+    "query": "Customer ID 1-er address update kore 'Banani' koro.",
+    "gold_sql": "UPDATE BankCustomers SET address = 'Banani' WHERE cust_id = 1;",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT F SELECT SELECT_ _ _ _ _  _  _  __ SELECT _ SELECT  _ SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT T",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Library",
+    "query": "Shobcheye purono (oldest) 5-jon (5) member-er naam (name) dekhao.",
+    "gold_sql": "SELECT m_name FROM Members ORDER BY join_date ASC LIMIT 5;",
+    "pred_sql": "<extra_id_0>SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_ROM_SELECT_ROM_SELECT_ROM_SELECT_ROM_SELECT_ROM_SELECT_ROM_SELECT_ROM_SELECT_ROM_SELECT_SELECT_SELECT_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Test Member',), ('Rahima',), ('Karim',), ('Rahim',), ('Inactive Member',)}"
+  },
+  {
+    "db_id": "University",
+    "query": "Oi shob shikkhok-der (teachers) naam (name) dekhao jader (whose) salary 80,000 taka-r beshi (more than).",
+    "gold_sql": "SELECT T1.t_name FROM Teachers AS T1 WHERE T1.t_salary > 80000;",
+    "pred_sql": "<extra_id_0>_name SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Dr. Kamal',), ('Dr. Salma',), ('Dr. Hamid',)}"
+  },
+  {
+    "db_id": "Telecom",
+    "query": "Kotojon (how many) user-er phone number '123' diye shesh (ends with) hoy?",
+    "gold_sql": "SELECT count(user_id) FROM Users WHERE phone_number LIKE '%123';",
+    "pred_sql": "<extra_id_0> SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_ROM_SELECTROM_ROM_SELECTROM_ROM_SELECTROM_ROM_SELECTROM_ROM_SELECTROM_ROM_SELECTROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(0,)}"
+  },
+  {
+    "db_id": "Agriculture",
+    "query": "Shob (all) 'Kharif' season-er foshol-er (crop) cultivation record delete koro.",
+    "gold_sql": "DELETE FROM Cultivations WHERE crop_id IN (SELECT crop_id FROM Crops WHERE crop_season = 'Kharif');",
+    "pred_sql": "<extra_id_0>_SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Combined",
+    "query": "Oi shob chhatro-der (students) naam (name) dekhao jader (whose) GPA average GPA-er cheye (than) beshi (more).",
+    "gold_sql": "SELECT st_name FROM Students WHERE gpa > (SELECT avg(gpa) FROM Students);",
+    "pred_sql": "<extra_id_0>_name",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "set()"
+  },
+  {
+    "db_id": "Rideshare",
+    "query": "Ekti notun (new) rider 'Mina' (phone '019...456') add koro.",
+    "gold_sql": "INSERT INTO Riders (r_name, r_phone) VALUES ('Mina', '01911111456');",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "University",
+    "query": "Ekti notun (new) doctor 'Dr. Bithi' (Specialization 'Gynae') add koro.",
+    "gold_sql": "INSERT INTO Doctors (doc_name, specialization) VALUES ('Dr. Bithi', 'Gynae');",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT SELECT SELECTid SELECTid SELECTid SELECT _ SELECT _ SELECT _ SELECT _ SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT F SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Library",
+    "query": "Ekti notun (new) loan record koro: Book ID 1, Member ID 2.",
+    "gold_sql": "INSERT INTO Loans (book_id, member_id) VALUES (1, 2);",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "E_Commerce",
+    "query": "Shobcheye shosta (cheapest) 3-ta (3) product-er naam (name) dekhao.",
+    "gold_sql": "SELECT p_name FROM Products ORDER BY price ASC LIMIT 3;",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT SELECT SELECT SELECT   _ id _ id_ _ id_ _ _ id_ _ id _ id_ _ id_ _ id__ id_ _ id__ id__ id _ SELECT _ SELECT_id__ SELECT_id__ SELECT id _ SELECT SELECT id _ SELECT SELECT id_ SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Test Product',), ('Unsold Item',), ('Shampoo',)}"
+  },
+  {
+    "db_id": "Research_lab",
+    "query": "Publication ID 30 (Test) delete koro.",
+    "gold_sql": "DELETE FROM Publications WHERE pub_id = 30;",
+    "pred_sql": "<extra_id_0>SELECT SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECTROM",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Real_State",
+    "query": "Shobcheye daami (most expensive) 3-ta property-r address ar daam (price) dekhao.",
+    "gold_sql": "SELECT p_address, price FROM Properties ORDER BY price DESC LIMIT 3;",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Apartment 5B, Rd 27, Dhanmondi', 30000000.0), ('Flat A1, House 5, Rd 10, Gulshan 1', 25000000.0), ('House 15, Sector 4, Uttara', 18000000.0)}"
+  },
+  {
+    "db_id": "Research_lab",
+    "query": "'2024' saal-e (in year) koto (how many) publication hoyeche?",
+    "gold_sql": "SELECT count(pub_id) FROM Publications WHERE strftime('%Y', publication_date) = '2024';",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(2,)}"
+  },
+  {
+    "db_id": "Library",
+    "query": "Oi shob (those) boi-er (book) title dekhao ja (which) kokhono (never) dhar (loan) kora hoyni (been).",
+    "gold_sql": "SELECT title FROM Books WHERE book_id NOT IN (SELECT DISTINCT book_id FROM Loans);",
+    "pred_sql": "<extra_id_0>SELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTROMSELECTSELECTSELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Test Book',), ('Shesher Kabita',), ('Himu',), ('Padma Nadir Majhi',), ('Unloaned Book',), ('The Alchemist',)}"
+  },
+  {
+    "db_id": "Restaurant",
+    "query": "Ekti notun (new) item 'Chicken Fry' (price 120, category 'Appetizer') add koro.",
+    "gold_sql": "INSERT INTO MenuItems (item_name, price, category) VALUES ('Chicken Fry', 120, 'Appetizer');",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT   'SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT T",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "University",
+    "query": "'CSE' department-er shob chhatro-der (students) naam (name) list koro.",
+    "gold_sql": "SELECT T1.st_name FROM Students AS T1 JOIN Departments AS T2 ON T1.dept_id = T2.dept_id WHERE T2.dept_name = 'CSE';",
+    "pred_sql": "<extra_id_0>_name SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT SELECT SELECT SELECT_id SELECT_id_SELECT_id_SELECT_id_SELECT SELECT_id SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id SELECT_id_SELECT_id_SELECT_id SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_id_id_id_id_id_id",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Karim',), ('Rahim',)}"
+  },
+  {
+    "db_id": "Real_State",
+    "query": "'Mirpur'-e property-r average daam (price) koto?",
+    "gold_sql": "SELECT avg(price) FROM Properties WHERE p_area = 'Mirpur';",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT F SELECT _ _  _  _  _  _   _    SELECT   _ SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT F SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(10750000.0,)}"
+  },
+  {
+    "db_id": "Bank",
+    "query": "Transaction ID 1000 (Test) delete koro.",
+    "gold_sql": "DELETE FROM Transactions WHERE trans_id = 1000;",
+    "pred_sql": "<extra_id_0>SELECT TROM_SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Social_Media",
+    "query": "Total koto gula (how many) like porse (received) shob (all) post milie (combined)?",
+    "gold_sql": "SELECT sum(likes) FROM Posts;",
+    "pred_sql": "<extra_id_0>SELECTROM_SELECT_ROM_SELECT_ROM_SELECT_ROM_SELECT_ROM_SELECT_ROM_SELECT_ROM_SELECT_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(836,)}"
+  },
+  {
+    "db_id": "Rideshare",
+    "query": "Rider ID 9 (Test Rider) delete koro.",
+    "gold_sql": "DELETE FROM Riders WHERE rider_id = 9;",
+    "pred_sql": "<extra_id_0>_id",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "University",
+    "query": "Patient ID 5 (Test Patient) delete koro.",
+    "gold_sql": "DELETE FROM Patients WHERE patient_id = 5;",
+    "pred_sql": "<extra_id_0>_SELECTROM_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "E_Commerce",
+    "query": "Shobcheye daami (most expensive) 5-ta product-er naam (name) ar daam (price) dekhao.",
+    "gold_sql": "SELECT p_name , price FROM Products ORDER BY price DESC LIMIT 5;",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Smartphone', 25000.0), ('Laptop', 80000.0), ('Rice', 3000.0), ('T-Shirt', 500.0), ('Shampoo', 450.0)}"
+  },
+  {
+    "db_id": "Library",
+    "query": "Shob (all) boi (books) ar tader (their) lekhok-der (authors) naam (name) dekhao.",
+    "gold_sql": "SELECT title, author FROM Books;",
+    "pred_sql": "<extra_id_0>SELECTROM_SELECTROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_id SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('The Alchemist', 'Paulo Coelho'), ('Test Book', 'Test Author'), ('Misir Ali', 'Humayun Ahmed'), ('Deyal', 'Humayun Ahmed'), ('Shesher Kabita', 'Rabindranath Tagore'), ('Gitanjali', 'Rabindranath Tagore'), ('1984', 'George Orwell'), ('Padma Nadir Majhi', 'Manik Bandopadhyay'), ('Unloaned Book', 'Test Author'), ('Himu', 'Humayun Ahmed')}"
+  },
+  {
+    "db_id": "Telecom",
+    "query": "Oi shob (those) plan-er naam (name) dekhao jate (that) kono (any) user subscribe koreni (subscribed).",
+    "gold_sql": "SELECT plan_name FROM Plans WHERE plan_id NOT IN (SELECT DISTINCT plan_id FROM Users);",
+    "pred_sql": "<extra_id_0>_name_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECTid_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_name_id_name_name_name_name_name_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Unused Plan',), ('Corporate',)}"
+  },
+  {
+    "db_id": "Rideshare",
+    "query": "Kon (which) driver shobcheye beshi (most) trip nise?",
+    "gold_sql": "SELECT T1.d_name FROM Drivers AS T1 JOIN Trips AS T2 ON T1.driver_id = T2.driver_id GROUP BY T1.d_name ORDER BY count(T2.trip_id) DESC LIMIT 1;",
+    "pred_sql": "<extra_id_0>_id_id_id_id__id__id__id__id__id__id__id__id_______________________id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id_id_id_id_id_id_id_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Arman',)}"
+  },
+  {
+    "db_id": "Job",
+    "query": "Company ID 50 (Test) delete koro.",
+    "gold_sql": "DELETE FROM Companies WHERE comp_id = 50;",
+    "pred_sql": "<extra_id_0> SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "University",
+    "query": "Ekti notun (new) course 'Physics 101' (ID 'PHY101', Credits 3) add koro.",
+    "gold_sql": "INSERT INTO Courses (course_id, c_name, credits) VALUES ('PHY101', 'Physics 101', 3);",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT SELECT SELECT SELECT  _ _ _ _ _ _ _ _ SELECT _ SELECT _ SELECT _ SELECT _ SELECT SELECT _ SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT F SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Restaurant",
+    "query": "Customer ID 3 (Test) delete koro.",
+    "gold_sql": "DELETE FROM Customers WHERE cust_id = 3;",
+    "pred_sql": "<extra_id_0>SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT SELECT F SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT T SELECT SELECT SELECT SELECT SELECT SELECT_ F SELECT _ id _ _ id T __ _ __ _ id__ _ _ _ _ _ _ _ _  _",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Restaurant",
+    "query": "Shobcheye beshi (most) order korche kon (which) customer?",
+    "gold_sql": "SELECT T1.c_name FROM Customers AS T1 JOIN Orders AS T2 ON T1.cust_id = T2.cust_id GROUP BY T1.c_name ORDER BY count(T2.order_id) DESC LIMIT 1;",
+    "pred_sql": "<extra_id_0>_SELECT_SELECT_ROM_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Salma',)}"
+  },
+  {
+    "db_id": "Hospital",
+    "query": "Patient ID 10 (Test) delete koro.",
+    "gold_sql": "DELETE FROM Patients WHERE patient_id = 10;",
+    "pred_sql": "<extra_id_0>_SELECTROM_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Railway",
+    "query": "Ticket-er average fare koto?",
+    "gold_sql": "SELECT avg(fare) FROM Tickets;",
+    "pred_sql": "<extra_id_0>_id_id_id_id__id_____________________id________________________________________________________________________________ ______ _____",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(515.0,)}"
+  },
+  {
+    "db_id": "Job",
+    "query": "Application ID 505-ta (the) delete koro.",
+    "gold_sql": "DELETE FROM Applicants WHERE app_id = 505;",
+    "pred_sql": "<extra_id_0>_id",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Airline",
+    "query": "Ekti notun (new) passenger 'Salma Hayek' (Passport 'A123', Phone '019...') add koro.",
+    "gold_sql": "INSERT INTO Passengers (p_name, passport_no, phone) VALUES ('Salma Hayek', 'A123', '01911111111');",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT SELECT SELECT SELECT F SELECT F SELECT _ SELECT _ SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT T SELECT SELECT T SELECT T SELECT SELECT F SELECT F SELECT SELECT SELECT SELECT SELECT F SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "University",
+    "query": "Ekti notun (new) rogi (patient) 'Kashem' (Address 'Bogra', Phone '017...789') add koro.",
+    "gold_sql": "INSERT INTO Patients (p_name, p_address, p_phone) VALUES ('Kashem', 'Bogra', '01711111789');",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT  _ SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT T",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Hotel",
+    "query": "Ekti notun (new) room add koro: Hotel ID 1, Type 'Suite', Price 5000.",
+    "gold_sql": "INSERT INTO Rooms (hotel_id, room_type, price_per_night) VALUES (1, 'Suite', 5000);",
+    "pred_sql": "<extra_id_0>_id",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "University",
+    "query": "'EEE' department-er shob shikkhok-der (teachers) naam (name) dekhao.",
+    "gold_sql": "SELECT T1.t_name FROM Teachers AS T1 JOIN Departments AS T2 ON T1.dept_id = T2.dept_id WHERE T2.dept_name = 'EEE';",
+    "pred_sql": "<extra_id_0>_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_ SELECT_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id__id_ SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Dr. Salma',)}"
+  },
+  {
+    "db_id": "Telecom",
+    "query": "Oi shob (those) user-der number dekhao jara (who) ekhono (yet) kono (any) call koreni (made).",
+    "gold_sql": "SELECT phone_number FROM Users WHERE user_id NOT IN (SELECT DISTINCT user_id FROM CallRecords);",
+    "pred_sql": "<extra_id_0>SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECTROM_SELECT SELECT SELECT SELECT SELECT id SELECT SELECT SELECT SELECT SELECT T SELECT SELECT SELECT T SELECT SELECT T SELECT SELECT SELECT T SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT_ SELECT F SELECT F SELECT T SELECT F T SELECT_id_SELECT SELECT F T SELECT T SELECT F T SELECT_id_ROM_SELECTROM_SELECT_id_id_id_id_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('01511223344',), ('01833445566',), ('01611778899',), ('01711998877',)}"
+  },
+  {
+    "db_id": "Cinema",
+    "query": "Shobcheye notun (newest) release howa (released) 3-ta (3) movie-r naam (name) ki?",
+    "gold_sql": "SELECT title FROM Movies ORDER BY release_date DESC LIMIT 3;",
+    "pred_sql": "<extra_id_0> SELECTROM_SELECT_ROM_SELECT_ROM_SELECT SELECTROM SELECT SELECT SELECT ROM_id SELECT ROM_id SELECT_id SELECT ROM_id_id SELECT ROM_id_id SELECT ROM _ id_id id _ id_ id_ id _ id_ id_ id_ SELECT id_ SELECT id_ SELECT SELECT id_ SELECT SELECT id_id_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Jawan',), ('Test Movie',), ('Unassigned Movie',)}"
+  },
+  {
+    "db_id": "Fashion_store",
+    "query": "'Gulshan' store-e 'Silk Saree'-r koto (how many) stock ache?",
+    "gold_sql": "SELECT T1.stock_quantity FROM Inventory AS T1 JOIN Products AS T2 ON T1.prod_id = T2.prod_id JOIN Stores AS T3 ON T1.store_id = T3.store_id WHERE T2.p_name = 'Silk Saree' AND T3.location = 'Gulshan';",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "set()"
+  },
+  {
+    "db_id": "Rideshare",
+    "query": "Prottek (each) rider-er total khoroch (expense) koto?",
+    "gold_sql": "SELECT T1.r_name, sum(T2.fare) FROM Riders AS T1 JOIN Trips AS T2 ON T1.rider_id = T2.rider_id GROUP BY T1.r_name;",
+    "pred_sql": "<extra_id_0>_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id_id__id_id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id_id_id_id_id_id_id_id_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Karim', 150.0), ('Rina', 520.0), ('Test Rider', 50.0), ('Sumon', 180.0)}"
+  },
+  {
+    "db_id": "Fashion_store",
+    "query": "Prottek (each) store-er total koto (how much) sale hoise?",
+    "gold_sql": "SELECT T1.location, sum(T2.total_bill_taka) FROM Stores AS T1 JOIN Sales AS T2 ON T1.store_id = T2.store_id GROUP BY T1.location;",
+    "pred_sql": "<extra_id_0>_SELECTROM_SELECTROM_SELECTROM SELECTROM SELECT SELECT SELECT SELECT SELECTROM_SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Gulshan Outlet', 6300.0)}"
+  },
+  {
+    "db_id": "Grocery_store",
+    "query": "Prottek (each) elaka (area) theke (from) koto (how many) order asche?",
+    "gold_sql": "SELECT T1.address_area, count(T2.order_id) FROM Customers AS T1 JOIN Orders AS T2 ON T1.cust_id = T2.cust_id GROUP BY T1.address_area;",
+    "pred_sql": "<extra_id_0>_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Mirpur', 1), ('Dhanmondi', 1)}"
+  },
+  {
+    "db_id": "Airline",
+    "query": "'Biman Bangladesh'-er shob (all) flight dekhao.",
+    "gold_sql": "SELECT T1.flight_number FROM Flights AS T1 JOIN Airlines AS T2 ON T1.airline_id = T2.airline_id WHERE T2.airline_name = 'Biman Bangladesh';",
+    "pred_sql": "<extra_id_0>_id_name_name_id_id SELECT SELECT SELECT SELECT SELECT SELECT_id_id_id_id_id_id_id_id_id_id_id SELECT SELECT_id_ F SELECT id_id_id_id_id SELECT _ _ _ _ _  _    _   _ id__ id__ id__ id__ id__ id_ SELECT SELECT SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('BG433',)}"
+  },
+  {
+    "db_id": "E_Commerce",
+    "query": "Customer 'Rahim'-er shob (all) order detail delete koro.",
+    "gold_sql": "DELETE FROM OrderDetails WHERE order_id IN (SELECT order_id FROM Orders WHERE cust_id = (SELECT cust_id FROM Customers WHERE c_name = 'Rahim'));",
+    "pred_sql": "<extra_id_0>_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Cinema",
+    "query": "Kon (which) hall-gulate (halls) ekhono (yet) kono (any) show assign kora hoyni (hasn't been assigned)?",
+    "gold_sql": "SELECT t_name FROM Theatres WHERE theatre_id NOT IN (SELECT DISTINCT theatre_id FROM Showtimes);",
+    "pred_sql": "<extra_id_0>_id_id__id___________________________________________________________________ ________ _____________________________ ____________",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Lion Cinemas',), ('Empty Hall',)}"
+  },
+  {
+    "db_id": "Rideshare",
+    "query": "Ekti notun (new) driver add koro: Name 'Kamal', Rating 4.0, Plate 'DH-123'.",
+    "gold_sql": "INSERT INTO Drivers (d_name, d_rating, vehicle_plate) VALUES ('Kamal', 4.0, 'DH-123');",
+    "pred_sql": "<extra_id_0> SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Rideshare",
+    "query": "Shob (all) driver-der average rating koto?",
+    "gold_sql": "SELECT avg(d_rating) FROM Drivers;",
+    "pred_sql": "<extra_id_0>_id",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(4.285714285714286,)}"
+  },
+  {
+    "db_id": "Pharmacy",
+    "query": "Prottek (each) din-er (day) total koto (how much) sale hoyeche?",
+    "gold_sql": "SELECT sale_date, sum(total_amount_taka) FROM Sales GROUP BY sale_date;",
+    "pred_sql": "<extra_id_0>_SELECT_SELECT_SELECT_SELECT SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('2025-10-25', 74.0), ('2025-10-24', 30.0)}"
+  },
+  {
+    "db_id": "Rideshare",
+    "query": "Prottek (each) driver-er average fare koto?",
+    "gold_sql": "SELECT T1.d_name, avg(T2.fare) FROM Drivers AS T1 JOIN Trips AS T2 ON T1.driver_id = T2.driver_id GROUP BY T1.d_name;",
+    "pred_sql": "<extra_id_0>_id_id_id_id_id_id_id_id__id_id_id_id_id_id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id__id_id_id_id_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Test Driver', 50.0), ('Babul', 220.0), ('Kashem', 300.0), ('Arman', 165.0)}"
+  },
+  {
+    "db_id": "Weather",
+    "query": "Koto (how many) shohor (city) monitor kora hocche?",
+    "gold_sql": "SELECT count(location_id) FROM Locations;",
+    "pred_sql": "<extra_id_0>SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(3,)}"
+  },
+  {
+    "db_id": "Travel_agency",
+    "query": "Ekti notun (new) package add koro: 'Sajek Tour', Destination 'Sajek Valley', Duration 3 days, Price 6000.",
+    "gold_sql": "INSERT INTO Packages (pkg_name, destination, duration_days, price) VALUES ('Sajek Tour', 'Sajek Valley', 3, 6000);",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Airline",
+    "query": "Shobcheye daami (most expensive) ticket-er fare koto?",
+    "gold_sql": "SELECT max(fare) FROM Bookings;",
+    "pred_sql": "<extra_id_0>_id",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(4500.0,)}"
+  },
+  {
+    "db_id": "Government",
+    "query": "'Passport' service-er jonno (for) kotojon (how many) 'Pending' application ache?",
+    "gold_sql": "SELECT count(T1.app_id) FROM Applications AS T1 JOIN Services AS T2 ON T1.service_id = T2.service_id WHERE T1.status = 'Pending' AND T2.service_name = 'Passport';",
+    "pred_sql": "<extra_id_0>_name SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_ROM_SELECT_SELECT_SELECT_SELECT_ROM_SELECT_ROM_SELECT_ROM_SELECT_ROM_SELECT SELECT_ROM_SELECT SELECT_id_ROM_SELECT_ROM_SELECT_ROM_SELECT SELECT_id_ROM_SELECT_ROM_SELECT SELECT_id_SELECT_id_SELECT_ROM_SELECT_ROM_SELECT_id_SELECT_ROM_id_id_id_id_id_id_SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(3,)}"
+  },
+  {
+    "db_id": "Library",
+    "query": "Kon (which) boi-ta (book) shobcheye beshi (most) dhar (loaned) newa hoise?",
+    "gold_sql": "SELECT T1.title FROM Books AS T1 JOIN Loans AS T2 ON T1.book_id = T2.book_id GROUP BY T1.title ORDER BY count(T2.loan_id) DESC LIMIT 1;",
+    "pred_sql": "<extra_id_0>SELECTSELECTROM_SELECTROM_SELECTROM_SELECT SELECT SELECT SELECT SELECT SELECT_id SELECT_id_id_SELECT SELECT_id SELECT                     _ id_id__id _     _ _ id_ _ id_ id_ id_ _ id_ _ id_ _ id_ id_ _ id_id_id_id_id_id_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Misir Ali',)}"
+  },
+  {
+    "db_id": "Library",
+    "query": "Book ID 110 (Test Book) delete kore dao.",
+    "gold_sql": "DELETE FROM Books WHERE book_id = 110;",
+    "pred_sql": "<extra_id_0> SELECTROM TROM SELECT SELECT id _ id _ id _  _  SELECT_ __id =",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Restaurant",
+    "query": "Notun (new) customer 'Laila' (phone '017...') add koro.",
+    "gold_sql": "INSERT INTO Customers (c_name, c_phone) VALUES ('Laila', '01711998877');",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT SELECT SELECT SELECT F SELECT _ SELECT SELECT _ SELECT SELECT _ SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT T",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Cinema",
+    "query": "Prottek (each) genre-e koto (how many) movie ache?",
+    "gold_sql": "SELECT genre, count(movie_id) FROM Movies GROUP BY genre;",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Romance', 1), ('Action', 1), ('Drama', 1), ('Mystery', 1), ('Test', 1), ('Comedy', 1)}"
+  },
+  {
+    "db_id": "University",
+    "query": "'Bogra' elakar (area) shob (all) rogi-der (patients) appointment delete koro.",
+    "gold_sql": "DELETE FROM Appointments WHERE patient_id IN (SELECT patient_id FROM Patients WHERE p_address = 'Bogra');",
+    "pred_sql": "<extra_id_0>_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Real_State",
+    "query": "Oi shob property dekhao jader (whose) daam (price) 2 koti (crore) taka-r beshi (more than).",
+    "gold_sql": "SELECT prop_id FROM Properties WHERE price > 20000000;",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(101,), (103,)}"
+  },
+  {
+    "db_id": "Telecom",
+    "query": "Amader total kotojon (how many) user ache?",
+    "gold_sql": "SELECT count(*) FROM Users;",
+    "pred_sql": "<extra_id_0>_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(8,)}"
+  },
+  {
+    "db_id": "Travel_agency",
+    "query": "Prottek (each) destination-e koto (how many) package ache?",
+    "gold_sql": "SELECT destination, count(pkg_id) FROM Packages GROUP BY destination;",
+    "pred_sql": "<extra_id_0> Packages_id",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Sajek Valley', 1), (\"Cox's Bazar\", 1), ('Sundarban', 1), ('Sylhet', 1)}"
+  },
+  {
+    "db_id": "Airline",
+    "query": "Ekti notun (new) airport 'Sylhet Osmani Airport' (City 'Sylhet', Country 'Bangladesh') add koro.",
+    "gold_sql": "INSERT INTO Airports (airport_name, city, country) VALUES ('Sylhet Osmani Airport', 'Sylhet', 'Bangladesh');",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT F SELECT SELECT _ _ _  _  _  __ SELECT _ SELECT _ SELECT F SELECT F SELECT F SELECT F SELECT SELECT SELECT SELECT SELECT SELECT F SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT T SELECT F SELECT SELECT SELECT SELECT id SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Job",
+    "query": "Kon (which) job-e shobcheye beshi (most) application porche?",
+    "gold_sql": "SELECT T1.job_title FROM Jobs AS T1 JOIN Applicants AS T2 ON T1.job_id = T2.job_id GROUP BY T1.job_title ORDER BY count(T2.app_id) DESC LIMIT 1;",
+    "pred_sql": "<extra_id_0>_id SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Software Engineer',)}"
+  },
+  {
+    "db_id": "Telecom",
+    "query": "Kon (which) user-ra 60 minute-er beshi (more than) call korse (made)?",
+    "gold_sql": "SELECT T1.user_name FROM Users AS T1 JOIN CallRecords AS T2 ON T1.user_id = T2.user_id WHERE T2.call_duration_min > 60;",
+    "pred_sql": "<extra_id_0>SELECTROM_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Fatima',), ('Karim',), ('Rahim',)}"
+  },
+  {
+    "db_id": "Blood_donation",
+    "query": "Request ID 1-er status update kore 'Fulfilled' koro.",
+    "gold_sql": "UPDATE Requests SET status = 'Fulfilled' WHERE request_id = 1;",
+    "pred_sql": "<extra_id_0> SELECTROMSELECT SELECT F SELECT SELECT _ _ _ _ _ SELECT _ SELECT _ SELECT F SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT _",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Job",
+    "query": "Koto (how many) job ekhon (now) 'Open' status-e ache?",
+    "gold_sql": "SELECT count(job_id) FROM Jobs WHERE status = 'Open';",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(7,)}"
+  },
+  {
+    "db_id": "Bank",
+    "query": "Customer 'Abul Khan'-er (of) account number ar type ki (what)?",
+    "gold_sql": "SELECT T1.acc_no, T1.acc_type FROM Accounts AS T1 JOIN BankCustomers AS T2 ON T1.cust_id = T2.cust_id WHERE T2.name = 'Abul Khan';",
+    "pred_sql": "<extra_id_0> SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_ROM_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_id_SELECT_SELECT_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_id_id_id_id_id_id_id",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "set()"
+  },
+  {
+    "db_id": "Airline",
+    "query": "Oi shob (those) flight-er number dekhao jar (which) kono (any) schedule nai (no schedule).",
+    "gold_sql": "SELECT flight_number FROM Flights WHERE flight_id NOT IN (SELECT DISTINCT flight_id FROM Schedules);",
+    "pred_sql": "<extra_id_0>_id FROM SELECT F SELECT SELECT SELECT  F",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "set()"
+  },
+  {
+    "db_id": "Restaurant",
+    "query": "Kon (which) item-gula ekhono (yet) ekbar-o (even once) sell hoyni (hasn't been sold)?",
+    "gold_sql": "SELECT item_name FROM MenuItems WHERE item_id NOT IN (SELECT DISTINCT item_id FROM Orders);",
+    "pred_sql": "<extra_id_0>SELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTROMSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECTSELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Test Food',), ('Chicken Roast',), ('Firni',), ('Beef Rezala',), ('Soft Drink',), ('Falooda',)}"
+  },
+  {
+    "db_id": "Fashion_store",
+    "query": "Customer 'Afia'-r shob (all) sale record delete koro.",
+    "gold_sql": "DELETE FROM Sales WHERE cust_id = (SELECT cust_id FROM Customers WHERE c_name = 'Afia');",
+    "pred_sql": "<extra_id_0>_id SELECT SELECT SELECT_SELECT SELECT SELECT SELECT SELECT_ id_id_SELECT SELECT_    SELECT_ id_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_id_SELECT_  _  _  _  _  ________ SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Social_Media",
+    "query": "Post ID 105 (Test Post) delete koro.",
+    "gold_sql": "DELETE FROM Posts WHERE post_id = 105;",
+    "pred_sql": "<extra_id_0>SELECTROM_SELECTROM_SELECTROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM_ROM SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Blood_donation",
+    "query": "'RMCH' hospital-er shob (all) 'Fulfilled' request delete koro.",
+    "gold_sql": "DELETE FROM Requests WHERE status = 'Fulfilled' AND recipient_id IN (SELECT recipient_id FROM Recipients WHERE hospital = 'RMCH');",
+    "pred_sql": "<extra_id_0>_id",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Government",
+    "query": "'Rajshahi' district-er kotojon (how many) citizen ache?",
+    "gold_sql": "SELECT count(nid_no) FROM Citizens WHERE c_district = 'Rajshahi';",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT ROM ROM ROM",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(1,)}"
+  },
+  {
+    "db_id": "Library",
+    "query": "Member 'Rahim'-e kon (which) boi-gula (books) dhar (loaned) nise (took)?",
+    "gold_sql": "SELECT T1.title FROM Books AS T1 JOIN Loans AS T2 ON T1.book_id = T2.book_id JOIN Members AS T3 ON T2.member_id = T3.member_id WHERE T3.m_name = 'Rahim';",
+    "pred_sql": "<extra_id_0>_id FROM_SELECT_ROM_SELECT SELECT SELECT SELECT SELECT id_id SELECT id_id SELECT_ id_id SELECT_ id_id SELECT id_id_id SELECT id_id_id_id SELECT_id_id_id_id",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Deyal',), ('Misir Ali',)}"
+  },
+  {
+    "db_id": "Cinema",
+    "query": "Customer 'Rahim' koto (how many) bar book korche?",
+    "gold_sql": "SELECT count(book_id) FROM Bookings WHERE cust_name = 'Rahim';",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(0,)}"
+  },
+  {
+    "db_id": "E_Commerce",
+    "query": "Shob (all) product-er naam (name) ar daam (price) dekhao.",
+    "gold_sql": "SELECT p_name, price FROM Products;",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT SELECT SELECT SELECT id id id id id id SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Smartphone', 25000.0), ('Laptop', 80000.0), ('Rice', 3000.0), ('Test Product', 1.0), ('T-Shirt', 500.0), ('Unsold Item', 100.0), ('Shampoo', 450.0)}"
+  },
+  {
+    "db_id": "Job",
+    "query": "Applicant 'Rahim'-er email ki?",
+    "gold_sql": "SELECT app_email FROM Applicants WHERE app_name = 'Rahim';",
+    "pred_sql": "<extra_id_0>_name_name_name_name_id SELECT SELECT SELECT SELECT SELECT SELECT_id SELECT SELECT_ id SELECT _ _ _ _ _ __ _ _ _ ___id_id_id_id_id_id_id_id_id_id SELECT _ _ _ ___id_id_id_id_id_id_id_id_id_id_id SELECT_ SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('rahim@gmail.com',)}"
+  },
+  {
+    "db_id": "Job",
+    "query": "Total koto (how many) job post kora hoise?",
+    "gold_sql": "SELECT count(job_id) FROM Jobs;",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{(8,)}"
+  },
+  {
+    "db_id": "University",
+    "query": "'Dr. Salma' naam-e (named) kono (any) doctor achen (is there)?",
+    "gold_sql": "SELECT * FROM Doctors WHERE doc_name = 'Dr. Salma';",
+    "pred_sql": "<extra_id_0>_name_name_name_name_name_id_id_id_id_id__id__id__id__id__id__id__id__id__id__id_id_id_id_id_id_id_id_id__id_id_id__id_id__id_id_ _ _ ______________________ SELECT id_id_id_id_id_id_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Grocery_store",
+    "query": "Supplier 'PRAN Group' kon kon (which) product supply dey?",
+    "gold_sql": "SELECT T1.p_name FROM Products AS T1 JOIN Suppliers AS T2 ON T1.supplier_id = T2.supplier_id WHERE T2.s_name = 'PRAN Group';",
+    "pred_sql": "<extra_id_0> SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Rupchanda Soyabean Tel',), ('Aarong Doodh',), ('Lux Saban',)}"
+  },
+  {
+    "db_id": "E_Commerce",
+    "query": "Customer ID 1 er jonno (for) '2025-10-20' tarikh-e (on date) ekti order add koro.",
+    "gold_sql": "INSERT INTO Orders (cust_id, order_date) VALUES (1, '2025-10-20');",
+    "pred_sql": "<extra_id_0> Orders_SELECT SELECT SELECT SELECT SELECT id id SELECT         _          __ SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT T SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT id",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Library",
+    "query": "Member ID 1-er email update kore 'rahim@new.com' koro.",
+    "gold_sql": "UPDATE Members SET m_email = 'rahim@new.com' WHERE member_id = 1;",
+    "pred_sql": "<extra_id_0> SELECT_SELECT_SELECTROM_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT SELECT SELECT SELECT SELECT SELECT SELECT_",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Pharmacy",
+    "query": "Ekti notun (new) customer 'Rina Begum' (Phone '019...') (City 'Dhaka') add koro.",
+    "gold_sql": "INSERT INTO Customers (customer_name, phone, city) VALUES ('Rina Begum', '01911111111', 'Dhaka');",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  },
+  {
+    "db_id": "Grocery_store",
+    "query": "Prottek (each) category-r gor (average) daam (price) koto?",
+    "gold_sql": "SELECT category, avg(price_taka) FROM Products GROUP BY category;",
+    "pred_sql": "<extra_id_0> SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT_SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "{('Dal', 130.0), ('Tel', 180.0), ('Chal', 70.0), ('Saban', 45.0), ('Doodh', 90.0)}"
+  },
+  {
+    "db_id": "Railway",
+    "query": "Ekti notun (new) passenger 'Karim Ahmed' (Phone '018...') add koro.",
+    "gold_sql": "INSERT INTO Passengers (p_name, p_phone) VALUES ('Karim Ahmed', '01811111111');",
+    "pred_sql": "<extra_id_0> SELECT SELECT SELECT SELECT SELECT SELECT SELECT F SELECT T_ ' __ _ SELECT _ SELECT _ SELECT SELECT _ SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT F F  SELECT",
+    "EM": false,
+    "EX": false,
+    "pred_result": "Error",
+    "gold_result": "Error"
+  }
+]
